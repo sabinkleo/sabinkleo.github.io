@@ -1,18 +1,17 @@
+import Papa from '../assets/vendor/papaparse.mjs';
 const columns = ['lead', 'state'];
 
 export function encodeCsv(records) {
-  const cell = value => '"' + JSON.stringify(value).replaceAll('"', '""') + '"';
-  return columns.join(',') + '\r\n' +
-    records.map(record => columns.map(key => cell(record[key])).join(',')).join('\r\n');
+  return Papa.unparse({fields:columns,data:records.map(record=>columns.map(key=>JSON.stringify(record[key])))},{quotes:true,newline:'\r\n',delimiter:',',escapeFormulae:true});
 }
 
 function decodeCsv(source) {
-  const lines = source.split(/\r?\n/);
-  if (lines.shift() !== columns.join(',')) throw new Error('Cabeçalho CSV esperado: lead,state.');
-  return lines.filter(Boolean).map(line => {
-    const match = /^"((?:[^"]|"")*)","((?:[^"]|"")*)"$/.exec(line);
-    if (!match) throw new Error('Linha CSV inválida.');
-    return {lead: JSON.parse(match[1].replaceAll('""', '"')), state: JSON.parse(match[2].replaceAll('""', '"'))};
+  const parsed=Papa.parse(source,{delimiter:',',skipEmptyLines:true,dynamicTyping:false});
+  const [header,...rows]=parsed.data;
+  if(parsed.errors.length || !header || header.length!==2 || !columns.every((key,i)=>header[i]===key)) throw new Error('CSV inválido. Cabeçalho esperado: lead,state.');
+  return rows.map(row=>{
+    if(row.length!==2) throw new Error('Linha CSV inválida.');
+    return {lead:JSON.parse(row[0]),state:JSON.parse(row[1])};
   });
 }
 
