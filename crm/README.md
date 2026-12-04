@@ -13,6 +13,8 @@ The static route uses Appwrite account sessions and TablesDB for access control 
 
 Run prepare-import.py against the private commercial archive and optionally pass the existing Prospector sales-queue ZIP using --sales-queue. The output is a private JSON file. Open the signed-in CRM and select it under Importar leads. Keep source archives, exports and the generated import outside the repo.
 
+A local Prospector export in the CRM format can also be imported directly. It carries the canonical lead ID, dated source evidence and attributed commercial hypotheses. The initial contact status is unconfirmed.
+
 The import uses the archive's canonical lead ID. Deterministic row IDs and create-only writes preserve pipeline state on retries. A partial import can be retried with the same file. JSON and CSV exports contain the lead and state fields. The CSV stores each field as quoted JSON to preserve nested evidence, hypotheses and history.
 
 The confirmed contacts sort first. Authorities and source links may differ from historical records. Candidate decision groups stay attached to individual locations. Notes, follow-up, sales stage and values are saved on the same row. V1 is for one operator working from one session at a time. Concurrent edits to a single row can overwrite one another.

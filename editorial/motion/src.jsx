@@ -2,6 +2,8 @@ import React from 'react';
 import {AbsoluteFill, Composition, Easing, interpolate, registerRoot, Sequence, useCurrentFrame} from 'remotion';
 import '@fontsource-variable/bricolage-grotesque';
 import './style.css';
+import {ReviewGraphic} from './ReviewGraphic';
+import {Audio, staticFile} from 'remotion';
 
 const formatDate = (date) => date.split('-').reverse().join('/');
 const ease = Easing.bezier(.2, .75, .24, 1);
@@ -116,8 +118,31 @@ function Scene({scene, index, plan}) {
   </AbsoluteFill>;
 }
 
+function EnglishScene({scene, index, plan}) {
+  const frame = useCurrentFrame();
+  const time = (scene.start_frame + frame) / 30;
+  const caption = plan.cues.find(cue => cue.start <= time && time < cue.end);
+  return <AbsoluteFill className={`edition english parcel panel-${index}`}>
+    <div className="shape" style={{transform:`rotate(${frame*.24}deg)`}}/>
+    <main className="layout">
+      <div className="brand"><b>◢</b> Vértice Intelligence</div>
+      <div className="eyebrow">{plan.label}</div>
+      <h1>{scene.title}</h1>
+      <div className="graphic"><ReviewGraphic scene={scene}/></div>
+      <div className="body" style={{minHeight:125}}>{caption?.text}</div>
+      <div className="footer">{plan.credit}<i style={{transform:`scaleX(${(frame+1)/(scene.end_frame-scene.start_frame)})`}}/></div>
+    </main>
+  </AbsoluteFill>;
+}
+
 function MotionReel({plan}) {
   if (!plan) throw new Error('Pass a validated scene plan through --props.');
+  if (plan.language === 'en-US') return <>
+    {plan.scenes.map((scene, index) => <Sequence key={scene.start_frame} from={scene.start_frame} durationInFrames={scene.end_frame-scene.start_frame}>
+      <EnglishScene {...{scene, index, plan}}/>
+    </Sequence>)}
+    {plan.audio && <Audio src={staticFile(plan.audio)}/>}
+  </>;
   return plan.scenes.map((scene, index) => <Sequence key={scene.purpose} from={scene.start_frame} durationInFrames={scene.end_frame-scene.start_frame}>
     <Scene {...{scene,index,plan}}/>
   </Sequence>);

@@ -7,10 +7,10 @@
   const node = (tag, cls, text) => {
     const el=document.createElement(tag); if(cls) el.className=cls; if(text) el.textContent=text; return el;
   };
-  const pill=node('button','vl-key','[⌘K]');
+  const pill=node('button','vl-key',t('Search','Buscar'));
   pill.type='button'; pill.setAttribute('aria-haspopup','dialog');
   pill.setAttribute('aria-keyshortcuts','Control+K Meta+K');
-  pill.setAttribute('aria-label',t('Open command palette','Abrir paleta de comandos'));
+  pill.setAttribute('aria-label',t('Search pages and actions','Buscar páginas e ações'));
   const host=document.querySelector('[data-hud-trigger],header nav,body > header');
   if(!host) pill.classList.add('vl-floating');
   (host || document.body).append(pill);
@@ -20,7 +20,7 @@
   const email=document.querySelector('a[href^="mailto:"]')?.getAttribute('href')?.slice(7).split('?')[0]
     || document.querySelector('meta[name="vl-contact-email"]')?.content;
   const commands=[
-    [t('Home','Início'),'/'],['AI Ops','/en/ai-ops/'],['Linux Security','/en/linux-security/'],
+    [t('Home','Início'),pt ? '/pt/' : '/'],['AI Ops','/en/ai-ops/'],['Linux Security','/en/linux-security/'],
     [t('Auto Telemetry','Telemetria automotiva'),'/en/auto-telemetry/'],
     [t('Interactive lab','Laboratório interativo'),'/en/lab/'],
     [t('Jump to diagnostic','Ir ao diagnóstico'),diagnostic],
@@ -34,6 +34,28 @@
       feedback.textContent=enabled?t('Grid enabled','Grade ativada'):t('Grid disabled','Grade desativada');
     }],
   ];
+  let directoryRequest;
+  let pages = [];
+  const fold = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  function loadDirectory() {
+    if (directoryRequest) return;
+    directoryRequest = fetch('/assets/public-routes.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Directory unavailable');
+        return response.json();
+      })
+      .then(routes => {
+        const known = new Set(commands.map(([, target]) => target));
+        const local = pt ? 'pt' : 'en';
+        pages = routes.filter(route => !known.has(route.path))
+          .sort((a, b) => Number(b.lang === local) - Number(a.lang === local))
+          .map(({title, path, lang}) => [title, path, lang]);
+        if (dialog.open && input.value.trim()) render();
+      })
+      .catch(() => { directoryRequest = null; });
+  }
+
   async function copy(value) {
     try {await navigator.clipboard.writeText(value);feedback.textContent=t('Copied','Copiado');}
     catch {feedback.textContent=t('Clipboard unavailable','Área de transferência indisponível');}
@@ -47,12 +69,17 @@
     } else input.removeAttribute('aria-activedescendant');
   }
   function render() {
-    matches=commands.filter(([name,target])=>(name+' '+(typeof target==='string'?target:'')).toLowerCase().includes(input.value.trim().toLowerCase()));
+    const words = fold(input.value.trim()).split(/\s+/);
+    const entries = words[0] ? [...commands, ...pages] : commands;
+    matches = entries.filter(([name, target]) => {
+      const text = fold(name + ' ' + (typeof target === 'string' ? target : ''));
+      return words.every(word => text.includes(word));
+    });
     list.replaceChildren();feedback.textContent=matches.length?t('↑ ↓ select · Enter run','↑ ↓ selecionar · Enter executar'):t('No matches','Nenhum resultado');
-    matches.forEach(([name,target],i)=>{
+    matches.forEach(([name,target,lang],i)=>{
       const li=node('li'); li.setAttribute('role','presentation');
       const b=node('button','vl-action',name); b.type='button';b.tabIndex=-1;b.id='vl-option-'+i;b.setAttribute('role','option');
-      const symbol=node('span','',typeof target==='string'?'↗':'↵');symbol.setAttribute('aria-hidden','true');b.append(symbol);
+      const symbol=node('span','',lang ? lang.toUpperCase() : typeof target==='string'?'↗':'↵');symbol.setAttribute('aria-hidden','true');b.append(symbol);
       b.onclick=()=>run(i);li.append(b);list.append(li);
     });
     select(0);
@@ -91,7 +118,7 @@
         }
       };
     }
-    dialog.showModal();input.value='';render();input.focus();
+    dialog.showModal();input.value='';render();input.focus();loadDirectory();
   }
   pill.onclick=open;
   document.addEventListener('keydown',e=>{

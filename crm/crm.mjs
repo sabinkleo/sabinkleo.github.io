@@ -105,7 +105,7 @@ function openProfile(id, focus = true) {
   resetAngles();
   $('company').textContent = lead.name;
   $('lead-details').textContent = [
-    lead.segment, lead.city, lead.confirmed ? 'Contato confirmado' : 'Contato a verificar',
+    lead.segment, lead.city, lead.confirmed === true ? 'Contato confirmado' : 'Contato a verificar',
     lead.decisionGroup ? 'Grupo decisor candidato: ' + lead.decisionGroup : '',
   ].filter(Boolean).join(' · ');
   $('contacts').replaceChildren();

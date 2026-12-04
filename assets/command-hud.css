@@ -24,3 +24,8 @@ html.vl-scan body::after {content:"";z-index:2147483000;position:fixed;inset:0;p
 
 .ai-entry pre:empty { display:none }
 .ai-entry textarea { resize:vertical }
+
+button.vl-key { min-height:44px; padding-inline:12px; letter-spacing:0; }
+.vl-command ul { max-height:32vh; overflow-y:auto; overscroll-behavior:contain; }
+.vl-command .vl-action { min-height:44px; gap:14px; }
+.vl-command .vl-action span { flex:none; font-size:.85em; }
