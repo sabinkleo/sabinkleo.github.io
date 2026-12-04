@@ -30,6 +30,14 @@ try {
       await entry.getByRole('textbox').fill('zzzz-no-match');
       await entry.getByRole('button',{name:button}).click();
       assert.equal(await entry.locator('a').isVisible(),false);
+      await page.keyboard.press('Control+k');
+      const palette=page.locator('dialog.vl-command');
+      await palette.waitFor();
+      const search=palette.locator('input[type=search]');
+      await search.fill(language==='en'?'observatry':'observatrio');
+      await palette.locator('button.vl-action').filter({hasText:/Observat[oó]r/i}).first().waitFor({timeout:10000});
+      await page.keyboard.press('Escape');
+      assert.equal(await palette.isVisible(),false);
     }
     await page.close();
   }
