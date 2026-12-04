@@ -2,7 +2,7 @@ import Papa from '../assets/vendor/papaparse.mjs';
 const columns = ['lead', 'state'];
 
 export function encodeCsv(records) {
-  return Papa.unparse({fields:columns,data:records.map(record=>columns.map(key=>JSON.stringify(record[key])))},{quotes:true,newline:'\r\n',delimiter:',',escapeFormulae:true});
+  return columns.join(',') + '\r\n' + Papa.unparse(records.map(record=>columns.map(key=>JSON.stringify(record[key]))),{quotes:true,newline:'\r\n',delimiter:',',escapeFormulae:true});
 }
 
 function decodeCsv(source) {
