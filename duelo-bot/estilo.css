@@ -20,10 +20,12 @@ h2,h3{margin:0}h2{font-size:22px}h3{font-size:17px}.titulo span,.contexto,small,
 .quadro{border:1px solid var(--line);background:var(--panel)}.placar{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
 .placar>div{display:grid;gap:2px;padding:16px 22px}.placar>div+div{border-left:1px solid var(--line)}.placar strong{font:bold clamp(27px,4vw,42px)/1.2 var(--mono);letter-spacing:-.06em}
 .placar>div>span:last-child,.rotulo{color:var(--muted);font:13px/1.6 var(--mono)}.marca{width:26px;border-top:3px solid var(--lime)}.marca.hold{border-top:3px dashed var(--hold)}
-.grafico{padding:16px 19px 8px}.grafico small{margin-left:5px}.grafico canvas{display:block;width:100%;height:260px;margin-top:8px;touch-action:pan-y}.grafico output{display:block;min-height:24px;color:var(--muted);font:12px/1.5 var(--mono)}#veredito{margin:0;padding:12px 20px;border-top:1px solid var(--line);font-weight:600;border-left:3px solid var(--lime)}
+.grafico{padding:16px 19px 8px}.grafico small{margin-left:5px}.grafico .equity-plot{display:block;width:100%;height:260px;margin-top:8px;touch-action:pan-y}.grafico output{display:block;min-height:24px;color:var(--muted);font:12px/1.5 var(--mono)}#veredito{margin:0;padding:12px 20px;border-top:1px solid var(--line);font-weight:600;border-left:3px solid var(--lime)}
 .contexto{margin:12px 0 26px}.detalhes{display:grid;grid-template-columns:1fr 1fr;gap:24px}.detalhes h3{padding-bottom:8px}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid var(--line);padding:8px 4px;text-align:right}th{color:var(--muted);font-weight:500}tr>:first-child{text-align:left}
 .downloads{flex-wrap:wrap;margin:24px 0;gap:20px}
 footer{position:fixed;inset:auto 0 0;padding:9px 18px;border-top:1px solid var(--line);background:#13160ff7;color:var(--ink);text-align:center;font-size:12px}
 [hidden]{display:none!important}
-@media(max-width:760px){.wrap{width:calc(100% - 28px)}main{padding-top:28px}.detalhes{grid-template-columns:1fr}.modos{align-items:stretch}.modos button{flex:1;padding:9px 7px}.placar>div{padding:12px}.grafico{padding:12px 8px 6px}.grafico canvas{height:215px}.titulo span{font-size:12px}}
+@media(max-width:760px){.wrap{width:calc(100% - 28px)}main{padding-top:28px}.detalhes{grid-template-columns:1fr}.modos{align-items:stretch}.modos button{flex:1;padding:9px 7px}.placar>div{padding:12px}.grafico{padding:12px 8px 6px}.grafico .equity-plot{height:215px}.titulo span{font-size:12px}}
+
+.equity-plot{min-width:0;max-width:100%;overflow:hidden}.equity-plot .uplot canvas{height:100%;width:100%;margin:0}.equity-plot .uplot{font:12px system-ui}

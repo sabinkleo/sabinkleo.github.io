@@ -1,4 +1,5 @@
 import {parseCsv,simulate,defaults} from '../bot/perps/engine.mjs';
+import {equityChart} from '../assets/equity-chart.mjs';
 const $=id=>document.getElementById(id);
 const USDT=v=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtP=v=>(v>0?'+':'')+USDT(v)+'%';
@@ -9,7 +10,9 @@ const cache=new Map();
 const dataFile=p=> '../bot/history/'+p+'-60m-2025-11-20_2026-11-19.csv';
 const range=['leverage','riskPct','marginPct','stopPct','takePct','feePct','fundingPct'];
 const fields=['pair','strategy','direction','periodDays',...range,'scaleIn'];
-let current=null,loading=0,pending=0,hover=null,chartRange=null;
+let current=null,loading=0,pending=0;
+const axisDate=(t,mode)=>mode==='hora'?new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'}).format(t):new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'}).format(t);
+const updateChart=equityChart($('chart'),$('chart-description'),{keys:['perp','hold'],labels:['Perps','Spot'],colors:['#ddff42','#58d9e2'],formatTime:axisDate,formatValue:USDT,describe:point=>fmtDate(point.t)+' · Perps '+USDT(point.perp)+' USDT · Spot '+USDT(point.hold)+' USDT · '+current.summary.hours.toLocaleString('pt-BR')+' candles simulados. Último candle histórico: '+fmtDate(current.summary.end-3600000)+'.'});
 function inputs(){
   const p={...defaults};
   for(const key of fields){
@@ -50,7 +53,7 @@ async function recalc(){
     if(id!==loading)return;
     const out=simulate(bars,opts);
     if(id!==loading)return;
-    current=out;hover=null;
+    current=out;
     $('equity').textContent=USDT(out.summary.patrimonio)+' USDT';
     setSign('ret',out.summary.retornoPct);setSign('hold',out.summary.holdPct);
     $('dd').textContent=USDT(out.summary.drawdownPct)+'%';
@@ -72,7 +75,7 @@ async function recalc(){
       }
       $('log').append(tr);
     }
-    chart();
+    updateChart(out.curve);
     $('error').textContent='';
   }catch(e){
     if(id!==loading)return;
@@ -82,65 +85,6 @@ async function recalc(){
     if(id===loading)$('simulate').disabled=false;
   }
 }
-function chart(){
-  if(!current)return;
-  const canvas=$('chart'),ctx=canvas.getContext('2d');
-  const w=canvas.clientWidth,h=canvas.clientHeight;
-  if(!(w>0&&h>0))return;
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.clearRect(0,0,w,h);
-  const data=current.curve,margin={l:55,r:14,t:15,b:27},plotW=w-margin.l-margin.r,plotH=h-margin.t-margin.b;
-  const values=data.flatMap(p=>[p.perp,p.hold]);
-  let min=Math.min(...values),max=Math.max(...values);
-  const spread=Math.max(20,max-min);min-=spread*.10;max+=spread*.10;
-  chartRange={data,x0:margin.l,plotW};
-  const y=v=>margin.t+(max-v)/(max-min)*plotH,x=i=>margin.l+i/(data.length-1)*plotW;
-  ctx.font='11px system-ui';ctx.textAlign='right';ctx.textBaseline='middle';
-  for(let j=0;j<=4;j++){
-    const yy=margin.t+plotH*j/4,v=max-(max-min)*j/4;
-    ctx.strokeStyle='#2a3834';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(margin.l,yy);ctx.lineTo(w-margin.r,yy);ctx.stroke();
-    ctx.fillStyle='#94a99d';ctx.fillText(Math.round(v).toLocaleString('pt-BR'),margin.l-8,yy);
-  }
-  for(let i=0;i<3;i++){
-    const idx=Math.round((data.length-1)*i/2);
-    ctx.textAlign=i===0?'left':i===2?'right':'center';
-    ctx.fillStyle='#92a69f';ctx.fillText(fmtDate(data[idx].t).split(',')[0],x(idx),h-10);
-  }
-  const paint=(key,color)=>{
-    ctx.beginPath();data.forEach((p,i)=>i?ctx.lineTo(x(i),y(p[key])):ctx.moveTo(x(i),y(p[key])));
-    ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke();
-  };
-  paint('hold','#58d9e2');paint('perp','#ddff42');
-  const idx=hover==null?data.length-1:Math.max(0,Math.min(data.length-1,hover));
-  const point=data[idx],xx=x(idx);
-  ctx.strokeStyle='#a4b7b07f';ctx.setLineDash([3,5]);ctx.beginPath();
-  ctx.moveTo(xx,margin.t);ctx.lineTo(xx,margin.t+plotH);ctx.stroke();ctx.setLineDash([]);
-  for(const [key,color] of [['perp','#ddff42'],['hold','#58d9e2']]){
-    ctx.fillStyle=color;ctx.beginPath();ctx.arc(xx,y(point[key]),4,0,Math.PI*2);ctx.fill();
-  }
-  $('chart-description').textContent=fmtDate(point.t)+' · Perps '+USDT(point.perp)+
-    ' USDT · Spot '+USDT(point.hold)+' USDT · '+
-    current.summary.hours.toLocaleString('pt-BR')+' candles simulados.'+
-    ' Último candle histórico: '+fmtDate(current.summary.end-3600000)+'.';
-}
-const canvas=$('chart');
-canvas.addEventListener('pointermove',event=>{
-  if(!chartRange)return;
-  const rect=canvas.getBoundingClientRect();
-  const frac=Math.max(0,Math.min(1,(event.clientX-rect.left-chartRange.x0)/chartRange.plotW));
-  hover=Math.round(frac*(chartRange.data.length-1));chart();
-});
-canvas.addEventListener('pointerleave',()=>{hover=null;chart();});
-canvas.tabIndex=0;
-canvas.addEventListener('keydown',event=>{
-  if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
-  event.preventDefault();
-  hover=Math.min(current.curve.length-1,Math.max(0,(hover??current.curve.length-1)+(event.key==='ArrowLeft'?-1:1)));
-  chart();
-});
-window.addEventListener('resize',()=>chart());
 for(const name of fields){
   const element=$(name);
   element.addEventListener('input',()=>{

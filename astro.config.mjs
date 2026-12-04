@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 const legacyPaths = [
   'src/styles/tokens.css', 'CNAME', 'robots.txt', 'analise-cripto', 'assets', 'bot/data', 'bot/history',
-  'bot/results', 'bot/state', 'crm/config.json', 'crm/crm.mjs', 'crm/index.html',
+  'bot/results', 'bot/state', 'bot/perps/engine.mjs', 'crm/config.json', 'crm/crm.mjs', 'crm/index.html',
   'crm/style.css', 'crm/transfer.mjs', 'drops', 'duelo-bot', 'estudos', 'horoscopo', 'klein',
   'n1', 'observatorio', 'perps', 'politica-de-privacidade', 'privacy',
   'radar-ia-cripto', 'raio-x-vendas', 'signal-lab', 'solucoes', 'tuning', 'tunning',
