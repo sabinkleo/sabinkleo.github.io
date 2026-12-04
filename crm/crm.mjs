@@ -30,15 +30,23 @@ function readRow(row) {
 }
 
 function displayList() {
-  const term = $('search').value.trim().toLocaleLowerCase('pt-BR');
+  const fold = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('pt-BR');
+  const term = fold($('search').value.trim());
+  const follow = $('follow-up-filter').value;
+  const now = new Date();
+  const today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
+  const due = state => Boolean(state.followUp && state.followUp <= today && !['Ganho','Perdido'].includes(state.stage));
   const stage = $('stage-filter').value;
   const receivedCents = rows.reduce((total, {state}) => total + Math.round((state.received ?? 0) * 100), 0);
   $('revenue').textContent = 'Total recebido: ' + currency.format(receivedCents / 100);
   const records = rows.filter(({lead, state}) => {
     const currentStage = state.stage || 'Prospecção';
     return (!stage || stage === currentStage) &&
-      [lead.name, lead.city, lead.segment, currentStage].some(value => value?.toLocaleLowerCase('pt-BR').includes(term));
+      (!follow || (follow === 'due' ? due(state) : follow === 'upcoming' ? Boolean(state.followUp && state.followUp > today && !['Ganho','Perdido'].includes(state.stage)) : !state.followUp)) &&
+      [lead.name, lead.city, lead.segment, currentStage].some(value => fold(value).includes(term));
   });
+  records.sort((a,b)=>Number(due(b.state))-Number(due(a.state)) || Number(b.lead.confirmed===true)-Number(a.lead.confirmed===true) || a.lead.name.localeCompare(b.lead.name,'pt-BR'));
+  $('queue-summary').textContent = `${records.length} de ${rows.length} leads · ${rows.filter(row=>due(row.state)).length} retornos pendentes`;
   $('leads').replaceChildren(...records.map(({id, lead, state}) => {
     const tr = document.createElement('tr');
     const button = document.createElement('button');
@@ -159,6 +167,8 @@ function locked() {
   closeLeadForm();
   $('search').value = '';
   $('stage-filter').value = '';
+  $('follow-up-filter').value = '';
+  $('queue-summary').textContent = '';
   $('revenue').textContent = '';
   $('profile').hidden = true;
   $('workspace').hidden = true;
@@ -218,6 +228,7 @@ $('logout').onclick = run(async () => {
 });
 $('search').oninput = displayList;
 $('stage-filter').onchange = displayList;
+$('follow-up-filter').onchange = displayList;
 
 const leadFields = ['name', 'segment', 'city', 'phone', 'whatsapp'];
 
