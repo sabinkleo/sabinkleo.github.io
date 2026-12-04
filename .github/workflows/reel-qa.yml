@@ -31,6 +31,7 @@ jobs:
         with:
           node-version: '24'
       - run: sudo apt-get update -q && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: node tests/reel-caption-upstream.mjs
       - run: npm ci --prefix editorial/motion --ignore-scripts --no-audit --no-fund
       - run: python scripts/run_reel.py --job scripts/reel/jobs/fixture.json --browser /usr/bin/google-chrome --out build/fixture
       - uses: actions/upload-artifact@v7
