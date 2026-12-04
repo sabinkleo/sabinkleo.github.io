@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/run_reel.py'
       - 'scripts/reel/**'
+      - 'editorial/motion/**'
       - 'tests/test_reel_language.py'
       - '.github/workflows/reel-qa.yml'
   workflow_dispatch:
@@ -19,3 +20,28 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p test_reel_language.py -v
       - run: python scripts/run_reel.py --help
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: sudo apt-get update -q && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: npm ci --prefix editorial/motion --ignore-scripts --no-audit --no-fund
+      - run: python scripts/run_reel.py --job scripts/reel/jobs/fixture.json --browser /usr/bin/google-chrome --out build/fixture
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel-fixture
+          path: build/fixture
+          if-no-files-found: error
+      - uses: actions/download-artifact@v4
+        with:
+          name: reel-fixture
+          path: downloaded
+      - name: Verify uploaded bytes against the decoded export
+        run: |
+          python -c "import hashlib,json,pathlib; p=pathlib.Path('downloaded/reel.mp4'); assert hashlib.sha256(p.read_bytes()).hexdigest()==json.load(open('build/fixture/qa.json'))['sha256']"

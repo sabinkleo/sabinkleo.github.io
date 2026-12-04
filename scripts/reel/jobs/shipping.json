@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "language": "en-US",
+  "record": "editorial/records/frete-search-console.json",
+  "record_sha256": "72c1f76f1b474293d97fc2a512a8f4df4cc321c362443d2af45fbce43324a3ac",
+  "verified_excerpt": "Note that settings configured in Search Console will take precedence over structured data on your site.",
+  "verified_at": "2026-12-04T19:13:47.048196+00:00",
+  "visual_rights": "Original Vértice vector illustrations and fictitious delivery estimates. Bricolage Grotesque under OFL 1.1. No screenshots, logos or third-party footage.",
+  "label": "Shipping estimates · Illustrated example",
+  "social": "Two days on the page and five at checkout? Compare the same item and ZIP code. For eligible stores, Google says Search Console shipping settings take precedence over shipping markup on the site. Confirm the promise with fulfillment.",
+  "srt": "shipping.srt",
+  "srt_sha256": "fcf6fb0b35b9289fa736195b199c14572d1aee23b349855dddbfa062a6672c5c",
+  "narration": {
+    "provider": "ElevenLabs",
+    "voice": "Bella",
+    "type": "original synthetic English narration for review",
+    "sha256": "461ac6565c8b359da9e0745409405bba264688f2e76fc000fd75a75ee48d8452",
+    "transcription": "ElevenLabs Scribe v1, word timestamps checked against the script"
+  },
+  "duration_frames": 544,
+  "scenes": [
+    {
+      "start_frame": 0,
+      "end_frame": 108,
+      "title": "One order.\nTwo promises.",
+      "labels": [
+        "Product page · 2 days",
+        "Checkout · 5 days"
+      ],
+      "beat_frames": 62
+    },
+    {
+      "start_frame": 108,
+      "end_frame": 243,
+      "title": "Hold the order\nconstant.",
+      "labels": [
+        "Same item",
+        "Same ZIP code",
+        "Which estimate wins?"
+      ],
+      "beat_frames": 45
+    },
+    {
+      "start_frame": 243,
+      "end_frame": 438,
+      "title": "Which setting\ncomes first?",
+      "labels": [
+        "Eligible store",
+        "Search Console settings",
+        "Then site markup"
+      ],
+      "beat_frames": 46
+    },
+    {
+      "start_frame": 438,
+      "end_frame": 544,
+      "title": "Test one\nshipment.",
+      "labels": [
+        "Page → checkout",
+        "Compare settings",
+        "Confirm with fulfillment"
+      ],
+      "beat_frames": 34
+    }
+  ]
+}

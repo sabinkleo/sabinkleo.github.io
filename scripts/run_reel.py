@@ -291,7 +291,9 @@ def validate_render(video):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--url", required=True)
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--url")
+    group.add_argument("--job", type=Path, help="Versioned English review job")
     parser.add_argument("--lang", choices=("en", "pt"), default="en")
     parser.add_argument("--translation", type=Path, help="Reviewed translation JSON for a source in another language")
     parser.add_argument("--audio", "--phonk", dest="audio", type=Path, help="Local audio file for the 12-second soundtrack")
@@ -300,6 +302,9 @@ def main():
     parser.add_argument("--assets", type=Path, default=ROOT / "build" / "reel" / "assets")
     parser.add_argument("--browser", default=shutil.which("chromium") or shutil.which("google-chrome"))
     args = parser.parse_args()
+    if args.job:
+        from reel.review import build
+        return build(args.job, args.out, args.audio, args.browser)
     url = url_key(args.url)
     if args.audio:
         args.audio = args.audio.resolve()

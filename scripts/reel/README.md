@@ -26,3 +26,14 @@ python scripts/run_reel.py --lang en \
   --url https://www.canva.com/newsroom/news/canva-mcp-update/ \
   --audio assets/audio/phonk/night-shift.mp3
 ```
+
+## Manifest review export
+
+Install the production motion lock once with `npm ci --prefix editorial/motion --ignore-scripts`.
+Run the same fixture as Actions with
+`python scripts/run_reel.py --job scripts/reel/jobs/fixture.json --out build/fixture`.
+For the spoken shipping job use `jobs/shipping.json` under this directory and pass
+`--audio /path/to/approved-master.mp3`. The audio fingerprint binds these captions
+to the reviewed take. Each output directory must be new. The renderer runs without
+provider credentials or models. Source checks, motion planning and independent QA
+are described in ROLES.md. Reuse and licenses are recorded in the root UPSTREAM.md.

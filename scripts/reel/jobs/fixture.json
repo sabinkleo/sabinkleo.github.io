@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "language": "en-US",
+  "record": "editorial/records/frete-search-console.json",
+  "record_sha256": "72c1f76f1b474293d97fc2a512a8f4df4cc321c362443d2af45fbce43324a3ac",
+  "verified_excerpt": "Note that settings configured in Search Console will take precedence over structured data on your site.",
+  "verified_at": "2026-12-04T19:13:47.048196+00:00",
+  "visual_rights": "Original Vértice vector illustrations and fictitious delivery estimates. Bricolage Grotesque under OFL 1.1. No screenshots, logos or third-party footage.",
+  "label": "Shipping estimates · Illustrated example",
+  "social": "Two days on the page and five at checkout? Compare the same item and ZIP code. For eligible stores, Google says Search Console shipping settings take precedence over shipping markup on the site. Confirm the promise with fulfillment.",
+  "srt": "fixture.srt",
+  "srt_sha256": "7c460dae797a89387281b3e7ec92dc84920ec8d55ca96162b62b8de43ea83d92",
+  "duration_frames": 150,
+  "scenes": [
+    {
+      "start_frame": 0,
+      "end_frame": 75,
+      "title": "One order.\nTwo promises.",
+      "labels": [
+        "Product page · 2 days",
+        "Checkout · 5 days"
+      ],
+      "beat_frames": 35
+    },
+    {
+      "start_frame": 75,
+      "end_frame": 150,
+      "title": "Hold the order\nconstant.",
+      "labels": [
+        "Same item",
+        "Same ZIP code",
+        "Which estimate wins?"
+      ],
+      "beat_frames": 24
+    }
+  ]
+}

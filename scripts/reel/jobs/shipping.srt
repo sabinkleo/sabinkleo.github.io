@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:01,880
+Two days on the product page.
+
+2
+00:00:02,080 --> 00:00:03,200
+Five at checkout.
+
+3
+00:00:03,600 --> 00:00:05,360
+Same item, same ZIP code.
+
+4
+00:00:05,840 --> 00:00:07,440
+Which promise does Google see?
+
+5
+00:00:08,080 --> 00:00:09,520
+For eligible stores,
+
+6
+00:00:09,680 --> 00:00:11,360
+shipping settings in Search Console
+
+7
+00:00:11,440 --> 00:00:14,280
+take priority over shipping markup on the site.
+
+8
+00:00:14,560 --> 00:00:16,240
+Check all three against what your
+
+9
+00:00:16,320 --> 00:00:18,080
+team can actually deliver.

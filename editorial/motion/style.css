@@ -48,3 +48,6 @@ h1.long { font-size:76px; }
 .timeline i { height:5px; grid-column:1/-1; transform-origin:left; background:var(--accent); }
 .sum-graphic { display:flex; align-items:center; gap:24px; padding:29px; font-size:41px; font-weight:740; border-left:8px solid var(--accent); }
 .sum-graphic span { font-size:65px; color:var(--accent); }
+.review-list { position:relative; height:348px; overflow:hidden; }
+.focus-band { position:absolute; inset:116px 0; border:3px solid var(--accent); border-left-width:12px; border-radius:12px; background:var(--card); }
+.review-row { height:116px; display:flex; align-items:center; padding:0 32px; font-size:58px; line-height:1; font-weight:780; letter-spacing:-.04em; }
