@@ -6,6 +6,7 @@
 <title>Perps Lab | Vértice Labs</title>
 <link rel="canonical" href="https://verticelabs.me/perps/">
 <link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="/assets/vendor/uplot.css">
 <script type="module" src="./app.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Perps Lab | Vértice Labs">
@@ -60,7 +61,7 @@
 <div class="stat"><small>Drawdown máximo</small><strong id="dd">—</strong><sub>Pico até fundo simulado</sub></div>
 </div>
 <div class="panel"><div class="chart-top"><h2>Curva de patrimônio</h2><div class="legend"><span><i></i> Perps</span><span><i class="spot"></i> Spot hold</span></div></div>
-<canvas id="chart" role="img" aria-label="Curvas de patrimônio de simulação e hold"></canvas>
+<div id="chart" class="equity-plot" tabindex="0" role="img" aria-label="Curvas de patrimônio de simulação e hold"></div>
 <div id="chart-description" class="info">Carregando os candles históricos...</div>
 </div>
 <div class="metrics">
