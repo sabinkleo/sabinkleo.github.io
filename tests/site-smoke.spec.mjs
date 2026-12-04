@@ -575,7 +575,7 @@ test('CRM operator can create, edit, filter and reopen a lead on mobile', async 
   await page.getByRole('button', { name: 'Salvar dados' }).click();
   await expect(page.locator('#company')).toHaveText('Empresa revisada');
   await page.locator('#pipeline [name="stage"]').selectOption('Qualificado');
-  await page.getByLabel('Retorno').fill('2026-12-01');
+  await page.getByLabel('Retorno',{exact:true}).fill('2026-12-01');
   await page.getByLabel('Registrar contato').fill('Contato de teste');
   await page.getByRole('button', { name: 'Salvar', exact: true }).click();
   await expect(page.locator('#history')).toContainText('Contato de teste');
@@ -585,7 +585,7 @@ test('CRM operator can create, edit, filter and reopen a lead on mobile', async 
   await expect(page.locator('#leads tr')).toHaveCount(0);
   await page.locator('#stage-filter').selectOption('Qualificado');
   await page.getByRole('button', { name: 'Empresa revisada' }).click();
-  await expect(page.getByLabel('Retorno')).toHaveValue('2026-12-01');
+  await expect(page.getByLabel('Retorno',{exact:true})).toHaveValue('2026-12-01');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   await page.getByRole('button', { name: 'Sair' }).click();
   await expect(page.locator('#login')).toBeVisible();

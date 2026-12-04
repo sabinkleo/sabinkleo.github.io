@@ -289,10 +289,11 @@ function rDados(){$('#v').innerHTML=`<h2>Dados e testes</h2>
   <button class="d" onclick="if(confirm('Apagar os dados deste perfil no ambiente selecionado?')){db=empty(db.perfil);sv();go('itens')}">Limpar perfil</button></div>
   <div id="res" role="status">Os dados ficam salvos localmente neste navegador (offline-first).</div>`}
 function abrirDemo(){if(mode!=='demo')return trocar('demo',currentProfile,round);if(confirm('Reiniciar os dados fictícios desta demonstração?')){db=demo(currentProfile,round);sv();go('cont')}}
-function exportar(arquivo='conciliacao_n1.csv'){const q=s=>{let text=String(s);if(/^\s*[=+@-]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"'};
+function exportar(arquivo='conciliacao_n1.csv'){const q=s=>{let text=String(s);if(/^(?:[\t\r\n]|\s*[=+@\-＝＋＠－])/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"'};
   dl(arquivo,'\ufeff'+['codigo;nome;local;extra;sistema;contado;diferenca;situacao'].concat(concilia(db).map(x=>[q(x.id),q(x.nome),q(x.local||''),q(x.extra||''),x.s,x.c??'',x.df??'',x.st].join(';'))).join('\r\n'),'text/csv')}
 function restaurar(f){
   if(!f)return;
+  if(f.size>5_000_000){$('#store-note').textContent='Backup acima de 5 MB. Restauração não realizada.';return;}
   const reader=new FileReader();
   reader.onload=()=>{try{
     const raw=JSON.parse(reader.result),d=validate({perfil:'almox',...raw});

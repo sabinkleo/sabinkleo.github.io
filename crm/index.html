@@ -44,6 +44,8 @@
 <label>Importar leads <input id="import" type="file" accept=".json,.csv"></label>
 <div class="command-center"><aside><label>Buscar lead <input id="search" type="search" placeholder="Empresa, segmento, cidade ou etapa"></label>
 <label>Filtrar por etapa <select id="stage-filter"><option value="">Todas</option></select></label>
+<label>Prioridade de retorno <select id="follow-up-filter"><option value="">Todos</option><option value="due">Vencidos ou hoje</option><option value="upcoming">Agendados</option><option value="missing">Sem retorno marcado</option></select></label>
+<p id="queue-summary" aria-live="polite"></p>
 <p id="revenue" aria-live="polite"></p>
 <div class="table-region" tabindex="0" aria-label="Lista de leads">
 <table><thead><tr><th>Empresa</th><th>Etapa</th><th>Retorno</th></tr></thead><tbody id="leads"></tbody></table>

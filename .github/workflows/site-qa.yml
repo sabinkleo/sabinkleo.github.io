@@ -34,6 +34,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund --no-package-lock
+      - run: node tests/crm-transfer.mjs
       - run: npm run build
       - run: python tools/build_links.py
       - run: npx playwright install --with-deps chromium
