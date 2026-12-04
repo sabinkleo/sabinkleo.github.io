@@ -34,6 +34,7 @@ export function decode(source, filename) {
     const state = record?.state ?? {};
     if (!lead || typeof lead.id !== 'string' || !lead.id.trim() || typeof lead.name !== 'string' || !lead.name.trim() ||
         !['city', 'segment', 'phone', 'whatsapp'].every(key => lead[key] === undefined || typeof lead[key] === 'string') ||
+        !['confirmed', 'reviewed'].every(key => lead[key] == null || typeof lead[key] === 'boolean') ||
         !validList(lead.evidence, validText) || !validList(lead.hypotheses, validText) ||
         typeof state !== 'object' || Array.isArray(state) ||
         !['stage', 'nextAction', 'followUp'].every(key => state[key] == null || typeof state[key] === 'string') ||

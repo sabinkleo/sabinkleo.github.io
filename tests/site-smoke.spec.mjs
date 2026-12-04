@@ -646,3 +646,49 @@ test('Mobile recovery mirrors the original calculator without changing WhatsApp 
   await page.getByRole('link',{name:'Ver resultado',exact:true}).click();
   await expect(page.locator('#resultTitle')).toBeInViewport();
 });
+
+test('CRM retries a partial prospect import and preserves edited pipeline state', async ({page}) => {
+  test.skip(!origin.includes('127.0.0.1'), 'Uses a synthetic local import');
+  const rows = new Map();
+  let stopOnce = true;
+  await page.route('https://api.verticelabs.me/v1/**', async route => {
+    const req = route.request();
+    const path = new URL(req.url()).pathname;
+    if (path.endsWith('/account')) return route.fulfill({json: {}});
+    if (req.method() === 'POST') {
+      const {rowId, data} = req.postDataJSON();
+      if (rows.has(rowId)) return route.fulfill({status: 409, json: {}});
+      if (stopOnce && rows.size === 1) {
+        stopOnce = false;
+        return route.fulfill({status: 503, json: {}});
+      }
+      rows.set(rowId, {$id: rowId, ...data});
+      return route.fulfill({status: 201, json: rows.get(rowId)});
+    }
+    if (path.endsWith('/rows')) return route.fulfill({json: {rows: [...rows.values()]}});
+    return route.fulfill({json: rows.get(path.split('/').at(-1))});
+  });
+  const facts = [{text:'Fixture observation', url:'https://example.invalid/a', date:'2026-12-04'}];
+  const records = ['A','B'].map(id => ({
+    lead: {id, name:'Fixture '+id, confirmed:false, evidence:facts, hypotheses:[{text:'Fixture draft',provider:'Prospector'}]},
+    state: {nextAction:'Verify source'}
+  }));
+  const file = {name:'intake.json', mimeType:'application/json', buffer:Buffer.from(JSON.stringify(records))};
+  await page.goto(origin + '/crm/');
+  await expect(page.locator('#workspace')).toBeVisible();
+  await page.locator('#import').setInputFiles(file);
+  await expect(page.locator('#status')).toContainText('1 pendentes');
+  const saved = [...rows.values()][0];
+  saved.state = JSON.stringify({stage:'Proposta',nextAction:'Keep operator edit'});
+  await page.locator('#import').setInputFiles(file);
+  await expect(page.locator('#status')).toHaveText('1 novos · 1 existentes preservados');
+  await page.getByRole('button',{name:'Fixture A'}).click();
+  await expect(page.locator('#pipeline [name=nextAction]')).toHaveValue('Keep operator edit');
+  await expect(page.locator('#evidence a')).toHaveAttribute('href',facts[0].url);
+  await expect(page.locator('#lead-details')).toContainText('Contato a verificar');
+  await expect(page.locator('#hypotheses')).toContainText('Fixture draft');
+  records[0].lead.confirmed = 'false';
+  await page.locator('#import').setInputFiles({...file,buffer:Buffer.from(JSON.stringify(records))});
+  await expect(page.locator('#status')).toContainText('Registro inválido');
+  expect(rows.size).toBe(2);
+});
