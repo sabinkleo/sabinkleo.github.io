@@ -35,10 +35,16 @@
     }],
   ];
   let directoryRequest;
+  let rankedSearch;
+  let searchImport;
   let pages = [];
   const fold = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
   function loadDirectory() {
+    if (!searchImport) searchImport = import('/assets/route-search.mjs').then(module => {
+      rankedSearch = module.searchRoutes;
+      if (dialog?.open && input.value.trim()) render();
+    }).catch(() => { searchImport = null; });
     if (directoryRequest) return;
     directoryRequest = fetch('/assets/public-routes.json')
       .then(response => {
@@ -71,7 +77,7 @@
   function render() {
     const words = fold(input.value.trim()).split(/\s+/);
     const entries = words[0] ? [...commands, ...pages] : commands;
-    matches = entries.filter(([name, target]) => {
+    matches = rankedSearch ? rankedSearch(commands,pages,input.value,pt?'pt':'en') : entries.filter(([name, target]) => {
       const text = fold(name + ' ' + (typeof target === 'string' ? target : ''));
       return words.every(word => text.includes(word));
     });
@@ -94,7 +100,7 @@
       dialog=node('dialog','vl-command');dialog.setAttribute('aria-labelledby','vl-command-title');
       const header=node('header');const title=node('strong','',t('Command terminal','Terminal de comandos'));title.id='vl-command-title';
       const close=node('button','vl-close','Esc');close.setAttribute('aria-label',t('Close','Fechar'));close.onclick=()=>dialog.close();header.append(title,close);
-      const label=node('label','vl-query','>');input=node('input');input.type='search';input.placeholder=t('Find a route or action','Buscar rota ou ação');
+      const label=node('label','vl-query','>');input=node('input');input.type='search';input.maxLength=100;input.placeholder=t('Find a route or action','Buscar rota ou ação');
       input.setAttribute('aria-label',input.placeholder);input.setAttribute('role','combobox');input.setAttribute('aria-controls','vl-commands');input.setAttribute('aria-expanded','true');input.setAttribute('aria-autocomplete','list');
       input.oninput=render;label.append(input);
       list=node('ul');list.id='vl-commands';list.setAttribute('role','listbox');list.setAttribute('aria-label',t('Commands','Comandos'));
