@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { cp, readdir, readFile, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
@@ -71,7 +72,11 @@ export default defineConfig({
         )));
         await cp(new URL('index.html', import.meta.url), new URL('pt/catalogo/index.html', dir), { recursive: true });
         await buildArticleContexts(dir);
+        const output = fileURLToPath(dir);
+        // The index and navigation must see the final translated and legacy routes.
+        execFileSync('python3', ['-m', 'editorial.bilingual', '--output', output], {stdio: 'inherit'});
         await attachPublicHud(dir);
+        execFileSync('python3', ['-m', 'tools.build_directory', output], {stdio: 'inherit'});
       },
     },
   }],

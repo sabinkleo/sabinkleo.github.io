@@ -692,3 +692,25 @@ test('CRM retries a partial prospect import and preserves edited pipeline state'
   await expect(page.locator('#status')).toContainText('Registro inválido');
   expect(rows.size).toBe(2);
 });
+
+for (const width of [375, 1440]) {
+  test('Search the assembled bilingual website at ' + width + 'px', async ({ page }) => {
+    await page.setViewportSize({ width, height: 840 });
+    await page.addInitScript(() => localStorage.setItem('vertice_measurement_consent_v2', 'none'));
+    const pages = [
+      ['/', 'shipping estimate', '/en/observatory/frete-search-console/'],
+      ['/en/observatory/frete-search-console/', 'comparar fotos', '/n1/visao/fotos/'],
+      ['/n1/visao/fotos/', 'qual prazo frete', '/observatorio/frete-search-console/'],
+    ];
+    for (const [from, query, to] of pages) {
+      await page.goto(origin + from);
+      await page.locator('button.vl-key').click();
+      const search = page.getByRole('dialog').getByRole('combobox');
+      await search.fill(query);
+      const result = page.getByRole('option', {selected: true});
+      await expect(result).toHaveCount(1);
+      await search.press('Enter');
+      await expect(page).toHaveURL(origin + to);
+    }
+  });
+}
