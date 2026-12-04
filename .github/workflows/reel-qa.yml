@@ -33,12 +33,12 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -y --no-install-recommends ffmpeg
       - run: npm ci --prefix editorial/motion --ignore-scripts --no-audit --no-fund
       - run: python scripts/run_reel.py --job scripts/reel/jobs/fixture.json --browser /usr/bin/google-chrome --out build/fixture
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: reel-fixture
           path: build/fixture
           if-no-files-found: error
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: reel-fixture
           path: downloaded
