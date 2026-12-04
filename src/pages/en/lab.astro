@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Router from '../../components/lab/router';
 import Dyno from '../../components/lab/dyno';
 import '../../styles/instruments.css';
+import '../../../assets/vendor/uplot.css';
 const providers = ['Gemini','NVIDIA NIM','OpenRouter','FreeLLMAPI'];
 const ys = [38,96,154,212];
 const tracks = ['Boost · PSI','AFR · air/fuel','Ignition · °BTDC','Knock retard · °'];
@@ -37,7 +38,8 @@ const tracks = ['Boost · PSI','AFR · air/fuel','Ignition · °BTDC','Knock ret
     <div class="instrument-title"><h2 id="dyno-title">Dyno telemetry</h2><span>ECU / PULL REPLAY</span></div>
     <Dyno client:visible>
       <div class="instrument-controls"><button data-map="base" aria-pressed="true">Base Map</button><button data-map="cal" aria-pressed="false">Calibrated Map</button><span data-event>Monitoring knock correction</span></div>
-      <canvas aria-label="Four synchronized traces of boost pressure, air-fuel ratio, ignition timing and knock correction against RPM">Use the RPM slider to inspect the numeric telemetry below.</canvas>
+      <p class="dyno-key"><span>– – Base map</span><span>━━ Calibrated map</span> · Synthetic data</p>
+      <div data-dyno-plots aria-label="Four synchronized RPM telemetry charts"></div>
       <div class="instrument-controls"><button data-play>Play</button><label for="pull-rpm">RPM</label><input id="pull-rpm" type="range" min="2000" max="7200" step="10" value="2000"/><output data-rpm>2000</output></div>
       <div class="metrics dyno-metrics">{['Torque · Nm','Δ Nm · cal − base','Δ AFR · cal − base',...tracks].map(key=><div><small>{key}</small><output data-reading>—</output></div>)}</div>
     </Dyno>

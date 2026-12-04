@@ -17,10 +17,10 @@ function sample(rpm:number, calibrated:boolean) {
   return {channels:[boost,afr,timing,knock],torque:145+boost*9.3-taper*34-knock*3.2};
 }
 function dyno(root:HTMLElement) {
-  const canvas=root.querySelector('canvas')!;
-  const ctx=canvas.getContext('2d')!;
-  const plot=document.createElement('canvas');
-  const bg=plot.getContext('2d')!;
+  const host=root.querySelector<HTMLElement>('[data-dyno-plots]')!;
+  const rpmValues=Array.from({length:261},(_,i)=>low+i*20);
+  const profiles=[rpmValues.map(r=>sample(r,false)),rpmValues.map(r=>sample(r,true))];
+  const charts:any[]=[];
   const slider=root.querySelector('input')!;
   const play=root.querySelector<HTMLButtonElement>('[data-play]')!;
   const output=root.querySelector<HTMLOutputElement>('[data-rpm]')!;
@@ -29,43 +29,42 @@ function dyno(root:HTMLElement) {
   const maps=root.querySelectorAll<HTMLButtonElement>('[data-map]');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   let rpm=low, calibrated=false, playing=!motion.matches, visible=false, frame=0, last=0;
-  let width=0,height=0,dpr=1;
-  const left=62,right=17,top=12,bottom=26;
-  const x=(r:number)=>left+(r-low)/(high-low)*(width-left-right);
-  function y(v:number,i:number) {
-    const lane=lanes[i], h=(height-top-bottom)/4;
-    return top+i*h+5+(1-(v-lane.min)/(lane.max-lane.min))*(h-10);
+  function setCursors() {
+    for(const chart of charts) chart.setCursor({left:chart.valToPos(rpm,'x'),top:0},false);
   }
-  function background() {
-    width=canvas.clientWidth; height=canvas.clientHeight; dpr=Math.min(devicePixelRatio||1,2);
-    if (!width || !height) return;
-    canvas.width=plot.width=Math.round(width*dpr); canvas.height=plot.height=Math.round(height*dpr);
-    bg.setTransform(dpr,0,0,dpr,0,0); bg.fillStyle='#0c100f'; bg.fillRect(0,0,width,height);
-    bg.font='10px monospace';
-    for(let r=2000;r<=7000;r+=1000) {
-      bg.strokeStyle='#27302a'; bg.beginPath(); bg.moveTo(x(r),top); bg.lineTo(x(r),height-bottom); bg.stroke();
-      bg.fillStyle='#aeb8ad'; bg.fillText(r/1000+'k',x(r)-5,height-8);
-    }
+  function resizePlots() {
+    for(const chart of charts) chart.setSize({width:Math.max(180,Math.floor(host.clientWidth)),height:144});
+    setCursors();
+  }
+  async function mountPlots() {
+    const {default:uPlot}=await import('../../../assets/vendor/uplot.mjs');
     lanes.forEach((lane,i)=>{
-      bg.fillStyle=lane.color; bg.fillText(lane.label,7,y(lane.max,i)+9);
-      bg.fillStyle='#aeb8ad'; bg.fillText(lane.min+'–'+lane.max+lane.unit,7,y(lane.min,i));
-      bg.strokeStyle='#27302a'; bg.beginPath(); bg.moveTo(left,y(lane.min,i)); bg.lineTo(width-right,y(lane.min,i)); bg.stroke();
-      bg.beginPath(); bg.strokeStyle=lane.color; bg.lineWidth=1.6;
-      for(let r=low;r<=high;r+=20) {
-        const level=y(sample(r,calibrated).channels[i],i);
-        if(r===low) bg.moveTo(x(r),level); else bg.lineTo(x(r),level);
-      }
-      bg.stroke(); bg.lineWidth=1;
+      const target=document.createElement('div');
+      target.className='dyno-plot';
+      target.setAttribute('role','img');
+      target.setAttribute('aria-label',lane.label+' · '+lane.unit+' · synthetic base and calibrated maps');
+      host.append(target);
+      const chart=new uPlot({
+        width:Math.max(180,Math.floor(host.clientWidth)),height:144,
+        scales:{x:{time:false,range:[low,high]},y:{range:[lane.min,lane.max]}},
+        axes:[
+          {stroke:'#aeb8ad',size:26,grid:{stroke:'#28362d'},values:(_u:any,ticks:number[])=>ticks.map(v=>String(v))},
+          {stroke:lane.color,size:52,grid:{stroke:'#28362d'},label:lane.label+' '+lane.unit,labelSize:14}
+        ],
+        legend:{show:false},
+        cursor:{show:true,x:true,y:false,drag:{x:false,y:false,setScale:false},points:{show:false}},
+        series:[{}, {label:'Base',stroke:'#aeb8ad',width:1.3,dash:[5,4],points:{show:false}},
+          {label:'Calibrated',stroke:lane.color,width:1.8,points:{show:false}}],
+      },[rpmValues,...profiles.map(profile=>profile.map(p=>p.channels[i]))],target);
+      charts.push(chart);
     });
+    host.dataset.ready='true';
+    resizePlots();
   }
   let flagged=false;
   function paint() {
-    if(!width || !height) return;
     const base=sample(rpm,false), tuned=sample(rpm,true), current=calibrated?tuned:base;
-    ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(plot,0,0);
-    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.strokeStyle='#eef4df'; ctx.beginPath();
-    ctx.moveTo(x(rpm),top); ctx.lineTo(x(rpm),height-bottom); ctx.stroke();
-    current.channels.forEach((v,i)=>{ctx.fillStyle=lanes[i].color;ctx.beginPath();ctx.arc(x(rpm),y(v,i),3,0,Math.PI*2);ctx.fill();});
+    setCursors();
     const round=Math.round(rpm/10)*10;
     slider.value=String(round); output.value=String(round);
     const delta=(v:number)=>(v>=0?'+':'')+v.toFixed(1);
@@ -91,10 +90,12 @@ function dyno(root:HTMLElement) {
   slider.oninput=()=>{playing=false;rpm=Number(slider.value);sync();paint();};
   maps.forEach(button=>button.onclick=()=>{
     calibrated=button.dataset.map==='cal';
-    maps.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));background();paint();
+    maps.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));paint();
   });
   motion.addEventListener('change',()=>{if(motion.matches){playing=false;sync();}});
-  const resize=new ResizeObserver(()=>{background();paint();}); resize.observe(canvas);
+  const resize=new ResizeObserver(resizePlots); resize.observe(host);
+  void mountPlots().catch(()=>{host.dataset.ready='false';host.textContent='Chart unavailable. Use the RPM slider and numeric readings.';});
+  paint();
   whileVisible(root,active=>{visible=active;sync();});
 }
 export default Object.assign(dyno,{nativeDiagnostic:true});
