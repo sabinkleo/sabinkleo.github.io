@@ -7,7 +7,7 @@ assert.equal(searchRoutes(commands,pages,'observatorio','pt')[0][1],'/observator
 assert.equal(searchRoutes(commands,pages,'observatrio','pt')[0][1],'/observatorio/');
 assert.equal(searchRoutes(commands,pages,'linux security')[0][1],'/en/linux-security/');
 assert.equal(searchRoutes(commands,pages,'security linux')[0][1],'/en/linux-security/');
-assert.equal(searchRoutes(commands,pages,'cop contact').length,0);
+assert.equal(searchRoutes(commands,pages,'coppy contact').length,0);
 assert.equal(searchRoutes(commands,pages,'zzzz-no-match').length,0);
 assert.equal(searchRoutes(commands,pages,'['.repeat(500)).length,0);
 console.log('Local fuzzy search: exact, accent, typo, ordering and command safety checks passed');
