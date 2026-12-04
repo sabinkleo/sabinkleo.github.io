@@ -23,11 +23,14 @@ try {
   assert.match(await page.locator('[data-trace]').innerText(),/"event":"circuit.open".*"status":429/);
   await page.getByRole('button',{name:'Kill Primary Provider'}).click();
   assert.match(await page.locator('[data-trace]').innerText(),/"status":503/);
-  const canvas=page.locator('canvas');
-  await canvas.scrollIntoViewIfNeeded();
+  const plots=page.locator('[data-dyno-plots]');
+  await plots.scrollIntoViewIfNeeded();
+  await plots.locator('.uplot').first().waitFor();
+  await page.waitForFunction(()=>document.querySelector('[data-dyno-plots]').dataset.ready==='true');
+  assert.equal(await plots.locator('canvas').count(),4);
   await page.waitForFunction(()=>document.querySelector('[data-reading]').value!=='—');
   assert.equal(await page.locator('[data-play]').textContent(),'Play');
-  assert.ok(await canvas.evaluate(el=>el.getContext('2d').getImageData(6,6,1,1).data[3]===255));
+  assert.ok(await plots.locator('canvas').first().evaluate(el=>el.width>0 && el.height>0 && el.getContext('2d').getImageData(0,0,el.width,el.height).data.some(v=>v!==0)));
   const slider=page.locator('#pull-rpm');
   const box=await slider.boundingBox();
   await slider.click({position:{x:Math.round(box.width * (4880-2000)/(7200-2000)),y:box.height/2}});
