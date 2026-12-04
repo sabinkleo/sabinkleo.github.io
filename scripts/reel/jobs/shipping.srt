@@ -27,9 +27,9 @@ shipping settings in Search Console
 take priority over shipping markup on the site.
 
 8
-00:00:14,560 --> 00:00:16,240
-Check all three against what your
+00:00:14,560 --> 00:00:15,520
+Check all three
 
 9
-00:00:16,320 --> 00:00:18,080
-team can actually deliver.
+00:00:15,600 --> 00:00:18,080
+against what your team can actually deliver.

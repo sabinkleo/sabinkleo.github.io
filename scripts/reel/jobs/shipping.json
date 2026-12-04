@@ -9,7 +9,7 @@
   "label": "Shipping estimates · Illustrated example",
   "social": "Two days on the page and five at checkout? Compare the same item and ZIP code. For eligible stores, Google says Search Console shipping settings take precedence over shipping markup on the site. Confirm the promise with fulfillment.",
   "srt": "shipping.srt",
-  "srt_sha256": "fcf6fb0b35b9289fa736195b199c14572d1aee23b349855dddbfa062a6672c5c",
+  "srt_sha256": "a5bf3e6132c63c35081530bf9da40d8ce6bf87db994a02210028072496a7c6bb",
   "narration": {
     "provider": "ElevenLabs",
     "voice": "Bella",
@@ -27,7 +27,8 @@
         "Product page · 2 days",
         "Checkout · 5 days"
       ],
-      "beat_frames": 62
+      "beat_frames": 62,
+      "visual": "estimate"
     },
     {
       "start_frame": 108,
@@ -38,7 +39,8 @@
         "Same ZIP code",
         "Which estimate wins?"
       ],
-      "beat_frames": 45
+      "beat_frames": 45,
+      "visual": "destination"
     },
     {
       "start_frame": 243,
@@ -49,7 +51,8 @@
         "Search Console settings",
         "Then site markup"
       ],
-      "beat_frames": 46
+      "beat_frames": 46,
+      "visual": "precedence"
     },
     {
       "start_frame": 438,
@@ -60,7 +63,8 @@
         "Compare settings",
         "Confirm with fulfillment"
       ],
-      "beat_frames": 34
+      "beat_frames": 34,
+      "visual": "fulfillment"
     }
   ]
 }

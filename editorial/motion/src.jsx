@@ -122,13 +122,13 @@ function EnglishScene({scene, index, plan}) {
   const frame = useCurrentFrame();
   const time = (scene.start_frame + frame) / 30;
   const caption = plan.cues.find(cue => cue.start <= time && time < cue.end);
-  return <AbsoluteFill className={`edition parcel panel-${index}`}>
+  return <AbsoluteFill className={`edition english parcel panel-${index}`}>
     <div className="shape" style={{transform:`rotate(${frame*.24}deg)`}}/>
     <main className="layout">
       <div className="brand"><b>◢</b> Vértice Intelligence</div>
       <div className="eyebrow">{plan.label}</div>
       <h1>{scene.title}</h1>
-      <div className="graphic"><ReviewGraphic labels={scene.labels} beatFrames={scene.beat_frames}/></div>
+      <div className="graphic"><ReviewGraphic scene={scene}/></div>
       <div className="body" style={{minHeight:125}}>{caption?.text}</div>
       <div className="footer">{plan.credit}<i style={{transform:`scaleX(${(frame+1)/(scene.end_frame-scene.start_frame)})`}}/></div>
     </main>
