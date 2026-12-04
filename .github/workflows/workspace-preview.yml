@@ -19,6 +19,7 @@ jobs:
       - run: npm run build
       - run: node tests/v2-build-smoke.mjs
       - run: node tests/catalog-route.mjs
+      - run: node tests/route-search.mjs
       - run: npx playwright install --with-deps chromium
       - name: Verify responsive public workspace
         run: |
