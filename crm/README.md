@@ -22,3 +22,7 @@ The confirmed contacts sort first. Authorities and source links may differ from 
 ## Hypotheses
 
 The optional import carries provenance-labeled drafts from the existing private queue. The page displays them in the hypotheses section. Run any provider generation through the existing private Prospector workflow. The browser uses no provider credentials or inference endpoint. Live generation and synchronization are outside this change.
+
+## Local data transfer and follow-up queue
+
+CSV import/export uses [PapaParse 5.7.1](https://github.com/mholt/PapaParse/tree/7fe53c8c46cf00f7b59db403af4f2a91eaa54dc4), MIT, vendored as `assets/vendor/papaparse.mjs` with a minimal ESM wrapper; license adjacent. The existing lead,state header, JSON field encoding, five-megabyte import limit, validation, and canonical row IDs remain. Parsing is synchronous and local, without workers, remote downloads or new dependencies. The CRM now filters scheduled, due and unassigned follow-ups, ranks due open leads first, and normalizes diacritics in search. Appwrite remains the authority; no data migration. N1 keeps localStorage compatibility with QR/labels and standalone HTML, and hardens text-cell formula escaping and backup size. Tabulator and IndexedDB are deferred until a measurable need and compatibility tests justify replacing the native table/storage.
