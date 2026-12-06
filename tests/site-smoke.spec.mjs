@@ -37,16 +37,16 @@ test('Home places Recursos e pesquisa first without losing commercial tools', as
     await page.setViewportSize({ width, height: 900 });
     await page.goto(origin + '/pt/catalogo/');
     const groups = page.locator('.vl-home .tool-group');
-    await expect(groups).toHaveCount(4);
+    await expect(groups).toHaveCount(5);
     await expect(groups.locator('h2')).toHaveText([
-      'Recursos e pesquisa', 'Negócios e operação', 'Engenharia e estudos', 'Mercados'
+      'Recursos e pesquisa', 'Vértice Arcade', 'Negócios e operação', 'Engenharia e estudos', 'Mercados'
     ]);
     await expect(groups.first().getByRole('link', { name: 'Abrir Vértice Drops' })).toBeVisible();
     await expect(groups.first().getByRole('link', { name: 'Abrir Observatório' })).toBeVisible();
     await expect(groups.first().getByRole('link', { name: 'Abrir Astro Lab' })).toBeVisible();
-    await expect(groups.nth(1).getByRole('link', { name: 'Abrir Raio-X de Vendas' })).toBeVisible();
-    await expect(groups.nth(1).getByRole('link', { name: 'Abrir Núcleo N1' })).toBeVisible();
-    await expect(page.locator('.vl-home .card')).toHaveCount(11);
+    await expect(groups.nth(2).getByRole('link', { name: 'Abrir Raio-X de Vendas' })).toBeVisible();
+    await expect(groups.nth(2).getByRole('link', { name: 'Abrir Núcleo N1' })).toBeVisible();
+    await expect(page.locator('.vl-home .card')).toHaveCount(14);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
 });
@@ -431,7 +431,10 @@ test('Homepage prioritizes Drops and Observatório while preserving featured bus
   await expect(groups.first().locator('.card h3')).toHaveText(['Vértice Drops', 'Observatório', 'Astro Lab — mapa natal']);
   await expect(groups.first().locator('a[href="/drops/"]')).toHaveCount(1);
   await expect(groups.first().locator('a[href="/observatorio/"]')).toHaveCount(1);
-  await expect(groups.nth(1).locator('h2')).toHaveText('Negócios e operação');
+  const business = groups.filter({ has: page.getByRole('heading', { name: 'Negócios e operação' }) });
+  await expect(business).toHaveCount(1);
+  await expect(business.locator('a[href="/raio-x-vendas/"]')).toHaveCount(1);
+  await expect(business.locator('a[href="/n1/"]')).toHaveCount(1);
 });
 
 test('Leo Klein portfolio keeps its own styles, honest proof and responsive layout', async ({ page }) => {
@@ -714,3 +717,32 @@ for (const width of [375, 1440]) {
     }
   });
 }
+
+test('new circuit bench computes Kirchhoff quantities and digital truth tables on mobile', async ({page})=>{
+  await page.setViewportSize({width:375,height:844});
+  await page.goto(origin+'/estudos/mecatronica/circuitos/');
+  await expect(page.locator('#eq')).not.toHaveText('—');
+  await page.locator('#topology').selectOption('series');
+  await expect(page.locator('#eq')).toHaveText('10.500 Ω');
+  await page.locator('#gate').selectOption('XOR');
+  await expect(page.locator('#signal-out')).toHaveText('Y = 0');
+  await page.locator('#b').selectOption('0');
+  await expect(page.locator('#signal-out')).toHaveText('Y = 1');
+  await expect(page.locator('#truth tr')).toHaveCount(4);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
+
+test('market charts render real local history and support keyboard inspection', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  for(const [path,selector,readout] of [['/duelo-bot/','#curvas','#leitura'],['/perps/','#chart','#chart-description']]){
+    await page.goto(origin+path);
+    const chart=page.locator(selector);
+    await expect(chart).toHaveAttribute('data-chart-ready','true',{timeout:30000});
+    await expect(chart.locator('.uplot canvas')).toBeVisible();
+    const last=await page.locator(readout).textContent();
+    await chart.press('Home');
+    await expect(page.locator(readout)).not.toHaveText(last);
+    await chart.press('End');
+    await expect(page.locator(readout)).toHaveText(last);
+  }
+});

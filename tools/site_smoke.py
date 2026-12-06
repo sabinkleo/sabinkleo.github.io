@@ -77,6 +77,12 @@ def local_target(page: Path, href: str) -> Path | None:
         astro_index = ROOT / "src" / "pages" / target.relative_to(ROOT).with_suffix(".astro")
         if not target.exists() and astro_index.is_file():
             return astro_index
+        if not target.exists():
+            route = Path(path.lstrip("/")) if path.startswith("/") else (page.parent / path).resolve().relative_to(ROOT.resolve())
+            if route.name:
+                astro_flat = ROOT / "src" / "pages" / route.with_suffix(".astro")
+                if astro_flat.is_file():
+                    return astro_flat
     return target
 
 
