@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 const legacyPaths = [
   'src/styles/tokens.css', 'CNAME', 'robots.txt', 'analise-cripto', 'assets', 'bot/data', 'bot/history',
   'bot/results', 'bot/state', 'crm/config.json', 'crm/crm.mjs', 'crm/index.html',
-  'crm/style.css', 'crm/transfer.mjs', 'drops', 'duelo-bot', 'estudos', 'horoscopo', 'klein',
+  'crm/style.css', 'crm/transfer.mjs', 'drops', 'games', 'duelo-bot', 'estudos', 'horoscopo', 'klein',
   'n1', 'observatorio', 'perps', 'politica-de-privacidade', 'privacy',
   'radar-ia-cripto', 'raio-x-vendas', 'signal-lab', 'solucoes', 'tuning', 'tunning',
 ];
@@ -29,7 +29,7 @@ async function buildArticleContexts(dir) {
 // Attach the shared HUD to the public legacy HTML produced by the static build.
 async function attachPublicHud(dir, prefix = '') {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
-    if (['crm', '_astro', 'teardown'].includes(entry.name)) continue;
+    if (['crm', '_astro', 'teardown', 'games'].includes(entry.name)) continue;
     const url = new URL(encodeURIComponent(entry.name) + (entry.isDirectory() ? '/' : ''), dir);
     if (entry.isDirectory()) await attachPublicHud(url, prefix + entry.name + '/');
     else if (entry.name.endsWith('.html')) {
