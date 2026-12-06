@@ -1,0 +1,196 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0e18"><title>Embercrown | Vértice Arcade</title><style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:radial-gradient(ellipse at 16% 0,#292843 0,transparent 42%),#0b0e18;color:#f7eed9;font:15px system-ui,sans-serif}button,a{touch-action:manipulation}button{cursor:pointer;font:inherit;color:inherit}button:disabled{opacity:.43;cursor:default}[hidden]{display:none!important}button:focus-visible,a:focus-visible{outline:2px solid #ffe380;outline-offset:3px}a{color:#cbb6ff}main{max-width:1220px;margin:auto;padding:18px clamp(12px,3vw,32px) 32px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}.kicker,.tag,h2{color:#c7aaff;font:700 11px system-ui;letter-spacing:.15em;text-transform:uppercase}h1{margin:3px 0;font:900 clamp(43px,8vw,90px)/.92 Georgia,serif;letter-spacing:-.085em;text-shadow:0 0 32px #ed956a4a}h1 span{color:#ffd089}p{margin:8px 0;color:#cac3d8}.banner{margin:10px 0 18px;padding:12px 0;border-bottom:1px solid #413657}.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.stat,.panel,.phase{background:#141525;border:1px solid #392e50;border-radius:12px}.stat{padding:8px;text-align:center;font-size:12px;color:#c1b9cf}.stat strong{display:block;color:#ffe19b;font-size:22px}.layout{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(225px,290px)}.panel{padding:12px}.panel h2{margin:1px 0 9px}.board{padding:7px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;border:1px solid #594161;border-radius:12px;background:radial-gradient(ellipse at center,#42263f,#171a31 65%,#0c1124);position:relative}.cell{min-width:0;min-height:0;aspect-ratio:1.22;position:relative;display:grid;place-content:center;border-radius:8px;background:#536b951c;border:1px solid #8796bc30;padding:0;overflow:hidden}.cell.enemy{background:#b8516826;border-color:#ed879939}.cell.enemy:disabled{opacity:1}.cell.mine{background:#6ba88d21;border-color:#9bdfb145}.cell:disabled{opacity:1}.cell.focus,.reserve.focus{border-color:#ffe27d;box-shadow:inset 0 0 12px #f9cd5c48}.cell:enabled:hover{border-color:#ffe887}.cell.hit .portrait{animation:hit .18s linear}@keyframes hit{50%{filter:brightness(2.3);transform:scale(.92)}}.portrait{display:block;width:clamp(23px,5vw,60px);height:auto;overflow:visible}.cell .star{position:absolute;right:3px;top:2px;font-size:11px;color:#ffe797}.cell .hp{position:absolute;bottom:4px;left:10%;width:80%;height:4px;background:#080a12;border-radius:5px;overflow:hidden}.hp i{display:block;height:100%;background:#81e2aa}.enemy .hp i{background:#ff8499}.fieldlabel{display:flex;justify-content:space-between;color:#b9adc8;font-size:11px;margin:7px 0}.bench{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.reserve{min-width:0;aspect-ratio:1;border:1px dashed #5b4e75;border-radius:7px;background:#17182a;padding:1px;display:grid;place-content:center;position:relative}.reserve .portrait{width:clamp(22px,4vw,44px)}.reserve span{position:absolute;bottom:0;right:3px;color:#ffe097;font-size:10px}.phase{padding:9px 11px;margin-top:9px;display:flex;justify-content:space-between;align-items:center;gap:9px}.phase p{margin:0;font-size:13px}.act,.secondary{border:1px solid #625383;background:#272340;border-radius:7px;padding:8px 10px;font-weight:700;min-height:38px}.act{color:#1b1522;background:#ffd784;border-color:#ffd784;flex:none}.secondary[aria-pressed=true]{border-color:#ffd784;color:#ffd784}.store{margin-top:12px}.shop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.stock{padding:5px 2px;min-width:0;min-height:80px;border:1px solid var(--accent,#485073);border-radius:8px;background:linear-gradient(150deg,#2b2440,#12182a);display:grid;justify-items:center;align-content:center;gap:3px}.stock b{font-size:clamp(10px,2vw,14px);max-width:100%;overflow:hidden;text-overflow:ellipsis}.stock small{color:#f7db8f;font-size:10px}.stock .portrait{width:clamp(24px,4vw,43px)}.tools{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.tools .secondary{flex:1;font-size:12px;white-space:nowrap}.synergy{padding:7px 0;border-bottom:1px solid #362d4a;color:#bfb3cd;font-size:12px}.synergy.on{color:#ffdf91}.synergy b{display:block}.intel{font-size:13px;line-height:1.45;color:#d3c4df}.log{min-height:55px;font-size:12px;color:#bfb3cd}.log b{color:#f9e0aa}details{margin-top:10px;font-size:13px}summary{cursor:pointer;color:#d7c1ff}.feed{margin-top:10px}footer{margin-top:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;color:#bcaec8;font-size:12px}.choice{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.choice button{flex:1}.notice{background:#372749}.good{color:#a6f0bb}.bad{color:#ffb3b7}.selected{min-height:30px;font-size:12px}.subtle{font-size:12px}@media(max-width:720px){main{padding-top:10px}.layout{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side .panel{padding:8px}.banner{margin-bottom:8px}.board{gap:3px;padding:5px}.cell{aspect-ratio:1.58}.portrait{width:clamp(25px,8vw,46px)}.store{margin-top:8px}.hud{margin:6px 0}.stat{padding:4px}.stat strong{font-size:18px}.stock{min-height:64px}.panel{padding:8px}.feed{grid-column:1/-1}.phase .act{font-size:12px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><body><main><header><a href="../">← Vértice Arcade</a><div><button class="secondary" data-action="speed" id="speed" aria-label="Combat speed">1×</button> <button class="secondary" data-action="sound" id="sound">Sound off</button></div></header><section class="banner"><div class="kicker">Vértice Arcade / 004 · Single-player tactics</div><h1>Ember<span>crown</span></h1><p>Buy a crew. Break the rival formations. Take the crown.</p></section><div class="hud" id="hud"></div><div class="layout"><div><div class="panel"><h2>Arena</h2><div class="fieldlabel"><b>RIVAL</b><span id="rival"></span></div><div class="board" id="board"></div><div class="fieldlabel"><b>YOUR TWO LOWER ROWS</b><span>Tap to position</span></div><div class="phase"><div><strong id="phaseText"></strong><p id="message" aria-live="polite"></p></div><button class="act" data-action="go" id="go">Start clash</button></div><div class="choice" id="choice" hidden></div></div><section class="panel store"><h2>Shop / 5 slots</h2><div class="shop" id="shop"></div><div class="tools"><button class="secondary" data-action="roll" id="roll">Reroll · 2 G</button><button class="secondary" data-action="lock" id="lock">Lock shop</button><button class="secondary" data-action="xp" id="xp">Train</button><button class="secondary" data-action="sell" id="sell">Sell selected</button></div><div class="fieldlabel"><b>BENCH</b><span>3 copies forge a higher star</span></div><div class="bench" id="bench"></div><p class="selected" id="inspect"></p></section></div><aside class="side"><div class="panel"><h2>Crew synergies</h2><div id="traits"></div></div><section class="panel feed"><h2>Clash feed</h2><div class="log" id="combatLog"></div><details><summary>Field manual</summary><p class="intel">Units fight on their own. Put Guards up front and keep Rangers behind them. Tap a unit then an empty tile or another unit. The crew cap counts only deployed units.</p><p class="intel">Only distinct deployed units count for traits. Three equal units of the same star level fuse automatically. Save gold for interest: +1 per 10 saved, up to +3 per clash. Train to field more units, and choose pacts before clashes 3 and 6.</p><p class="intel">Reach clash 8 and defeat the Crown Engine. Losses damage your commander. Your run and record save locally on this device.</p><button class="secondary" id="restart">Restart run</button></details></section></aside></div><footer><span id="record"></span><a href="./index.html" download="embercrown.html">Download offline HTML</a><span id="offline">No account · No servers</span></footer></main><script>(()=>{'use strict';
+
+const U=[
+ ['Cinder','Ember','Guard',1,390,39,1,5,'Kiln Armor','Gains a shield.'],
+ ['Wisp','Ember','Caster',1,230,46,3,5,'Sparks','Hits the target and nearby foes.'],
+ ['Lantern','Ember','Ranger',2,260,53,4,4,'Redline','Fires twice at the target.'],
+ ['Furnace','Ember','Guard',3,525,54,1,5,'Meltdown','Shields itself and burns nearby foes.'],
+ ['Moss','Grove','Guard',1,420,32,1,5,'Barkskin','Shields itself and heals allies.'],
+ ['Pip','Grove','Ranger',1,220,48,4,4,'Seed Volley','Fires twice at the target.'],
+ ['Mender','Grove','Caster',2,280,36,3,5,'Bloom','Heals wounded allies.'],
+ ['Thorn','Grove','Rogue',3,320,61,1,3,'Briar Rush','Dashes to a distant foe and strikes.'],
+ ['Mote','Void','Rogue',1,250,46,1,3,'Phase Out','Dashes to a distant foe and strikes.'],
+ ['Echo','Void','Ranger',2,270,55,4,4,'Afterimage','Fires twice at the target.'],
+ ['Prism','Void','Caster',2,270,53,3,4,'Split Ray','Hits the target and nearby foes.'],
+ ['Obelisk','Void','Guard',3,490,52,1,5,'Event Horizon','Shields itself and burns nearby foes.']
+];
+const COLORS={Ember:'#ff9b73',Grove:'#8ce4ae',Void:'#bea7ff'}, GLYPHS=['M12 38l8-25 8 9 8-9 9 25-17 9z','M28 7c0 16 20 17 16 30-5 15-29 13-33-1-3-9 7-12 10-18-1 8 2 9 4 9z','M12 24l5-10h22l5 10-5 18H17z M28 7v8','M9 40l3-23 9-8 7 8 7-8 9 8 3 23-19 8z','M12 42V23l6-10 10 5 10-5 6 10v19l-16 5z','M10 36l6-16 12 8 12-8 6 16-18 12z M28 25V9','M28 8l9 12 11 4-9 9-2 12-9-6-9 6-2-12-9-9 11-4z','M11 43l6-27 10 7L40 8l6 33-19 8z','M11 30l8-15 9 5 9-5 8 15-6 13-11-6-11 6z','M11 19l17-9 17 9v20l-17 8-17-8z M12 19l16 9 16-9M28 28v18','M28 7L9 41l19 9 19-9z M9 41l19-9 19 9M28 7v25','M20 9h16l6 12-5 23-9 6-9-6-5-23z'];
+const RIVALS=['Scavenger Array','Moss Court','Red Kiln','Glass Choir','The Undertow','Black Orchard','Ash Regent','Crown Engine'];
+const PERKS={mint:['Mint Pact','+2 gold after each clash.'],ward:['Ward Sigil','All allies start with +100 shield.'],spark:['Quickening','All allies start with +2 charge.'],feast:['Harvest','Heal 10 commander HP now; +3 after each clash.']};
+const traitKeys=['Ember','Grove','Void','Guard','Ranger','Caster','Rogue'];
+const traitHelp=['+15/30% attack for Ember (2/4)','Heal Grove units over time (2/4)','Void units charge faster (2/4)','Guards start with a shield (2)','Rangers attack faster (2)','Casters deal more skill damage (2)','Rogues flank as combat starts (2)'];
+const KEY='embercrown-run-v1', STATS='embercrown-record-v1', MAX=8;
+const $=id=>document.getElementById(id), row=p=>Math.floor(p/6), col=p=>p%6, dist=(a,b)=>Math.abs(row(a)-row(b))+Math.abs(col(a)-col(b));
+const rng=o=>((o.r=(Math.imul(1664525,o.r)+1013904223)>>>0)/4294967296);
+const gen=(n=8)=>Math.floor(Math.random()*2**32)>>>0;
+const rollUnit=(o,t)=>{let options=U.map((u,k)=>u[3]===t?k:-1).filter(k=>k>=0);return options[Math.floor(rng(o)*options.length)]};
+const rollShop=o=>Array.from({length:5},(_,i)=>{let x=rng(o);return rollUnit(o,x<.67-(o.lv-2)*.11?1:x<.98-(o.lv-2)*.14?2:3)});
+const cap=()=>state.lv;
+const fresh=(seed=gen())=>{let o={v:1,seed,r:seed,gold:9,hp:35,xp:0,lv:2,round:1,board:Array(12).fill(null),bench:Array(7).fill(null),shop:[],locked:false,phase:'prep',perks:[],speed:1,wins:0};o.board[2]={id:0,s:1};o.board[9]={id:5,s:1};o.shop=rollShop(o);return o};
+function traits(pieces){const ids=new Set(pieces.filter(Boolean).map(u=>u.id));let out=Object.fromEntries(traitKeys.map(x=>[x,0]));for(const i of ids){out[U[i][1]]++;out[U[i][2]]++}return out}
+function enemy(round,seed){
+ const lists=[[0,5],[4,5,8],[0,1,2],[8,9,10,4],[4,5,6,7],[11,10,9,8,7],[3,0,1,2,11],[3,11,7,6,9,2]];
+ const spots=[8,9,7,3,2,10], o={r:(seed^Math.imul(round,0x9e3779b1))>>>0};
+ const mirror=rng(o)>.5;return lists[round-1].map((id,i)=>({id,s:(round>=4&&i===0)||(round>=7&&i===1)?2:1,p:mirror?row(spots[i])*6+5-col(spots[i]):spots[i],side:1}));
+}
+function setup(s){
+ const team=s.board.flatMap((u,i)=>u?[{...u,p:i+12,side:0}]:[]), foes=enemy(s.round,s.seed);let b={r:(s.seed^Math.imul(s.round,198491317))>>>0,units:[],turn:0,events:[],perks:s.perks};
+ for(const group of [team,foes]){
+  const t=traits(group);
+  for(const u of group){
+   const d=U[u.id],scale=u.s===1?1:u.s===2?1.65:2.7, boss=u.side===1&&s.round===8&&group[0]===u;
+   const max=Math.round(d[4]*scale*(boss?1.35:1)), faction=d[1],role=d[2];
+   const atk=Math.round(d[5]*scale*(faction==='Ember'&&t.Ember>=2?(t.Ember>=4?1.30:1.15):1));
+   const shield=(role==='Guard'&&t.Guard>=2?85:0)+(!u.side&&s.perks.includes('ward')?100:0);
+   b.units.push({...u,seq:b.units.length,max,hp:max,atk,shield,range:d[6],cycle:d[7]-(role==='Ranger'&&t.Ranger>=2?1:0),wait:1+Math.floor(rng(b)*3),charge:!u.side&&s.perks.includes('spark')?2:0,speed:faction==='Void'&&t.Void>=2?(t.Void>=4?3:2):1,boost:role==='Caster'&&t.Caster>=2?1.35:1,regen:faction==='Grove'&&t.Grove>=2?(t.Grove>=4?.05:.025):0,flank:role==='Rogue'&&t.Rogue>=2,hit:false,boss});
+  }
+ }
+ for(const u of b.units.filter(u=>u.flank)){const spots=(u.side?[23,18,22,19,21,20]:[0,5,1,4,2,3]);const to=spots.find(p=>!b.units.some(x=>x.p===p));if(to!==undefined)u.p=to}
+ return b;
+}
+function strike(u,v,value){if(v.hp<=0)return;let blocked=Math.min(v.shield,value);v.shield-=blocked;v.hp=Math.max(0,v.hp-value+blocked);v.hit=true;v.charge=Math.min(8,v.charge+1)}
+function skill(b,u,v,foes){
+ const d=U[u.id],n=(m)=>Math.round(u.atk*m*u.boost), near=foes.filter(x=>dist(x.p,v.p)<=1);
+ b.events.unshift(d[0]+' · '+d[8]);b.events.length=Math.min(b.events.length,4);
+ switch(u.id){
+  case 0:u.shield+=n(3);break;
+  case 3:case 11:u.shield+=n(2.1);for(const x of foes.filter(x=>dist(x.p,u.p)<=2))strike(u,x,n(1.55));break;
+  case 4:u.shield+=n(2);for(const x of b.units.filter(x=>x.side===u.side&&x.hp>0&&dist(x.p,u.p)<=2))x.hp=Math.min(x.max,x.hp+n(2.2));break;
+  case 6:for(const x of b.units.filter(x=>x.side===u.side&&x.hp>0))x.hp=Math.min(x.max,x.hp+n(3.1));break;
+  case 2:case 5:case 9:strike(u,v,n(2.8));break;
+  case 7:case 8:{const target=foes.slice().sort((a,c)=>dist(c.p,u.p)-dist(a.p,u.p)||a.seq-c.seq)[0];const spot=adj(target.p).find(p=>!b.units.some(x=>x.hp>0&&x.p===p));if(spot!==undefined)u.p=spot;strike(u,target,n(2.7));break}
+  default:for(const x of near)strike(u,x,n(x===v?2.7:1.65));
+ }
+}
+function adj(p){return [p-6,p+6,col(p)?p-1:-1,col(p)<5?p+1:-1].filter(p=>p>=0&&p<24)}
+function path(b,u,v){const blocked=new Set(b.units.filter(x=>x!==u&&x.hp>0).map(x=>x.p)), seen=new Set([u.p]);let q=adj(u.p).filter(p=>!blocked.has(p)).map(p=>[p,p]);for(const [p] of q)seen.add(p);for(let k=0;k<q.length;k++){let [p,first]=q[k];if(dist(p,v.p)<=u.range)return first;for(const n of adj(p)){if(!seen.has(n)&&!blocked.has(n)){seen.add(n);q.push([n,first])}}}return u.p}
+function step(b){
+ b.turn++;for(const u of b.units){u.hit=false;if(u.hp&&u.regen&&b.turn%4===0)u.hp=Math.min(u.max,u.hp+Math.ceil(u.max*u.regen))}
+ const order=b.units.slice();if(b.turn%2===0)order.reverse();
+ for(const u of order){if(!u.hp)continue;let foes=b.units.filter(x=>x.side!==u.side&&x.hp>0).sort((a,c)=>dist(a.p,u.p)-dist(c.p,u.p)||a.hp-c.hp||a.seq-c.seq);if(!foes.length)continue;const v=foes[0];if(u.wait>0)u.wait--;if(dist(u.p,v.p)>u.range){u.p=path(b,u,v);continue}if(u.wait)continue;u.wait=u.cycle;if(u.charge>=8){u.charge=0;skill(b,u,v,foes)}else{strike(u,v,u.atk+(b.turn>105?Math.ceil(u.atk/2):0));u.charge=Math.min(8,u.charge+u.speed)}}
+ const hp=[0,0];for(const u of b.units)if(u.hp>0)hp[u.side]+=u.hp/u.max;
+ if(!hp[0]||!hp[1]||b.turn>=145)return {win:hp[0]>hp[1],survivors:b.units.filter(u=>u.side===1&&u.hp>0).length};
+ return null;
+}
+function cleanup(s){
+ let merged=[];for(let star=1;star<3;star++)for(let id=0;id<U.length;id++){let same=[];for(const loc of ['board','bench'])s[loc].forEach((u,i)=>{if(u&&u.id===id&&u.s===star)same.push([loc,i])});while(same.length>=3){const a=same.splice(0,3),[l,i]=a[0];s[l][i]={id,s:star+1};for(const [k,j] of a.slice(1))s[k][j]=null;merged.push(U[id][0]+' '+(star+1)+'★')}}return merged;
+}
+function outcome(s,r){
+ const loss=r.win?0:2+s.round+Math.min(4,r.survivors);s.hp=Math.max(0,s.hp-loss);if(r.win)s.wins++;
+ const interest=Math.min(3,Math.floor(s.gold/10)), pay=5+interest+(r.win?2:0)+(s.perks.includes('mint')?2:0);
+ s.gold+=pay;if(s.hp&&s.perks.includes('feast'))s.hp=Math.min(35,s.hp+3);
+ s.last={win:r.win,loss,pay,interest};
+ if(!s.hp||s.round===MAX){s.phase='done';s.champion=!!s.hp&&r.win;return}
+ s.phase='result';
+}
+
+
+function loadState(){try{let s=JSON.parse(localStorage.getItem(KEY));if(s?.v===1&&s.board.length===12&&s.bench.length===7)return s}catch{}return fresh()}
+function readRecord(){try{return JSON.parse(localStorage.getItem(STATS))||{best:0,crowns:0}}catch{return {best:0,crowns:0}}}
+let state=loadState(),selected=null,msg='',battle=null,timer=null,muted=true,audio=null,record=readRecord();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem(STATS,JSON.stringify(record))}catch{}}
+function tone(n){if(muted)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();void audio.resume();const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type='triangle';o.frequency.value=n;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(g);g.connect(audio.destination);o.start();o.stop(t+.14)}catch{}}
+function art(id){let color=COLORS[U[id][1]];return '<svg class="portrait" viewBox="0 0 56 56" aria-hidden="true"><path fill="'+color+'" opacity=".16" d="M28 2 50 15v26L28 54 6 41V15z"/><path fill="'+color+'" fill-opacity=".53" stroke="'+color+'" stroke-width="2.2" stroke-linejoin="round" d="'+GLYPHS[id]+'"/><path stroke="#fff4da" stroke-width="3" stroke-linecap="round" d="M22 31h2m8 0h2"/></svg>'}
+const stars=u=>u.s===1?'':u.s===2?'★★':'★★★';
+function label(u){return U[u.id][0]+', '+u.s+' star'+(u.s===1?'':'s')}
+function disabled(v){return v?' disabled':''}
+function rosterCell(u,i,playing){
+ let location=i<12?'enemy':'mine', current=selected?.[0]==='board'&&selected[1]===i-12;
+ return '<button class="cell '+location+(current?' focus':'')+(u?.hit?' hit':'')+'" data-action="board" data-i="'+(i-12)+'" aria-label="'+(u?label(u):location==='mine'?'Board slot '+(i-11):'Empty rival slot')+'"'+disabled(playing||i<12)+'>'+(u?art(u.id)+'<span class="star">'+stars(u)+'</span>'+((u.hp!==undefined)?'<span class="hp"><i style="width:'+Math.round(u.hp/u.max*100)+'%"></i></span>':''):'')+'</button>';
+}
+function drawBoard(){
+ const playing=!!battle, grid=Array(24).fill(null);
+ if(playing){for(const u of battle.units)if(u.hp>0)grid[u.p]=u}
+ else{for(const u of enemy(state.round,state.seed))grid[u.p]=u;state.board.forEach((u,i)=>grid[i+12]=u)}
+ $('board').innerHTML=grid.map((u,i)=>rosterCell(u,i,playing||state.phase!=='prep')).join('');
+ if(playing)$('combatLog').innerHTML=battle.events.map(x=>'<div>'+x+'</div>').join('')||'Units are closing in…';
+}
+function statusTitle(){if(battle)return 'Clash in progress';if(state.phase==='done')return state.champion?'CROWN CLAIMED':'THE CROWN HOLDS';if(state.phase==='result')return state.last.win?'Clash won':'Clash lost';if(state.phase==='perk')return 'Choose a pact';return 'Deploy your crew'}
+function render(){
+ const prep=state.phase==='prep'&&!battle, picked=selected?state[selected[0]][selected[1]]:null, count=state.board.filter(Boolean).length;
+ const t=traits(state.board),xpTarget=state.lv<6?state.lv*2:null;
+ const focus=document.activeElement, focusAction=focus?.dataset.action, focusI=focus?.dataset.i;
+ $('hud').innerHTML=[['Clash',state.round+' / '+MAX],['Commander',state.hp+' HP'],['Gold',state.gold],['Crew',count+' / '+cap()]].map(([k,v])=>'<div class="stat"><strong>'+v+'</strong>'+k+'</div>').join('');
+ drawBoard();
+ $('rival').textContent=RIVALS[state.round-1];
+ $('bench').innerHTML=state.bench.map((u,i)=>'<button class="reserve'+(selected?.[0]==='bench'&&selected[1]===i?' focus':'')+'" data-action="bench" data-i="'+i+'" aria-label="'+(u?label(u):'Bench slot '+(i+1))+'"'+disabled(!prep)+'>'+(u?art(u.id)+'<span>'+stars(u)+'</span>':'')+'</button>').join('');
+ $('shop').innerHTML=state.shop.map((id,i)=>{if(id===null)return '<button class="stock" disabled><small>Sold</small></button>';const d=U[id];return '<button class="stock" style="--accent:'+COLORS[d[1]]+'" data-action="buy" data-i="'+i+'" aria-label="Buy '+d[0]+' for '+d[3]+' gold" title="'+d[1]+' / '+d[2]+'"'+disabled(!prep||state.gold<d[3])+'>'+art(id)+'<b>'+d[0]+'</b><small>'+d[3]+' G · '+d[2]+'</small></button>'}).join('');
+ $('traits').innerHTML=traitKeys.map((x,i)=>'<div class="synergy '+(t[x]>=2?'on':'')+'"><b>'+x+' · '+t[x]+'</b>'+traitHelp[i]+'</div>').join('');
+ $('inspect').innerHTML=picked?'<b>'+label(picked)+'</b> · '+U[picked.id][1]+' / '+U[picked.id][2]+'<br>'+U[picked.id][8]+': '+U[picked.id][9]:'Tap a unit, then a tile to move or swap it.';
+ $('phaseText').textContent=statusTitle();
+ $('phaseText').className=state.phase==='done'?(state.champion?'good':'bad'):'';
+ $('message').textContent=msg||(state.phase==='done'?(state.champion?'The Crown Engine falls.':'A new run brings a different shop.') :state.phase==='result'?(state.last.win?'No damage taken.':'−'+state.last.loss+' commander HP.')+' +'+state.last.pay+' gold ('+state.last.interest+' interest).':'Front line first. Keep ranged units behind it.');
+ $('go').textContent=battle?'Skip animation':state.phase==='done'?'New run':state.phase==='result'?'Next clash':'Start clash';
+ $('go').hidden=state.phase==='perk'; $('go').disabled=prep&&!count;
+ $('roll').disabled=!prep||state.gold<2;$('lock').disabled=!prep;$('lock').setAttribute('aria-pressed',String(state.locked));
+ $('lock').textContent=state.locked?'Unlock shop':'Lock shop';
+ $('xp').textContent=xpTarget?'Train +2 XP · 3 G ('+state.xp+'/'+xpTarget+')':'Level MAX';$('xp').disabled=!prep||state.gold<3||!xpTarget;
+ $('sell').disabled=!prep||!picked;
+ $('choice').hidden=state.phase!=='perk';
+ if(state.phase==='perk')$('choice').innerHTML=(state.round===3?['mint','ward','spark']:['ward','spark','feast']).filter(x=>!state.perks.includes(x)).map(x=>'<button class="secondary" data-action="perk" data-i="'+x+'">'+PERKS[x][0]+'<br><small>'+PERKS[x][1]+'</small></button>').join('');
+ $('record').textContent='Local record: '+record.best+'/'+MAX+' clashes reached · '+record.crowns+' crown'+(record.crowns===1?'':'s');
+ $('speed').textContent=state.speed+'×';$('sound').textContent=muted?'Sound off':'Sound on';
+ if(!battle&&state.phase!=='prep'&&state.last)$('combatLog').textContent=RIVALS[state.round-1]+' · '+(state.last.win?'Victory':'Defeat');
+ if(!battle&&state.phase==='prep')$('combatLog').textContent='Scout the rival on the upper two rows.';
+ if(focusAction&&document.activeElement===document.body){let b=[...document.querySelectorAll('[data-action]')].find(e=>e.dataset.action===focusAction&&e.dataset.i===focusI&&!e.disabled);b?.focus({preventScroll:true})}
+}
+function note(s){msg=s;save();render()}
+function buy(i){
+ let id=state.shop[i];if(id==null||state.gold<U[id][3])return;
+ let pos=state.bench.indexOf(null);
+ if(pos<0){const dup=[...state.board,...state.bench].filter(x=>x?.id===id&&x.s===1).length;if(dup<2){note('Bench full. Sell a unit or complete a set.');return}state.bench.push({id,s:1})}
+ else state.bench[pos]={id,s:1};
+ state.shop[i]=null;state.gold-=U[id][3];const m=cleanup(state);if(state.bench.length>7)state.bench.length=7;
+ selected=null;tone(m.length?570:340);note(m.length?'Forged '+m.join(', ')+'!':U[id][0]+' recruited.');
+}
+function chooseSlot(loc,i){
+ const slot=state[loc][i];if(!selected){if(slot){selected=[loc,i];render()}return}
+ const [from,j]=selected;const u=state[from][j];if(from===loc&&i===j){selected=null;render();return}
+ if(from==='bench'&&loc==='board'&&!slot&&state.board.filter(Boolean).length>=cap()){note('Crew is full. Swap with a deployed unit or train to raise the cap.');return}
+ state[loc][i]=u;state[from][j]=slot;selected=null;tone(270);note('');
+}
+function next(){
+ state.round++;state.xp++;if(state.lv<6&&state.xp>=state.lv*2){state.xp-=state.lv*2;state.lv++}
+ if(!state.locked)state.shop=rollShop(state);
+ state.locked=false;state.phase=[3,6].includes(state.round)?'perk':'prep';note('');
+}
+function onStep(skip=false){
+ if(!battle)return;
+ let result;do{result=step(battle)}while(skip&&!result);
+ if(result){clearInterval(timer);timer=null;outcome(state,result);battle=null;record.best=Math.max(record.best,state.round);if(state.champion)record.crowns++;tone(result.win?630:120);note('');return}
+ if(battle.units.some(u=>u.hit)&&battle.turn%3===0)tone(170);
+ drawBoard();
+}
+function startTimer(){clearInterval(timer);timer=setInterval(()=>onStep(),Math.round(180/state.speed))}
+function newRun(){const speed=state.speed;state=fresh();state.speed=speed;selected=null;note('')}
+function act(key,i){
+ if(key==='sound'){muted=!muted;tone(440);render();return}
+ if(key==='speed'){state.speed=state.speed===1?2:state.speed===2?4:1;if(battle)startTimer();save();render();return}
+ if(key==='go'){
+  if(battle){onStep(true);return}
+  if(state.phase==='done'){newRun();return}
+  if(state.phase==='result'){next();return}
+  if(state.phase==='prep'&&state.board.some(Boolean)){battle=setup(state);selected=null;msg='The rival was locked in at the start of the clash.';tone(260);render();startTimer()}
+  return;
+ }
+ if(key==='perk'&&state.phase==='perk'&&PERKS[i]&&!state.perks.includes(i)){
+  state.perks.push(i);if(i==='feast')state.hp=Math.min(35,state.hp+10);state.phase='prep';note(PERKS[i][0]+' active.');return;
+ }
+ if(state.phase!=='prep'||battle)return;
+ if(key==='board'||key==='bench'){chooseSlot(key,Number(i));return}
+ if(key==='buy'){buy(Number(i));return}
+ if(key==='roll'&&state.gold>=2){state.gold-=2;state.shop=rollShop(state);note('New stock.');return}
+ if(key==='lock'){state.locked=!state.locked;note(state.locked?'Unsold stock carries into the next clash.':'Shop unlocked.');return}
+ if(key==='xp'&&state.gold>=3&&state.lv<6){state.gold-=3;state.xp+=2;const target=state.lv*2;if(state.xp>=target){state.lv++;state.xp-=target;note('Crew capacity increased.');return}note('Training purchased.');return}
+ if(key==='sell'&&selected){const [l,j]=selected,u=state[l][j];state.gold+=U[u.id][3]*(u.s===1?1:u.s===2?2:4);state[l][j]=null;selected=null;note('Unit sold.')}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b&&!b.disabled)act(b.dataset.action,b.dataset.i)});
+$('restart').addEventListener('click',()=>{if(battle)return;if(confirm('Start a new run? Current progress will be replaced.'))newRun()});
+save();render();
+const install=$('offline');
+if(location.protocol==='file:')install.textContent='Offline file · no server required';
+else if('serviceWorker' in navigator&&location.protocol==='https:'){
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{install.textContent='Offline ready on this device'}).catch(()=>{install.textContent='Download the HTML to play offline'});
+}
+
+})();</script></body></html>
