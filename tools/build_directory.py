@@ -19,6 +19,8 @@ def write_directory(output):
     routes = []
     for page in sorted(output.rglob("index.html")):
         path = "/" + page.relative_to(output).as_posix().removesuffix("index.html")
+        if path.startswith(("/crm/", "/control/")):
+            continue
         document = PublicPage()
         document.feed(page.read_text(encoding="utf-8"))
         if "noindex" in document.meta.get("robots", "").lower() or document.refresh:
