@@ -37,15 +37,15 @@ test('Home places Recursos e pesquisa first without losing commercial tools', as
     await page.setViewportSize({ width, height: 900 });
     await page.goto(origin + '/pt/catalogo/');
     const groups = page.locator('.vl-home .tool-group');
-    await expect(groups).toHaveCount(4);
+    await expect(groups).toHaveCount(5);
     await expect(groups.locator('h2')).toHaveText([
-      'Recursos e pesquisa', 'Negócios e operação', 'Engenharia e estudos', 'Mercados'
+      'Recursos e pesquisa', 'Vértice Arcade', 'Negócios e operação', 'Engenharia e estudos', 'Mercados'
     ]);
     await expect(groups.first().getByRole('link', { name: 'Abrir Vértice Drops' })).toBeVisible();
     await expect(groups.first().getByRole('link', { name: 'Abrir Observatório' })).toBeVisible();
     await expect(groups.first().getByRole('link', { name: 'Abrir Astro Lab' })).toBeVisible();
-    await expect(groups.nth(1).getByRole('link', { name: 'Abrir Raio-X de Vendas' })).toBeVisible();
-    await expect(groups.nth(1).getByRole('link', { name: 'Abrir Núcleo N1' })).toBeVisible();
+    await expect(groups.nth(2).getByRole('link', { name: 'Abrir Raio-X de Vendas' })).toBeVisible();
+    await expect(groups.nth(2).getByRole('link', { name: 'Abrir Núcleo N1' })).toBeVisible();
     await expect(page.locator('.vl-home .card')).toHaveCount(11);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
@@ -431,7 +431,10 @@ test('Homepage prioritizes Drops and Observatório while preserving featured bus
   await expect(groups.first().locator('.card h3')).toHaveText(['Vértice Drops', 'Observatório', 'Astro Lab — mapa natal']);
   await expect(groups.first().locator('a[href="/drops/"]')).toHaveCount(1);
   await expect(groups.first().locator('a[href="/observatorio/"]')).toHaveCount(1);
-  await expect(groups.nth(1).locator('h2')).toHaveText('Negócios e operação');
+  const business = groups.filter({ has: page.getByRole('heading', { name: 'Negócios e operação' }) });
+  await expect(business).toHaveCount(1);
+  await expect(business.locator('a[href="/raio-x-vendas/"]')).toHaveCount(1);
+  await expect(business.locator('a[href="/solucoes/"]')).toHaveCount(1);
 });
 
 test('Leo Klein portfolio keeps its own styles, honest proof and responsive layout', async ({ page }) => {
