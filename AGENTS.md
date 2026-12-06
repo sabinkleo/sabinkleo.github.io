@@ -14,3 +14,18 @@ Use an isolated branch. Inspect open PRs before changing a shared module. The Pa
 | QA / Growth | Staged static site, media package, aggregate evidence | Test and review the outputs. Open the content PR. Record only measurable outcomes and cash received. Keep client records outside this public repository. |
 
 A single operator can perform several roles. Publication requires a reviewed merge by the maintainer. Tracking, social posting, account creation and sending messages require separate authorization. Never commit private analytics exports or machine credentials. See [editorial operations](editorial/README.md).
+
+## Agent handoffs and integration
+
+- Give each agent one repository, PR, file area and deliverable. State whether the work is read-only or may edit. Do not assign simultaneous edits to the same files.
+- Handoffs must include the base and head SHAs, changed paths, relevant check-run URLs and the exact blocker or recommendation. A commit status list alone is not a complete CI report; inspect Actions check runs and failed-job logs.
+- Integrate stacked PRs in dependency order. Preserve the newest `main` behavior when an older PR is superseded; carry forward only changes that still add value.
+- Resolve conflicts on an isolated branch. Keep production `main` untouched until static checks, build, route checks and browser checks pass. If a browser cannot launch because the runtime lacks its binary, report that as an environment limitation and use CI for the browser result.
+- Before merging, refresh the PR head SHA and check results. Use an expected-head check so a moving branch cannot be merged accidentally. Merge and publish in sequence; wait for the final Pages workflow and production route checks before reporting completion.
+
+## GitHub workflow
+
+- Confirm the repository from its `CNAME`, README and Pages configuration before changing anything.
+- For each open PR, record draft state, base branch, dependencies, mergeability, changed files, reviews and current check-run conclusions. Do not interpret a draft or a failed check as ready just because another PR in the stack passed.
+- Keep `site-qa.yml` as the no-deploy pull-request gate. Keep production publishing on `main`; verify its build, deploy and production-browser jobs after a merge.
+- Prefer one integration PR when several stale or stacked branches need the same conflict resolution. Close superseded PRs only after confirming their useful changes are already represented in the integrated result.
