@@ -714,3 +714,32 @@ for (const width of [375, 1440]) {
     }
   });
 }
+
+test('new circuit bench computes Kirchhoff quantities and digital truth tables on mobile', async ({page})=>{
+  await page.setViewportSize({width:375,height:844});
+  await page.goto(origin+'/estudos/mecatronica/circuitos/');
+  await expect(page.locator('#eq')).not.toHaveText('—');
+  await page.locator('#topology').selectOption('series');
+  await expect(page.locator('#eq')).toHaveText('10.500 Ω');
+  await page.locator('#gate').selectOption('XOR');
+  await expect(page.locator('#signal-out')).toHaveText('Y = 0');
+  await page.locator('#b').selectOption('0');
+  await expect(page.locator('#signal-out')).toHaveText('Y = 1');
+  await expect(page.locator('#truth tr')).toHaveCount(4);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
+
+test('market charts render real local history and support keyboard inspection', async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  for(const [path,selector,readout] of [['/duelo-bot/','#curvas','#leitura'],['/perps/','#chart','#chart-description']]){
+    await page.goto(origin+path);
+    const chart=page.locator(selector);
+    await expect(chart).toHaveAttribute('data-chart-ready','true',{timeout:30000});
+    await expect(chart.locator('.uplot canvas')).toBeVisible();
+    const last=await page.locator(readout).textContent();
+    await chart.press('Home');
+    await expect(page.locator(readout)).not.toHaveText(last);
+    await chart.press('End');
+    await expect(page.locator(readout)).toHaveText(last);
+  }
+});

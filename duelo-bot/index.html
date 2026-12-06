@@ -8,6 +8,7 @@
   <title>Duelo: Bot vs Hold | Vértice Labs</title>
   <link rel="canonical" href="https://verticelabs.me/duelo-bot/">
   <link rel="stylesheet" href="./estilo.css">
+  <link rel="stylesheet" href="/assets/vendor/uplot.css">
   <script type="module" src="./painel.js?v=2"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Duelo: Bot vs Hold | Vértice Labs">
@@ -48,7 +49,7 @@
           <div><span class="rotulo"><b class="marca hold"></b> Buy-and-hold</span><strong id="ret-hold"></strong><span id="saldo-hold"></span></div>
         </div>
         <div class="grafico"><h3>Patrimônio <small>USDT</small></h3>
-          <canvas id="curvas" tabindex="0" role="img" aria-label="Curvas de patrimônio. Use as setas do teclado para consultar os valores por horário."></canvas>
+          <div id="curvas" class="equity-plot" tabindex="0" role="img" aria-label="Curvas de patrimônio. Use as setas do teclado para consultar os valores por horário."></div>
           <output id="leitura" aria-live="off"></output>
         </div>
         <p id="veredito"></p>

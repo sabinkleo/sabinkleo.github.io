@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuitos e lógica digital | Vértice Labs</title>
+<meta name="description" content="Bancada didática de circuitos DC, resistores, portas lógicas e tabelas-verdade.">
+<link rel="canonical" href="https://verticelabs.me/estudos/mecatronica/circuitos/">
+<meta property="og:title" content="Circuitos e lógica digital | Vértice Labs">
+<meta property="og:description" content="Simulações locais de resistores, portas lógicas e tabelas-verdade.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://verticelabs.me/estudos/mecatronica/circuitos/">
+<link rel="stylesheet" href="/assets/vl-tokens.css"><link rel="stylesheet" href="/assets/site-shell.css"><link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script></head>
+<body class="vl-site vl-tool">
+<nav class="vl-nav" aria-label="Navegação"><div class="vl-nav-inner"><a class="vl-wordmark" href="/pt/">Vértice<span>Labs</span></a><div class="vl-nav-links"><a href="/estudos/mecatronica/">Bancada de Mecatrônica</a><a href="/en/lab/">Laboratório (EN)</a><a href="/pt/">Catálogo</a></div></div></nav>
+<main class="bench"><header><p class="eyebrow">ENGENHARIA / BANCADA DIGITAL</p><h1>Circuitos e lógica digital</h1><p>Experimentos locais com circuitos resistivos ideais, portas lógicas e meio somador. Projeto didático independente.</p></header>
+<section aria-labelledby="dc"><h2 id="dc">Circuitos DC</h2>
+<form id="res-form"><div class="inputs"><label>Topologia<select id="topology"><option value="series">R1 + R2 + R3</option><option value="parallel" selected>R1 ∥ R2 ∥ R3</option><option value="mixed">R1 + (R2 ∥ R3)</option><option value="mixed2">(R1 + R2) ∥ R3</option></select></label><label>Tensão (V)<input id="voltage" type="number" min="0" max="1000" step="any" value="10" required></label><label>R1 (Ω)<input id="r1" type="number" min="0.000001" max="1000000000" step="any" value="1000" required></label><label>R2 (Ω)<input id="r2" type="number" min="0.000001" max="1000000000" step="any" value="3900" required></label><label>R3 (Ω)<input id="r3" type="number" min="0.000001" max="1000000000" step="any" value="5600" required></label></div><button>Calcular circuito</button></form>
+<p id="formula" class="formula"></p><div class="metrics"><div>Resistência equivalente<output id="eq">—</output></div><div>Corrente total<output id="total">—</output></div><div>Potência total<output id="power">—</output></div></div>
+<div class="table-scroll"><table><thead><tr><th>Resistor</th><th>Corrente (mA)</th><th>Tensão (V)</th><th>Potência (mW)</th></tr></thead><tbody id="branches"></tbody></table></div><p id="res-error" role="status"></p></section>
+<section aria-labelledby="digital"><h2 id="digital">Portas lógicas</h2><div class="inputs"><label>Porta<select id="gate"></select></label><label>Entrada A<select id="a"><option>0</option><option selected>1</option></select></label><label>Entrada B<select id="b"><option>0</option><option selected>1</option></select></label></div><div class="signal"><span id="signal-in"></span><span id="signal-gate"></span><output id="signal-out" aria-live="polite"></output></div>
+<h3>Tabela-verdade</h3><table><thead><tr><th>A</th><th>B</th><th>Y</th></tr></thead><tbody id="truth"></tbody></table>
+<h3>Meio somador</h3><p>S = A XOR B · C = A AND B</p><output id="adder" aria-live="polite"></output></section>
+<p class="note">Operações lógicas adaptadas do <a href="https://github.com/CircuitVerse/CircuitVerse/tree/c7444b93971ccf2ceb2d2df20ede88afbf02b72e/simulator/src/modules">CircuitVerse</a> (MIT). O modelo DC considera resistores ideais; não representa aquecimento, fontes reais ou transitórios.</p>
+</main></body></html>
