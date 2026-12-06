@@ -26,3 +26,9 @@
 .instrument-controls input {accent-color:var(--accent);flex:1;min-width:5rem}
 .dyno-metrics {grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
 @media(max-width:520px){.metrics div{padding:.5rem}.frame.instruments{width:calc(100% - 1.25rem)}}
+
+.dyno-key {display:flex;flex-wrap:wrap;gap:1rem;padding:.6rem 1rem;color:var(--muted);font:.8rem/1.5 var(--mono);}
+[data-dyno-plots] {min-width:0;max-width:100%;background:#0c100f;}
+.dyno-plot {max-width:100%;overflow:hidden;border-top:1px solid var(--line);}
+.instruments .uplot canvas {height:100%;width:100%;}
+.dyno-plot .u-cursor-x {border-color:#eef4df;}
