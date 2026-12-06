@@ -46,7 +46,7 @@ test('Home places Recursos e pesquisa first without losing commercial tools', as
     await expect(groups.first().getByRole('link', { name: 'Abrir Astro Lab' })).toBeVisible();
     await expect(groups.nth(2).getByRole('link', { name: 'Abrir Raio-X de Vendas' })).toBeVisible();
     await expect(groups.nth(2).getByRole('link', { name: 'Abrir Núcleo N1' })).toBeVisible();
-    await expect(page.locator('.vl-home .card')).toHaveCount(11);
+    await expect(page.locator('.vl-home .card')).toHaveCount(14);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
 });
@@ -434,7 +434,7 @@ test('Homepage prioritizes Drops and Observatório while preserving featured bus
   const business = groups.filter({ has: page.getByRole('heading', { name: 'Negócios e operação' }) });
   await expect(business).toHaveCount(1);
   await expect(business.locator('a[href="/raio-x-vendas/"]')).toHaveCount(1);
-  await expect(business.locator('a[href="/solucoes/"]')).toHaveCount(1);
+  await expect(business.locator('a[href="/n1/"]')).toHaveCount(1);
 });
 
 test('Leo Klein portfolio keeps its own styles, honest proof and responsive layout', async ({ page }) => {
