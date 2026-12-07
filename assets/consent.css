@@ -1,6 +1,6 @@
 .vl-consent {
-  --vl-lime: #d3fa43;
-  color-scheme: dark;
+  --vl-lime: var(--vl-color-accent);
+  color-scheme: light dark;
   position: sticky;
   bottom: 0;
   z-index: 50;
@@ -20,9 +20,9 @@ html:has(.vl-consent section:not([hidden])) {
   width: min(100%, 720px);
   margin: 0;
   padding: 16px 20px;
-  color: #f4f4ef;
-  background: #191b19;
-  border: 1px solid #444a3d;
+  color: var(--vl-color-text);
+  background: var(--vl-color-surface);
+  border: 1px solid var(--vl-color-line);
   border-radius: 12px;
   box-shadow: 0 8px 32px #0009;
   pointer-events: auto;
@@ -38,7 +38,7 @@ html:has(.vl-consent section:not([hidden])) {
 
 .vl-consent-card p {
   margin: 6px 0 12px;
-  color: #d0d4c9;
+  color: var(--vl-color-muted);
 }
 
 .vl-consent a {
@@ -63,22 +63,22 @@ html:has(.vl-consent section:not([hidden])) {
   margin: 0;
   padding: 0 12px;
   color: var(--vl-lime);
-  background: #21261d;
-  border: 1px solid #7a8b52;
+  background: var(--vl-color-raised);
+  border: 1px solid var(--vl-color-line);
   border-radius: 7px;
   cursor: pointer;
   font: 650 13px/1.2 system-ui, sans-serif;
 }
 
 .vl-consent button:hover {
-  background: #303924;
+  background: color-mix(in srgb, var(--vl-color-accent) 14%, var(--vl-color-surface));
 }
 
 .vl-consent button[data-open],
 .vl-consent button[data-close] {
-  background: #191b19;
-  border-color: #52594b;
-  color: #f4f4ef;
+  background: var(--vl-color-surface);
+  border-color: var(--vl-color-line);
+  color: var(--vl-color-text);
 }
 
 .vl-consent :focus-visible {
@@ -102,7 +102,7 @@ html:has(.vl-consent section:not([hidden])) {
 }
 
 .vl-consent dialog::backdrop {
-  background: #090b09b8;
+  background: color-mix(in srgb, var(--vl-color-ground) 75%, transparent);
   pointer-events: auto;
 }
 
@@ -123,12 +123,12 @@ html:has(.vl-consent section:not([hidden])) {
 .vl-consent-option {
   min-height: 56px;
   padding: 8px 0;
-  border-bottom: 1px solid #444a3d;
+  border-bottom: 1px solid var(--vl-color-line);
 }
 
 .vl-consent-option small {
   display: block;
-  color: #d0d4c9;
+  color: var(--vl-color-muted);
 }
 
 .vl-consent-option input {
@@ -187,7 +187,7 @@ footer .vl-consent {
 footer .vl-consent button.vl-consent-settings {
   min-height: 44px;
   padding: 0 4px;
-  color: #a1aaa8;
+  color: var(--vl-color-muted);
   border: none;
   background: transparent;
   font-weight: 500;
@@ -196,7 +196,7 @@ footer .vl-consent button.vl-consent-settings {
 }
 
 .vl-consent {
-  --vl-lime: #91d6bd;
+  --vl-lime: var(--vl-color-accent);
 }
 
 @media (max-width: 480px) {

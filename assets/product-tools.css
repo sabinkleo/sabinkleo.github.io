@@ -1,14 +1,14 @@
 /* Public tool frame only. Preserve specialized data colors, charts and internal controls. */
 body.vl-site {
-  --vl-paper:#edf0ed; --vl-muted:#aeb8b1; --vl-accent:var(--vl-color-accent,#d3fa43);
-  --vl-edge:#303a35; --vl-surface:#1b211d; --vl-canvas:#121613;
-  --vl-font:var(--vl-font-sans,system-ui);
+  --vl-paper:var(--vl-color-text); --vl-muted:var(--vl-color-muted); --vl-accent:var(--vl-color-accent);
+  --vl-edge:var(--vl-color-line); --vl-surface:var(--vl-color-surface); --vl-canvas:var(--vl-color-ground);
+  --vl-font:var(--vl-font-sans);
 }
-.vl-site .vl-nav { background:#121613; border-color:#303a35; }
+.vl-site .vl-nav { background:var(--vl-color-ground); border-color:var(--vl-color-line); }
 .vl-site .vl-nav .vl-wordmark { font:720 1.2rem/1.3 var(--vl-font); letter-spacing:-.045em; }
 .vl-site .vl-nav .vl-nav-links a { border-radius:2px; font:550 .85rem/1.3 var(--vl-font); }
-.vl-site .vl-nav a:hover,.vl-site .vl-nav a[aria-current="page"] { background:#26322a; border-color:#46584a; }
-.vl-site.vl-tool { background:#121613; background-image:none; color:#edf0ed; }
+.vl-site .vl-nav a:hover,.vl-site .vl-nav a[aria-current="page"] { background:var(--vl-color-raised); border-color:var(--vl-color-line); }
+.vl-site.vl-tool { background:var(--vl-color-ground); background-image:none; color:var(--vl-color-text); }
 .vl-site.vl-tool main h1,.vl-site.vl-tool .hero-head h1 { font-family:var(--vl-font); font-weight:680; letter-spacing:-.045em; text-transform:none; line-height:1.12; }
 .vl-site.vl-tool main :is(.panel,.card,.box) { border-radius:4px; }
 .vl-site.vl-tool :is(.hero,.hero-head) { margin-bottom:1.4rem; }

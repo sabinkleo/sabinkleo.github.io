@@ -1,15 +1,24 @@
 :root {
-  --vl-color-ground: #121613;
-  --vl-color-surface: #191e1b;
-  --vl-color-text: #edf1eb;
-  --vl-color-muted: #aeb8ad;
-  --vl-color-line: #303a35;
-  --vl-color-accent: #d3fa43;
-  --vl-color-on-accent: #11190a;
+  color-scheme: light dark;
+  --vl-color-ground: #f7f2ef;
+  --vl-color-surface: #fffdfb;
+  --vl-color-raised: #f0e6e3;
+  --vl-color-text: #2a2025;
+  --vl-color-muted: #675a60;
+  --vl-color-line: #d7c7cd;
+  --vl-color-accent: #76243f;
+  --vl-color-on-accent: #fffaf9;
+  --vl-color-focus: #9a3455;
+  --vl-color-selection: #ead2da;
+  --vl-color-success: #28664e;
+  --vl-color-warning: #80521d;
+  --vl-color-error: #a53242;
+  --vl-color-featured: #f3e5e9;
   --vl-font-sans: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --vl-font-mono: "IBM Plex Mono", "Cascadia Mono", monospace;
   --vl-radius-control: 2px;
   --vl-radius-panel: 4px;
+  --vl-radius-overlay: 8px;
   --vl-space-1: 4px;
   --vl-space-2: 8px;
   --vl-space-3: 12px;
@@ -20,3 +29,24 @@
   --vl-breakpoint-md: 760px;
   --vl-breakpoint-lg: 1024px;
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --vl-color-ground: #171216;
+    --vl-color-surface: #241a20;
+    --vl-color-raised: #30232b;
+    --vl-color-text: #f4ebef;
+    --vl-color-muted: #c4b5bd;
+    --vl-color-line: #493640;
+    --vl-color-accent: #e398ae;
+    --vl-color-on-accent: #24131a;
+    --vl-color-focus: #f0a5bc;
+    --vl-color-selection: #533141;
+    --vl-color-success: #8fd6b4;
+    --vl-color-warning: #edc27d;
+    --vl-color-error: #f19aa3;
+    --vl-color-featured: #30212a;
+  }
+}
+
+::selection { color: var(--vl-color-text); background: var(--vl-color-selection); }

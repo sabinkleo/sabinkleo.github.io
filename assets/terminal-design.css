@@ -6,7 +6,7 @@
 .vl-site.vl-marketing {
   --vt-void: var(--lab-ground);
   --vt-deep: var(--lab-surface);
-  --vt-featured: #13231f;
+  --vt-featured: var(--vl-color-featured);
   --vt-ink: var(--lab-text);
   --vt-muted: var(--lab-muted);
   --vt-edge: var(--lab-line);
@@ -16,21 +16,21 @@
   --vl-accent: var(--vt-signal);
   --vl-paper: var(--vt-ink);
   --vl-muted: var(--vt-muted);
-  --vl-edge: #344541;
+  --vl-edge: var(--vl-color-line);
   --vl-surface: var(--vt-deep);
-  color-scheme: dark;
+  color-scheme: light dark;
   color: var(--vt-ink);
   background-color: var(--vt-void);
   background-image:
-    linear-gradient(rgba(145, 214, 189, .023) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(145, 214, 189, .023) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--vt-signal) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--vt-signal) 5%, transparent) 1px, transparent 1px);
   background-size: 52px 52px;
 }
 
 /* Shared commercial navigation; tools and Observatório retain their CSS. */
 .vl-site:has(.vl-home) .vl-nav,
 .vl-site.vl-marketing .vl-nav {
-  background: rgba(11, 15, 14, .96);
+  background: color-mix(in srgb, var(--vl-color-ground) 96%, transparent);
   border-bottom-color: var(--vt-edge);
 }
 
@@ -55,8 +55,8 @@
 .vl-site:has(.vl-home) .vl-nav .vl-nav-links a[aria-current],
 .vl-site.vl-marketing .vl-nav .vl-nav-links a:hover,
 .vl-site.vl-marketing .vl-nav .vl-nav-links a[aria-current] {
-  background: #192923;
-  border-color: #355b4c;
+  background: var(--vl-color-raised);
+  border-color: var(--vl-color-line);
   color: var(--vt-signal);
 }
 
@@ -116,7 +116,7 @@
   flex-wrap: wrap;
   gap: 9px 20px;
   margin-top: clamp(24px, 3vw, 38px);
-  color: #849a91;
+  color: var(--vl-color-muted);
   font: 500 10px/1.5 var(--vt-mono);
   letter-spacing: .045em;
   text-transform: uppercase;
@@ -189,8 +189,8 @@
 }
 
 .vl-home .featured .card {
-  background: linear-gradient(120deg, var(--vt-featured), #111b1a 80%);
-  border-top-color: #52796b;
+  background: linear-gradient(120deg, var(--vt-featured), var(--vt-deep) 80%);
+  border-top-color: var(--vt-edge);
   min-height: 230px;
 }
 
@@ -241,13 +241,13 @@
 }
 
 .vl-home .tool-diagram {
-  stroke: #699c8c;
-  fill: #1c3731;
+  stroke: var(--vt-signal);
+  fill: var(--vt-featured);
 }
 
 .vl-home .offer {
   padding: clamp(22px, 4vw, 38px);
-  background: linear-gradient(125deg, #14221e, #111716 80%);
+  background: linear-gradient(125deg, var(--vt-featured), var(--vt-deep) 80%);
 }
 
 .vl-home .offer h2 {
@@ -345,16 +345,16 @@
 .vl-marketing .button:hover {
   transform: translateY(-1px);
   filter: none;
-  background: #b4e7d4;
+  background: var(--vl-color-accent);
 }
 
 .vl-marketing .button.alt {
   color: var(--vt-ink);
-  border-color: #60766d;
+  border-color: var(--vl-color-line);
 }
 
 .vl-marketing .button.alt:hover {
-  background: #1d2925;
+  background: var(--vl-color-raised);
   border-color: var(--vt-signal);
 }
 
@@ -400,17 +400,17 @@
 /* Public catalog and commercial pages share the editorial product identity.
    Tool internals, CRM, trading and OPSEC are deliberately not targeted. */
 .vl-site:has(.vl-home),.vl-site.vl-marketing {
-  --vt-void:#121613; --vt-deep:#1b211d; --vt-featured:#1b211d;
-  --vt-ink:#edf0ed; --vt-muted:#aeb8b1; --vt-edge:#303a35; --vt-signal:var(--vl-color-accent);
+  --vt-void:var(--vl-color-ground); --vt-deep:var(--vl-color-surface); --vt-featured:var(--vl-color-featured);
+  --vt-ink:var(--vl-color-text); --vt-muted:var(--vl-color-muted); --vt-edge:var(--vl-color-line); --vt-signal:var(--vl-color-accent);
   --vt-head:var(--vl-font-sans);
-  background:#121613; --vl-edge:#303a35;
+  background:var(--vl-color-ground); --vl-edge:var(--vl-color-line);
 }
-.vl-site:has(.vl-home) .vl-nav,.vl-site.vl-marketing .vl-nav { background:#121613; }
+.vl-site:has(.vl-home) .vl-nav,.vl-site.vl-marketing .vl-nav { background:var(--vl-color-ground); }
 .vl-site:has(.vl-home) .vl-nav .vl-nav-links a,.vl-site.vl-marketing .vl-nav .vl-nav-links a { border-radius:var(--vl-radius-control); font:550 .85rem/1.3 var(--vt-head); letter-spacing:0; }
 .vl-home .vt-eyebrow,.vl-home .tool-meta,.vl-home .card > a,.vl-home .offer > a,.vl-marketing .tag { font-family:var(--vt-head); letter-spacing:normal; text-transform:none; }
 .vl-home .tool-group > h2::before,.vl-home .vt-hero-rail span::before { content:none; }
 .vl-home .card,.vl-home .offer,.vl-site.vl-marketing main .box,.vl-marketing .end { border-radius:var(--vl-radius-panel); border-color:var(--vt-edge); background:var(--vt-deep); }
-.vl-home .featured .card { background:#1b211d; border-color:#435447; }
+.vl-home .featured .card { background:var(--vl-color-featured); border-color:var(--vl-color-line); }
 .vl-home .card::before { display:none; }
 .vl-home .card p { font-size:15px; }
 .vl-site.vl-marketing { --line:var(--vt-edge); --mono:var(--vl-font-mono); }
@@ -418,7 +418,7 @@
 .vl-site.vl-marketing main h1 { font-weight:680; font-size:clamp(2.7rem,6vw,5rem); line-height:1.08; }
 .vl-marketing .button { border-radius:var(--vl-radius-control); min-height:44px; font-size:.9rem; }
 .vl-marketing .button:hover { background:var(--vl-color-accent); color:var(--vl-color-on-accent); }
-.vl-marketing .button.alt:hover { background:#29342c; color:var(--vt-ink); }
+.vl-marketing .button.alt:hover { background:var(--vl-color-raised); color:var(--vt-ink); }
 .vl-marketing footer,.vl-site:has(.vl-home) > .footer { font-family:var(--vt-head); }
 @media(max-width:520px) {
   .vl-site:has(.vl-home) .vl-nav .vl-nav-links a { font-size:.72rem; }
