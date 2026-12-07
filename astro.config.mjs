@@ -30,7 +30,7 @@ async function buildArticleContexts(dir) {
 // Standardize every published static page while preserving the offline game and print output.
 async function attachPublicHud(dir, prefix = '') {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
-    if (entry.name === '_astro') continue;
+    if (['_astro', 'crm'].includes(entry.name)) continue;
     const url = new URL(encodeURIComponent(entry.name) + (entry.isDirectory() ? '/' : ''), dir);
     if (entry.isDirectory()) {
       await attachPublicHud(url, prefix + entry.name + '/');
