@@ -43,3 +43,14 @@ body.vl-site .vl-nav.vl-unified-nav .vl-wordmark { font:700 22px/1 var(--vl-font
 body.vl-site .vl-nav.vl-unified-nav { position:sticky; top:0; z-index:20; background:var(--vl-color-ground); }
 body:has(.vl-unified-nav) :is(main,[id="pilares"],[id="result"],[id="contact"]) { scroll-margin-top:8rem; }
 @media(max-width:520px) { body:has(.vl-unified-nav) :is(main,[id="pilares"],[id="result"],[id="contact"]) { scroll-margin-top:11rem; } }
+
+/* Editorial surfaces use a two-line mobile masthead instead of wrapping site links
+   into three rows. All destinations remain keyboard reachable. */
+@media(max-width:520px) {
+  body:has(.field-register, catalog-audit) .vl-unified-nav .vl-nav-links {
+    flex-wrap:nowrap; overflow-x:auto; scroll-padding-inline:8px;
+    padding-block:0 4px; scrollbar-width:thin;
+  }
+  body:has(.field-register, catalog-audit) .vl-unified-nav .vl-nav-links > * { flex-shrink:0; }
+  body:has(.field-register, catalog-audit) :is(#industrial-bench,#catalog-audit,#pilares){scroll-margin-top:8rem;}
+}

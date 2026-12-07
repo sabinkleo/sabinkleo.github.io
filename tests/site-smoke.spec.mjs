@@ -793,3 +793,30 @@ test('Industrial workbench reconciles assets and filters maintenance on both hom
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(t.width);
   }
 });
+
+test('Field register links to a working catalog audit in both locales', async ({page}) => {
+  await page.addInitScript(() => localStorage.setItem('vertice_measurement_consent_v2', 'none'));
+  for(const t of [
+    {home:'/',dest:'/agentic-commerce/',width:1440,scheme:'light',scan:'Run audit',fix:'Apply sample fixes',reset:'Reset',two:'2/3 records flagged',zero:'0/3 records flagged'},
+    {home:'/pt/',dest:'/pt/agentic-commerce/',width:360,scheme:'dark',scan:'Rodar auditoria',fix:'Aplicar correções de exemplo',reset:'Reiniciar',two:'2/3 registros com falhas',zero:'0/3 registros com falhas'},
+  ]) {
+    await page.setViewportSize({width:t.width,height:830});
+    await page.emulateMedia({colorScheme:t.scheme,reducedMotion:'reduce'});
+    await page.goto(origin+t.home,{waitUntil:'domcontentloaded'});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(t.width);
+    await expect(page.locator('[data-field-tool]')).toHaveCount(4);
+    await page.locator('[data-field-tool="02"]').click();
+    expect(new URL(page.url()).pathname).toBe(t.dest);
+    expect(new URL(page.url()).hash).toBe('#catalog-audit');
+    const audit=page.locator('catalog-audit');
+    await audit.getByRole('button',{name:t.scan}).click();
+    await expect(audit.getByRole('status')).toHaveText(t.two);
+    await expect(audit.locator('[data-state=issue]')).toHaveCount(2);
+    await audit.getByRole('button',{name:t.fix}).press('Enter');
+    await expect(audit.getByRole('status')).toHaveText(t.zero);
+    await expect(audit.locator('[data-state=good]')).toHaveCount(3);
+    await audit.getByRole('button',{name:t.reset,exact:true}).click();
+    await expect(audit.locator('[data-state=pending]')).toHaveCount(3);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(t.width);
+  }
+});
