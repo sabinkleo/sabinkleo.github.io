@@ -1,0 +1,49 @@
+name: Live bilingual smoke
+
+on:
+  schedule:
+    # 09:47 Brasília (UTC-3). Scheduled runs may start later.
+    - cron: '47 12 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/live-bilingual-smoke.yml
+
+permissions: {}
+
+concurrency:
+  group: live-bilingual-smoke-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  live-routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check public homepages without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          failed=0
+          check() {
+            local route="$1" lang="$2" status state=PASS
+            status=$(curl --silent --show-error --proto '=https' \
+              --connect-timeout 5 --max-time 12 --retry 1 --retry-max-time 15 \
+              --output "$scratch/body" --write-out '%{http_code}' \
+              "https://verticelabs.me$route") || status=transport-error
+            if [[ "$status" != 200 ]]; then
+              state=FAIL
+            elif ! grep -qiE "<html[[:space:]]([^>]*[[:space:]])?lang=[\"']$lang[\"']" "$scratch/body"; then
+              state=wrong-language
+            fi
+            printf '| %s | %s | %s | %s |\n' "$route" "$lang" "$status" "$state" | tee -a "$GITHUB_STEP_SUMMARY"
+            if [[ "$state" != PASS ]]; then
+              failed=1
+            fi
+          }
+          printf '| Route | Expected language | HTTP | Result |\n|---|---|---|---|\n' >> "$GITHUB_STEP_SUMMARY"
+          check / en
+          check /pt/ pt-BR
+          exit "$failed"
