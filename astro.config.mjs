@@ -76,7 +76,8 @@ async function attachPublicHud(dir, prefix = '') {
     html = html.replace(/<link\b[^>]*fonts\.googleapis\.com[^>]*>/gi, '').replace(/<link\b[^>]*fonts\.gstatic\.com[^>]*>/gi, '');
     if (!html.includes('data-vl-header')) {
       const header = sharedHeader(en);
-      const navPattern = /<nav\b(?=[^>]*class=["'][^"']*\bvl-unified-nav\b[^"']*["'])[^>]*>[\s\S]*?<\/nav>/i;
+      // Replace shared legacy headers while preserving route-specific navigation.
+      const navPattern = /<nav\b(?:(?=[^>]*class=["'][^"']*\bvl-unified-nav\b[^"']*["'])|(?=[^>]*class=["'][^"']*\bvl-nav\b[^"']*["'])(?=[^>]*aria-label=["']Menu da Vértice["']))[^>]*>[\s\S]*?<\/nav>/i;
       const hasSkip = /<a\b[^>]*class=["'][^"']*(?:vl-public-skip|\bskip\b)[^"']*["']/i.test(html);
       const skip = `<a class="vl-public-skip" href="#conteudo">${en ? 'Skip to content' : 'Ir para o conteúdo'}</a>`;
       const hadNav = navPattern.test(html);
