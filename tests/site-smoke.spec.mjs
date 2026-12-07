@@ -169,14 +169,6 @@ test('All built pages fit a 360px viewport in both themes', async ({ page }) => 
         await page.waitForURL(url => url.pathname !== route, { timeout:10000 });
       }
       const width = await page.evaluate(() => document.documentElement.scrollWidth);
-      if (width > 360) {
-        const elements = await page.evaluate(() => [...document.querySelectorAll('body *')].map(element => {
-          const rect = element.getBoundingClientRect();
-          return {tag:element.tagName, id:element.id, className:typeof element.className === 'string' ? element.className : '', left:Math.round(rect.left), right:Math.round(rect.right), width:Math.round(rect.width), scrollWidth:element.scrollWidth};
-        }).filter(item => item.right > innerWidth + 1 || item.left < -1).slice(0,12));
-        if (route === '/games/embercrown/') await page.screenshot({path:'docs/design/home-game-overflow.png'});
-        expect(width, `${route} overflows at 360px (${theme}); elements: ${JSON.stringify(elements)}`).toBeLessThanOrEqual(360);
-      }
       expect(width, `${route} overflows at 360px (${theme})`).toBeLessThanOrEqual(360);
     }
   }

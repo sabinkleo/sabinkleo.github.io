@@ -146,8 +146,8 @@ const t = en ? {
         ticks.forEach(tick => tick.classList.remove('is-filled'));
         this.querySelectorAll<HTMLElement>('[data-callout]').forEach(node => {
           node.dataset.state = 'pending';
-          node.querySelector<SVGPathElement>('.mark-cross')!.style.display = 'none';
-          node.querySelector<SVGPathElement>('.mark-check')!.style.display = 'none';
+          node.querySelector<SVGPathElement>('.mark-cross')!.style.setProperty('display', 'none', 'important');
+          node.querySelector<SVGPathElement>('.mark-check')!.style.setProperty('display', 'none', 'important');
         });
         figure.dataset.state = 'idle';
       };
@@ -158,8 +158,8 @@ const t = en ? {
           caption.textContent = label.toUpperCase();
           const state = clean[i] ? 'clean' : flagged.includes(i) ? 'flagged' : queued.includes(i) ? 'queued' : 'pending';
           node.dataset.state = state;
-          node.querySelector<SVGPathElement>('.mark-cross')!.style.display = state === 'flagged' ? 'block' : 'none';
-          node.querySelector<SVGPathElement>('.mark-check')!.style.display = state === 'clean' ? 'block' : 'none';
+          node.querySelector<SVGPathElement>('.mark-cross')!.style.setProperty('display', state === 'flagged' ? 'block' : 'none', 'important');
+          node.querySelector<SVGPathElement>('.mark-check')!.style.setProperty('display', state === 'clean' ? 'block' : 'none', 'important');
         });
       };
       const resultRow = (title: string, detail: string, state: 'flagged' | 'clean' | 'queued') => {
@@ -271,16 +271,16 @@ const t = en ? {
   .callout-ring{fill:var(--vl-color-surface);stroke:var(--vl-color-muted);stroke-width:1.5}
   .callout-number{fill:var(--vl-color-text);font:500 15px var(--vl-font-mono)}
   .leader{stroke:var(--vl-color-muted);stroke-width:1.5}
-  :global(inspection-sheet .mark-cross),:global(inspection-sheet .mark-check){display:none;stroke-width:3;stroke-linecap:square}
+  :global(inspection-sheet .mark-cross),:global(inspection-sheet .mark-check){display:none!important;stroke-width:3;stroke-linecap:square}
   :global(inspection-sheet .mark-cross){stroke:var(--vl-color-error)}
   :global(inspection-sheet .mark-check){stroke:var(--vl-color-text)}
   .callout[data-state="flagged"] .callout-ring{stroke:var(--vl-color-accent);stroke-width:2.5}
   .callout[data-state="flagged"] .callout-number{display:none}
-  .callout[data-state="flagged"] :global(.mark-cross){display:block}
+  .callout[data-state="flagged"] :global(.mark-cross){display:block!important}
   .callout[data-state="queued"] .callout-ring{stroke:var(--vl-color-muted)}
   .callout[data-state="clean"] .callout-ring{stroke:var(--vl-color-text);stroke-width:2.5}
   .callout[data-state="clean"] .callout-number{display:none}
-  .callout[data-state="clean"] :global(.mark-check){display:block}
+  .callout[data-state="clean"] :global(.mark-check){display:block!important}
   .callout-caption,.drawing-labels{fill:var(--vl-color-muted);font:400 10px var(--vl-font-mono);letter-spacing:.08em}
   .drawing-labels{font-size:9px}
   .timeline-wrap{padding:12px 0;border-top:1px solid var(--vl-color-line)}
