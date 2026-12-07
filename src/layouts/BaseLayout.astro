@@ -12,18 +12,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f2ef" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171216" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2EEE4" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0C0A" />
     <meta name="referrer" content="no-referrer" />
     {privateBrief && <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d3fa43' d='M1 4h8l7 15 7-15h8L16 32z'/%3E%3C/svg%3E" />}
     {privateBrief && <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'self'" />}
-    {!privateBrief && <>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/command-hud.css" />
-    <link rel="stylesheet" href="/assets/vl-nav.css" />
+    <link rel="stylesheet" href="/assets/fonts.css" />
     <link data-vl-theme rel="stylesheet" href="/assets/vl-theme.css" />
+    <link rel="stylesheet" href="/assets/vl-nav.css" />
+    <script is:inline defer src="/assets/vl-nav.js"></script>
+    {!privateBrief && <>
+    <link rel="stylesheet" href="/assets/command-hud.css" />
     <script is:inline defer src="/assets/command-hud.js"></script>
     {import.meta.env.PUBLIC_CONTACT_EMAIL && <meta name="vl-contact-email" content={import.meta.env.PUBLIC_CONTACT_EMAIL} />}
     </>}
@@ -58,47 +57,35 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   </head>
   <body class:list={[{'product-shell':home || (technical && !privateBrief)}]}>
     <a class="skip" href="#conteudo">{en ? "Skip to content" : "Ir para o conteúdo"}</a>
-    {privateBrief ? (
-    <header class="top">
-      <div class="frame top-inner flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-        <a class="brand" href={homePath} aria-label={en ? "Vértice Labs, home" : "Vértice Labs, início"}><span class="brand-mark" aria-hidden="true"></span> VÉRTICE<span class="accent">{home ? " /" : "."}</span> LABS</a>
-        <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label={en ? "Vértice navigation" : "Menu da Vértice"}>
-          <a href={home ? '#pilares' : homePath + '#pilares'}>{home ? (en ? "Tools" : "Ferramentas") : (en ? "Pillars" : "Pilares")}</a>
-          <a href={en ? '/en/observatory/' : '/observatorio/'}>{en ? "Observatory" : "Observatório"}</a>
-          <a href="/solucoes/">{en ? "Solutions" : "Soluções"}</a>
-          <a data-attribution={!privateBrief || undefined} href="/en/">{home ? (en ? "Engineering" : "Engenharia") : (en ? "Technical tracks" : "Trilhas técnicas")}</a>
-          {!privateBrief && <span data-hud-trigger></span>}
-          <span class="flex gap-2" aria-label={en ? "Site languages" : "Idiomas do site"}>
-            <a href={publicService ? "/pt" + servicePath : "/pt/"} lang="pt-BR" hreflang="pt-BR" aria-current={!en && home ? 'page' : undefined}>PT</a>
-            <span aria-hidden="true">/</span>
-            <a href={publicService ? servicePath : technical ? '/en/' : '/'} lang="en" hreflang="en" aria-current={en && home ? 'page' : undefined}>EN</a>
-          </span>
-        </nav>
+    <header class="vl-masthead" data-vl-header>
+      <div class="vl-masthead-inner">
+        <a class="vl-wordmark" href={homePath} aria-label={en ? "Vértice Labs, home" : "Vértice Labs, início"}>Vértice<span>Labs</span></a>
+        <button class="vl-menu-toggle" type="button" aria-controls="vl-site-menu" aria-expanded="false" data-menu-open><span>{en ? 'Menu' : 'Menu'}</span><span aria-hidden="true">+</span></button>
       </div>
     </header>
-    ) : (
-    <nav class="vl-nav vl-unified-nav" aria-label={en ? "Vértice navigation" : "Menu da Vértice"}>
-      <div class="vl-nav-inner">
-        <a class="vl-wordmark" href={homePath} aria-label={en ? "Vértice Labs, home" : "Vértice Labs, início"}>Vértice<span>Labs</span></a>
-        <div class="vl-nav-links">
-          <a href={home ? '#pilares' : homePath + '#pilares'}>{en ? "Tools" : "Ferramentas"}</a>
-          <a href={en ? '/en/observatory/' : '/observatorio/'}>{en ? "Observatory" : "Observatório"}</a>
-          <a href="/solucoes/">{en ? "Solutions (PT)" : "Soluções"}</a>
-          <a data-attribution href="/en/">{en ? "Engineering" : "Engenharia (EN)"}</a>
-          <a href="/pt/" lang="pt-BR" hreflang="pt-BR" aria-current={!en && home ? 'page' : undefined}>PT</a>
-          <a href="/" lang="en" hreflang="en" aria-current={en && home ? 'page' : undefined}>EN</a>
-          <a class="vl-nav-cta" href="/raio-x-vendas/">{en ? "Free diagnosis (PT)" : "Diagnóstico grátis"}</a>
-          <span data-hud-trigger></span>
+    <dialog class="vl-menu-sheet" id="vl-site-menu" data-menu-sheet aria-labelledby="vl-menu-title">
+      <div class="vl-menu-inner">
+        <div class="vl-menu-head"><p id="vl-menu-title" class="vl-menu-label">{en ? 'VÉRTICE / INDEX' : 'VÉRTICE / ÍNDICE'}</p><button class="vl-menu-close" type="button" aria-label={en ? 'Close menu' : 'Fechar menu'} data-menu-close>×</button></div>
+        <nav class="vl-menu-links" aria-label={en ? 'Site menu' : 'Menu do site'}>
+          <a href={homePath + '#inspection'}>{en ? 'Tools' : 'Ferramentas'}<span>01</span></a>
+          <a href={en ? '/en/observatory/' : '/observatorio/'}>{en ? 'Observatory' : 'Observatório'}<span>02</span></a>
+          <a href="/solucoes/">{en ? 'Solutions' : 'Soluções'}<span>03</span></a>
+          <a data-attribution href="/en/">{en ? 'Engineering' : 'Engenharia'}<span>04</span></a>
+          <a href="/raio-x-vendas/">{en ? 'Free diagnosis' : 'Diagnóstico grátis'}<span>05</span></a>
+        </nav>
+        <div class="vl-menu-meta">
+          <div class="vl-language-switch" aria-label={en ? 'Language' : 'Idioma'}><a href="/" lang="en" hreflang="en" aria-current={en ? 'page' : undefined}>EN</a><span aria-hidden="true">/</span><a href="/pt/" lang="pt-BR" hreflang="pt-BR" aria-current={!en ? 'page' : undefined}>PT</a></div>
+          <button class="vl-theme-toggle" type="button" data-theme-toggle><span data-theme-label>{en ? 'Use light theme' : 'Usar tema claro'}</span><span aria-hidden="true">◐</span></button>
         </div>
+        <div class="vl-menu-other"><span class="vl-menu-label">{en ? 'ALSO IN THE WORKSHOP' : 'TAMBÉM NA OFICINA'}</span><a href="/games/">{en ? 'Arcade' : 'Arcade'} ↗</a><a href="/crm/">CRM ↗</a><span data-hud-trigger></span></div>
       </div>
-    </nav>
-    )}
+    </dialog>
     <slot />
-    <footer class="foot">
-      <div class="frame flex flex-wrap items-center justify-between gap-4">
-        <span>VÉRTICE LABS · {en ? "INDEPENDENT LABORATORY" : "LABORATÓRIO INDEPENDENTE"}</span>
-        {!privateBrief && <a href={en ? "https://wa.me/5541997857043?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20project%20with%20V%C3%A9rtice%20Labs." : "https://wa.me/5541997857043?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto%20com%20a%20V%C3%A9rtice%20Labs."} target="_blank" rel="noopener noreferrer">{en ? "Contact via WhatsApp" : "Fale pelo WhatsApp"}</a>}
-        <a href="/politica-de-privacidade/">{en ? "Privacy policy" : "Política de privacidade"}</a>
+    <footer class="vl-global-footer">
+      <div class="vl-global-footer-inner">
+        <span class="vl-footer-signature">VÉRTICE LABS / {en ? "CURITIBA, BR" : "CURITIBA, BR"}</span>
+        <nav aria-label={en ? 'Footer links' : 'Links do rodapé'}><a href={en ? '/en/observatory/' : '/observatorio/'}>{en ? 'Observatory' : 'Observatório'}</a><a href="/games/">Arcade</a><a href="/crm/">CRM</a><a href="/politica-de-privacidade/">{en ? 'Privacy' : 'Privacidade'}</a></nav>
+        {!privateBrief && <a class="footer-contact" href={en ? "https://wa.me/5541997857043?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20project%20with%20V%C3%A9rtice%20Labs." : "https://wa.me/5541997857043?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto%20com%20a%20V%C3%A9rtice%20Labs."} target="_blank" rel="noopener noreferrer">{en ? "Contact via WhatsApp" : "Fale pelo WhatsApp"} ↗</a>}
       </div>
     </footer>
   </body>

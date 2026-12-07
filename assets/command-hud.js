@@ -11,7 +11,9 @@
   pill.type='button'; pill.setAttribute('aria-haspopup','dialog');
   pill.setAttribute('aria-keyshortcuts','Control+K Meta+K');
   pill.setAttribute('aria-label',t('Search pages and actions','Buscar páginas e ações'));
-  const host=document.querySelector('[data-hud-trigger],header nav,body > header');
+  const host=document.querySelector('[data-hud-trigger]')
+    || document.querySelector('header nav')
+    || document.querySelector('body > header');
   if(!host) pill.classList.add('vl-floating');
   (host || document.body).append(pill);
 

@@ -36,11 +36,23 @@ jobs:
       - run: npm install --no-audit --no-fund --no-package-lock
       - run: node tests/crm-transfer.mjs
       - run: node tests/circuit-bench.mjs
+      - run: node tests/industrial-bench.mjs
+      - run: node tests/catalog-audit-demo.mjs
       - run: npm run build
+      - run: node tests/v2-build-smoke.mjs
+      - run: node tests/catalog-route.mjs
       - run: python tools/build_links.py
       - run: npx playwright install --with-deps chromium
       - name: Start local static server and run Chromium smoke checks
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory dist > /tmp/vertice-http.log 2>&1 &
           sleep 3
+          node tests/overflow-audit.mjs
+          node tests/capture-home-screenshots.mjs
           npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-home-screenshots
+          path: docs/design/home-*.png
+          if-no-files-found: error

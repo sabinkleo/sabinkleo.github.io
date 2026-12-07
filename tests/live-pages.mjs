@@ -5,7 +5,7 @@ const site = 'https://verticelabs.me';
 const worker = 'https://vertice-technical-triage-pages.sabino-fabio.workers.dev';
 const browser = await chromium.launch({channel: 'chrome'});
 try {
-  const page = await browser.newPage({viewport: {width: 375, height: 812}});
+  const page = await browser.newPage({viewport: {width: 360, height: 800}});
   const obsoleteRequests = [];
   page.on('request', req => { if(new URL(req.url()).pathname === '/api/ai') obsoleteRequests.push(req.url()); });
   for (const route of ['/', '/pt/', '/pt/catalogo/', '/en/', '/en/lab', '/en/teardown', '/crm/']) {
@@ -14,23 +14,40 @@ try {
     assert.equal(response?.status(), 200, route);
     assert.equal(new URL(page.url()).origin, site);
   }
-  for (const [path,lang,query,button] of [['/','en','Sales','Preview route'],['/pt/','pt-BR','Vendas','Ver trilha'],['/pt/catalogo/','pt-BR','Vendas','Ver trilha']]) {
+  for (const [path,lang] of [['/','en'],['/pt/','pt-BR'],['/pt/catalogo/','pt-BR']]) {
     await page.goto(site + path, {waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('html').getAttribute('lang'),lang);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' overflow');
-    if(path !== '/pt/catalogo/') {
-      await page.locator('.diagnosis-preview').waitFor();
-      assert.equal(await page.locator('.metric-grid').count(),0);
-      assert.equal(await page.locator('.editorial-highlights .highlight').count(),3);
-      assert.equal(await page.locator('.product-catalog details.resource-group').count(),4);
+    if(path === '/' || path === '/pt/') {
+      const sheet=page.locator('inspection-sheet');
+      await sheet.waitFor();
+      await sheet.getByRole('button',{name:path==='/'?'Run stock check':'Conferir estoque'}).click();
+      assert.match(await sheet.getByRole('status').textContent(),path==='/'?/2 of 3 flagged/:/2 de 3 com divergências/);
+      await sheet.getByRole('button',{name:path==='/'?'Maintenance':'Manutenção'}).click();
+      await sheet.locator('[data-window]').selectOption('30');
+      await sheet.getByRole('button',{name:path==='/'?'Queue the 30-day window':'Enfileirar janela de 30 dias'}).click();
+      assert.match(await sheet.getByRole('status').textContent(),path==='/'?/3 items queued/:/3 itens na fila/);
+      assert.equal(await sheet.locator('[data-tick].is-filled').count(),3);
+      await sheet.getByRole('button',{name:path==='/'?'Catalog audit':'Auditoria de catálogo'}).click();
+      await sheet.getByRole('button',{name:path==='/'?'Run catalog audit':'Auditar catálogo'}).click();
+      assert.match(await sheet.getByRole('status').textContent(),path==='/'?/2 of 3 SKUs flagged/:/2 de 3 SKUs com falhas/);
+      await sheet.getByRole('button',{name:path==='/'?'Apply sample correction':'Aplicar correção de exemplo'}).click();
+      assert.match(await sheet.getByRole('status').textContent(),path==='/'?/0 of 3 flagged/:/0 de 3 com falhas/);
+    } else {
+      const query='Vendas';
+      const button='Ver trilha';
+      const entry=page.locator('[data-ai-entry=intent]');
+      await entry.getByRole('textbox').fill(query);
+      await entry.getByRole('button',{name:button}).click();
+      await entry.locator('a[href="/raio-x-vendas/"]').waitFor();
+      await entry.getByRole('textbox').fill('zzzz-no-match');
+      await entry.getByRole('button',{name:button}).click();
+      assert.equal(await entry.locator('a').isVisible(),false);
     }
-    const entry=page.locator('[data-ai-entry=intent]');
-    await entry.getByRole('textbox').fill(query);
-    await entry.getByRole('button',{name:button}).click();
-    await entry.locator('a[href="/raio-x-vendas/"]').waitFor();
-    await entry.getByRole('textbox').fill('zzzz-no-match');
-    await entry.getByRole('button',{name:button}).click();
-    assert.equal(await entry.locator('a').isVisible(),false);
+  }
+  for (const path of ['/en/observatory/','/observatorio/','/solucoes/','/en/','/games/','/crm/']) {
+    const response=await page.request.get(site+path);
+    assert.equal(response.status(),200,path+' critical link');
   }
   await page.goto(site + '/en/', {waitUntil: 'domcontentloaded'});
   const responses = await page.evaluate(async ({worker}) => {

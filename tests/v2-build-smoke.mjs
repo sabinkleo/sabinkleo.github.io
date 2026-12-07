@@ -5,27 +5,32 @@ const en = read('dist/index.html');
 const pt = read('dist/pt/index.html');
 assert.match(en, /<html lang="en"/);
 assert.match(pt, /<html lang="pt-BR"/);
-assert.match(en.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ' '), /Put it to\s+the test\./);
-assert.match(pt.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ' '), /Ponha à\s+prova\./);
+assert.match(en.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ' '), /What did the count miss\?/);
+assert.match(pt.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ' '), /O que a contagem deixou passar\?/);
 assert.match(en, /href="\/pt\/"[^>]*hreflang="pt-BR"/);
 assert.match(pt, /href="\/"[^>]*hreflang="en"/);
-for (const [html, observatoryRoute] of [[en, '/en/observatory/'], [pt, '/observatorio/']]) {
+for (const [html, observatoryRoute, catalogRoute] of [[en, '/en/observatory/', '/agentic-commerce/'], [pt, '/observatorio/', '/pt/agentic-commerce/']]) {
   assert.ok(html.includes('product-shell'));
-  assert.ok(html.includes('id="industrial-bench"'), 'Missing simulation entry point');
-  assert.ok(html.includes('editorial-highlights'));
-  assert.ok(html.includes('highlight-grid'));
-  assert.ok(html.includes('data-ai-entry="intent"'));
-  assert.ok(!html.includes('metric-grid'), 'Decorative metrics returned');
-  assert.ok(html.includes('href="/pt/catalogo/"'));
-  assert.ok(existsSync('dist/pt/catalogo/index.html'));
-  assert.ok(html.includes('diagnosis-preview'), 'Missing product example');
-  assert.ok(html.includes('vl-unified-nav'), 'Missing shared navigation');
-  for (const route of [observatoryRoute, '/raio-x-vendas/', '/n1/', '/tuning/', '/privacy/', '/duelo-bot/', '/perps/']) {
-    assert.ok(html.includes('href="' + route + '"'), route);
-    assert.ok(existsSync('dist' + route + 'index.html'), 'Missing built route: ' + route);
-  }
+  assert.ok(html.includes('id="inspection"'), 'Missing inspection sheet');
+  assert.ok(html.includes('data-mode="inventory"'));
+  assert.ok(html.includes('data-mode="maintenance"'));
+  assert.ok(html.includes('data-mode="catalog"'));
+  assert.ok(html.includes('data-menu-sheet'), 'Missing shared modal menu');
+  assert.ok(html.includes('data-theme-toggle'), 'Missing theme control');
+  assert.ok(html.includes('vl-masthead'), 'Missing shared masthead');
+  assert.ok(html.includes('vl-global-footer'), 'Missing shared footer');
+  for (const route of [observatoryRoute, '/raio-x-vendas/', '/solucoes/', '/en/', '/estudos/mecatronica/', '/en/lab/', '/games/', '/crm/']) assert.ok(html.includes('href="' + route + '"'), route);
+  assert.ok(html.includes('href="' + catalogRoute), 'Catalog audit link');
+  for (const route of [observatoryRoute, '/raio-x-vendas/', '/solucoes/', '/en/', '/estudos/mecatronica/', '/en/lab/', '/games/', '/crm/', catalogRoute]) assert.ok(existsSync('dist' + route + 'index.html'), 'Missing built route: ' + route);
   assert.ok(html.includes('/assets/measurement.js'));
+  assert.ok(html.includes('/assets/fonts.css'));
+  assert.ok(!html.includes('fonts.googleapis.com'));
+  assert.ok(!html.includes('fonts.gstatic.com'));
 }
+assert.ok(!read('dist/solucoes/index.html').includes('fonts.googleapis.com'), 'The solutions page must use local fonts');
+const astroHtml=read('dist/horoscopo/index.html');
+const astroUrls=[...astroHtml.matchAll(/https?:\/\/[^"'`\s]*astronomy-engine[^"'`\s]*/g)].map(match=>match[0]);
+assert.deepEqual(astroUrls,['https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/+esm'],'Astronomy Engine must load only from its pinned jsDelivr URL');
 for (const name of ['index.html', 'config.json', 'crm.mjs', 'transfer.mjs', 'style.css']) {
   assert.equal(read('dist/crm/' + name), read('crm/' + name), 'CRM changed during build: ' + name);
 }

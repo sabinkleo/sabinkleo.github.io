@@ -1,0 +1,319 @@
+---
+const { en } = Astro.props;
+const t = en ? {
+  title:'Inspection sheet', fictional:'Fictional data, runs in your browser',
+  modes:['Inventory','Maintenance','Catalog audit'], group:'Choose an inspection',
+  runInventory:'Run stock check', runMaintenance:'Queue the 30-day window', runCatalog:'Run catalog audit',
+  apply:'Apply sample correction', window:'Maintenance window', days:['Overdue only','Next 7 days','Next 30 days'],
+  idle:'Ready. No records checked.', countOf:'of', inventoryStatus:'flagged', queueStatus:'items queued', auditStatus:'SKUs flagged',
+  corrected:'0 of 3 flagged. Sample records now pass.', windowStatus:'Maintenance window',
+  inventoryMoved:'moved', inventoryMissing:'absent', inventoryMatched:'matched',
+  maintenanceLabels:['Packing conveyor','Air compressor','Pallet scale'],
+  catalogLabels:['Brand / missing','Variant / inconsistent','Stock / readable'],
+  fieldLabels:['LOCATION','FASTENER','COUNT'],
+  issues:{brand:'Brand missing',size:'Variant size inconsistent',stock:'Stock missing'},
+  result:'Inspection result', timeline:'Maintenance queue timeline',
+  part:'PART / BRACKET', revision:'REV 01', sheet:'SHEET 01 / 01',
+  sample:'Sample', expected:'expected', found:'found', absent:'not found', matched:'matched',
+  overdue:'days overdue', due:'days remaining', check:'passed',
+} : {
+  title:'Folha de inspeção', fictional:'Dados fictícios, executados no navegador',
+  modes:['Estoque','Manutenção','Auditoria de catálogo'], group:'Escolha uma inspeção',
+  runInventory:'Conferir estoque', runMaintenance:'Enfileirar janela de 30 dias', runCatalog:'Auditar catálogo',
+  apply:'Aplicar correção de exemplo', window:'Janela de manutenção', days:['Só vencidos','Próximos 7 dias','Próximos 30 dias'],
+  idle:'Pronto. Nenhum registro conferido.', countOf:'de', inventoryStatus:'com divergências', queueStatus:'itens na fila', auditStatus:'SKUs com falhas',
+  corrected:'0 de 3 com falhas. A amostra passou na auditoria.', windowStatus:'Janela de manutenção',
+  inventoryMoved:'divergente', inventoryMissing:'ausente', inventoryMatched:'conferido',
+  maintenanceLabels:['Esteira de embalagem','Compressor de ar','Balança de pallets'],
+  catalogLabels:['Marca / ausente','Variação / inconsistente','Estoque / conferido'],
+  fieldLabels:['LOCAL','FIXADOR','CONTAGEM'],
+  issues:{brand:'Marca ausente',size:'Tamanho da variante inconsistente',stock:'Estoque ausente'},
+  result:'Resultado da inspeção', timeline:'Linha do tempo da manutenção',
+  part:'PEÇA / SUPORTE', revision:'REV 01', sheet:'FOLHA 01 / 01',
+  sample:'Amostra', expected:'previsto', found:'encontrado', absent:'não encontrado', matched:'conferido',
+  overdue:'dias em atraso', due:'dias restantes', check:'aprovado',
+};
+---
+
+<inspection-sheet id="inspection" data-lang={en ? 'en' : 'pt-BR'} data-copy={JSON.stringify(t)}>
+  <header class="sheet-head">
+    <span class="mono">{t.title} / 01</span>
+    <span class="fictional mono">{t.fictional}</span>
+  </header>
+  <div class="mode-control" role="group" aria-label={t.group}>
+    {t.modes.map((label, i) => <button type="button" data-mode={['inventory','maintenance','catalog'][i]} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+  </div>
+  <figure class="inspection-figure" data-mode="inventory" data-state="idle">
+    <svg class="part-drawing" viewBox="0 0 900 520" role="img" aria-labelledby="drawing-title drawing-desc">
+      <title id="drawing-title">{en ? 'Fictional bracket inspection drawing' : 'Desenho fictício de inspeção de um suporte'}</title>
+      <desc id="drawing-desc">{en ? 'A bracket with three numbered inspection callouts.' : 'Um suporte com três pontos numerados de inspeção.'}</desc>
+      <defs>
+        <pattern id="inspection-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" class="grid-line" /></pattern>
+      </defs>
+      <rect width="900" height="520" class="drawing-ground" />
+      <rect width="900" height="520" fill="url(#inspection-grid)" class="grid-fill" />
+      <g class="dimension-lines" fill="none">
+        <path d="M265 122V95H642V122M265 398V423H642V398M230 154H202V371H230" />
+        <path d="M284 140H622M284 382H622M246 166V359" stroke-dasharray="4 8" />
+      </g>
+      <g class="part-shape">
+        <path class="part-outline" d="M265 155H642V371H510V254H393V371H265Z" />
+        <path class="part-detail" d="M285 175H622M285 350H373M530 350H622M373 274V350M530 274V350M393 254H510" />
+        <circle class="part-hole" cx="342" cy="215" r="25"/><circle class="part-hole" cx="565" cy="215" r="25"/>
+        <circle class="hole-center" cx="342" cy="215" r="6"/><circle class="hole-center" cx="565" cy="215" r="6"/>
+        <path class="part-detail" d="M404 294H499M404 311H499M404 328H499" />
+      </g>
+      <g class="callouts" fill="none">
+        <g class="callout" data-callout="0" data-state="pending">
+          <path class="leader" d="M167 125H226L278 165" />
+          <circle class="callout-ring" cx="142" cy="125" r="24" />
+          <text class="callout-number" x="142" y="131" text-anchor="middle">01</text>
+          <path class="mark-cross" stroke-opacity="0" d="M134 117L150 133M150 117L134 133" />
+          <path class="mark-check" stroke-opacity="0" d="M133 125L140 132L152 117" />
+        </g>
+        <g class="callout" data-callout="1" data-state="pending">
+          <path class="leader" d="M735 123H685L589 190" />
+          <circle class="callout-ring" cx="760" cy="123" r="24" />
+          <text class="callout-number" x="760" y="129" text-anchor="middle">02</text>
+          <path class="mark-cross" stroke-opacity="0" d="M752 115L768 131M768 115L752 131" />
+          <path class="mark-check" stroke-opacity="0" d="M751 123L758 130L770 115" />
+        </g>
+        <g class="callout" data-callout="2" data-state="pending">
+          <path class="leader" d="M727 384H675L620 349" />
+          <circle class="callout-ring" cx="752" cy="384" r="24" />
+          <text class="callout-number" x="752" y="390" text-anchor="middle">03</text>
+          <path class="mark-cross" stroke-opacity="0" d="M744 376L760 392M760 376L744 392" />
+          <path class="mark-check" stroke-opacity="0" d="M743 384L750 391L762 376" />
+        </g>
+      </g>
+      <g class="drawing-labels mono">
+        <text x="268" y="82">{en ? 'BRACKET / SAMPLE' : 'SUPORTE / AMOSTRA'}</text>
+        <text x="284" y="452">{t.part}</text>
+        <text x="472" y="452">{t.revision}</text>
+        <text x="620" y="452">{t.sheet}</text>
+      </g>
+      <text class="callout-caption mono" data-svg-label="0" x="72" y="91">{t.fieldLabels[0]}</text>
+      <text class="callout-caption mono" data-svg-label="1" x="697" y="88">{t.fieldLabels[1]}</text>
+      <text class="callout-caption mono" data-svg-label="2" x="691" y="426">{t.fieldLabels[2]}</text>
+    </svg>
+  </figure>
+  <div class="timeline-wrap" data-timeline-wrap hidden>
+    <div class="timeline-label mono"><span>{t.timeline}</span><span data-timeline-count></span></div>
+    <div class="timeline-track" data-timeline role="img" aria-label={t.timeline}>
+      <span data-tick="0"></span><span data-tick="1"></span><span data-tick="2"></span>
+    </div>
+  </div>
+  <form class="sheet-controls">
+    <label data-window-label hidden>{t.window}
+      <select data-window name="maintenance-window">
+        <option value="0">{t.days[0]}</option><option value="7" selected>{t.days[1]}</option><option value="30">{t.days[2]}</option>
+      </select>
+    </label>
+    <button class="run-button" type="submit" data-run>{t.runInventory}<span aria-hidden="true">↗</span></button>
+    <button class="repair-button" type="button" data-repair hidden>{t.apply}<span aria-hidden="true">↗</span></button>
+  </form>
+  <p class="sheet-status" role="status" aria-live="polite" aria-atomic="true" data-status>{t.idle}</p>
+  <ol class="sheet-results" data-results aria-label={t.result} hidden></ol>
+</inspection-sheet>
+
+<script>
+  import { reconcileAssets, planMaintenance } from '../services/industrial-bench.mjs';
+  import { sampleCatalog, repairedCatalog, inspectCatalog } from '../services/catalog-audit.mjs';
+
+  class InspectionSheet extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return;
+      this.dataset.ready = 'true';
+      const en = this.dataset.lang === 'en';
+      const t = JSON.parse(this.dataset.copy || '{}');
+      const figure = this.querySelector<HTMLElement>('.inspection-figure')!;
+      const status = this.querySelector<HTMLElement>('[data-status]')!;
+      const results = this.querySelector<HTMLOListElement>('[data-results]')!;
+      const run = this.querySelector<HTMLButtonElement>('[data-run]')!;
+      const repair = this.querySelector<HTMLButtonElement>('[data-repair]')!;
+      const select = this.querySelector<HTMLSelectElement>('[data-window]')!;
+      const windowLabel = this.querySelector<HTMLElement>('[data-window-label]')!;
+      const timelineWrap = this.querySelector<HTMLElement>('[data-timeline-wrap]')!;
+      const ticks = [...this.querySelectorAll<HTMLElement>('[data-tick]')];
+      const modes = [...this.querySelectorAll<HTMLButtonElement>('[data-mode]')];
+      const clearResult = () => {
+        status.textContent = t.idle;
+        delete run.dataset.hasResult;
+        results.replaceChildren();
+        results.hidden = true;
+        repair.hidden = true;
+        timelineWrap.hidden = true;
+        ticks.forEach(tick => tick.classList.remove('is-filled'));
+        this.querySelectorAll<HTMLElement>('[data-callout]').forEach(node => {
+          node.dataset.state = 'pending';
+          delete node.dataset.recordId;
+          node.querySelector<SVGPathElement>('.mark-cross')!.setAttribute('stroke-opacity', '0');
+          node.querySelector<SVGPathElement>('.mark-check')!.setAttribute('stroke-opacity', '0');
+        });
+        figure.dataset.state = 'idle';
+      };
+      const setDrawing = (labels: string[], flagged: number[] = [], clean: boolean[] = [], queued: number[] = [], recordIds: string[] = []) => {
+        labels.forEach((label, i) => {
+          const node = this.querySelector<HTMLElement>(`[data-callout="${i}"]`)!;
+          const caption = this.querySelector<SVGTextElement>(`[data-svg-label="${i}"]`)!;
+          caption.textContent = label.toUpperCase();
+          if (recordIds[i]) node.dataset.recordId = recordIds[i];
+          else delete node.dataset.recordId;
+          const state = clean[i] ? 'clean' : flagged.includes(i) ? 'flagged' : queued.includes(i) ? 'queued' : 'pending';
+          node.dataset.state = state;
+          node.querySelector<SVGPathElement>('.mark-cross')!.setAttribute('stroke-opacity', state === 'flagged' ? '1' : '0');
+          node.querySelector<SVGPathElement>('.mark-check')!.setAttribute('stroke-opacity', state === 'clean' ? '1' : '0');
+        });
+      };
+      const resultRow = (title: string, detail: string, state: 'flagged' | 'clean' | 'queued') => {
+        const li = document.createElement('li');
+        li.dataset.result = state;
+        const strong = document.createElement('strong'); strong.textContent = title;
+        const span = document.createElement('span'); span.textContent = detail;
+        li.append(strong, span);
+        return li;
+      };
+      const setMode = (mode: string, button: HTMLButtonElement) => {
+        figure.dataset.mode = mode;
+        figure.dataset.state = 'idle';
+        modes.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        run.textContent = mode === 'inventory' ? t.runInventory : mode === 'maintenance' ? t.runMaintenance : t.runCatalog;
+        run.dataset.mode = mode;
+        windowLabel.hidden = mode !== 'maintenance';
+        clearResult();
+        if (mode === 'inventory') setDrawing(t.inventoryLabels);
+        if (mode === 'maintenance') setDrawing(t.maintenanceLabels);
+        if (mode === 'catalog') setDrawing(t.catalogLabels);
+      };
+      const renderInventory = () => {
+        const rows = reconcileAssets();
+        const flagged = rows.map((row, i) => row.state !== 'read' ? i : -1).filter(i => i >= 0);
+        const clean = rows.map(row => row.state === 'read');
+        const labels = rows.map(row => {
+          const location = row.state === 'absent' ? row.expected
+            : row.state === 'moved' ? `${row.expected} → ${row.actual}` : row.actual;
+          const state = row.state === 'moved' ? t.inventoryMoved
+            : row.state === 'absent' ? t.inventoryMissing : t.inventoryMatched;
+          return `${row.id} / ${location} · ${state}`;
+        });
+        figure.dataset.state = 'flagged';
+        setDrawing(labels, flagged, clean, [], rows.map(row => row.id));
+        status.textContent = `${flagged.length} ${t.countOf} ${rows.length} ${t.inventoryStatus}`;
+        run.dataset.hasResult = 'true';
+        results.replaceChildren(...rows.map(row => resultRow(
+          row.id,
+          row.state === 'moved' ? `${t.expected}: ${row.expected} · ${t.found}: ${row.actual}`
+            : row.state === 'absent' ? `${t.expected}: ${row.expected} · ${t.absent}`
+            : `${t.matched}: ${row.actual}`,
+          row.state === 'read' ? 'clean' : 'flagged'
+        )));
+        results.hidden = false;
+      };
+      const renderMaintenance = () => {
+        const rows = planMaintenance(Number(select.value));
+        figure.dataset.state = rows.length ? 'queued' : 'idle';
+        setDrawing(t.maintenanceLabels, [], [], rows.map((_, i) => i));
+        rows.forEach((row, i) => ticks[i]?.classList.add('is-filled'));
+        timelineWrap.hidden = false;
+        this.querySelector<HTMLElement>('[data-timeline-count]')!.textContent = `${rows.length} / 3`;
+        this.querySelector<HTMLElement>('[data-timeline]')!.setAttribute('aria-label', `${t.timeline}: ${rows.length} ${t.queueStatus}`);
+        status.textContent = `${rows.length} ${t.queueStatus}`;
+        run.dataset.hasResult = 'true';
+        results.replaceChildren(...rows.map(row => resultRow(
+          en ? row.en : row.pt,
+          row.days < 0 ? `${Math.abs(row.days)} ${t.overdue}` : row.days === 0 ? (en ? 'due today' : 'vence hoje') : `${row.days} ${t.due}`,
+          'queued'
+        )));
+        results.hidden = rows.length === 0;
+      };
+      const renderCatalog = (catalog: ReturnType<typeof sampleCatalog>, corrected = false) => {
+        const rows = inspectCatalog(catalog);
+        const flagged = rows.map((row, i) => row.issues.length ? i : -1).filter(i => i >= 0);
+        const clean = corrected ? rows.map(row => row.issues.length === 0) : [];
+        figure.dataset.state = corrected ? 'clean' : 'flagged';
+        setDrawing(t.catalogLabels, flagged, clean);
+        status.textContent = corrected ? t.corrected : `${flagged.length} ${t.countOf} ${rows.length} ${t.auditStatus}`;
+        run.dataset.hasResult = 'true';
+        results.replaceChildren(...rows.map(row => resultRow(
+          `SKU ${row.sku}`,
+          row.issues.length ? row.issues.map((issue: string) => t.issues[issue]).join(' · ') : t.check,
+          row.issues.length ? 'flagged' : 'clean'
+        )));
+        results.hidden = false;
+        repair.hidden = corrected || flagged.length === 0;
+      };
+
+      modes.forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode || 'inventory', button)));
+      select.addEventListener('change', clearResult);
+      this.querySelector('form')!.addEventListener('submit', event => {
+        event.preventDefault();
+        const mode = run.dataset.mode || 'inventory';
+        if (mode === 'inventory') renderInventory();
+        if (mode === 'maintenance') renderMaintenance();
+        if (mode === 'catalog') renderCatalog(sampleCatalog());
+      });
+      repair.addEventListener('click', () => renderCatalog(repairedCatalog(), true));
+    }
+  }
+  if (!customElements.get('inspection-sheet')) customElements.define('inspection-sheet', InspectionSheet);
+</script>
+
+<style>
+  inspection-sheet{display:block;min-width:0;padding:16px;border:1px solid var(--vl-color-line);background:var(--vl-color-surface);color:var(--vl-color-text);scroll-margin-top:24px}
+  .mono{font:400 10px/1.4 var(--vl-font-mono);letter-spacing:.08em;text-transform:uppercase}
+  .sheet-head,.timeline-label{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;color:var(--vl-color-muted)}
+  .sheet-head{padding-bottom:12px;border-bottom:1px solid var(--vl-color-line)}
+  .sheet-head>span:first-child{color:var(--vl-color-muted)}
+  .fictional{text-align:right;max-width:33ch}
+  .mode-control{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px;border-bottom:1px solid var(--vl-color-line)}
+  .mode-control button{min-width:0;min-height:42px;padding:5px 3px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--vl-color-muted);font:500 12px/1.2 var(--vl-font-sans);cursor:pointer}
+  .mode-control button[aria-pressed="true"]{border-color:var(--vl-color-text);color:var(--vl-color-text);font-weight:600}
+  .inspection-figure{margin:0;padding:12px 0 10px}
+  .part-drawing{display:block;width:100%;height:auto;max-height:380px}
+  .drawing-ground{fill:var(--vl-color-surface)}
+  .grid-fill{opacity:.55}
+  .grid-line{fill:none;stroke:var(--vl-color-line);stroke-width:1;opacity:.4}
+  .part-outline{fill:var(--vl-color-ground);stroke:var(--vl-color-muted);stroke-width:2}
+  .part-detail,.dimension-lines path{stroke:var(--vl-color-muted);stroke-width:1.5;opacity:.7}
+  .part-hole{fill:var(--vl-color-surface);stroke:var(--vl-color-muted);stroke-width:2}
+  .hole-center{fill:var(--vl-color-muted)}
+  .part-outline,.part-detail,.dimension-lines path,.leader,.callout-ring{vector-effect:non-scaling-stroke}
+  .dimension-lines{stroke:var(--vl-color-muted);stroke-width:1;opacity:.55}
+  .callout-ring{fill:var(--vl-color-surface);stroke:var(--vl-color-muted);stroke-width:1.5}
+  .callout-number{fill:var(--vl-color-text);font:500 15px var(--vl-font-mono)}
+  .leader{stroke:var(--vl-color-muted);stroke-width:1.5}
+  :global(inspection-sheet .mark-cross),:global(inspection-sheet .mark-check){display:block!important;stroke-width:3;stroke-linecap:square}
+  :global(inspection-sheet .mark-cross){stroke:var(--vl-color-error)}
+  :global(inspection-sheet .mark-check){stroke:var(--vl-color-text)}
+  .callout[data-state="flagged"] .callout-ring{stroke:var(--vl-color-accent);stroke-width:2.5}
+  .callout[data-state="flagged"] .callout-number{display:none}
+  .callout[data-state="queued"] .callout-ring{stroke:var(--vl-color-muted)}
+  .callout[data-state="clean"] .callout-ring{stroke:var(--vl-color-text);stroke-width:2.5}
+  .callout[data-state="clean"] .callout-number{display:none}
+  .callout-caption,.drawing-labels{fill:var(--vl-color-muted);font:400 10px var(--vl-font-mono);letter-spacing:.08em}
+  .drawing-labels{font-size:9px}
+  .timeline-wrap{padding:12px 0;border-top:1px solid var(--vl-color-line)}
+  .timeline-track{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:12px}
+  .timeline-track::before{content:"";position:absolute;top:17px;left:0;right:0;height:1px;background:var(--vl-color-line)}
+  .timeline-track span{position:relative;z-index:1;justify-self:center;width:12px;height:12px;border:1px solid var(--vl-color-muted);background:var(--vl-color-surface)}
+  .timeline-track span.is-filled{border-color:var(--vl-color-text);background:var(--vl-color-text)}
+  .sheet-controls{display:flex;align-items:end;flex-wrap:wrap;gap:9px;padding-top:12px;border-top:1px solid var(--vl-color-line)}
+  .sheet-controls label{display:grid;gap:5px;min-width:150px;color:var(--vl-color-muted);font:400 10px/1.4 var(--vl-font-mono);letter-spacing:.08em;text-transform:uppercase}
+  .sheet-controls select,.sheet-controls button{min-height:42px;padding:8px 11px;border:1px solid var(--vl-color-line);border-radius:0;font:500 12px/1.3 var(--vl-font-sans)}
+  .sheet-controls select{max-width:100%;background:var(--vl-color-ground);color:var(--vl-color-text)}
+  .sheet-controls button{display:inline-flex;align-items:center;gap:14px;cursor:pointer}
+  .run-button{background:var(--vl-color-accent-fill);color:var(--vl-color-on-accent);border-color:var(--vl-color-accent-fill)!important}
+  .run-button[data-has-result="true"]{background:var(--vl-color-ground);color:var(--vl-color-text);border-color:var(--vl-color-line)!important}
+  .repair-button{background:transparent;color:var(--vl-color-text)}
+  .sheet-controls button[hidden],.sheet-controls label[hidden],.timeline-wrap[hidden],.sheet-results[hidden]{display:none}
+  .sheet-status{min-height:22px;margin:12px 0 0;color:var(--vl-color-muted);font:400 11px/1.5 var(--vl-font-mono)}
+  .sheet-results{list-style:none;margin:0;padding:0;border-top:1px solid var(--vl-color-line)}
+  .sheet-results :global(li){display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--vl-color-line);font-size:12px;line-height:1.4}
+  .sheet-results :global(li strong){font-weight:600}
+  .sheet-results :global(li span){max-width:60%;color:var(--vl-color-muted);text-align:right}
+  .sheet-results :global(li[data-result="flagged"] strong){color:var(--vl-color-error)}
+  .sheet-results :global(li[data-result="clean"] strong){color:var(--vl-color-text)}
+  :focus-visible{outline:2px solid var(--vl-color-focus);outline-offset:3px}
+  @media(max-width:430px){inspection-sheet{padding:12px}.sheet-head{gap:6px}.sheet-head>span:first-child{max-width:45%}.fictional{max-width:52%;font-size:9px}.mode-control button{font-size:10px}.callout-number{font-size:25px}.callout-caption{display:none}.drawing-labels{font-size:21px}.part-drawing{max-height:none}.sheet-controls{gap:7px}.sheet-controls label{width:100%}.sheet-controls select{width:100%}.sheet-results :global(li){font-size:11px}}
+  @media(prefers-reduced-motion:reduce){.part-drawing *{scroll-behavior:auto}}
+</style>

@@ -1,200 +1,174 @@
 ---
-import AiEntry from './AiEntry';
-import IndustrialBench from './IndustrialBench.astro';
-import FieldRegister from './FieldRegister.astro';
+import InspectionSheet from './InspectionSheet.astro';
 import Lab from '../layouts/Lab.astro';
+
 const { lang = 'en' } = Astro.props;
 const en = lang === 'en';
 const observatory = en ? '/en/observatory/' : '/observatorio/';
-
-// Icons: Tabler Icons, MIT; pinned origin and license in docs/upstream.
-const pillars = [
-  {
-    id: 'intelligence', icon: ["M3 7a2 2 0 1 0 4 0a2 2 0 1 0 -4 0","M14 15a2 2 0 1 0 4 0a2 2 0 1 0 -4 0","M15 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0","M3 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0","M9 17l5 -1.5","M6.5 8.5l7.81 5.37","M7 7l8 -1"], name: en ? 'Intelligence' : 'Inteligência',
-    summary: (en ? "Research, news and market analysis with sources and context." : "Pesquisa, notícias e leituras de mercado com fontes e contexto."),
-    links: [
-      [(en ? "Observatory" : "Observatório"), observatory],
-      [en ? 'Vértice Drops (PT)' : 'Vértice Drops', '/drops/'],
-      [(en ? "AI + Crypto Radar (PT)" : "Radar IA + Cripto"), '/radar-ia-cripto/'],
-    ],
-  },
-  {
-    id: 'business', icon: ["M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9","M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2","M12 12l0 .01","M3 13a20 20 0 0 0 18 0"], name: en ? 'Business' : 'Negócios',
-    summary: (en ? "Sales diagnostics and tools for organizing operations." : "Diagnósticos de vendas e ferramentas para organizar operações."),
-    links: [
-      [(en ? "Sales Diagnostics (PT)" : "Raio-X de Vendas"), '/raio-x-vendas/'],
-      [(en ? "Business Implementation (PT)" : "Implantação comercial"), '/solucoes/'],
-      [(en ? 'GEO · AI search visibility' : 'GEO · Visibilidade em IA'), en ? '/geo/' : '/pt/geo/'],
-      [(en ? "N1 Core (PT)" : "Núcleo N1"), '/n1/'],
-      [en ? 'Stockroom team guide (PT)' : 'Guia da equipe N1', '/n1/equipe/'],
-      [en ? 'Stock labels (PT)' : 'Etiquetas de estoque', '/n1/etiquetas/'],
-      [(en ? 'Agentic Commerce Readiness' : 'Preparação para comércio agêntico'), en ? '/agentic-commerce/' : '/pt/agentic-commerce/'],
-    ],
-  },
-  {
-    id: 'creative', icon: ["M15 8h.01","M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12","M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5","M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3"], name: en ? 'Creative' : 'Criação',
-    summary: (en ? "Visual analysis, creative portfolio and interactive experiments." : "Análise visual, portfólio de criativos e experimentos interativos."),
-    links: [
-      [(en ? "Visual Analysis · N1 Vision (PT)" : "Análise visual · N1 Visão"), '/n1/visao/fotos/'],
-      [en ? 'QR shelf checks (PT)' : 'Conferência QR', '/n1/visao/'],
-      [(en ? "Portfolio & Creative (PT)" : "Portfólio e criativos"), '/klein/'],
-    ],
-  },
-  {
-    id: 'engineering', icon: ["M5 6a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -12","M9 9h6v6h-6l0 -6","M3 10h2","M3 14h2","M10 3v2","M14 3v2","M21 10h-2","M21 14h-2","M14 21v-2","M10 21v-2"], name: en ? 'Engineering' : 'Engenharia',
-    summary: (en ? "Technical tools, simulations and laboratory experiments." : "Ferramentas técnicas, simulações e experimentos de bancada."),
-    links: [
-      [(en ? "Mechatronics Bench (PT)" : "Bancada de Mecatrônica"), '/estudos/mecatronica/'],
-      [(en ? "Pre-dyno Assessment (PT)" : "Triagem pré-dyno"), '/tuning/'],
-      [en ? 'OPSEC Lab (PT)' : 'OPSEC Lab', '/privacy/'],
-      [en ? 'AI operations' : 'Operação de IA (EN)', '/en/ai-ops/'],
-      [en ? 'Linux security' : 'Segurança Linux (EN)', '/en/linux-security/'],
-      [en ? 'Automotive telemetry' : 'Telemetria automotiva (EN)', '/en/auto-telemetry/'],
-      [en ? 'Interactive lab' : 'Laboratório interativo (EN)', '/en/lab/'],
-      [en ? 'Technical teardown' : 'Análise técnica (EN)', '/en/teardown/'],
-    ],
-  },
-];
-
-const highlights = [
-  { label: en ? 'Business' : 'Negócios', title: en ? 'I sell through WhatsApp.' : 'Vendo pelo WhatsApp.', detail: en ? 'Find gaps in follow-up and organize your sales process.' : 'Identifique falhas no atendimento e organize seu processo comercial.', href: '/solucoes/', link: en ? 'Explore implementation (PT)' : 'Conhecer a implantação', icon: '01' },
-  { label: en ? 'Research' : 'Pesquisa', title: en ? 'I follow technology.' : 'Acompanho tecnologia.', detail: en ? 'Verified technology news, sources and practical implications.' : 'Notícias de tecnologia verificadas, fontes e impactos práticos.', href: observatory, link: en ? 'Read the Observatory' : 'Ler o Observatório', icon: '02' },
-  { label: en ? 'Engineering' : 'Engenharia', title: en ? 'Explore technical problems.' : 'Explore problemas técnicos.', detail: en ? 'Interactive tools, diagnostics and engineering studies.' : 'Ferramentas interativas, diagnósticos e estudos de engenharia.', href: '/en/', link: en ? 'Explore engineering' : 'Explorar engenharia (EN)', icon: '03' },
-];
+const copy = en ? {
+  title: 'Vértice Labs — Independent research and tools',
+  description: 'A publication and workshop for practical research, sales tools and engineering experiments.',
+  eyebrow: 'FIELD NOTES / 01',
+  headline: 'What did the count miss?',
+  lede: 'A stock check, maintenance window and catalog audit change the same inspection sheet as you run them.',
+  jump: 'Run the sample',
+  method: 'METHOD',
+  methodTitle: 'Check the part. Record the deviation. Keep the next action visible.',
+  methodText: 'Each control changes the drawing and its result. The sample is fictional; every calculation runs in this browser.',
+  observatory: 'Open the Observatory',
+  paths: 'WORKSHOP / 03',
+  pathsTitle: 'Research, tools and experiments.',
+  research: 'Read the evidence',
+  researchText: 'Reported technology changes, source links and practical context.',
+  business: 'Find the gap in the handoff',
+  businessText: 'A focused sales diagnosis, implementation details and the CRM.',
+  engineering: 'Open the engineering bench',
+  engineeringText: 'Mechatronics studies, technical diagnostics and interactive lab work.',
+  arcade: 'Play the experiments',
+  arcadeText: 'Small browser games and visual prototypes from the workshop.',
+  read: 'Read', view: 'Explore', run: 'Open',
+  contact: 'Free diagnosis (PT)',
+  solutions: 'Business tools (PT)',
+  crm: 'CRM (PT)',
+  mechatronics: 'Mechatronics (PT)',
+  lab: 'Interactive lab',
+  arcadeLink: 'Vértice Arcade',
+  catalog: 'Catalog readiness audit',
+  catalogText: 'Run a three-record sample and apply a correction.',
+} : {
+  title: 'Vértice Labs — Pesquisa independente e ferramentas',
+  description: 'Publicação e oficina de pesquisa prática, ferramentas comerciais e experimentos de engenharia.',
+  eyebrow: 'CADERNO DE CAMPO / 01',
+  headline: 'O que a contagem deixou passar?',
+  lede: 'A conferência de estoque, a janela de manutenção e a auditoria mudam esta folha à medida que você executa cada teste.',
+  jump: 'Executar a amostra',
+  method: 'MÉTODO',
+  methodTitle: 'Confira a peça. Registre o desvio. Deixe visível a próxima ação.',
+  methodText: 'Cada controle muda o desenho e o resultado. A amostra é fictícia; todos os cálculos rodam neste navegador.',
+  observatory: 'Abrir o Observatório',
+  paths: 'OFICINA / 03',
+  pathsTitle: 'Pesquisa, ferramentas e experimentos.',
+  research: 'Ler as evidências',
+  researchText: 'Mudanças em tecnologia, links para as fontes e contexto prático.',
+  business: 'Encontrar a falha no atendimento',
+  businessText: 'Diagnóstico comercial, detalhes da implantação e CRM.',
+  engineering: 'Abrir a bancada de engenharia',
+  engineeringText: 'Estudos de mecatrônica, diagnósticos técnicos e laboratório interativo.',
+  arcade: 'Jogar os experimentos',
+  arcadeText: 'Jogos de navegador e protótipos visuais da oficina.',
+  read: 'Ler', view: 'Explorar', run: 'Abrir',
+  contact: 'Diagnóstico grátis',
+  solutions: 'Ferramentas comerciais',
+  crm: 'CRM',
+  mechatronics: 'Mecatrônica',
+  lab: 'Laboratório interativo (EN)',
+  arcadeLink: 'Vértice Arcade',
+  catalog: 'Auditoria de catálogo',
+  catalogText: 'Rode uma amostra de três registros e aplique uma correção.',
+};
 ---
-<Lab home lang={lang} title="Vértice Labs — Research & tools" description={en ? "Independent laboratory for research, business diagnostics, visual analysis and engineering." : "Laboratório independente de pesquisa, diagnóstico comercial, análise visual e engenharia."}>
-  <main id="conteudo" class="frame product-home">
-    <FieldRegister en={en} observatory={observatory} />
-    <section class="floor-section" aria-label={en ? 'First experiment' : 'Primeiro experimento'}>
-      <div class="floor-note">
-        <span>01 / {en ? 'ON THE FLOOR' : 'NO CHÃO DE FÁBRICA'}</span>
-        <h2>{en ? 'What went missing?' : 'O que saiu do lugar?'}</h2>
-        <p>{en ? 'Check the stockroom, then switch to maintenance and choose which machines need service first.' : 'Confira o estoque. Depois, mude para manutenção e escolha quais máquinas precisam de serviço primeiro.'}</p>
+
+<Lab home lang={lang} title={copy.title} description={copy.description}>
+  <main id="conteudo" class="vl-home" tabindex="-1">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="home-copy">
+        <p class="mono eyebrow">{copy.eyebrow}</p>
+        <h1 id="home-title">{copy.headline}</h1>
+        <p class="home-lede">{copy.lede}</p>
+        <a class="home-jump" href="#inspection">{copy.jump}<span aria-hidden="true">↘</span></a>
       </div>
-      <IndustrialBench en={en} />
-    </section>
-    <section id="pilares" class="pillars product-catalog" aria-labelledby="pilares-titulo">
-      <div class="section-bar"><h2 id="pilares-titulo">{en ? 'Browse by field' : 'Explore por área'}</h2></div>
-      <div class="resource-list">
-        {pillars.map(({ id, icon, name, summary, links }) => (
-          <details id={id} class="resource-group">
-            <summary>
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">{icon.map(path => <path d={path} />)}</svg>
-              <strong>{name}</strong>
-              <span class="resource-count">{links.length} {en ? 'resources' : 'recursos'}</span>
-              <span class="disclosure-arrow" aria-hidden="true"></span>
-            </summary>
-            <div class="resource-content">
-              <p>{summary}</p>
-              <ul>{links.map(([label, href]) => <li><a href={href}>{label}<span aria-hidden="true">↗</span></a></li>)}</ul>
-            </div>
-          </details>
-        ))}
-      </div>
-      <a class="directory-action" href="/pt/catalogo/">{en ? 'View classic catalog (PT)' : 'Ver catálogo clássico'}</a>
-    </section>
-    <div class="workbench">
-        <div class="finder">
-          <p>{en ? 'What are you working on?' : 'Em que você está trabalhando?'}</p>
-          <AiEntry client:load><div class="ai-entry" data-ai-entry="intent"></div></AiEntry>
-        </div>
-      <aside class="diagnosis-preview" aria-labelledby="example-title">
-        <span class="example-tag">{en ? 'ILLUSTRATIVE DATA' : 'DADOS FICTÍCIOS'}</span>
-        <h2 id="example-title">{en ? 'Sales diagnostic · example' : 'Raio-X de Vendas · exemplo'}</h2>
-        <dl>
-          <div><dt>{en ? 'Monthly inquiries' : 'Leads por mês'}</dt><dd>200</dd></div>
-          <div><dt>{en ? 'Unanswered inquiries' : 'Leads sem resposta'}</dt><dd>60</dd></div>
-          <div><dt>{en ? 'Assumed conversion' : 'Conversão assumida'}</dt><dd>8%</dd></div>
-          <div><dt>{en ? 'Average sale / contribution margin' : 'Ticket médio / margem de contribuição'}</dt><dd>{en ? 'R$1,200 / 40%' : 'R$ 1.200 / 40%'}</dd></div>
-        </dl>
-        <div class="example-output"><span>{en ? 'Potential monthly contribution' : 'Possível recuperação mensal'}</span><strong>{en ? 'R$2,304' : 'R$ 2.304'}</strong></div>
-        <p>{en ? 'Illustrative estimate, not observed revenue. Recovery and conversion are not guaranteed.' : 'Estimativa ilustrativa, não receita observada. Recuperação e conversão não são garantidas.'}</p>
-        <a href="/raio-x-vendas/">{en ? 'Run a free diagnosis (PT)' : 'Fazer diagnóstico grátis'} <span aria-hidden="true">↗</span></a>
-      </aside>
-    </div>
-    <section class="workspace-body editorial-highlights" aria-labelledby="highlights-title">
-      <div class="section-bar"><h2 id="highlights-title">{en ? 'Start with a real problem' : 'Comece por um problema real'}</h2></div>
-      <div class="highlight-grid">{highlights.map(item => <article class="highlight"><span class="highlight-label">{item.label}</span><h3>{item.title}</h3><p>{item.detail}</p><a href={item.href}>{item.link} <span aria-hidden="true">↗</span></a></article>)}</div>
+      <InspectionSheet en={en} />
     </section>
 
-    <section class="experiments" aria-labelledby="experiments-title">
-      <div class="section-bar"><h2 id="experiments-title">{en ? 'Experiments' : 'Experimentos'}</h2></div>
-      <p>{en ? 'Independent simulations and exploratory projects.' : 'Simulações independentes e projetos exploratórios.'}</p>
-      <div class="experiment-links">
-        <a href="/duelo-bot/">{en ? 'Duel: Bot vs Hold (PT)' : 'Duelo: Bot vs Hold'}</a>
-        <a href="/perps/">{en ? 'Perps Lab (PT)' : 'Perps Lab'}</a>
-        <a href="/horoscopo/">{en ? 'Astro Lab · Birth Chart (PT)' : 'Astro Lab · Mapa natal'}</a>
+    <section class="method-section" id="method" aria-labelledby="method-title">
+      <p class="section-index"><span>02</span> / {copy.method}</p>
+      <div class="method-copy">
+        <h2 id="method-title">{copy.methodTitle}</h2>
+        <p>{copy.methodText}</p>
+      </div>
+      <a class="method-link" href={observatory}>{copy.observatory}<span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="workshop-section" id="tools" aria-labelledby="workshop-title">
+      <div class="workshop-heading">
+        <p class="section-index"><span>03</span> / {copy.paths}</p>
+        <h2 id="workshop-title">{copy.pathsTitle}</h2>
+      </div>
+      <div class="workshop-list">
+        <article class="workshop-row">
+          <span class="row-index">A / 01</span>
+          <div><h3>{copy.research}</h3><p>{copy.researchText}</p></div>
+          <a href={observatory}>{copy.read}<span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="workshop-row">
+          <span class="row-index">B / 02</span>
+          <div><h3>{copy.business}</h3><p>{copy.businessText}</p></div>
+          <div class="row-links"><a href="/raio-x-vendas/">{copy.contact}<span aria-hidden="true">↗</span></a><a href="/solucoes/">{copy.solutions}<span aria-hidden="true">↗</span></a><a href="/crm/">{copy.crm}<span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="workshop-row">
+          <span class="row-index">C / 03</span>
+          <div><h3>{copy.engineering}</h3><p>{copy.engineeringText}</p></div>
+          <div class="row-links"><a href="/en/">{copy.view}<span aria-hidden="true">↗</span></a><a href="/estudos/mecatronica/">{copy.mechatronics}<span aria-hidden="true">↗</span></a><a href="/en/lab/">{copy.lab}<span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="workshop-row">
+          <span class="row-index">D / 04</span>
+          <div><h3>{copy.arcade}</h3><p>{copy.arcadeText}</p></div>
+          <a href="/games/">{copy.arcadeLink}<span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="workshop-row catalog-row">
+          <span class="row-index">E / 05</span>
+          <div><h3>{copy.catalog}</h3><p>{copy.catalogText}</p></div>
+          <a href={en ? '/agentic-commerce/#catalog-audit' : '/pt/agentic-commerce/#catalog-audit'}>{copy.run}<span aria-hidden="true">↗</span></a>
+        </article>
       </div>
     </section>
   </main>
 </Lab>
 
 <style>
-  .product-home { --mint:var(--vl-color-accent); --soft:var(--vl-color-muted); --edge:var(--vl-color-line); --surface:var(--vl-color-surface); }
-  .floor-section{display:grid;grid-template-columns:minmax(0,.69fr) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:start;padding:clamp(1.5rem,5vw,4.2rem) 0 2.3rem;border-bottom:1px solid var(--edge);margin-bottom:2rem}
-  .floor-note{padding:1.2rem 0 0;border-top:2px solid var(--mint)}
-  .floor-note span{color:var(--mint);font:500 .78rem var(--lab-mono)}
-  .floor-note h2{font:600 clamp(2.05rem,5vw,4.1rem)/.96 Georgia,serif;letter-spacing:-.06em;margin:.85rem 0}
-  .floor-note p{color:var(--soft);max-width:33ch;line-height:1.55}
-  @media(max-width:720px){.floor-section{grid-template-columns:1fr;gap:1rem}}
-  .workbench { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,4vw,3rem); align-items:start; margin-bottom:3rem; }
-  .product-catalog { scroll-margin-top:5rem; }
-  .finder { max-width:42rem; margin:1.6rem 0 0; text-align:left; }
-  .finder > p { font-size:.85rem; color:var(--soft); }
-  .finder :global(.ai-entry) { background:var(--vl-color-surface); border:1px solid var(--vl-color-line); border-radius:var(--vl-radius-panel); padding:.8rem; margin:.55rem 0 0; font:.95rem/1.5 var(--lab-sans); }
-  .finder :global(.ai-entry textarea) { color:var(--vl-color-text); background:transparent; border:0; border-radius:.6rem; padding:.8rem; min-height:50px; }
-  .finder :global(.ai-entry button),.finder :global(.ai-entry a) { justify-self:start; min-height:44px; border-radius:var(--vl-radius-control); border:1px solid var(--vl-color-line); background:var(--vl-color-raised); color:var(--vl-color-accent); padding:.6rem 1rem; }
-  .editorial-highlights { padding-block:1rem 3.5rem; }
-  .section-bar { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; border-color:var(--edge); font-family:inherit; }
-  .section-bar h2 { font:650 clamp(1.5rem,3vw,2.15rem)/1.2 var(--lab-sans); letter-spacing:-.045em; }
-  .section-bar h2::before { content:""; display:inline-block; width:1.4rem; height:2px; margin:0 .65rem .28em 0; vertical-align:middle; background:var(--vl-color-accent); }
-  .section-bar .eyebrow { margin:0 0 .5rem; }
-  .highlight-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
-  .highlight { display:flex; flex-direction:column; align-items:flex-start; min-width:0; background:var(--surface); border:1px solid var(--edge); border-radius:var(--vl-radius-panel); padding:clamp(1.25rem,3vw,2rem); }
-  .highlight-label { color:var(--mint); font-size:.83rem; }
-  .highlight h3 { font-size:clamp(1.3rem,2.4vw,1.9rem); font-weight:650; line-height:1.15; letter-spacing:-.04em; margin:1.1rem 0 .65rem; }
-  .highlight p { color:var(--soft); line-height:1.6; margin-bottom:1.5rem; }
-  .highlight a { color:var(--mint); margin-top:auto; min-height:44px; display:inline-flex; gap:.5rem; align-items:center; font-weight:600; font-size:.9rem; }
-  .resource-list { display:grid; gap:.75rem; align-items:start; }
-  @media(min-width:900px) { .resource-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  .resource-content li + li { border-top:1px solid var(--edge); }
-  .resource-content a:focus-visible { outline-offset:-2px; }
-  .resource-group { border:1px solid var(--edge); border-radius:var(--vl-radius-panel); background:var(--surface); }
-  .resource-group[open] { border-color:var(--vl-color-accent); }
-  .resource-group summary { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:clamp(.5rem,2vw,1.25rem); padding:1rem; min-height:4rem; cursor:pointer; list-style:none; }
-  .resource-group summary::-webkit-details-marker { display:none; }
-  .resource-group svg,.disclosure-arrow { color:var(--mint); }
-  .resource-group summary svg { padding:.4rem; box-sizing:content-box; background:var(--vl-color-raised); border-radius:.4rem; }
-  .resource-group strong { font:600 clamp(1.05rem,2vw,1.5rem)/1.15 var(--lab-sans); letter-spacing:-.035em; }
-  .resource-count { color:var(--soft); font:500 .8rem var(--lab-mono); }
-  .disclosure-arrow { width:.5rem; height:.5rem; border:solid currentColor; border-width:1.5px 1.5px 0 0; transform:rotate(45deg); }
-  .resource-group[open] .disclosure-arrow { transform:rotate(135deg); }
-  .resource-content { border-top:1px solid var(--edge); padding:.75rem 1rem; }
-  .resource-content p { color:var(--soft); line-height:1.5; }
-  .resource-content ul { padding:0; list-style:none; }
-  .resource-content a,.directory-action { display:flex; align-items:center; min-height:44px; color:var(--mint); }
-  .resource-content a { justify-content:space-between; gap:.75rem; }
-  .directory-action { justify-content:center; border:1px solid var(--mint); border-radius:var(--vl-radius-control); margin-top:1rem; text-align:center; }
-  .product-catalog :focus-visible { outline:2px solid var(--mint); outline-offset:2px; }
-  @media (prefers-reduced-motion:no-preference) { .disclosure-arrow { transition:transform .16s ease; } }
-  @media (max-width:360px) { .resource-group summary { grid-template-columns:auto minmax(0,1fr) auto; } .resource-count { grid-column:2; } .disclosure-arrow { grid-column:3; grid-row:1 / span 2; } }
-  @media(max-width:760px) {
-    .highlight-grid,.workbench { grid-template-columns:minmax(0,1fr); }
+  .vl-home{--home-measure:1320px;width:min(100% - 40px,var(--home-measure));margin:0 auto;color:var(--vl-color-text)}
+  .mono,.section-index,.row-index{font:400 11px/1.5 var(--vl-font-mono);letter-spacing:.08em;text-transform:uppercase}
+  .home-hero{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;min-height:770px;padding-top:78px}
+  .home-copy{grid-column:1/9;grid-row:1;z-index:2;max-width:850px}
+  .eyebrow{margin:0 0 20px;color:var(--vl-color-muted)}
+  .home-copy h1{max-width:11.2ch;margin:0;font:400 clamp(2.6rem,9vw,6.5rem)/.88 var(--vl-font-display);letter-spacing:-.045em}
+  .home-lede{max-width:35ch;margin:24px 0 24px;color:var(--vl-color-muted);font-size:17px;line-height:1.5}
+  .home-jump,.method-link{display:inline-flex;align-items:center;gap:28px;min-height:46px;border-bottom:1px solid var(--vl-color-line);color:var(--vl-color-text);font-size:14px;text-decoration:none}
+  .home-jump span,.method-link span{color:inherit}
+  .home-hero > :global(inspection-sheet){grid-column:5/13;grid-row:1;z-index:2;margin-top:260px;margin-bottom:-48px;min-width:0}
+  .method-section{position:relative;z-index:1;display:grid;grid-template-columns:2fr 6fr 3fr;gap:clamp(20px,4vw,56px);align-items:start;padding:112px 0 96px;border-top:1px solid var(--vl-color-line)}
+  .section-index{margin:9px 0 0;color:var(--vl-color-muted)}
+  .section-index span{color:var(--vl-color-accent)}
+  .method-copy h2,.workshop-heading h2{margin:0;font:400 clamp(2rem,4.3vw,3.7rem)/.96 var(--vl-font-display);letter-spacing:-.035em}
+  .method-copy p{max-width:48ch;margin:20px 0 0;color:var(--vl-color-muted);font-size:16px;line-height:1.6}
+  .method-link{justify-self:end;margin-top:4px;white-space:nowrap}
+  .workshop-section{padding:72px 0 96px;border-top:1px solid var(--vl-color-line)}
+  .workshop-heading{display:grid;grid-template-columns:2fr 9fr;gap:clamp(20px,4vw,56px);align-items:start;margin-bottom:42px}
+  .workshop-list{border-top:1px solid var(--vl-color-line)}
+  .workshop-row{display:grid;grid-template-columns:1.3fr 4fr 4fr;gap:clamp(16px,3vw,44px);align-items:start;padding:24px 0;border-bottom:1px solid var(--vl-color-line)}
+  .row-index{color:var(--vl-color-muted);padding-top:7px}
+  .workshop-row h3{margin:0;font:400 clamp(1.5rem,2.8vw,2.25rem)/1.05 var(--vl-font-display);letter-spacing:-.02em}
+  .workshop-row p{max-width:44ch;margin:9px 0 0;color:var(--vl-color-muted);font-size:15px;line-height:1.5}
+  .workshop-row>a,.row-links a{display:inline-flex;align-items:center;gap:10px;min-height:40px;color:var(--vl-color-text);font-size:13px;text-decoration:none}
+  .workshop-row>a span,.row-links a span{color:var(--vl-color-muted)}
+  .row-links{display:flex;flex-wrap:wrap;gap:0 20px}
+  .workshop-row :is(a:hover,a:focus-visible){text-decoration:underline;text-decoration-color:var(--vl-color-accent);text-underline-offset:4px}
+  @media(max-width:760px){
+    .vl-home{width:min(100% - 32px,600px)}
+    .home-hero{display:block;min-height:0;padding:44px 0 42px 16px;border-left:1px solid var(--vl-color-line)}
+    .home-copy h1{max-width:9.2ch}
+    .home-lede{max-width:34ch}
+    .home-hero > :global(inspection-sheet){margin:40px 0 0 -16px}
+    .method-section,.workshop-heading{grid-template-columns:1fr;gap:16px;padding:48px 0 52px 16px;border-left:1px solid var(--vl-color-line)}
+    .method-section{margin-top:0}
+    .method-link{justify-self:start;margin-top:5px}
+    .workshop-section{padding:44px 0 64px 16px;border-left:1px solid var(--vl-color-line)}
+    .workshop-heading{padding:0;border:0;margin-bottom:24px}
+    .workshop-row{grid-template-columns:56px minmax(0,1fr);gap:6px 12px;padding:18px 0}
+    .workshop-row .row-index{grid-column:1;grid-row:1/3}
+    .workshop-row>div:nth-child(2){grid-column:2}
+    .workshop-row>a,.workshop-row>.row-links{grid-column:2}
+    .row-links{gap:0 12px}
   }
-  @media(prefers-reduced-motion:no-preference) { .highlight { transition:border-color .18s ease,transform .18s ease; } .highlight:hover { border-color:var(--vl-color-accent); transform:translateY(-2px); } }
-  .diagnosis-preview { min-width:0; border:1px solid var(--edge); border-radius:var(--vl-radius-panel); background:var(--surface); padding:clamp(1rem,3vw,2rem); align-self:start; }
-  .example-tag { display:inline-block; color:var(--mint); font:500 .73rem/1.4 var(--lab-mono); letter-spacing:.08em; }
-  .diagnosis-preview h2 { font-size:clamp(1.3rem,2.5vw,1.7rem); margin:1rem 0; letter-spacing:-.04em; }
-  .diagnosis-preview dl { margin:0; font-size:.875rem; }
-  .diagnosis-preview dl div { display:flex; gap:.75rem; justify-content:space-between; align-items:baseline; padding:.6rem 0; border-top:1px solid var(--edge); }
-  .diagnosis-preview dt { color:var(--soft); }
-  .diagnosis-preview dd { margin:0; font-family:var(--lab-mono); text-align:right; white-space:nowrap; }
-  .example-output { border-top:1px solid var(--edge); padding-top:1rem; margin-top:.5rem; }
-  .example-output span { display:block; color:var(--soft); font-size:.85rem; }
-  .example-output strong { display:block; color:var(--mint); font:700 clamp(2rem,4vw,3.1rem)/1.15 var(--lab-sans); margin:.4rem 0; }
-  .diagnosis-preview p,.experiments p { color:var(--soft); font-size:.9rem; line-height:1.5; }
-  .diagnosis-preview a,.experiment-links a { color:var(--mint); display:inline-flex; align-items:center; min-height:44px; text-underline-offset:4px; }
-  .experiments { padding-bottom:3rem; }
-  .experiment-links { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; }
-
+  @media(max-width:400px){.vl-home{width:calc(100% - 28px)}.home-hero{padding-top:34px}.home-copy h1{max-width:12ch;font-size:clamp(2.6rem,11vw,3.1rem)}.workshop-row{grid-template-columns:46px minmax(0,1fr)}}
 </style>

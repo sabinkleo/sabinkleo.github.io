@@ -11,7 +11,7 @@ for(const status of [503]){
       });
     });
     test('hero and command palette preview before routing',async({page})=>{
-      await page.goto(base);const hero=page.locator('[data-ai-entry=intent]');
+      await page.goto(base+'/en/');const hero=page.locator('[data-ai-entry=intent]');
       await hero.getByRole('textbox').fill('FT550 turbo private-example');await hero.getByRole('button',{name:'Preview route'}).click();
       await expect(hero.locator('a')).toHaveAttribute('href',/auto-telemetry.*FT550/);
       await page.keyboard.press('Control+k');const dialog=page.getByRole('dialog');
