@@ -1,0 +1,54 @@
+---
+const { en, observatory } = Astro.props;
+const t = (english:string, portuguese:string) => en ? english : portuguese;
+const plates = [
+ { n:'01', name:t('Workshop','Bancada'), note:t('Run a stockroom check','Conferir estoque'), href:'#industrial-bench', d:'M12 50V15H84V50M12 39H84M23 23h13v16H23zm18 0h13v16H41zm18 0h13v16H59zM24 55h48' },
+ { n:'02', name:t('Catalog audit','Auditar catálogo'), note:t('Find broken product fields','Achar falhas nos produtos'), href: t('/agentic-commerce/#catalog-audit','/pt/agentic-commerce/#catalog-audit'), d:'M15 13h66v42H15zM15 25h66M24 33h33m-33 12h33m5-12 4 5 9-9m-13 14 9 8m0-8-9 8' },
+ { n:'03', name:t('Observatory','Observatório'), note:t('Read a field note','Ler uma nota de campo'), href:observatory, d:'M16 49h64M16 53V17m7 23 13-12 13 7 20-16 9 3M23 40h.1M36 28h.1M49 35h.1M69 19h.1M78 22h.1' },
+ { n:'04', name:t('Tool index','Índice de ferramentas'), note:t('Browse the full lab','Explorar o laboratório'), href:'#pilares', d:'M17 17h62v10H17zm0 14h62v10H17zm0 14h62v10H17zm52-23h5m-5 14h5m-5 14h5' },
+];
+---
+<section class="field-register" data-catalog-hero aria-labelledby="titulo">
+ <div class="plate-grid" aria-hidden="true"></div>
+ <div class="field-top"><span><i></i> VÉRTICE / {t('LAB REGISTER','REGISTRO DO LAB')}</span><span>25°25′ S · CURITIBA, BR</span></div>
+ <div class="field-deck">
+  <div class="field-copy">
+   <h1 id="titulo">{t('Put it to','Ponha à')} <em>{t('the test.','prova.')}</em></h1>
+   <p>{t('Run an experiment. Check the evidence. Take a tool back to work.','Rode um experimento. Confira a evidência. Leve uma ferramenta de volta pro trabalho.')}</p>
+  </div>
+  <div class="field-tools" aria-label={t('Quick tools','Ferramentas rápidas')}>
+   {plates.map(p=><a href={p.href} data-field-tool={p.n}>
+    <div class="tool-head"><span>{p.n} /</span><span aria-hidden="true">↗</span></div>
+    <svg viewBox="0 0 96 65" fill="none" aria-hidden="true" focusable="false" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><path d={p.d}/></svg>
+    <strong>{p.name}</strong><small>{p.note}</small>
+   </a>)}
+  </div>
+ </div>
+ <div class="field-bottom"><span>{t('Independent lab / research + tools','Laboratório independente / pesquisa + ferramentas')}</span><span>V/L—001</span></div>
+</section>
+<style>
+ .field-register{--plate:#151211;--plate-ink:#f2e9dc;--plate-dim:#c4b5a6;--plate-line:#68574f;--plate-signal:#cdec9a;isolation:isolate;position:relative;overflow:hidden;color:var(--plate-ink);background:var(--plate);border:1px solid var(--plate-line);margin:var(--field-space,1rem) 0 0;}
+ .plate-grid{position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 30px,#a5957816 30px 31px),repeating-linear-gradient(90deg,transparent 0 74px,#a5957814 74px 75px);mask-image:linear-gradient(90deg,black,transparent 56%,black);opacity:.7;}
+ .field-top,.field-bottom{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:13px clamp(12px,3.4vw,42px);font:500 clamp(.62rem,1.2vw,.76rem)/1.35 var(--lab-mono);letter-spacing:.06em;color:var(--plate-dim);}
+ .field-top{border-bottom:1px solid var(--plate-line);}
+ .field-top i{display:inline-block;width:7px;height:7px;margin-inline-end:.5ch;background:var(--plate-signal);border-radius:50%;vertical-align:1px;}
+ .field-bottom span:last-child{white-space:nowrap;}
+ .field-bottom{border-top:1px solid var(--plate-line);}
+ .field-deck{display:grid;grid-template-columns:1fr minmax(265px,.86fr);align-items:center;gap:clamp(1.5rem,5vw,4.35rem);padding:clamp(1.5rem,5vw,4.2rem) clamp(12px,3.4vw,42px);}
+ .field-copy{min-width:0;}
+ .field-register h1{color:var(--plate-ink);font:600 clamp(3.2rem,7.25vw,7.2rem)/.86 Georgia,'Times New Roman',serif;letter-spacing:-.075em;margin:0;text-transform:none;}
+ .field-register h1 em{display:block;font-weight:400;color:var(--plate-signal);padding-bottom:.13em;}
+ .field-copy p{color:var(--plate-dim);max-width:32ch;margin:.95rem 0 0;font-size:clamp(.98rem,1.5vw,1.16rem);line-height:1.48;}
+ .field-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--plate-line);border:1px solid var(--plate-line);}
+ .field-tools a:not(.primary){display:flex;min-width:0;flex-direction:column;align-items:flex-start;color:var(--plate-ink);text-decoration:none;background:#211a17;padding:.7rem clamp(.54rem,1.6vw,1.1rem) .8rem;}
+ .field-tools a:hover,.field-tools a:focus-visible{background:#30291f;color:var(--plate-signal);}
+ .field-tools a:focus-visible{outline:2px solid var(--plate-signal);outline-offset:-3px;}
+ .tool-head{display:flex;justify-content:space-between;width:100%;color:var(--plate-dim);font:500 .72rem var(--lab-mono);}
+ .field-tools svg{width:100%;height:clamp(41px,7vw,82px);color:var(--plate-signal);overflow:visible;margin:.18rem 0 .35rem;align-self:center;}
+ .field-tools a strong{color:var(--plate-ink);font:650 clamp(.88rem,1.3vw,1.15rem)/1.13 var(--lab-sans);}
+ .field-tools a:is(:hover,:focus-visible) strong{color:var(--plate-signal)}
+ .field-tools small{color:var(--plate-dim);font-size:.72rem;line-height:1.35;margin-top:.28rem;}
+ @media(prefers-reduced-motion:no-preference){.field-tools a{transition:background-color .16s ease,color .16s ease}.field-tools svg{transition:transform .18s ease-out}.field-tools a:is(:hover,:focus-visible) svg{transform:translateY(-3px)}}
+ @media(max-width:740px){.field-deck{grid-template-columns:1fr;gap:1.35rem}.field-register h1{font-size:clamp(3.25rem,11vw,5.65rem)}.field-copy p{max-width:37ch;margin-top:.6rem}.field-tools svg{height:3rem}}
+ @media(max-width:369px){.field-top,.field-bottom{letter-spacing:0;gap:.3rem}.field-tools small{font-size:.65rem}}
+</style>

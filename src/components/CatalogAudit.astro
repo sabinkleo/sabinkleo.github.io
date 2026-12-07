@@ -1,0 +1,87 @@
+---
+const { en } = Astro.props;
+const t = (a:string,b:string) => en ? a : b;
+const copy = {
+  initial:t('Ready. Scan to check three records.','Pronto. Rode a auditoria dos três registros.'),
+  good:t('Ready','Pronto'), issue:t('Needs correction','Precisa de correção'),
+  scanned:t('records flagged','registros com falhas'),
+  brand:t('Brand missing','Marca ausente'), size:t('Variant size inconsistent','Tamanho da variante inconsistente'),
+  stock:t('Stock missing','Estoque ausente'), pending:t('Not checked','Não verificado')
+};
+const products=[
+  ['2401',t('Cotton T-shirt','Camiseta de algodão'),t('Apparel','Vestuário')],
+  ['8832',t('Insulated bottle','Garrafa térmica'),t('Drinkware','Utilidades')],
+  ['5907',t('Wireless headphones','Fone sem fio'),t('Electronics','Eletrônicos')]
+];
+---
+<catalog-audit id="catalog-audit" data-copy={JSON.stringify(copy)}>
+ <div class="audit-strip"><span>VÉRTICE / {t('CATALOG AUDIT','AUDITORIA DE CATÁLOGO')}</span><span>{t('Demo data','Dados fictícios')}</span></div>
+ <h2>{t('Run the catalog audit','Rode a auditoria do catálogo')}</h2>
+ <p class="audit-lede">{t('Check the attributes an automated shopper would need before it could compare products.','Confira os dados que um comprador automatizado precisaria para comparar produtos.')}</p>
+ <ul class="audit-rows">
+ {products.map(([id,name,category])=><li data-sku={id}>
+  <div class="audit-id">SKU {id}<small>{category}</small></div>
+  <div class="audit-product"><strong>{name}</strong><span data-issues></span></div>
+  <span class="audit-state" data-state="pending">{copy.pending}</span>
+ </li>)}
+ </ul>
+ <div class="audit-controls">
+  <button type="button" data-scan data-primary disabled>{t('Run audit','Rodar auditoria')}</button>
+  <button type="button" data-repair disabled>{t('Apply sample fixes','Aplicar correções de exemplo')}</button>
+  <button type="button" data-reset disabled>{t('Reset','Reiniciar')}</button>
+ </div>
+ <p role="status" data-audit-status>{copy.initial}</p>
+</catalog-audit>
+<script>
+ import { sampleCatalog, repairedCatalog, inspectCatalog } from '../services/catalog-audit.mjs';
+ class CatalogAudit extends HTMLElement {
+  connectedCallback(){
+   if(this.dataset.ready)return;
+   this.dataset.ready='true';
+   const copy=JSON.parse(this.dataset.copy || '{}');
+   const scan=this.querySelector<HTMLButtonElement>('[data-scan]')!;
+   const repair=this.querySelector<HTMLButtonElement>('[data-repair]')!;
+   const reset=this.querySelector<HTMLButtonElement>('[data-reset]')!;
+   const status=this.querySelector<HTMLElement>('[data-audit-status]')!;
+   let items=sampleCatalog();
+   function display(root:HTMLElement, result?:ReturnType<typeof inspectCatalog>){
+    for(const row of root.querySelectorAll<HTMLElement>('[data-sku]')){
+     const issues=result?.find(r=>r.sku===row.dataset.sku)?.issues;
+     const mark=row.querySelector<HTMLElement>('[data-state]')!;
+     mark.dataset.state=!issues?'pending':issues.length?'issue':'good';
+     mark.textContent=!issues?copy.pending:issues.length?copy.issue:copy.good;
+     row.querySelector<HTMLElement>('[data-issues]')!.textContent=issues?.map((key:string)=>copy[key]).join(' · ')??'';
+    }
+    const flagged=result?.filter(r=>r.issues.length).length;
+    status.textContent=result?`${flagged}/${result.length} ${copy.scanned}`:copy.initial;
+    repair.disabled=!flagged;
+    reset.disabled=!result;
+   }
+   scan.disabled=false;
+   scan.addEventListener('click',()=>display(this,inspectCatalog(items)));
+   repair.addEventListener('click',()=>{items=repairedCatalog();display(this,inspectCatalog(items));scan.focus();});
+   reset.addEventListener('click',()=>{items=sampleCatalog();display(this);scan.focus();});
+  }
+ }
+ if(!customElements.get('catalog-audit'))customElements.define('catalog-audit',CatalogAudit);
+</script>
+<style>
+ catalog-audit{--ink:#f2e9dc;--dim:#c4b5a6;--line:#68574f;--signal:#cdec9a;display:block;margin:2.2rem 0 3rem;padding:clamp(12px,3vw,31px);background:#151211;color:var(--ink);border:1px solid var(--line);scroll-margin-top:10rem;min-width:0;}
+ .audit-strip{border-bottom:1px solid var(--line);padding-bottom:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;color:var(--dim);font:500 .74rem var(--lab-mono);}
+ catalog-audit h2{color:var(--ink);font:600 clamp(1.85rem,5vw,3.45rem)/1 Georgia,serif;letter-spacing:-.05em;margin:1rem 0 .6rem;}
+ .audit-lede{color:var(--dim);margin:0 0 1.2rem;}
+ .audit-rows{list-style:none;margin:0;padding:0;border:1px solid var(--line);}
+ .audit-rows li{display:grid;grid-template-columns:minmax(70px,.35fr) minmax(0,1fr) max-content;align-items:center;gap:.85rem;padding:.85rem;background:#211a17;}
+ .audit-rows li+li{border-top:1px solid var(--line);}
+ .audit-id{font:500 .76rem var(--lab-mono);color:var(--dim);}
+ .audit-id small,.audit-product span{display:block;font-size:.72rem;color:var(--dim);margin-top:.25rem;}
+ .audit-product span:empty{display:none;}
+ .audit-state{font-size:.72rem;border:1px solid var(--line);padding:.2rem .45rem;color:var(--dim);}
+ .audit-state[data-state=issue]{color:#ffb9a2;border-color:#b86b55;}
+ .audit-state[data-state=good]{color:var(--signal);border-color:#899f63;}
+ .audit-controls{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1rem;}
+ .audit-controls button{padding:.55rem .85rem;min-height:44px;border:1px solid var(--line);cursor:pointer;font-weight:650;background:#211a17;color:var(--ink);}
+ .audit-controls button[disabled]{opacity:.58;cursor:default;}
+ [data-audit-status]{margin:.85rem 0 0;color:var(--signal);font:500 .9rem var(--lab-mono);}
+ @media(max-width:440px){.audit-rows li{grid-template-columns:minmax(65px,.45fr) minmax(0,1fr);gap:.35rem .6rem}.audit-state{grid-column:2;justify-self:start}}
+</style>

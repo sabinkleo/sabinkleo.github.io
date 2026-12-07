@@ -1,6 +1,7 @@
 ---
 import AiEntry from './AiEntry';
 import IndustrialBench from './IndustrialBench.astro';
+import FieldRegister from './FieldRegister.astro';
 import Lab from '../layouts/Lab.astro';
 const { lang = 'en' } = Astro.props;
 const en = lang === 'en';
@@ -63,17 +64,12 @@ const highlights = [
 ---
 <Lab home lang={lang} title="Vértice Labs — Research & tools" description={en ? "Independent laboratory for research, business diagnostics, visual analysis and engineering." : "Laboratório independente de pesquisa, diagnóstico comercial, análise visual e engenharia."}>
   <main id="conteudo" class="frame product-home">
-    <nav class="bench-index" aria-label={en ? 'Workbench index' : 'Índice da bancada'}>
-      <a href="#industrial-bench"><span>01</span>{en ? 'Run a prototype' : 'Testar protótipo'}</a>
-      <a href="#pilares"><span>02</span>{en ? 'Tool directory' : 'Diretório'}</a>
-      <a href={observatory}><span>03</span>{en ? 'Field notes' : 'Notas de campo'}</a>
-    </nav>
-    <section data-catalog-hero class="bench-cover" aria-labelledby="titulo">
-      <div class="bench-copy">
-        <p class="bench-series">{en ? 'Curitiba, Brazil' : 'Curitiba, Brasil'} / Vértice Labs</p>
-        <h1 id="titulo">{en ? 'Put it to' : 'Ponha à'} <em>{en ? 'the test.' : 'prova.'}</em></h1>
-        <p class="bench-intro">{en ? 'A working laboratory for industrial problems, independent research and practical tools. Start with a test you can run yourself.' : 'Um laboratório de problemas industriais, pesquisa independente e ferramentas práticas. Comece com um teste que você mesmo pode rodar.'}</p>
-        <a class="bench-link" href="#industrial-bench">{en ? 'Get to the bench' : 'Ir para a bancada'} <span aria-hidden="true">↓</span></a>
+    <FieldRegister en={en} observatory={observatory} />
+    <section class="floor-section" aria-label={en ? 'First experiment' : 'Primeiro experimento'}>
+      <div class="floor-note">
+        <span>01 / {en ? 'ON THE FLOOR' : 'NO CHÃO DE FÁBRICA'}</span>
+        <h2>{en ? 'What went missing?' : 'O que saiu do lugar?'}</h2>
+        <p>{en ? 'Check the stockroom, then switch to maintenance and choose which machines need service first.' : 'Confira o estoque. Depois, mude para manutenção e escolha quais máquinas precisam de serviço primeiro.'}</p>
       </div>
       <IndustrialBench en={en} />
     </section>
@@ -135,21 +131,12 @@ const highlights = [
 
 <style>
   .product-home { --mint:var(--vl-color-accent); --soft:var(--vl-color-muted); --edge:var(--vl-color-line); --surface:var(--vl-color-surface); }
-  .bench-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--edge);margin-top:.7rem}
-  .bench-index a{display:flex;align-items:center;gap:.6rem;padding:.65rem .5rem .65rem 0;min-height:44px;font-size:.88rem;font-weight:600;color:var(--vl-color-text);text-decoration:none}
-  .bench-index a+a{border-left:1px solid var(--edge);padding-inline-start:clamp(.55rem,2.6vw,1.65rem)}
-  .bench-index span{font:500 .74rem var(--lab-mono);color:var(--mint)}
-  .bench-index a:hover,.bench-index a:focus-visible{text-decoration:underline;text-underline-offset:.27em;color:var(--mint)}
-  .bench-cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.6rem,5.4vw,5.4rem);align-items:start;padding-block:clamp(1.55rem,4.5vw,4.2rem) clamp(2.5rem,6vw,5rem);border-bottom:1px solid var(--edge);margin-bottom:2rem}
-  .bench-copy{align-self:center;min-width:0;border-left:4px solid var(--mint);padding-inline-start:clamp(.8rem,3vw,1.85rem)}
-  .bench-series{margin:0 0 1.18rem;color:var(--mint);font:500 .8rem var(--lab-mono)}
-  .bench-copy h1{color:var(--vl-color-text);font:700 clamp(3.55rem,8.65vw,7.45rem)/.83 var(--lab-sans);letter-spacing:-.09em;margin:0;max-width:9ch}
-  .bench-copy h1 em{display:block;font-family:Georgia,serif;color:var(--mint);font-weight:400;letter-spacing:-.08em;padding-bottom:.08em}
-  .bench-intro{font-size:clamp(1rem,1.6vw,1.18rem);color:var(--soft);line-height:1.58;max-width:34ch;margin:1.2rem 0 .75rem}
-  .bench-link{display:inline-flex;align-items:center;gap:.7rem;min-height:44px;color:var(--mint);text-underline-offset:.28em;font-weight:650}
-  .bench-link span{font-family:var(--lab-mono)}
-  @media(max-width:770px){.bench-cover{grid-template-columns:minmax(0,1fr)}.bench-copy h1{font-size:clamp(3.7rem,12vw,6.1rem)}}
-  @media(max-width:420px){.bench-index a{font-size:.77rem;line-height:1.15;gap:.32rem}.bench-index span{font-size:.69rem}}
+  .floor-section{display:grid;grid-template-columns:minmax(0,.69fr) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:start;padding:clamp(1.5rem,5vw,4.2rem) 0 2.3rem;border-bottom:1px solid var(--edge);margin-bottom:2rem}
+  .floor-note{padding:1.2rem 0 0;border-top:2px solid var(--mint)}
+  .floor-note span{color:var(--mint);font:500 .78rem var(--lab-mono)}
+  .floor-note h2{font:600 clamp(2.05rem,5vw,4.1rem)/.96 Georgia,serif;letter-spacing:-.06em;margin:.85rem 0}
+  .floor-note p{color:var(--soft);max-width:33ch;line-height:1.55}
+  @media(max-width:720px){.floor-section{grid-template-columns:1fr;gap:1rem}}
   .workbench { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,4vw,3rem); align-items:start; margin-bottom:3rem; }
   .product-catalog { scroll-margin-top:5rem; }
   .finder { max-width:42rem; margin:1.6rem 0 0; text-align:left; }

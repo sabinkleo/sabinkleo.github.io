@@ -71,3 +71,10 @@ Light theme is the default; dark theme follows `prefers-color-scheme`. Explicit 
 - 2026-12-07: Introduced shared burgundy/ivory identity, automatic dark theme, legacy aliases, and shared site-level design guidance.
 
 - 2026-12-07: Replaced the decorative atlas cover with a split industrial workbench, keeping both locales and the complete resource directory. The scan sweep only confirms a user-triggered action and is absent under reduced motion.
+
+## Field register and catalog audit
+
+- Reference direction chosen from the supplied visual board: editorial serif against a near-black plate, serial labels, and sparse line illustrations that preview working tools. The Vértice audit reference contributes the three-row SKU inspection with explicit status, not its screenshot or decorative floating panels. Adopted principles, not third-party art, logos, or claimed metrics.
+- The masthead acts as a compact tool index. Each miniature is a real link to a tool, not a decorative widget. The previously delivered stockroom and maintenance demo follows directly below it, with a separate evidence-led section.
+- The register and scanner use a bounded near-black surface with warm text and chartreuse only for a highlighted state or technical drawing. Shared page light/dark modes, labels, URLs and global navigation stay intact. The register uses system Georgia and existing body fallbacks; it adds no remote assets.
+- The scanner is deterministic and synthetic. Running reports 2 of 3 records flagged, applying sample corrections reports 0 of 3, and reset returns to an unscanned state. It never sends a product catalog to a server. Use the existing design skills for hierarchy, functional motion and before/after browser captures.

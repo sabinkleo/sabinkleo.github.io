@@ -1,5 +1,6 @@
 ---
 import Lab from '../layouts/Lab.astro';
+import CatalogAudit from './CatalogAudit.astro';
 const { lang = 'en' } = Astro.props;
 const en = lang === 'en';
 const t = (a: string,b: string) => en ? a : b;
@@ -23,6 +24,7 @@ const contact = 'https://wa.me/5541998844684?text=' + encodeURIComponent(t('Hell
     <p class="muted">{t('Manual assessment · Curitiba, Brazil · Remote delivery','Diagnóstico manual · Curitiba, PR · Atendimento remoto')}</p></div>
     <aside class="panel"><p class="kicker">{t('IMPLEMENTATION','IMPLEMENTAÇÃO')}</p><strong class="price">{t('From R$5,000','A partir de R$ 5.000')}</strong><p>{t('One store, up to 20 sample products, agreed fixes and one retest. Final scope agreed before payment.','Uma loja, até 20 produtos de amostra, correções acordadas e um reteste. Escopo final definido antes do pagamento.')}</p><p class="muted">{t('No guaranteed AI recommendations, checkout integrations or sales.','Sem garantia de recomendações por IA, integração de checkout ou vendas.')}</p></aside>
   </section>
+  <CatalogAudit en={en} />
   <section aria-labelledby="scope"><h2 id="scope">{t('What we deliver','O que entregamos')}</h2><div class="geo-grid">{items.map(([name,detail],i)=><article class="panel"><p class="kicker">0{i+1}</p><h3>{name}</h3><p>{detail}</p></article>)}</div></section>
   <section class="panel next"><h2>{t('Start with your website','Comece pelo seu site')}</h2><p>{t('Send your website, target market and priority products or services. We will assess fit before proposing implementation.','Envie seu site, mercado-alvo e produtos ou serviços prioritários. Avaliamos a adequação antes de propor a implementação.')}</p><a class="cta" href={contact}>{t('Talk on WhatsApp','Conversar pelo WhatsApp')} ↗</a></section>
 </main>
