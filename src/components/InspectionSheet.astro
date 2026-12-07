@@ -147,12 +147,12 @@ const t = en ? {
         this.querySelectorAll<HTMLElement>('[data-callout]').forEach(node => { node.dataset.state = 'pending'; });
         figure.dataset.state = 'idle';
       };
-      const setDrawing = (labels: string[], flagged: number[] = [], clean: boolean[] = []) => {
+      const setDrawing = (labels: string[], flagged: number[] = [], clean: boolean[] = [], queued: number[] = []) => {
         labels.forEach((label, i) => {
           const node = this.querySelector<HTMLElement>(`[data-callout="${i}"]`)!;
           const caption = this.querySelector<SVGTextElement>(`[data-svg-label="${i}"]`)!;
           caption.textContent = label.toUpperCase();
-          node.dataset.state = clean[i] ? 'clean' : flagged.includes(i) ? 'flagged' : 'pending';
+          node.dataset.state = clean[i] ? 'clean' : flagged.includes(i) ? 'flagged' : queued.includes(i) ? 'queued' : 'pending';
         });
       };
       const resultRow = (title: string, detail: string, state: 'flagged' | 'clean' | 'queued') => {
@@ -194,7 +194,7 @@ const t = en ? {
       const renderMaintenance = () => {
         const rows = planMaintenance(Number(select.value));
         figure.dataset.state = rows.length ? 'queued' : 'idle';
-        setDrawing(t.maintenanceLabels, rows.map((_, i) => i));
+        setDrawing(t.maintenanceLabels, [], [], rows.map((_, i) => i));
         rows.forEach((row, i) => ticks[i]?.classList.add('is-filled'));
         timelineWrap.hidden = false;
         this.querySelector<HTMLElement>('[data-timeline-count]')!.textContent = `${rows.length} / 3`;
@@ -259,6 +259,7 @@ const t = en ? {
   .part-detail,.dimension-lines path{stroke:var(--vl-color-muted);stroke-width:1.5;opacity:.7}
   .part-hole{fill:var(--vl-color-surface);stroke:var(--vl-color-muted);stroke-width:2}
   .hole-center{fill:var(--vl-color-muted)}
+  .part-outline,.part-detail,.dimension-lines path,.leader,.callout-ring{vector-effect:non-scaling-stroke}
   .dimension-lines{stroke:var(--vl-color-muted);stroke-width:1;opacity:.55}
   .callout-ring{fill:var(--vl-color-surface);stroke:var(--vl-color-muted);stroke-width:1.5}
   .callout-number{fill:var(--vl-color-text);font:500 15px var(--vl-font-mono)}
@@ -297,6 +298,6 @@ const t = en ? {
   .sheet-results :global(li[data-result="flagged"] strong){color:var(--vl-color-error)}
   .sheet-results :global(li[data-result="clean"] strong){color:var(--vl-color-accent)}
   :focus-visible{outline:2px solid var(--vl-color-focus);outline-offset:3px}
-  @media(max-width:430px){inspection-sheet{padding:12px}.sheet-head{gap:6px}.sheet-head>span:first-child{max-width:45%}.fictional{max-width:52%;font-size:9px}.mode-control button{font-size:10px}.part-drawing{max-height:none}.sheet-controls{gap:7px}.sheet-controls label{width:100%}.sheet-controls select{width:100%}.sheet-results :global(li){font-size:11px}}
+  @media(max-width:430px){inspection-sheet{padding:12px}.sheet-head{gap:6px}.sheet-head>span:first-child{max-width:45%}.fictional{max-width:52%;font-size:9px}.mode-control button{font-size:10px}.callout-number{font-size:25px}.callout-caption{display:none}.drawing-labels{font-size:21px}.part-drawing{max-height:none}.sheet-controls{gap:7px}.sheet-controls label{width:100%}.sheet-controls select{width:100%}.sheet-results :global(li){font-size:11px}}
   @media(prefers-reduced-motion:reduce){.part-drawing *{scroll-behavior:auto}}
 </style>

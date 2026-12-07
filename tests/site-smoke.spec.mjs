@@ -118,6 +118,27 @@ test('Shared menu stays one row and supports language, theme, focus trap and Esc
   await expect(opener).toHaveAttribute('aria-expanded','false');
 });
 
+test('Skip link moves keyboard focus to the main content', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('vertice_measurement_consent_v2', 'none'));
+  await page.goto(origin + '/pt/');
+  const skip = page.locator('a.skip[href="#conteudo"]');
+  await page.keyboard.press('Tab');
+  await expect(skip).toBeFocused();
+  expect(await skip.evaluate(node => node.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#conteudo$/);
+  await expect(page.locator('#conteudo')).toBeFocused();
+});
+
+test('Mechatronics page fits the 673px mobile breakpoint', async ({ page }) => {
+  await page.setViewportSize({ width:673, height:900 });
+  for (const scheme of ['light','dark']) {
+    await page.emulateMedia({ colorScheme:scheme });
+    await page.goto(origin + '/estudos/mecatronica/');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme} theme`).toBeLessThanOrEqual(673);
+  }
+});
+
 test('All built pages fit a 360px viewport in both themes', async ({ page }) => {
   test.setTimeout(180000);
   const pages = builtHtmlRoutes();

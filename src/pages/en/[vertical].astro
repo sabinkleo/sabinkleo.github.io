@@ -14,7 +14,7 @@ export function getStaticPaths() {
 const { spec } = Astro.props;
 ---
 <BaseLayout technical lang="en" title={spec.title + ' | Vértice Labs'} description={spec.description}>
-  <main id="conteudo" class="frame">
+  <main id="conteudo" class="frame" tabindex="-1">
     <header class="vertical-hero"><div><p class="eyebrow">ENGINEERING / {spec.slug.toUpperCase()}</p>
       <h1>{spec.title}<span class="accent">.</span></h1><p class="intro">{spec.description}</p>
       <LabButton primary href="#diagnostic">Check readiness ↓</LabButton></div>

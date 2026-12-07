@@ -39,6 +39,28 @@ function sharedFooter(en) {
   return `<div class="vl-legacy-footer-links"><span class="vl-footer-signature">VÉRTICE LABS / CURITIBA, BR</span><nav aria-label="${en ? 'Footer links' : 'Links do rodapé'}"><a href="${en ? '/en/observatory/' : '/observatorio/'}">${en ? 'Observatory' : 'Observatório'}</a><a href="/games/">Arcade</a><a href="/crm/">CRM</a><a href="/politica-de-privacidade/">${en ? 'Privacy' : 'Privacidade'}</a></nav></div>`;
 }
 
+function ensureSkipTarget(html) {
+  const skip = html.match(/<a\b(?=[^>]*class=["'][^"']*(?:skip|vl-public-skip)[^"']*["'])[^>]*href=["']#([^"']+)["']/i);
+  const requested = skip?.[1] || 'conteudo';
+  if (new RegExp(`\\bid=["']${requested.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["']`, 'i').test(html)) return html;
+  const main = html.match(/<main\b[^>]*>/i);
+  if (main) {
+    if (/\bid=["'][^"']+["']/i.test(main[0])) {
+      return html.replace(main[0], `<span id="${requested}" tabindex="-1"></span>` + main[0]);
+    }
+    return html.replace(main[0], main[0].replace(/>$/, ` id="${requested}" tabindex="-1">`));
+  }
+  const dialogEnd = html.indexOf('</dialog>');
+  const contentStart = dialogEnd >= 0 ? dialogEnd + '</dialog>'.length : html.indexOf('</header>') + '</header>'.length;
+  const tail = html.slice(Math.max(0, contentStart));
+  const content = tail.match(/<(?:section|article|h1|p|div)\b[^>]*>/i);
+  if (content) {
+    const target = content[0].replace(/>$/, ` id="${requested}" tabindex="-1">`);
+    return html.slice(0, contentStart) + tail.replace(content[0], target);
+  }
+  return html.slice(0, contentStart) + `<span id="${requested}" tabindex="-1"></span>` + html.slice(contentStart);
+}
+
 // Standardize every published static page while preserving the offline game and print output.
 async function attachPublicHud(dir, prefix = '') {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -69,6 +91,7 @@ async function attachPublicHud(dir, prefix = '') {
         if (footerEnd >= 0) html = html.slice(0, footerEnd) + footerLinks + html.slice(footerEnd);
       } else html = html.replace(/<\/body>/i, `<footer class="vl-global-footer">${footerLinks}</footer></body>`);
     }
+    if (prefix !== 'crm/') html = ensureSkipTarget(html);
     if (prefix === 'solucoes/' && entry.name === 'index.html') {
       const email = process.env.PUBLIC_CONTACT_EMAIL || '';
       if (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email)) {
