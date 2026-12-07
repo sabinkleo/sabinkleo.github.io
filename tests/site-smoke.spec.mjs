@@ -762,3 +762,32 @@ test('market charts render real local history and support keyboard inspection', 
     await expect(page.locator(readout)).toHaveText(last);
   }
 });
+
+test('Industrial workbench reconciles assets and filters maintenance on both homepages', async ({ page }) => {
+  const scenarios = [
+    { route:'/', width:1440, scheme:'light', scan:'Scan this stockroom', mismatch:'Discrepancies: 2/3', mode:'Maintenance planning', run:'Build service queue', queue:'Assets in queue: 3' },
+    { route:'/pt/', width:360, scheme:'dark', scan:'Conferir estoque', mismatch:'Divergências: 2/3', mode:'Plano de manutenção', run:'Montar fila de manutenção', queue:'Ativos na fila: 3' },
+  ];
+  await page.addInitScript(() => localStorage.setItem('vertice_measurement_consent_v2', 'none'));
+  for (const t of scenarios) {
+    await page.setViewportSize({width:t.width,height:900});
+    await page.emulateMedia({ colorScheme:t.scheme, reducedMotion:'reduce' });
+    const response=await page.goto(origin+t.route, {waitUntil:'domcontentloaded'});
+    expect(response?.status()).toBe(200);
+    const bench=page.locator('industrial-bench');
+    const scan=bench.getByRole('button',{name:t.scan});
+    await scan.focus();
+    await page.keyboard.press('Enter');
+    await expect(bench.getByRole('status')).toHaveText(t.mismatch);
+    await expect(bench.locator('[data-results] li')).toHaveCount(3);
+    await expect(bench.locator('[data-results] li').nth(1)).toContainText('A2 → B2');
+    expect(await bench.locator('.scan-sweep').evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
+    await bench.getByRole('button',{name:t.mode}).click();
+    await expect(bench.locator('[data-results]')).toBeHidden();
+    await bench.locator('select').selectOption('30');
+    await bench.getByRole('button',{name:t.run}).click();
+    await expect(bench.getByRole('status')).toHaveText(t.queue);
+    await expect(bench.getByRole('link')).toHaveAttribute('href','/n1/');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(t.width);
+  }
+});

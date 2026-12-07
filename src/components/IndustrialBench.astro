@@ -1,0 +1,158 @@
+---
+const { en } = Astro.props;
+const t = en ? {
+  title:'Industrial workbench', label:'BANCADA / 01', local:'Synthetic data · runs locally',
+  inventory:'Asset tracking', maintenance:'Maintenance planning',
+  invPrompt:'Find what is missing before the count closes.',
+  maintPrompt:'Decide what needs service before the next shift.',
+  scan:'Scan this stockroom', run:'Build service queue',
+  filter:'Service horizon', days:['Overdue only','Next 7 days','Next 30 days'],
+  awaiting:'Waiting for a run.', result:'Run result', actions:'Open the full N1 tool',
+  none:'Nothing is due in this window.', note:'Prototype only. Nothing is sent to a server by this bench.',
+  discrepancy:'Discrepancies',shelf:'Shelf',read:'Read OK',moved:'Wrong shelf',absent:'Missing',
+  due:'Due today',overdue:'days overdue',future:'days remaining',queued:'Assets in queue', name:'Asset'
+} : {
+  title:'Bancada industrial', label:'BANCADA / 01', local:'Dados fictícios · roda no navegador',
+  inventory:'Rastreio de ativos', maintenance:'Plano de manutenção',
+  invPrompt:'Encontre o que sumiu antes de fechar a contagem.',
+  maintPrompt:'Veja o que precisa de manutenção antes do próximo turno.',
+  scan:'Conferir estoque', run:'Montar fila de manutenção',
+  filter:'Janela de manutenção', days:['Só vencidos','Próximos 7 dias','Próximos 30 dias'],
+  awaiting:'Aguardando execução.', result:'Resultado', actions:'Abrir o N1 completo',
+  none:'Nenhum ativo vence nessa janela.', note:'Protótipo. A bancada não envia dados a um servidor.',
+  discrepancy:'Divergências',shelf:'Prateleira',read:'Conferido',moved:'Local incorreto',absent:'Ausente',
+  due:'Vence hoje',overdue:'dias em atraso',future:'dias restantes',queued:'Ativos na fila', name:'Ativo'
+};
+---
+<industrial-bench id="industrial-bench" data-lang={en?'en':'pt'} data-labels={JSON.stringify(t)}>
+  <div class="bench-top"><span>{t.label}</span><span>{t.local}</span></div>
+  <h2>{t.title}</h2>
+  <div class="bench-modes" role="group" aria-label={t.title}>
+    <button type="button" data-mode="inventory" aria-pressed="true" disabled>{t.inventory}</button>
+    <button type="button" data-mode="maintenance" aria-pressed="false" disabled>{t.maintenance}</button>
+  </div>
+  <div class="bench-stage">
+    <svg viewBox="0 0 420 170" aria-hidden="true" class="bench-machine">
+      <defs><pattern id="bench-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" opacity=".14"/></pattern></defs>
+      <rect x="0" y="0" width="420" height="170" fill="url(#bench-grid)"/>
+      <path d="M35 30H52M35 30v18m350-18h-17m17 0v18M35 142h17m-17 0v-18m350 18h-17m17 0v-18" fill="none" stroke="currentColor" opacity=".65" />
+      <g data-view="inventory" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M92 137V49h236v88M92 101h236M109 137h201M117 61h51v40h-51zM184 61h51v40h-51zM251 61h51v40h-51zM131 70h23m44 0h23m44 0h23" />
+        <path class="scan-sweep" d="M110 46v74" stroke-width="3" opacity="0"/>
+        <path d="M140 110h30m25 0h30m25 0h30" opacity=".5"/>
+      </g>
+      <g data-view="maintenance" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="210" cy="85" r="51"/><circle cx="210" cy="85" r="43" stroke-dasharray="2 9"/>
+        <path d="M210 54v32l24 13M88 62h43M88 85h59m-59 23h43m201-46h-43m43 23h-59m59 23h-43"/>
+        <circle cx="210" cy="85" r="3" fill="currentColor"/>
+      </g>
+    </svg>
+    <p data-prompt>{t.invPrompt}</p>
+  </div>
+  <form>
+    <label data-horizon hidden>{t.filter}
+      <select name="horizon">
+        {t.days.map((label,i) => <option value={[0,7,30][i]} selected={i===1}>{label}</option>)}
+      </select>
+    </label>
+    <button type="submit" data-run disabled>{t.scan}</button>
+  </form>
+  <div class="bench-output" aria-label={t.result}>
+    <p role="status" data-summary>{t.awaiting}</p>
+    <ul data-results hidden></ul>
+  </div>
+  <div class="bench-foot"><small>{t.note}</small><a href="/n1/">{t.actions} ↗</a></div>
+</industrial-bench>
+
+<script>
+  import { reconcileAssets, planMaintenance } from '../services/industrial-bench.mjs';
+  class IndustrialBench extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return;
+      this.dataset.ready = 'true';
+      this.dataset.mode = 'inventory';
+      const lang = this.dataset.lang === 'en' ? 'en' : 'pt';
+      const t = JSON.parse(this.dataset.labels || '{}');
+      const q = (s: string) => this.querySelector<HTMLElement>(s)!;
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-mode]')];
+      const run = this.querySelector<HTMLButtonElement>('[data-run]')!;
+      const select = this.querySelector<HTMLSelectElement>('select')!;
+      const list = q('[data-results]');
+      const label = q('[data-horizon]');
+      const summary = q('[data-summary]');
+      const reset = () => { summary.textContent = t.awaiting; list.hidden = true; list.replaceChildren(); };
+      const render = () => {
+        if (this.dataset.mode === 'inventory') {
+          const rows = reconcileAssets();
+          summary.textContent = `${t.discrepancy}: ${rows.filter(r => r.state !== 'read').length}/${rows.length}`;
+          list.replaceChildren(...rows.map(row => item(
+            row.id, row.state === 'moved' ? `${t.moved}: ${row.expected} → ${row.actual}`
+              : row.state === 'absent' ? `${t.absent} · ${t.shelf} ${row.expected}`
+              : `${t.read} · ${t.shelf} ${row.actual}`, row.state !== 'read')));
+          this.classList.remove('bench-ran');
+          requestAnimationFrame(() => this.classList.add('bench-ran'));
+        } else {
+          const rows = planMaintenance(Number(select.value));
+          summary.textContent = rows.length ? `${t.queued}: ${rows.length}` : t.none;
+          list.replaceChildren(...rows.map(row => item(lang === 'en' ? row.en : row.pt,
+            row.days === 0 ? t.due : `${Math.abs(row.days)} ${row.days < 0 ? t.overdue : t.future}`, row.days < 0)));
+        }
+        list.hidden = list.childElementCount === 0;
+      };
+      function item(name:string, detail:string, warning:boolean) {
+        const li=document.createElement('li');
+        const a=document.createElement('strong'); a.textContent=name;
+        const b=document.createElement('span'); b.textContent=detail;
+        if(warning) b.className='bench-warning';
+        li.append(a,b);
+        return li;
+      }
+      for(const button of buttons) {
+        button.disabled=false;
+        button.addEventListener('click',()=>{
+          const mode=button.dataset.mode || 'inventory';
+          if(mode === this.dataset.mode) return;
+          this.dataset.mode=mode;
+          for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));
+          label.hidden=mode==='inventory';
+          run.textContent=mode==='inventory'?t.scan:t.run;
+          q('[data-prompt]').textContent=mode==='inventory'?t.invPrompt:t.maintPrompt;
+          reset();
+        });
+      }
+      run.disabled=false;
+      select.addEventListener('change', reset);
+      this.querySelector('form')!.addEventListener('submit', event => { event.preventDefault(); render(); });
+    }
+  }
+  if (!customElements.get('industrial-bench')) customElements.define('industrial-bench',IndustrialBench);
+</script>
+<style>
+  industrial-bench { --ink:var(--vl-color-text); --accent:var(--vl-color-accent); --line:var(--vl-color-line); display:block; width:100%; min-width:0; background:var(--vl-color-surface); border:1px solid var(--line); padding:clamp(1rem,3vw,1.65rem); color:var(--ink); scroll-margin-top:6rem; }
+  .bench-top,.bench-foot{display:flex;justify-content:space-between;gap:.7rem;flex-wrap:wrap;align-items:center;color:var(--vl-color-muted);font-size:.74rem;}
+  .bench-top span:first-child{font-family:var(--lab-mono);color:var(--accent);}
+  h2{font-size:clamp(1.45rem,3vw,2.05rem);margin:.6rem 0 1rem;letter-spacing:-.045em;line-height:1.1;}
+  .bench-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);}
+  button,select{font:600 .9rem/1.15 var(--lab-sans);min-height:44px;border-radius:var(--vl-radius-control);cursor:pointer;}
+  .bench-modes button{background:var(--vl-color-ground);color:var(--ink);border:0;padding:.6rem .35rem;}
+  .bench-modes button[aria-pressed="true"]{background:var(--vl-color-accent);color:var(--vl-color-on-accent);}
+  .bench-stage{margin-top:1rem;background:var(--vl-color-ground);padding:.65rem .8rem;}
+  .bench-machine{color:var(--accent);display:block;width:100%;height:auto;max-height:160px;}
+  [data-view="maintenance"],[data-mode="maintenance"] [data-view="inventory"]{display:none;}
+  [data-mode="maintenance"] [data-view="maintenance"]{display:block;}
+  .bench-stage p{font-size:.9rem;margin:.4rem 0;}
+  form{display:flex;gap:.7rem;flex-wrap:wrap;align-items:end;margin-top:.85rem;}
+  label{display:grid;gap:.25rem;min-width:0;font-size:.8rem;color:var(--vl-color-muted);}
+  label[hidden]{display:none;}
+  select,[data-run]{color:var(--ink);background:var(--vl-color-ground);border:1px solid var(--line);padding:.6rem .75rem;}
+  [data-run]{background:var(--vl-color-accent);color:var(--vl-color-on-accent);border-color:var(--accent);}
+  button:disabled{opacity:.65;cursor:default;}
+  .bench-output{margin:.8rem 0 .75rem;}
+  .bench-output p{font-size:.9rem;min-height:1.3rem;margin:0;color:var(--accent);font-weight:650;}
+  ul{list-style:none;padding:0;margin:.45rem 0 0;}
+  ul :global(li){display:flex;justify-content:space-between;gap:.45rem;padding:.33rem 0;border-bottom:1px solid var(--line);font-size:.8rem;}
+  ul :global(.bench-warning){color:var(--vl-color-error);}
+  .bench-foot a{color:var(--accent);padding:.25rem 0;}
+  :focus-visible{outline:2px solid var(--vl-color-focus);outline-offset:2px;}
+  @media(prefers-reduced-motion:no-preference){.bench-ran .scan-sweep{animation:bench-scan .45s ease-out;} @keyframes bench-scan{0%{transform:translateX(0);opacity:0;}20%{opacity:.9;}100%{transform:translateX(200px);opacity:0;}}}
+</style>

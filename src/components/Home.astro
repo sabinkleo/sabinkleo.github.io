@@ -1,5 +1,6 @@
 ---
 import AiEntry from './AiEntry';
+import IndustrialBench from './IndustrialBench.astro';
 import Lab from '../layouts/Lab.astro';
 const { lang = 'en' } = Astro.props;
 const en = lang === 'en';
@@ -54,21 +55,6 @@ const pillars = [
   },
 ];
 
-// Project a ridge surface into a stack of contour profiles for the atlas cover.
-const ridges = Array.from({ length: 40 }, (_, row) => {
-  const y = row / 39;
-  const points = Array.from({ length: 101 }, (_, column) => {
-    const x = column / 100;
-    const crest = .57 + .13 * Math.sin(y * 4);
-    const peak = Math.exp(-Math.pow((x - crest) / .17, 2));
-    const spur = Math.exp(-Math.pow((x - .32 - y * .09) / .13, 2));
-    const height = (peak * 148 + spur * 62) * (.54 + .46 * Math.sin(y * Math.PI));
-    const folds = (7 * Math.sin(x * 69 + y * 7) + 4 * Math.sin(x * 123 - y * 4)) * peak;
-    return `${column === 0 ? 'M' : 'L'}${column * 6},${(116 + y * 214 - height + folds).toFixed(1)}`;
-  });
-  return points.join(' ') + ' V340 H0 Z';
-});
-
 const highlights = [
   { label: en ? 'Business' : 'Negócios', title: en ? 'I sell through WhatsApp.' : 'Vendo pelo WhatsApp.', detail: en ? 'Find gaps in follow-up and organize your sales process.' : 'Identifique falhas no atendimento e organize seu processo comercial.', href: '/solucoes/', link: en ? 'Explore implementation (PT)' : 'Conhecer a implantação', icon: '01' },
   { label: en ? 'Research' : 'Pesquisa', title: en ? 'I follow technology.' : 'Acompanho tecnologia.', detail: en ? 'Verified technology news, sources and practical implications.' : 'Notícias de tecnologia verificadas, fontes e impactos práticos.', href: observatory, link: en ? 'Read the Observatory' : 'Ler o Observatório', icon: '02' },
@@ -77,14 +63,19 @@ const highlights = [
 ---
 <Lab home lang={lang} title="Vértice Labs — Research & tools" description={en ? "Independent laboratory for research, business diagnostics, visual analysis and engineering." : "Laboratório independente de pesquisa, diagnóstico comercial, análise visual e engenharia."}>
   <main id="conteudo" class="frame product-home">
-    <section data-catalog-hero class="atlas-cover" aria-labelledby="titulo">
-      <svg class="relief" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        {ridges.map(path => <path d={path} />)}
-      </svg>
-      <div class="cover-type">
-        <h1 id="titulo">{en ? 'Lab' : 'Atlas do'}<br /><em>{en ? 'atlas' : 'laboratório'}</em></h1>
-        <p>{en ? 'Tools, field notes and experiments from Vértice Labs.' : 'Ferramentas, notas de campo e experimentos da Vértice Labs.'}</p>
+    <nav class="bench-index" aria-label={en ? 'Workbench index' : 'Índice da bancada'}>
+      <a href="#industrial-bench"><span>01</span>{en ? 'Run a prototype' : 'Testar protótipo'}</a>
+      <a href="#pilares"><span>02</span>{en ? 'Tool directory' : 'Diretório'}</a>
+      <a href={observatory}><span>03</span>{en ? 'Field notes' : 'Notas de campo'}</a>
+    </nav>
+    <section data-catalog-hero class="bench-cover" aria-labelledby="titulo">
+      <div class="bench-copy">
+        <p class="bench-series">{en ? 'Curitiba, Brazil' : 'Curitiba, Brasil'} / Vértice Labs</p>
+        <h1 id="titulo">{en ? 'Put it to' : 'Ponha à'} <em>{en ? 'the test.' : 'prova.'}</em></h1>
+        <p class="bench-intro">{en ? 'A working laboratory for industrial problems, independent research and practical tools. Start with a test you can run yourself.' : 'Um laboratório de problemas industriais, pesquisa independente e ferramentas práticas. Comece com um teste que você mesmo pode rodar.'}</p>
+        <a class="bench-link" href="#industrial-bench">{en ? 'Get to the bench' : 'Ir para a bancada'} <span aria-hidden="true">↓</span></a>
       </div>
+      <IndustrialBench en={en} />
     </section>
     <section id="pilares" class="pillars product-catalog" aria-labelledby="pilares-titulo">
       <div class="section-bar"><h2 id="pilares-titulo">{en ? 'Browse by field' : 'Explore por área'}</h2></div>
@@ -144,13 +135,21 @@ const highlights = [
 
 <style>
   .product-home { --mint:var(--vl-color-accent); --soft:var(--vl-color-muted); --edge:var(--vl-color-line); --surface:var(--vl-color-surface); }
-  .atlas-cover { isolation:isolate; position:relative; overflow:hidden; display:flex; align-items:flex-end; min-height:clamp(17rem,29vw,25rem); margin-block:1rem 2rem; padding:clamp(1.2rem,4vw,3.5rem); background:var(--vl-color-featured); color:var(--vl-color-text); border-block:1px solid var(--edge); }
-  .relief { position:absolute; z-index:-1; right:0; bottom:0; width:67%; height:100%; }
-  .relief path { fill:var(--vl-color-surface); stroke:color-mix(in srgb,var(--vl-color-accent) 54%,transparent); stroke-width:1; }
-  .cover-type { max-width:53%; }
-  .atlas-cover h1 { color:inherit; font:650 clamp(3.2rem,7vw,6.5rem)/.88 var(--lab-sans); letter-spacing:-.075em; margin:0; }
-  .atlas-cover h1 em { font-family:Georgia,serif; font-weight:400; letter-spacing:-.07em; }
-  .cover-type p { font-size:1rem; line-height:1.45; max-width:33ch; margin:1.15rem 0 0; }
+  .bench-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--edge);margin-top:.7rem}
+  .bench-index a{display:flex;align-items:center;gap:.6rem;padding:.65rem .5rem .65rem 0;min-height:44px;font-size:.88rem;font-weight:600;color:var(--vl-color-text);text-decoration:none}
+  .bench-index a+a{border-left:1px solid var(--edge);padding-inline-start:clamp(.55rem,2.6vw,1.65rem)}
+  .bench-index span{font:500 .74rem var(--lab-mono);color:var(--mint)}
+  .bench-index a:hover,.bench-index a:focus-visible{text-decoration:underline;text-underline-offset:.27em;color:var(--mint)}
+  .bench-cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.6rem,5.4vw,5.4rem);align-items:start;padding-block:clamp(1.55rem,4.5vw,4.2rem) clamp(2.5rem,6vw,5rem);border-bottom:1px solid var(--edge);margin-bottom:2rem}
+  .bench-copy{align-self:center;min-width:0;border-left:4px solid var(--mint);padding-inline-start:clamp(.8rem,3vw,1.85rem)}
+  .bench-series{margin:0 0 1.18rem;color:var(--mint);font:500 .8rem var(--lab-mono)}
+  .bench-copy h1{color:var(--vl-color-text);font:700 clamp(3.55rem,8.65vw,7.45rem)/.83 var(--lab-sans);letter-spacing:-.09em;margin:0;max-width:9ch}
+  .bench-copy h1 em{display:block;font-family:Georgia,serif;color:var(--mint);font-weight:400;letter-spacing:-.08em;padding-bottom:.08em}
+  .bench-intro{font-size:clamp(1rem,1.6vw,1.18rem);color:var(--soft);line-height:1.58;max-width:34ch;margin:1.2rem 0 .75rem}
+  .bench-link{display:inline-flex;align-items:center;gap:.7rem;min-height:44px;color:var(--mint);text-underline-offset:.28em;font-weight:650}
+  .bench-link span{font-family:var(--lab-mono)}
+  @media(max-width:770px){.bench-cover{grid-template-columns:minmax(0,1fr)}.bench-copy h1{font-size:clamp(3.7rem,12vw,6.1rem)}}
+  @media(max-width:420px){.bench-index a{font-size:.77rem;line-height:1.15;gap:.32rem}.bench-index span{font-size:.69rem}}
   .workbench { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,4vw,3rem); align-items:start; margin-bottom:3rem; }
   .product-catalog { scroll-margin-top:5rem; }
   .finder { max-width:42rem; margin:1.6rem 0 0; text-align:left; }
@@ -194,11 +193,6 @@ const highlights = [
   @media (max-width:360px) { .resource-group summary { grid-template-columns:auto minmax(0,1fr) auto; } .resource-count { grid-column:2; } .disclosure-arrow { grid-column:3; grid-row:1 / span 2; } }
   @media(max-width:760px) {
     .highlight-grid,.workbench { grid-template-columns:minmax(0,1fr); }
-    .atlas-cover { margin-top:.6rem; min-height:16rem; padding:1.25rem; align-items:flex-end; }
-    .relief { width:100%; height:88%; bottom:auto; top:-7%; right:-18%; opacity:.84; }
-    .cover-type { max-width:100%; }
-    .cover-type h1 { font-size:clamp(3.15rem,13vw,5.3rem); text-shadow:0 2px 8px color-mix(in srgb,var(--vl-color-ground) 45%,transparent); }
-    .cover-type p { max-width:29ch; margin-top:.8rem; }
   }
   @media(prefers-reduced-motion:no-preference) { .highlight { transition:border-color .18s ease,transform .18s ease; } .highlight:hover { border-color:var(--vl-color-accent); transform:translateY(-2px); } }
   .diagnosis-preview { min-width:0; border:1px solid var(--edge); border-radius:var(--vl-radius-panel); background:var(--surface); padding:clamp(1rem,3vw,2rem); align-self:start; }
