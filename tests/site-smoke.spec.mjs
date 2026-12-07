@@ -68,6 +68,19 @@ for (const route of routes) {
   });
 }
 
+test('Legacy global navigation is replaced while section navigation stays', async ({ page }) => {
+  const opsec = await page.goto(origin + '/privacy/', { waitUntil:'domcontentloaded' });
+  expect(opsec?.status()).toBe(200);
+  await expect(page.locator('header[data-vl-header]')).toHaveCount(1);
+  await expect(page.locator('nav.vl-nav[aria-label="Menu da Vértice"]')).toHaveCount(0);
+  await expect(page.getByRole('navigation', { name:'Seções do OPSEC Lab' })).toBeVisible();
+
+  const circuit = await page.goto(origin + '/estudos/mecatronica/circuitos/', { waitUntil:'domcontentloaded' });
+  expect(circuit?.status()).toBe(200);
+  await expect(page.locator('header[data-vl-header]')).toHaveCount(1);
+  await expect(page.locator('nav.vl-nav[aria-label="Navegação"]')).toBeVisible();
+});
+
 test('Homepage replaces the card wall with a bilingual inspection-led index', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('vertice_measurement_consent_v2', 'none'));
   for (const t of [
