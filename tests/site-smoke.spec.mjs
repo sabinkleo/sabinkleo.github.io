@@ -89,6 +89,16 @@ test('Homepage replaces the card wall with a bilingual inspection-led index', as
   }
 });
 
+test('Critical public destinations return successfully', async ({ request }) => {
+  for (const route of [
+    '/en/observatory/', '/observatorio/', '/solucoes/', '/raio-x-vendas/',
+    '/en/', '/estudos/mecatronica/', '/en/lab/', '/games/', '/crm/', '/agentic-commerce/'
+  ]) {
+    const response = await request.get(origin + route);
+    expect(response.status(), route).toBe(200);
+  }
+});
+
 test('Shared menu stays one row and supports language, theme, focus trap and Escape', async ({ page }) => {
   await page.setViewportSize({ width:360, height:800 });
   await page.emulateMedia({ colorScheme:'dark' });
@@ -159,6 +169,14 @@ test('All built pages fit a 360px viewport in both themes', async ({ page }) => 
         await page.waitForURL(url => url.pathname !== route, { timeout:10000 });
       }
       const width = await page.evaluate(() => document.documentElement.scrollWidth);
+      if (width > 360) {
+        const elements = await page.evaluate(() => [...document.querySelectorAll('body *')].map(element => {
+          const rect = element.getBoundingClientRect();
+          return {tag:element.tagName, id:element.id, className:typeof element.className === 'string' ? element.className : '', left:Math.round(rect.left), right:Math.round(rect.right), width:Math.round(rect.width), scrollWidth:element.scrollWidth};
+        }).filter(item => item.right > innerWidth + 1 || item.left < -1).slice(0,12));
+        if (route === '/games/embercrown/') await page.screenshot({path:'docs/design/home-game-overflow.png'});
+        expect(width, `${route} overflows at 360px (${theme}); elements: ${JSON.stringify(elements)}`).toBeLessThanOrEqual(360);
+      }
       expect(width, `${route} overflows at 360px (${theme})`).toBeLessThanOrEqual(360);
     }
   }
@@ -479,6 +497,12 @@ for (const width of [320, 375, 390, 768, 1440]) {
       expect(box.x, label).toBeGreaterThanOrEqual(0);
       expect(box.x + box.width, label).toBeLessThanOrEqual(width);
     }
+    await page.keyboard.press('Shift+Tab');
+    await expect(page.locator('button.vl-key')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(siteMenu).toBeHidden();
+    await expect(menuButton).toBeFocused();
+    await menuButton.click();
     await siteMenu.getByRole('link', { name: /Ferramentas/ }).click();
     await expect(page).toHaveURL(origin + '/pt/#inspection');
     const diagnostic = page.locator('.workshop-row a[href="/raio-x-vendas/"]').first();
@@ -834,6 +858,7 @@ for (const width of [375, 1440]) {
     ];
     for (const [from, query, to] of pages) {
       await page.goto(origin + from);
+      await page.locator('[data-menu-open]').click();
       await page.locator('button.vl-key').click();
       const search = page.getByRole('dialog').getByRole('combobox');
       await search.fill(query);

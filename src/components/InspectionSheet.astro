@@ -144,7 +144,11 @@ const t = en ? {
         repair.hidden = true;
         timelineWrap.hidden = true;
         ticks.forEach(tick => tick.classList.remove('is-filled'));
-        this.querySelectorAll<HTMLElement>('[data-callout]').forEach(node => { node.dataset.state = 'pending'; });
+        this.querySelectorAll<HTMLElement>('[data-callout]').forEach(node => {
+          node.dataset.state = 'pending';
+          node.querySelector<SVGPathElement>('.mark-cross')!.style.display = 'none';
+          node.querySelector<SVGPathElement>('.mark-check')!.style.display = 'none';
+        });
         figure.dataset.state = 'idle';
       };
       const setDrawing = (labels: string[], flagged: number[] = [], clean: boolean[] = [], queued: number[] = []) => {
@@ -152,7 +156,10 @@ const t = en ? {
           const node = this.querySelector<HTMLElement>(`[data-callout="${i}"]`)!;
           const caption = this.querySelector<SVGTextElement>(`[data-svg-label="${i}"]`)!;
           caption.textContent = label.toUpperCase();
-          node.dataset.state = clean[i] ? 'clean' : flagged.includes(i) ? 'flagged' : queued.includes(i) ? 'queued' : 'pending';
+          const state = clean[i] ? 'clean' : flagged.includes(i) ? 'flagged' : queued.includes(i) ? 'queued' : 'pending';
+          node.dataset.state = state;
+          node.querySelector<SVGPathElement>('.mark-cross')!.style.display = state === 'flagged' ? 'block' : 'none';
+          node.querySelector<SVGPathElement>('.mark-check')!.style.display = state === 'clean' ? 'block' : 'none';
         });
       };
       const resultRow = (title: string, detail: string, state: 'flagged' | 'clean' | 'queued') => {
