@@ -909,6 +909,9 @@ test('Inspection sheet changes the drawing for inventory, maintenance and catalo
     await expect(sheet.locator('[data-callout][data-state="flagged"]')).toHaveCount(2);
     await expect(sheet.locator('[data-callout="0"] .mark-cross')).toHaveCSS('display','block');
     await expect(sheet.locator('[data-callout="1"] .mark-cross')).toHaveCSS('display','block');
+    await expect(sheet.locator('[data-callout="0"] .mark-cross')).toHaveAttribute('stroke-opacity','1');
+    await expect(sheet.locator('[data-callout="1"] .mark-cross')).toHaveAttribute('stroke-opacity','1');
+    await expect(sheet.locator('[data-callout="2"] .mark-cross')).toHaveAttribute('stroke-opacity','0');
     await expect(sheet.locator('[data-results] li')).toHaveCount(3);
 
     await sheet.getByRole('button',{name:t.maintenance}).click();
@@ -926,6 +929,8 @@ test('Inspection sheet changes the drawing for inventory, maintenance and catalo
     await expect(sheet.getByRole('status')).toContainText(t.corrected);
     await expect(sheet.locator('[data-callout][data-state="clean"]')).toHaveCount(3);
     await expect(sheet.locator('[data-results] li[data-result="clean"]')).toHaveCount(3);
+    await expect(sheet.locator('.mark-cross')).toHaveAttribute('stroke-opacity','0');
+    await expect(sheet.locator('.mark-check')).toHaveAttribute('stroke-opacity','1');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(t.width);
   }
 });

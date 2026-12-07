@@ -68,22 +68,22 @@ const t = en ? {
           <path class="leader" d="M167 125H226L278 165" />
           <circle class="callout-ring" cx="142" cy="125" r="24" />
           <text class="callout-number" x="142" y="131" text-anchor="middle">01</text>
-          <path class="mark-cross" d="M134 117L150 133M150 117L134 133" />
-          <path class="mark-check" d="M133 125L140 132L152 117" />
+          <path class="mark-cross" stroke-opacity="0" d="M134 117L150 133M150 117L134 133" />
+          <path class="mark-check" stroke-opacity="0" d="M133 125L140 132L152 117" />
         </g>
         <g class="callout" data-callout="1" data-state="pending">
           <path class="leader" d="M735 123H685L589 190" />
           <circle class="callout-ring" cx="760" cy="123" r="24" />
           <text class="callout-number" x="760" y="129" text-anchor="middle">02</text>
-          <path class="mark-cross" d="M752 115L768 131M768 115L752 131" />
-          <path class="mark-check" d="M751 123L758 130L770 115" />
+          <path class="mark-cross" stroke-opacity="0" d="M752 115L768 131M768 115L752 131" />
+          <path class="mark-check" stroke-opacity="0" d="M751 123L758 130L770 115" />
         </g>
         <g class="callout" data-callout="2" data-state="pending">
           <path class="leader" d="M727 384H675L620 349" />
           <circle class="callout-ring" cx="752" cy="384" r="24" />
           <text class="callout-number" x="752" y="390" text-anchor="middle">03</text>
-          <path class="mark-cross" d="M744 376L760 392M760 376L744 392" />
-          <path class="mark-check" d="M743 384L750 391L762 376" />
+          <path class="mark-cross" stroke-opacity="0" d="M744 376L760 392M760 376L744 392" />
+          <path class="mark-check" stroke-opacity="0" d="M743 384L750 391L762 376" />
         </g>
       </g>
       <g class="drawing-labels mono">
@@ -146,8 +146,8 @@ const t = en ? {
         ticks.forEach(tick => tick.classList.remove('is-filled'));
         this.querySelectorAll<HTMLElement>('[data-callout]').forEach(node => {
           node.dataset.state = 'pending';
-          node.querySelector<SVGPathElement>('.mark-cross')!.style.setProperty('display', 'none', 'important');
-          node.querySelector<SVGPathElement>('.mark-check')!.style.setProperty('display', 'none', 'important');
+          node.querySelector<SVGPathElement>('.mark-cross')!.setAttribute('stroke-opacity', '0');
+          node.querySelector<SVGPathElement>('.mark-check')!.setAttribute('stroke-opacity', '0');
         });
         figure.dataset.state = 'idle';
       };
@@ -158,8 +158,8 @@ const t = en ? {
           caption.textContent = label.toUpperCase();
           const state = clean[i] ? 'clean' : flagged.includes(i) ? 'flagged' : queued.includes(i) ? 'queued' : 'pending';
           node.dataset.state = state;
-          node.querySelector<SVGPathElement>('.mark-cross')!.style.setProperty('display', state === 'flagged' ? 'block' : 'none', 'important');
-          node.querySelector<SVGPathElement>('.mark-check')!.style.setProperty('display', state === 'clean' ? 'block' : 'none', 'important');
+          node.querySelector<SVGPathElement>('.mark-cross')!.setAttribute('stroke-opacity', state === 'flagged' ? '1' : '0');
+          node.querySelector<SVGPathElement>('.mark-check')!.setAttribute('stroke-opacity', state === 'clean' ? '1' : '0');
         });
       };
       const resultRow = (title: string, detail: string, state: 'flagged' | 'clean' | 'queued') => {
@@ -271,16 +271,14 @@ const t = en ? {
   .callout-ring{fill:var(--vl-color-surface);stroke:var(--vl-color-muted);stroke-width:1.5}
   .callout-number{fill:var(--vl-color-text);font:500 15px var(--vl-font-mono)}
   .leader{stroke:var(--vl-color-muted);stroke-width:1.5}
-  :global(inspection-sheet .mark-cross),:global(inspection-sheet .mark-check){display:none!important;stroke-width:3;stroke-linecap:square}
+  :global(inspection-sheet .mark-cross),:global(inspection-sheet .mark-check){display:block!important;stroke-width:3;stroke-linecap:square}
   :global(inspection-sheet .mark-cross){stroke:var(--vl-color-error)}
   :global(inspection-sheet .mark-check){stroke:var(--vl-color-text)}
   .callout[data-state="flagged"] .callout-ring{stroke:var(--vl-color-accent);stroke-width:2.5}
   .callout[data-state="flagged"] .callout-number{display:none}
-  .callout[data-state="flagged"] :global(.mark-cross){display:block!important}
   .callout[data-state="queued"] .callout-ring{stroke:var(--vl-color-muted)}
   .callout[data-state="clean"] .callout-ring{stroke:var(--vl-color-text);stroke-width:2.5}
   .callout[data-state="clean"] .callout-number{display:none}
-  .callout[data-state="clean"] :global(.mark-check){display:block!important}
   .callout-caption,.drawing-labels{fill:var(--vl-color-muted);font:400 10px var(--vl-font-mono);letter-spacing:.08em}
   .drawing-labels{font-size:9px}
   .timeline-wrap{padding:12px 0;border-top:1px solid var(--vl-color-line)}

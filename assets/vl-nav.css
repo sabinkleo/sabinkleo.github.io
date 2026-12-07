@@ -6,6 +6,7 @@ body{font-family:var(--vl-font-sans);font-size:17px}
 .vl-masthead,.vl-global-footer,.vl-menu-sheet{box-sizing:border-box}
 .vl-masthead *,.vl-global-footer *,.vl-menu-sheet *{box-sizing:border-box}
 .vl-masthead[data-vl-header]{position:sticky;top:0;z-index:30;display:block;width:100%;max-width:none;margin:0;padding:0;border:0;border-bottom:1px solid var(--vl-color-line);background:var(--vl-color-ground);color:var(--vl-color-text)}
+.vl-masthead[data-vl-header]::before,.vl-masthead[data-vl-header]::after{content:none!important;display:none!important}
 .vl-masthead-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(100% - 32px,1320px);min-height:64px;margin:0 auto;padding:0}
 .vl-masthead .vl-wordmark{display:inline-flex;align-items:baseline;min-height:44px;color:var(--vl-color-text);font:600 17px/1 var(--vl-font-sans);letter-spacing:-.035em;text-decoration:none;white-space:nowrap}
 .vl-masthead .vl-wordmark span{margin-left:3px;color:inherit;font-weight:400}
