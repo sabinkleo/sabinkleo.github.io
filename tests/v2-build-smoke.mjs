@@ -5,12 +5,13 @@ const en = read('dist/index.html');
 const pt = read('dist/pt/index.html');
 assert.match(en, /<html lang="en"/);
 assert.match(pt, /<html lang="pt-BR"/);
-assert.match(en.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ' '), /Lab\s+atlas/);
-assert.match(pt.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ' '), /Atlas do\s+laboratório/);
+assert.match(en.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ' '), /Put it to\s+the test\./);
+assert.match(pt.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ' '), /Ponha à\s+prova\./);
 assert.match(en, /href="\/pt\/"[^>]*hreflang="pt-BR"/);
 assert.match(pt, /href="\/"[^>]*hreflang="en"/);
 for (const [html, observatoryRoute] of [[en, '/en/observatory/'], [pt, '/observatorio/']]) {
   assert.ok(html.includes('product-shell'));
+  assert.ok(html.includes('id="industrial-bench"'), 'Missing simulation entry point');
   assert.ok(html.includes('editorial-highlights'));
   assert.ok(html.includes('highlight-grid'));
   assert.ok(html.includes('data-ai-entry="intent"'));

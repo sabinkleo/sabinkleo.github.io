@@ -42,7 +42,7 @@ Light theme is the default; dark theme follows `prefers-color-scheme`. Explicit 
 - Radius: 2px for controls and compact data panels; 8px for overlays; pills only for tags that need a capsule shape. No oversized rounded card grids.
 - Primary actions use the action token with its paired text token. Secondary actions use a surface and border. Focus rings are visible and use the focus token.
 - Keep chart series and status colors separate from brand colors; pair state colors with a label or icon.
-- Signature detail: the homepage relief SVG draws a custom atlas ridge in contour lines; each section heading receives a short wine colored registration mark. Active/selected modules use a restrained tinted surface.
+- Signature detail: the primary entry is a two-column work order with a testable instrument, not an ornamental cover. The left registration rail and indexed links align with the drawn bench on the right; on phones they become one column. State change exposes a labeled result; there is no autoplay.
 
 ## Motion and accessibility
 
@@ -69,3 +69,5 @@ Light theme is the default; dark theme follows `prefers-color-scheme`. Explicit 
 ## Change log
 
 - 2026-12-07: Introduced shared burgundy/ivory identity, automatic dark theme, legacy aliases, and shared site-level design guidance.
+
+- 2026-12-07: Replaced the decorative atlas cover with a split industrial workbench, keeping both locales and the complete resource directory. The scan sweep only confirms a user-triggered action and is absent under reduced motion.
