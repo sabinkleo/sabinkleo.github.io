@@ -17,3 +17,5 @@ Start with the first two modes on `/` or `/pt/`. The hero supports keyboard, scr
 Keep the raw CSV, ranked workbook, company data and the generated ledger outside this public repository. Refresh dates from the source snapshot, and preserve the workbook distinction between individual assessment and rule-based screening. A prototype shows a workflow with synthetic data; it does not mark the corresponding demand solved or validate supplier interest. Do not contact any organization without separate authorization.
 
 Retain the same ID when picking up a row. Update its stage from queued to fixture-tested only after checking the intended inputs, rejected inputs, expected output, and adverse case. Keep customer data, deadlines and physical acceptance in the private ledger. A potential solution begins with a measurable baseline, not necessarily an AI model.
+
+Local Chromium evidence: 360 px PT dark and 1440 px EN light keyboard/tap smoke; 820 px light and 150% body zoom also checked for horizontal overflow. This is browser emulation, not a test on factory hardware.

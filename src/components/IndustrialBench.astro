@@ -1,7 +1,7 @@
 ---
 const { en } = Astro.props;
 const t = en ? {
-  title:'Industrial workbench', label:'BANCADA / 01', local:'Synthetic data · runs locally',
+  title:'Industrial workbench', label:'WORKBENCH / 01', local:'Synthetic data · runs locally',
   inventory:'Asset tracking', maintenance:'Maintenance planning',
   invPrompt:'Find what is missing before the count closes.',
   maintPrompt:'Decide what needs service before the next shift.',
@@ -28,7 +28,7 @@ const t = en ? {
   <div class="bench-top"><span>{t.label}</span><span>{t.local}</span></div>
   <h2>{t.title}</h2>
   <div class="bench-modes" role="group" aria-label={t.title}>
-    <button type="button" data-mode="inventory" aria-pressed="true" disabled>{t.inventory}</button>
+    <button type="button" data-mode="inventory" data-primary aria-pressed="true" disabled>{t.inventory}</button>
     <button type="button" data-mode="maintenance" aria-pressed="false" disabled>{t.maintenance}</button>
   </div>
   <div class="bench-stage">
@@ -55,7 +55,7 @@ const t = en ? {
         {t.days.map((label,i) => <option value={[0,7,30][i]} selected={i===1}>{label}</option>)}
       </select>
     </label>
-    <button type="submit" data-run disabled>{t.scan}</button>
+    <button type="submit" data-run data-primary disabled>{t.scan}</button>
   </form>
   <div class="bench-output" aria-label={t.result}>
     <p role="status" data-summary>{t.awaiting}</p>
@@ -113,7 +113,10 @@ const t = en ? {
           const mode=button.dataset.mode || 'inventory';
           if(mode === this.dataset.mode) return;
           this.dataset.mode=mode;
-          for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));
+          for(const b of buttons){
+            b.setAttribute('aria-pressed',String(b===button));
+            b.toggleAttribute('data-primary', b===button);
+          }
           label.hidden=mode==='inventory';
           run.textContent=mode==='inventory'?t.scan:t.run;
           q('[data-prompt]').textContent=mode==='inventory'?t.invPrompt:t.maintPrompt;

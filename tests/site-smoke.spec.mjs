@@ -783,6 +783,8 @@ test('Industrial workbench reconciles assets and filters maintenance on both hom
     await expect(bench.locator('[data-results] li').nth(1)).toContainText('A2 → B2');
     expect(await bench.locator('.scan-sweep').evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
     await bench.getByRole('button',{name:t.mode}).click();
+    await expect(bench.getByRole('button',{name:t.mode})).toHaveAttribute('aria-pressed','true');
+    expect(await bench.getByRole('button',{name:t.mode}).evaluate(el=>getComputedStyle(el).backgroundColor)).not.toBe(await bench.locator('[data-mode=inventory]').evaluate(el=>getComputedStyle(el).backgroundColor));
     await expect(bench.locator('[data-results]')).toBeHidden();
     await bench.locator('select').selectOption('30');
     await bench.getByRole('button',{name:t.run}).click();
