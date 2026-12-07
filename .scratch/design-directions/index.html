@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vértice Labs — Direction study</title>
+  <style>
+    @font-face{font-family:Instrument;src:url('/assets/fonts/instrument-serif-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+    @font-face{font-family:Space;src:url('/assets/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:300 700;font-display:swap}
+    @font-face{font-family:IBM;src:url('/assets/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+  </style>
+  <link rel="stylesheet" href="/.scratch/design-directions/study.css">
+</head>
+<body data-direction="a">
+  <header class="mast"><a class="wordmark" href="#">Vértice <span>Labs</span></a><button type="button">Menu <b>+</b></button></header>
+  <main class="spread">
+    <aside class="index"><span>FIELD NOTE / 001</span><strong>V/L</strong><small>CURITIBA, BR<br>WORKING COPY</small></aside>
+    <section class="copy">
+      <p class="eyebrow">INDEPENDENT RESEARCH + TOOLS</p>
+      <h1>What did the count miss?</h1>
+      <p class="deck">A browser-run inspection turns one stock discrepancy into a visible next step.</p>
+      <a class="primary" href="#inspection">Inspect the sample <span aria-hidden="true">↘</span></a>
+    </section>
+    <section class="inspection" id="inspection" aria-label="Fictional inspection sheet">
+      <div class="sheet-head"><span>INSPECTION SHEET / 01</span><span>FICTIONAL DATA · RUNS IN YOUR BROWSER</span></div>
+      <svg viewBox="0 0 680 360" role="img" aria-label="Technical drawing of an L-bracket with three numbered tolerance callouts">
+        <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="currentColor" opacity=".09"/></pattern></defs>
+        <rect width="680" height="360" fill="url(#grid)"/>
+        <g class="part" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M185 102H450V138H222V255H185Z"/>
+          <path d="M222 138H450V255H222Z" opacity=".3"/>
+          <circle cx="270" cy="180" r="17"/><circle cx="270" cy="180" r="5"/>
+          <circle cx="395" cy="180" r="17"/><circle cx="395" cy="180" r="5"/>
+          <path d="M240 224H430M240 235H430M307 155V205M358 155V205" opacity=".55"/>
+          <path d="M185 78V58H450V78M160 102H140V255H160M185 278V298H450V278"/>
+          <path d="M185 66H450M148 102V255M185 288H450" stroke-dasharray="5 6"/>
+        </g>
+        <g class="dim"><text x="274" y="52">48.00 ±0.20</text><text x="94" y="188" transform="rotate(-90 94 188)">24.00 ±0.10</text><text x="420" y="214">Ø6.0</text></g>
+        <g class="callout"><path d="M270 163 247 98H116"/><circle cx="98" cy="98" r="15"/><text x="98" y="103">01</text></g>
+        <g class="callout callout-two"><path d="M395 163 426 92H563"/><circle cx="582" cy="92" r="15"/><text x="582" y="97">02</text></g>
+        <g class="callout callout-three"><path d="M430 255 468 290H559"/><circle cx="578" cy="290" r="15"/><text x="578" y="295">03</text></g>
+        <g class="cross cross-two"><path d="m385 171 20 20m0-20-20 20"/></g>
+        <g class="cross cross-three"><path d="m420 245 20 20m0-20-20 20"/></g>
+        <g class="title-block"><path d="M468 314H652V345H468Z M526 314V345 M589 314V345"/><text x="476" y="327">PART</text><text x="476" y="340">BRACKET 03</text><text x="533" y="327">REV</text><text x="533" y="340">B</text><text x="596" y="327">SHEET</text><text x="596" y="340">01 / 01</text></g>
+      </svg>
+      <div class="tool-foot"><button id="run" type="button">Run stock check <span aria-hidden="true">↗</span></button><p id="status" role="status" aria-live="polite">Ready. No records checked.</p></div>
+    </section>
+    <section class="under"><span>01 / METHOD</span><p>Check the part. Record the deviation. Keep the next action visible.</p><a href="#">Open the Observatory ↗</a></section>
+  </main>
+  <script>
+    document.body.dataset.direction = new URLSearchParams(location.search).get('d') === 'b' ? 'b' : 'a';
+    document.querySelector('#run').addEventListener('click', function () {
+      document.body.classList.toggle('checked');
+      document.querySelector('#status').textContent = document.body.classList.contains('checked') ? '2 of 3 flagged.' : 'Ready. No records checked.';
+      this.firstChild.textContent = document.body.classList.contains('checked') ? 'Reset sample ' : 'Run stock check ';
+    });
+  </script>
+</body>
+</html>
