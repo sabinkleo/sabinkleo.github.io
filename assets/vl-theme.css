@@ -1,0 +1,179 @@
+@import url("/assets/vl-tokens.css");
+
+:root {
+  color-scheme: light dark;
+  --bg: var(--vl-color-ground);
+  --ground: var(--vl-color-ground);
+  --canvas: var(--vl-color-ground);
+  --panel: var(--vl-color-surface);
+  --panel2: var(--vl-color-raised);
+  --card: var(--vl-color-surface);
+  --surface: var(--vl-color-surface);
+  --color-bg: var(--vl-color-ground);
+  --color-surface: var(--vl-color-surface);
+  --color-fg: var(--vl-color-text);
+  --color-muted: var(--vl-color-muted);
+  --color-border: var(--vl-color-line);
+  --color-accent: var(--vl-color-accent);
+  --color-accent-fg: var(--vl-color-on-accent);
+  --sans: var(--vl-font-sans);
+  --mono: var(--vl-font-mono);
+  --radius: var(--vl-radius-panel);
+  --paper: var(--vl-color-text);
+  --ink: var(--vl-color-text);
+  --fg: var(--vl-color-text);
+  --text: var(--vl-color-text);
+  --muted: var(--vl-color-muted);
+  --line: var(--vl-color-line);
+  --border: var(--vl-color-line);
+  --edge: var(--vl-color-line);
+  --accent: var(--vl-color-accent);
+  --lime: var(--vl-color-accent);
+  --acid: var(--vl-color-accent);
+  --vl-paper: var(--vl-color-text);
+  --vl-muted: var(--vl-color-muted);
+  --vl-accent: var(--vl-color-accent);
+  --vl-lime: var(--vl-color-accent);
+  --vl-edge: var(--vl-color-line);
+  --vl-surface: var(--vl-color-surface);
+  --vl-canvas: var(--vl-color-ground);
+  --vt-void: var(--vl-color-ground);
+  --vt-deep: var(--vl-color-surface);
+  --vt-featured: var(--vl-color-featured);
+  --vt-ink: var(--vl-color-text);
+  --vt-muted: var(--vl-color-muted);
+  --vt-edge: var(--vl-color-line);
+  --vt-signal: var(--vl-color-accent);
+  background: var(--vl-color-ground);
+  color: var(--vl-color-text);
+}
+
+html, body { background-color: var(--vl-color-ground); color: var(--vl-color-text); }
+body { color-scheme: light dark; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--vl-color-focus);
+  outline-offset: 3px;
+}
+:where(.panel, .card, .box, .surface, .vl-consent-card) {
+  border-color: var(--vl-color-line);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+@media print {
+  :root, html, body { color-scheme: light; background: #fff; color: #111; }
+}
+
+/* Shared visual baseline for static tools and standalone pages. */
+body.vl-themed {
+  --vl-paper: var(--vl-color-text);
+  --vl-muted: var(--vl-color-muted);
+  --vl-accent: var(--vl-color-accent);
+  --vl-edge: var(--vl-color-line);
+  --vl-surface: var(--vl-color-surface);
+  --vl-canvas: var(--vl-color-ground);
+  --vt-void: var(--vl-color-ground);
+  --vt-deep: var(--vl-color-surface);
+  --vt-featured: var(--vl-color-featured);
+  --vt-ink: var(--vl-color-text);
+  --vt-muted: var(--vl-color-muted);
+  --vt-edge: var(--vl-color-line);
+  --vt-signal: var(--vl-color-accent);
+  --lab-ground: var(--vl-color-ground);
+  --lab-surface: var(--vl-color-surface);
+  --lab-text: var(--vl-color-text);
+  --lab-muted: var(--vl-color-muted);
+  --lab-line: var(--vl-color-line);
+  --lab-accent: var(--vl-color-accent);
+  min-height: 100vh;
+  background: var(--vl-color-ground);
+  color: var(--vl-color-text);
+  color-scheme: light dark;
+  font-family: var(--vl-font-sans);
+}
+.vl-themed:where(.vl-site), .vl-themed.vl-site { --vl-font: var(--vl-font-sans); }
+.vl-themed :is(header, nav, footer, .foot) {
+  border-color: var(--vl-color-line);
+}
+.vl-themed :is(.panel, .card, .box, .surface, .stat, .metric, .kl-panel, .kl-project, .kl-terminal, .command-center aside, #profile) {
+  color: var(--vl-color-text);
+  background: var(--vl-color-surface);
+  border-color: var(--vl-color-line);
+}
+.vl-themed :is(.lane, .meter, .panel2, .raised) {
+  color: var(--vl-color-text);
+  background-color: var(--vl-color-raised);
+  border-color: var(--vl-color-line);
+}
+.vl-themed :is(button, input, select, textarea) {
+  border-color: var(--vl-color-line);
+}
+.vl-themed :is(input, select, textarea) {
+  color: var(--vl-color-text);
+  background-color: var(--vl-color-surface);
+}
+.vl-themed button:not(.primary):not(.kl-button-primary):not(.button-primary):not([data-primary]):not(.vl-key),
+.vl-themed .button-secondary {
+  color: var(--vl-color-text);
+  background-color: var(--vl-color-surface);
+}
+.vl-themed :is(.primary, [data-primary], .vl-nav-cta, .cta) {
+  color: var(--vl-color-on-accent);
+  background-color: var(--vl-color-accent);
+}
+.vl-themed :is(a:not(.vl-nav-cta):not(.primary):not(.button-primary):not(.kl-button-primary), .eyebrow, .brand span, h1 span) { color: var(--vl-color-accent); }
+.vl-themed :is(.muted, .lede, .note, footer) { color: var(--vl-color-muted); }
+
+.vl-themed .vl-key,
+.vl-themed .vl-command { color: var(--vl-color-text); }
+.vl-themed button.vl-key {
+  color: var(--vl-color-accent);
+  background: var(--vl-color-surface);
+  border-color: var(--vl-color-line);
+}
+.vl-themed dialog.vl-command {
+  color: var(--vl-color-text);
+  background: var(--vl-color-surface);
+  border-color: var(--vl-color-line);
+}
+.vl-themed .vl-command :is(header, .vl-query, footer) {
+  color: var(--vl-color-muted);
+  background: var(--vl-color-raised);
+  border-color: var(--vl-color-line);
+}
+.vl-themed .vl-command :is(header strong, .vl-action[aria-selected="true"]) {
+  color: var(--vl-color-accent);
+}
+.vl-themed .vl-command :is(input, button) {
+  color: var(--vl-color-text);
+  background: var(--vl-color-surface);
+  border-color: var(--vl-color-line);
+}
+.vl-themed .ai-entry {
+  color: var(--vl-color-text);
+  background: var(--vl-color-surface);
+  border-color: var(--vl-color-line);
+}
+.vl-themed .ai-entry :is(textarea, input) {
+  color: var(--vl-color-text);
+  background: var(--vl-color-ground);
+  border-color: var(--vl-color-line);
+}
+.vl-themed .ai-entry :is(button, a) {
+  color: var(--vl-color-on-accent);
+  background: var(--vl-color-accent);
+  border-color: var(--vl-color-accent);
+}
+.vl-themed .vl-consent button {
+  color: var(--vl-color-accent);
+  background: var(--vl-color-raised);
+  border-color: var(--vl-color-line);
+}
+.vl-themed .vl-consent button:is([data-open], [data-close]) {
+  color: var(--vl-color-text);
+  background: var(--vl-color-surface);
+}
+.vl-themed .vl-consent button.vl-consent-settings {
+  color: var(--vl-color-muted);
+  background: transparent;
+}

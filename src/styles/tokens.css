@@ -7,6 +7,7 @@
   --lab-line: var(--vl-color-line);
   --lab-accent: var(--vl-color-accent);
   --lab-surface: var(--vl-color-surface);
+  --lab-raised: var(--vl-color-raised);
   --lab-sans: var(--vl-font-sans);
   --lab-mono: var(--vl-font-mono);
 }

@@ -16,6 +16,22 @@ const routes = [
   '/estudos/mecatronica/'
 ];
 
+test('Shared palette follows the operating system on Astro and legacy routes', async ({ page }) => {
+  const themeRoutes = ['/', '/pt/', '/perps/', '/crm/', '/games/', '/games/embercrown/', '/klein/', '/n1/'];
+  for (const scheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: scheme });
+    const expectedGround = scheme === 'light' ? '#f7f2ef' : '#171216';
+    for (const route of themeRoutes) {
+      const response = await page.goto(origin + route, { waitUntil: 'domcontentloaded' });
+      expect(response?.status(), route + ' in ' + scheme).toBe(200);
+      await expect(page.locator('body')).toHaveClass(/\bvl-themed\b/);
+      const ground = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--vl-color-ground').trim());
+      expect(ground, route + ' in ' + scheme).toBe(expectedGround);
+      await expect(page.locator('[data-vl-theme]')).toHaveCount(1);
+    }
+  }
+});
+
 for (const route of routes) {
   test('HTML and main heading load: ' + route, async ({ page }) => {
     const exceptions = [];

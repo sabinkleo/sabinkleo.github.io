@@ -2,6 +2,12 @@
 
 Use an isolated branch. Inspect open PRs before changing a shared module. The Pages site serves static files. Keep the crypto simulator, its schedule, OPSEC Lab, CNAME, infrastructure settings and the sales terms in `ops/REVENUE_OS_PILOT.md` outside editorial changes.
 
+## Interface design
+
+- Read `DESIGN.md` before changing site UI. Keep tokens synchronized with the documented light and system dark themes.
+- Use project-local skills under `.agents/skills/` when relevant. Read the chosen skill before applying it; do not execute bundled scripts unless the task requires them.
+- Keep route families on the shared semantic palette. Specialized chart series and operational status colors may stay distinct when they retain labels and accessible contrast.
+
 ## Editorial handoffs
 
 | Role | Input | Decision and output |

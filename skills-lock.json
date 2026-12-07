@@ -1,0 +1,140 @@
+{
+  "skills": {
+    "accelerated-computing-cudf": {
+      "commit": "4c28452d0f686e185de5d2fd0d445ab85308a380",
+      "computedHash": "4c2a1650e7ac57761885d03a376e9a023ee9537903941be2775d71ec902f4e73",
+      "installMode": "copy",
+      "skillPath": "skills/accelerated-computing-cudf/SKILL.md",
+      "source": "NVIDIA/skills",
+      "sourceType": "github"
+    },
+    "cdf-auto-labeling": {
+      "commit": "4c28452d0f686e185de5d2fd0d445ab85308a380",
+      "computedHash": "bd161512dcf1929d9b760531fbcf008038a0bf87aa172c7d098f97c80ff5cdf5",
+      "installMode": "copy",
+      "skillPath": "skills/cdf-auto-labeling/SKILL.md",
+      "source": "NVIDIA/skills",
+      "sourceType": "github"
+    },
+    "cdf-defect-image-generation": {
+      "commit": "4c28452d0f686e185de5d2fd0d445ab85308a380",
+      "computedHash": "6c4806d80ca1a7670af27319bc043df9f9c7f588ece1192b34fac5e9c2a45f40",
+      "installMode": "copy",
+      "skillPath": "skills/cdf-defect-image-generation/SKILL.md",
+      "source": "NVIDIA/skills",
+      "sourceType": "github"
+    },
+    "cuml": {
+      "commit": "4c28452d0f686e185de5d2fd0d445ab85308a380",
+      "computedHash": "bc715068cc6c85ec492b6c7a575e70c985041a0728a8358df226fef5f5898cf0",
+      "installMode": "copy",
+      "skillPath": "skills/cuml/SKILL.md",
+      "source": "NVIDIA/skills",
+      "sourceType": "github"
+    },
+    "cuopt-mip-algorithm-discovery": {
+      "commit": "4c28452d0f686e185de5d2fd0d445ab85308a380",
+      "computedHash": "d852feabfeeec70eb32102fbb1d47fb1390f8dd8df16d2d159d788e977553ccb",
+      "installMode": "copy",
+      "skillPath": "skills/cuopt-mip-algorithm-discovery/SKILL.md",
+      "source": "NVIDIA/skills",
+      "sourceType": "github"
+    },
+    "cuopt-multi-objective-exploration": {
+      "commit": "4c28452d0f686e185de5d2fd0d445ab85308a380",
+      "computedHash": "4d4e42490e3bdbdbfc5293d78a9dd2d42134ec715c8d0d1db93dea1c556208b9",
+      "installMode": "copy",
+      "skillPath": "skills/cuopt-multi-objective-exploration/SKILL.md",
+      "source": "NVIDIA/skills",
+      "sourceType": "github"
+    },
+    "data-designer": {
+      "commit": "4c28452d0f686e185de5d2fd0d445ab85308a380",
+      "computedHash": "749726d8d5fa6ac9707e53496b74b564cdaa34329a585bdc662ac2651ad35ef8",
+      "installMode": "copy",
+      "skillPath": "skills/data-designer/SKILL.md",
+      "source": "NVIDIA/skills",
+      "sourceType": "github"
+    },
+    "deepstream-dev": {
+      "commit": "4c28452d0f686e185de5d2fd0d445ab85308a380",
+      "computedHash": "c5ddf502cdb9d5fba8407f2c663e4a2ff0d4cf78bc6a4e4877dcc47335fbbdab",
+      "installMode": "copy",
+      "skillPath": "skills/deepstream-dev/SKILL.md",
+      "source": "NVIDIA/skills",
+      "sourceType": "github"
+    },
+    "ethos-orchestrate": {
+      "commit": "4c28452d0f686e185de5d2fd0d445ab85308a380",
+      "computedHash": "f315ecbdbe202f52db93e31bf0918fc3d58f6caa3f42753a1ae6a11bd72836af",
+      "installMode": "copy",
+      "skillPath": "skills/ethos-orchestrate/SKILL.md",
+      "source": "NVIDIA/skills",
+      "sourceType": "github"
+    },
+    "nemotron-retrieval-recipes": {
+      "commit": "4c28452d0f686e185de5d2fd0d445ab85308a380",
+      "computedHash": "2cc7fa1ffe2e4e36636deea1e777de6a60a4ccb9ec755f614c238989ab549376",
+      "installMode": "copy",
+      "skillPath": "skills/nemotron-retrieval-recipes/SKILL.md",
+      "source": "NVIDIA/skills",
+      "sourceType": "github"
+    },
+    "nim-deploy": {
+      "commit": "4c28452d0f686e185de5d2fd0d445ab85308a380",
+      "computedHash": "3f421bf65b53283a8a17596f20911728660a391fcf70d8a03a8d0b87d0c81ab4",
+      "installMode": "copy",
+      "skillPath": "skills/nim-deploy/SKILL.md",
+      "source": "NVIDIA/skills",
+      "sourceType": "github"
+    },
+    "nim-select": {
+      "commit": "4c28452d0f686e185de5d2fd0d445ab85308a380",
+      "computedHash": "2a8906d5b6821e1207b52a8a98248b5bd7758ba5435dfcc4de7251f9b384ae84",
+      "installMode": "copy",
+      "skillPath": "skills/nim-select/SKILL.md",
+      "source": "NVIDIA/skills",
+      "sourceType": "github"
+    },
+    "nim-smoke-check": {
+      "commit": "4c28452d0f686e185de5d2fd0d445ab85308a380",
+      "computedHash": "54601a730496f9f5958e09b8171e6f5937897de0ce4308fe3fa4aa97b5aba955",
+      "installMode": "copy",
+      "skillPath": "skills/nim-smoke-check/SKILL.md",
+      "source": "NVIDIA/skills",
+      "sourceType": "github"
+    },
+    "omniverse-realtime-viewer": {
+      "commit": "4c28452d0f686e185de5d2fd0d445ab85308a380",
+      "computedHash": "752ea45017330189cee2e7dc8778282969ab9c20ddf972bac3d9e4bb307c09f9",
+      "installMode": "copy",
+      "skillPath": "skills/omniverse-realtime-viewer/SKILL.md",
+      "source": "NVIDIA/skills",
+      "sourceType": "github"
+    },
+    "physical-ai-defect-image-generation": {
+      "commit": "4c28452d0f686e185de5d2fd0d445ab85308a380",
+      "computedHash": "e4ff0d5b59ab39166a12a236114ef79f33da344d402de5ba3b699a0379ecc33a",
+      "installMode": "copy",
+      "skillPath": "skills/physical-ai-defect-image-generation/SKILL.md",
+      "source": "NVIDIA/skills",
+      "sourceType": "github"
+    },
+    "remotion-best-practices": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "computedHash": "a3fa3a2e4dec900c3d77face87276c75888da901cf65f4c3ce5581ce7880f521",
+      "skillPath": "skills/remotion-best-practices/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "tao-train-optical-inspection": {
+      "commit": "4c28452d0f686e185de5d2fd0d445ab85308a380",
+      "computedHash": "b441d708c7838f16ac582d92e280ece75c06dcba9d8fd78bfbe6b51148c21d15",
+      "installMode": "copy",
+      "skillPath": "skills/tao-train-optical-inspection/SKILL.md",
+      "source": "NVIDIA/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
