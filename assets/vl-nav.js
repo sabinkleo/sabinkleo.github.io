@@ -1,0 +1,66 @@
+(() => {
+  const root = document.documentElement;
+  const dialog = document.querySelector('[data-menu-sheet]');
+  const openButton = document.querySelector('[data-menu-open]');
+  if (!dialog || !openButton) return;
+
+  const closeButton = dialog.querySelector('[data-menu-close]');
+  const themeButton = dialog.querySelector('[data-theme-toggle]');
+  const themeLabel = dialog.querySelector('[data-theme-label]');
+  const isPortuguese = root.lang.toLowerCase().startsWith('pt');
+
+  try {
+    const saved = localStorage.getItem('vl-theme');
+    if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+  } catch {}
+
+  const currentTheme = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const syncThemeLabel = () => {
+    const target = currentTheme() === 'dark' ? 'light' : 'dark';
+    const label = target === 'light'
+      ? (isPortuguese ? 'Usar tema claro' : 'Use light theme')
+      : (isPortuguese ? 'Usar tema escuro' : 'Use dark theme');
+    if (themeLabel) themeLabel.textContent = label;
+    if (themeButton) themeButton.setAttribute('aria-label', label);
+  };
+  syncThemeLabel();
+
+  const focusables = () => [...dialog.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+    .filter(node => !node.hasAttribute('hidden') && node.getClientRects().length);
+
+  openButton.addEventListener('click', () => {
+    if (!dialog.open) dialog.showModal();
+    openButton.setAttribute('aria-expanded', 'true');
+    closeButton?.focus();
+  });
+  closeButton?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    openButton.setAttribute('aria-expanded', 'false');
+    openButton.focus();
+  });
+  dialog.addEventListener('cancel', () => openButton.setAttribute('aria-expanded', 'false'));
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+    if (event.target instanceof Element && event.target.closest('a[href]')) dialog.close();
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    const items = focusables();
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  themeButton?.addEventListener('click', () => {
+    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('vl-theme', next); } catch {}
+    syncThemeLabel();
+  });
+})();

@@ -83,11 +83,10 @@ def add_languages(html, pt, en, language):
         html = html.replace("</head>", tags + "</head>", 1)
     if '/assets/vl-nav.css' not in html:
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/vl-nav.css">\n'
-                            '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-                            '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-                            '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">\n</head>', 1)
+                            '<link rel="stylesheet" href="/assets/fonts.css">\n</head>', 1)
     if '/assets/command-hud.js' not in html:
         html = html.replace("</head>", '<link rel="stylesheet" href="/assets/command-hud.css">\n'
+                            '<script defer src="/assets/vl-nav.js"></script>\n'
                             '<script defer src="/assets/command-hud.js"></script>\n</head>', 1)
     english = language == "en"
     home = "/" if english else "/pt/"

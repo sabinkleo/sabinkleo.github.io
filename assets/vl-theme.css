@@ -119,9 +119,9 @@ body.vl-themed {
 }
 .vl-themed :is(.primary, [data-primary], .vl-nav-cta, .cta) {
   color: var(--vl-color-on-accent);
-  background-color: var(--vl-color-accent);
+  background-color: var(--vl-color-accent-fill);
 }
-.vl-themed :is(a:not(.vl-nav-cta):not(.primary):not(.button-primary):not(.kl-button-primary), .eyebrow, .brand span, h1 span) { color: var(--vl-color-accent); }
+.vl-themed :is(.eyebrow, .brand span, h1 span) { color: var(--vl-color-accent); }
 .vl-themed :is(.muted, .lede, .note, footer) { color: var(--vl-color-muted); }
 
 .vl-themed .vl-key,

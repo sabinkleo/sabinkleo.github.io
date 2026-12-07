@@ -27,6 +27,18 @@ async function buildArticleContexts(dir) {
   }
 }
 
+function sharedHeader(en) {
+  const home = en ? '/' : '/pt/';
+  const labels = en
+    ? { index:'VÉRTICE / INDEX', tools:'Tools', observatory:'Observatory', solutions:'Solutions', engineering:'Engineering', diagnosis:'Free diagnosis', language:'Language', light:'Use light theme', workshop:'ALSO IN THE WORKSHOP', arcade:'Arcade' }
+    : { index:'VÉRTICE / ÍNDICE', tools:'Ferramentas', observatory:'Observatório', solutions:'Soluções', engineering:'Engenharia', diagnosis:'Diagnóstico grátis', language:'Idioma', light:'Usar tema claro', workshop:'TAMBÉM NA OFICINA', arcade:'Arcade' };
+  return `<header class="vl-masthead" data-vl-header><div class="vl-masthead-inner"><a class="vl-wordmark" href="${home}" aria-label="Vértice Labs">Vértice<span>Labs</span></a><button class="vl-menu-toggle" type="button" aria-controls="vl-site-menu" aria-expanded="false" data-menu-open><span>Menu</span><span aria-hidden="true">+</span></button></div></header><dialog class="vl-menu-sheet" id="vl-site-menu" data-menu-sheet aria-labelledby="vl-menu-title"><div class="vl-menu-inner"><div class="vl-menu-head"><p id="vl-menu-title" class="vl-menu-label">${labels.index}</p><button class="vl-menu-close" type="button" aria-label="${en ? 'Close menu' : 'Fechar menu'}" data-menu-close>×</button></div><nav class="vl-menu-links" aria-label="${en ? 'Site menu' : 'Menu do site'}"><a href="${home}#inspection">${labels.tools}<span>01</span></a><a href="${en ? '/en/observatory/' : '/observatorio/'}">${labels.observatory}<span>02</span></a><a href="/solucoes/">${labels.solutions}<span>03</span></a><a data-attribution href="/en/">${labels.engineering}<span>04</span></a><a href="/raio-x-vendas/">${labels.diagnosis}<span>05</span></a></nav><div class="vl-menu-meta"><div class="vl-language-switch" aria-label="${labels.language}"><a href="/" lang="en" hreflang="en"${en ? ' aria-current="page"' : ''}>EN</a><span aria-hidden="true">/</span><a href="/pt/" lang="pt-BR" hreflang="pt-BR"${en ? '' : ' aria-current="page"'}>PT</a></div><button class="vl-theme-toggle" type="button" data-theme-toggle><span data-theme-label>${labels.light}</span><span aria-hidden="true">◐</span></button></div><div class="vl-menu-other"><span class="vl-menu-label">${labels.workshop}</span><a href="/games/">${labels.arcade} ↗</a><a href="/crm/">CRM ↗</a><span data-hud-trigger></span></div></div></dialog>`;
+}
+
+function sharedFooter(en) {
+  return `<div class="vl-legacy-footer-links"><span class="vl-footer-signature">VÉRTICE LABS / CURITIBA, BR</span><nav aria-label="${en ? 'Footer links' : 'Links do rodapé'}"><a href="${en ? '/en/observatory/' : '/observatorio/'}">${en ? 'Observatory' : 'Observatório'}</a><a href="/games/">Arcade</a><a href="/crm/">CRM</a><a href="/politica-de-privacidade/">${en ? 'Privacy' : 'Privacidade'}</a></nav></div>`;
+}
+
 // Standardize every published static page while preserving the offline game and print output.
 async function attachPublicHud(dir, prefix = '') {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -38,6 +50,25 @@ async function attachPublicHud(dir, prefix = '') {
     }
     if (!entry.name.endsWith('.html')) continue;
     let html = await readFile(url, 'utf8');
+    const en = /^en\//.test(prefix) || /<html\b[^>]*\blang=["']en(?:-[^"']+)?["']/i.test(html);
+    html = html.replace(/<link\b[^>]*fonts\.googleapis\.com[^>]*>/gi, '').replace(/<link\b[^>]*fonts\.gstatic\.com[^>]*>/gi, '');
+    if (!html.includes('data-vl-header')) {
+      const header = sharedHeader(en);
+      const navPattern = /<nav\b(?=[^>]*class=["'][^"']*\bvl-unified-nav\b[^"']*["'])[^>]*>[\s\S]*?<\/nav>/i;
+      const hasSkip = /<a\b[^>]*class=["'][^"']*(?:vl-public-skip|\bskip\b)[^"']*["']/i.test(html);
+      const skip = `<a class="vl-public-skip" href="#conteudo">${en ? 'Skip to content' : 'Ir para o conteúdo'}</a>`;
+      const hadNav = navPattern.test(html);
+      if (hadNav) html = html.replace(navPattern, header);
+      else html = html.replace(/<body([^>]*)>/i, `<body$1>${hasSkip ? '' : skip}${header}`);
+      if (hadNav && !hasSkip) html = html.replace(header, skip + header);
+      const footerLinks = sharedFooter(en);
+      const markup = html.replace(/<script\b[\s\S]*?<\/script>/gi, match => ' '.repeat(match.length));
+      const footerStart = markup.search(/<footer\b/i);
+      if (footerStart >= 0) {
+        const footerEnd = markup.toLowerCase().indexOf('</footer>', footerStart);
+        if (footerEnd >= 0) html = html.slice(0, footerEnd) + footerLinks + html.slice(footerEnd);
+      } else html = html.replace(/<\/body>/i, `<footer class="vl-global-footer">${footerLinks}</footer></body>`);
+    }
     if (prefix === 'solucoes/' && entry.name === 'index.html') {
       const email = process.env.PUBLIC_CONTACT_EMAIL || '';
       if (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email)) {
@@ -58,7 +89,7 @@ async function attachPublicHud(dir, prefix = '') {
       } else {
         assets.push('<link data-vl-theme rel="stylesheet" href="/assets/vl-theme.css">');
         if (!html.includes('name="theme-color"')) {
-          assets.push('<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f2ef"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171216">');
+          assets.push('<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2EEE4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0C0A">');
         }
       }
     }
@@ -69,8 +100,11 @@ async function attachPublicHud(dir, prefix = '') {
       html = html.replace(/<body(\s[^>]*)?>/i, (tag) => tag.includes('class=') ? tag.replace(/class="([^"]*)"/, 'class="$1 vl-themed"') : tag.replace('<body', '<body class="vl-themed"'));
     }
     if (/<meta name="theme-color"(?![^>]*prefers-color-scheme)/i.test(html)) {
-      html = html.replace(/<meta name="theme-color"[^>]*>/i, '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f2ef"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171216">');
+      html = html.replace(/<meta name="theme-color"[^>]*>/i, '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2EEE4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0C0A">');
     }
+    if (!html.includes('/assets/fonts.css')) assets.push('<link rel="stylesheet" href="/assets/fonts.css">');
+    if (!html.includes('/assets/vl-nav.css')) assets.push('<link rel="stylesheet" href="/assets/vl-nav.css">');
+    if (!html.includes('/assets/vl-nav.js')) assets.push('<script defer src="/assets/vl-nav.js"></script>');
     if (assets.length) html = html.replace(/<\/head>/i, assets.join('') + '</head>');
     await writeFile(url, html);
   }
