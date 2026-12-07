@@ -29,7 +29,7 @@ try {
         }));
         assert.ok(state.width <= width, `${route} overflows at ${width}px`);
         assert.equal(state.theme, theme, `${route} did not apply ${theme} theme`);
-        assert.equal(state.ground, theme === 'light' ? '#F2EEE4' : '#0B0C0A');
+        assert.equal(state.ground.toLowerCase(), theme === 'light' ? '#f2eee4' : '#0b0c0a');
         assert.ok(state.h1, `Missing homepage headline for ${route}`);
         const filename = `${out}/home-${lang}-${theme}-${width}x${height}.png`;
         await page.screenshot({ path:filename, fullPage:false, animations:'disabled' });

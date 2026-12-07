@@ -42,7 +42,7 @@ test('Shared palette follows the operating system on Astro and legacy routes', a
       expect(response?.status(), route + ' in ' + scheme).toBe(200);
       await expect(page.locator('body')).toHaveClass(/\bvl-themed\b/);
       const ground = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--vl-color-ground').trim());
-      expect(ground, route + ' in ' + scheme).toBe(expectedGround);
+      expect(ground.toLowerCase(), route + ' in ' + scheme).toBe(expectedGround.toLowerCase());
       await expect(page.locator('[data-vl-theme]')).toHaveCount(1);
     }
   }
