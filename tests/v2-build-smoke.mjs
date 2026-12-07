@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { verifyObservatory } from './pages-observatory.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 const read = (path) => readFileSync(path, 'utf8');
 const en = read('dist/index.html');
@@ -66,3 +67,5 @@ for(const route of ['n1','drops','tuning','raio-x-vendas','estudos/mecatronica',
 }
 assert.ok(!read('dist/crm/index.html').includes('/assets/product-tools.css'));
 console.log('Article context and public tool styling checks passed.');
+
+verifyObservatory('dist');

@@ -38,8 +38,9 @@ jobs:
           grep -q 'lang="pt-BR"' _site/pt/index.html
           grep -q 'lang="pt-BR"' _site/pt/catalogo/index.html
           cmp crm/crm.mjs _site/crm/crm.mjs
-      - name: Build bilingual Observatory
-        run: python3 -m editorial.bilingual --output _site
+      # Astro has already translated the Observatory and applied the shared navigation.
+      - name: Verify assembled bilingual Observatory
+        run: node tests/pages-observatory.mjs _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
