@@ -7,7 +7,7 @@ const t = en ? {
   apply:'Apply sample correction', window:'Maintenance window', days:['Overdue only','Next 7 days','Next 30 days'],
   idle:'Ready. No records checked.', countOf:'of', inventoryStatus:'flagged', queueStatus:'items queued', auditStatus:'SKUs flagged',
   corrected:'0 of 3 flagged. Sample records now pass.', windowStatus:'Maintenance window',
-  inventoryLabels:['A2 / moved','Fastener / missing','Bracket / matched'],
+  inventoryMoved:'moved', inventoryMissing:'absent', inventoryMatched:'matched',
   maintenanceLabels:['Packing conveyor','Air compressor','Pallet scale'],
   catalogLabels:['Brand / missing','Variant / inconsistent','Stock / readable'],
   fieldLabels:['LOCATION','FASTENER','COUNT'],
@@ -23,7 +23,7 @@ const t = en ? {
   apply:'Aplicar correção de exemplo', window:'Janela de manutenção', days:['Só vencidos','Próximos 7 dias','Próximos 30 dias'],
   idle:'Pronto. Nenhum registro conferido.', countOf:'de', inventoryStatus:'com divergências', queueStatus:'itens na fila', auditStatus:'SKUs com falhas',
   corrected:'0 de 3 com falhas. A amostra passou na auditoria.', windowStatus:'Janela de manutenção',
-  inventoryLabels:['A2 / mudou de lugar','Fixador / ausente','Suporte / conferido'],
+  inventoryMoved:'divergente', inventoryMissing:'ausente', inventoryMatched:'conferido',
   maintenanceLabels:['Esteira de embalagem','Compressor de ar','Balança de pallets'],
   catalogLabels:['Marca / ausente','Variação / inconsistente','Estoque / conferido'],
   fieldLabels:['LOCAL','FIXADOR','CONTAGEM'],
@@ -146,16 +146,19 @@ const t = en ? {
         ticks.forEach(tick => tick.classList.remove('is-filled'));
         this.querySelectorAll<HTMLElement>('[data-callout]').forEach(node => {
           node.dataset.state = 'pending';
+          delete node.dataset.recordId;
           node.querySelector<SVGPathElement>('.mark-cross')!.setAttribute('stroke-opacity', '0');
           node.querySelector<SVGPathElement>('.mark-check')!.setAttribute('stroke-opacity', '0');
         });
         figure.dataset.state = 'idle';
       };
-      const setDrawing = (labels: string[], flagged: number[] = [], clean: boolean[] = [], queued: number[] = []) => {
+      const setDrawing = (labels: string[], flagged: number[] = [], clean: boolean[] = [], queued: number[] = [], recordIds: string[] = []) => {
         labels.forEach((label, i) => {
           const node = this.querySelector<HTMLElement>(`[data-callout="${i}"]`)!;
           const caption = this.querySelector<SVGTextElement>(`[data-svg-label="${i}"]`)!;
           caption.textContent = label.toUpperCase();
+          if (recordIds[i]) node.dataset.recordId = recordIds[i];
+          else delete node.dataset.recordId;
           const state = clean[i] ? 'clean' : flagged.includes(i) ? 'flagged' : queued.includes(i) ? 'queued' : 'pending';
           node.dataset.state = state;
           node.querySelector<SVGPathElement>('.mark-cross')!.setAttribute('stroke-opacity', state === 'flagged' ? '1' : '0');
@@ -185,8 +188,16 @@ const t = en ? {
       const renderInventory = () => {
         const rows = reconcileAssets();
         const flagged = rows.map((row, i) => row.state !== 'read' ? i : -1).filter(i => i >= 0);
+        const clean = rows.map(row => row.state === 'read');
+        const labels = rows.map(row => {
+          const location = row.state === 'absent' ? row.expected
+            : row.state === 'moved' ? `${row.expected} → ${row.actual}` : row.actual;
+          const state = row.state === 'moved' ? t.inventoryMoved
+            : row.state === 'absent' ? t.inventoryMissing : t.inventoryMatched;
+          return `${row.id} / ${location} · ${state}`;
+        });
         figure.dataset.state = 'flagged';
-        setDrawing(t.inventoryLabels, flagged);
+        setDrawing(labels, flagged, clean, [], rows.map(row => row.id));
         status.textContent = `${flagged.length} ${t.countOf} ${rows.length} ${t.inventoryStatus}`;
         run.dataset.hasResult = 'true';
         results.replaceChildren(...rows.map(row => resultRow(

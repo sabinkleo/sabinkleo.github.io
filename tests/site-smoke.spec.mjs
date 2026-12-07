@@ -893,8 +893,8 @@ test('market charts render real local history and support keyboard inspection', 
 
 test('Inspection sheet changes the drawing for inventory, maintenance and catalog results', async ({ page }) => {
   const scenarios = [
-    { route:'/', width:1440, scheme:'light', inventory:'Run stock check', inventoryStatus:'2 of 3 flagged', maintenance:'Maintenance', queueRun:'Queue the 30-day window', queue:'3 items queued', catalog:'Catalog audit', catalogRun:'Run catalog audit', catalogStatus:'2 of 3 SKUs flagged', repair:'Apply sample correction', corrected:'0 of 3 flagged' },
-    { route:'/pt/', width:360, scheme:'dark', inventory:'Conferir estoque', inventoryStatus:'2 de 3 com divergências', maintenance:'Manutenção', queueRun:'Enfileirar janela de 30 dias', queue:'3 itens na fila', catalog:'Auditoria de catálogo', catalogRun:'Auditar catálogo', catalogStatus:'2 de 3 SKUs com falhas', repair:'Aplicar correção de exemplo', corrected:'0 de 3 com falhas' },
+    { route:'/', width:1440, scheme:'light', inventory:'Run stock check', inventoryStatus:'2 of 3 flagged', inventoryLabels:['AT-01 / A1 · MATCHED','AT-02 / A2 → B2 · MOVED','AT-03 / B1 · ABSENT'], maintenance:'Maintenance', queueRun:'Queue the 30-day window', queue:'3 items queued', catalog:'Catalog audit', catalogRun:'Run catalog audit', catalogStatus:'2 of 3 SKUs flagged', repair:'Apply sample correction', corrected:'0 of 3 flagged' },
+    { route:'/pt/', width:360, scheme:'dark', inventory:'Conferir estoque', inventoryStatus:'2 de 3 com divergências', inventoryLabels:['AT-01 / A1 · CONFERIDO','AT-02 / A2 → B2 · DIVERGENTE','AT-03 / B1 · AUSENTE'], maintenance:'Manutenção', queueRun:'Enfileirar janela de 30 dias', queue:'3 itens na fila', catalog:'Auditoria de catálogo', catalogRun:'Auditar catálogo', catalogStatus:'2 de 3 SKUs com falhas', repair:'Aplicar correção de exemplo', corrected:'0 de 3 com falhas' },
   ];
   await page.addInitScript(() => localStorage.setItem('vertice_measurement_consent_v2', 'none'));
   for (const t of scenarios) {
@@ -907,12 +907,16 @@ test('Inspection sheet changes the drawing for inventory, maintenance and catalo
     await page.keyboard.press('Enter');
     await expect(sheet.getByRole('status')).toHaveText(t.inventoryStatus);
     await expect(sheet.locator('[data-callout][data-state="flagged"]')).toHaveCount(2);
-    await expect(sheet.locator('[data-callout="0"] .mark-cross')).toHaveCSS('display','block');
-    await expect(sheet.locator('[data-callout="1"] .mark-cross')).toHaveCSS('display','block');
-    await expect(sheet.locator('[data-callout="0"] .mark-cross')).toHaveAttribute('stroke-opacity','1');
-    await expect(sheet.locator('[data-callout="1"] .mark-cross')).toHaveAttribute('stroke-opacity','1');
-    await expect(sheet.locator('[data-callout="2"] .mark-cross')).toHaveAttribute('stroke-opacity','0');
+    await expect(sheet.locator('[data-record-id="AT-01"]')).toHaveAttribute('data-state','clean');
+    await expect(sheet.locator('[data-record-id="AT-01"] .mark-check')).toHaveAttribute('stroke-opacity','1');
+    await expect(sheet.locator('[data-record-id="AT-01"] .mark-cross')).toHaveAttribute('stroke-opacity','0');
+    await expect(sheet.locator('[data-record-id="AT-02"]')).toHaveAttribute('data-state','flagged');
+    await expect(sheet.locator('[data-record-id="AT-02"] .mark-cross')).toHaveAttribute('stroke-opacity','1');
+    await expect(sheet.locator('[data-record-id="AT-03"]')).toHaveAttribute('data-state','flagged');
+    await expect(sheet.locator('[data-record-id="AT-03"] .mark-cross')).toHaveAttribute('stroke-opacity','1');
+    await expect(sheet.locator('[data-svg-label]')).toHaveText(t.inventoryLabels);
     await expect(sheet.locator('[data-results] li')).toHaveCount(3);
+    await expect(sheet.locator('[data-results] li strong')).toHaveText(['AT-01','AT-02','AT-03']);
 
     await sheet.getByRole('button',{name:t.maintenance}).click();
     await sheet.locator('[data-window]').selectOption('30');
@@ -929,8 +933,12 @@ test('Inspection sheet changes the drawing for inventory, maintenance and catalo
     await expect(sheet.getByRole('status')).toContainText(t.corrected);
     await expect(sheet.locator('[data-callout][data-state="clean"]')).toHaveCount(3);
     await expect(sheet.locator('[data-results] li[data-result="clean"]')).toHaveCount(3);
-    await expect(sheet.locator('.mark-cross')).toHaveAttribute('stroke-opacity','0');
-    await expect(sheet.locator('.mark-check')).toHaveAttribute('stroke-opacity','1');
+    for (const mark of await sheet.locator('[data-callout][data-state="clean"] .mark-cross').all()) {
+      await expect(mark).toHaveAttribute('stroke-opacity','0');
+    }
+    for (const mark of await sheet.locator('[data-callout][data-state="clean"] .mark-check').all()) {
+      await expect(mark).toHaveAttribute('stroke-opacity','1');
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(t.width);
   }
 });
