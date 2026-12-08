@@ -30,9 +30,9 @@ async function buildArticleContexts(dir) {
 function sharedHeader(en) {
   const home = en ? '/' : '/pt/';
   const labels = en
-    ? { index:'VÉRTICE / INDEX', tools:'Tools', observatory:'Observatory', solutions:'Solutions', engineering:'Engineering', diagnosis:'Free diagnosis', language:'Language', light:'Use light theme', workshop:'ALSO IN THE WORKSHOP', arcade:'Arcade' }
-    : { index:'VÉRTICE / ÍNDICE', tools:'Ferramentas', observatory:'Observatório', solutions:'Soluções', engineering:'Engenharia', diagnosis:'Diagnóstico grátis', language:'Idioma', light:'Usar tema claro', workshop:'TAMBÉM NA OFICINA', arcade:'Arcade' };
-  return `<header class="vl-masthead" data-vl-header><div class="vl-masthead-inner"><a class="vl-wordmark" href="${home}" aria-label="Vértice Labs">Vértice<span>Labs</span></a><button class="vl-menu-toggle" type="button" aria-controls="vl-site-menu" aria-expanded="false" data-menu-open><span>Menu</span><span aria-hidden="true">+</span></button></div></header><dialog class="vl-menu-sheet" id="vl-site-menu" data-menu-sheet aria-labelledby="vl-menu-title"><div class="vl-menu-inner"><div class="vl-menu-head"><p id="vl-menu-title" class="vl-menu-label">${labels.index}</p><button class="vl-menu-close" type="button" aria-label="${en ? 'Close menu' : 'Fechar menu'}" data-menu-close>×</button></div><nav class="vl-menu-links" aria-label="${en ? 'Site menu' : 'Menu do site'}"><a href="${home}#inspection">${labels.tools}<span>01</span></a><a href="${en ? '/en/observatory/' : '/observatorio/'}">${labels.observatory}<span>02</span></a><a href="/solucoes/">${labels.solutions}<span>03</span></a><a data-attribution href="/en/">${labels.engineering}<span>04</span></a><a href="/raio-x-vendas/">${labels.diagnosis}<span>05</span></a></nav><div class="vl-menu-meta"><div class="vl-language-switch" aria-label="${labels.language}"><a href="/" lang="en" hreflang="en"${en ? ' aria-current="page"' : ''}>EN</a><span aria-hidden="true">/</span><a href="/pt/" lang="pt-BR" hreflang="pt-BR"${en ? '' : ' aria-current="page"'}>PT</a></div><button class="vl-theme-toggle" type="button" data-theme-toggle><span data-theme-label>${labels.light}</span><span aria-hidden="true">◐</span></button></div><div class="vl-menu-other"><span class="vl-menu-label">${labels.workshop}</span><a href="/games/">${labels.arcade} ↗</a><a href="/crm/">CRM ↗</a><span data-hud-trigger></span></div></div></dialog>`;
+    ? { index:'VÉRTICE / INDEX', tools:'Tools', observatory:'Observatory', solutions:'Solutions', engineering:'Engineering', diagnosis:'Free diagnosis', language:'Language', theme:'Use lavender background', workshop:'ALSO IN THE WORKSHOP', arcade:'Arcade' }
+    : { index:'VÉRTICE / ÍNDICE', tools:'Ferramentas', observatory:'Observatório', solutions:'Soluções', engineering:'Engenharia', diagnosis:'Diagnóstico grátis', language:'Idioma', theme:'Usar fundo lavanda', workshop:'TAMBÉM NA OFICINA', arcade:'Arcade' };
+  return `<header class="vl-masthead" data-vl-header><div class="vl-masthead-inner"><a class="vl-wordmark" href="${home}" aria-label="Vértice Labs">Vértice<span>Labs</span></a><button class="vl-menu-toggle" type="button" aria-controls="vl-site-menu" aria-expanded="false" data-menu-open><span>Menu</span><span aria-hidden="true">+</span></button></div></header><dialog class="vl-menu-sheet" id="vl-site-menu" data-menu-sheet aria-labelledby="vl-menu-title"><div class="vl-menu-inner"><div class="vl-menu-head"><p id="vl-menu-title" class="vl-menu-label">${labels.index}</p><button class="vl-menu-close" type="button" aria-label="${en ? 'Close menu' : 'Fechar menu'}" data-menu-close>×</button></div><nav class="vl-menu-links" aria-label="${en ? 'Site menu' : 'Menu do site'}"><a href="${home}#inspection">${labels.tools}<span>01</span></a><a href="${en ? '/en/observatory/' : '/observatorio/'}">${labels.observatory}<span>02</span></a><a href="/solucoes/">${labels.solutions}<span>03</span></a><a data-attribution href="/en/">${labels.engineering}<span>04</span></a><a href="/raio-x-vendas/">${labels.diagnosis}<span>05</span></a></nav><div class="vl-menu-meta"><div class="vl-language-switch" aria-label="${labels.language}"><a href="/" lang="en" hreflang="en"${en ? ' aria-current="page"' : ''}>EN</a><span aria-hidden="true">/</span><a href="/pt/" lang="pt-BR" hreflang="pt-BR"${en ? '' : ' aria-current="page"'}>PT</a></div><button class="vl-theme-toggle" type="button" data-theme-toggle><span data-theme-label>${labels.theme}</span><span aria-hidden="true">◐</span></button></div><div class="vl-menu-other"><span class="vl-menu-label">${labels.workshop}</span><a href="/games/">${labels.arcade} ↗</a><a href="/crm/">CRM ↗</a><span data-hud-trigger></span></div></div></dialog>`;
 }
 
 function sharedFooter(en) {
@@ -112,9 +112,6 @@ async function attachPublicHud(dir, prefix = '') {
         assets.push('<style data-vl-theme>' + theme + '</style>');
       } else {
         assets.push('<link data-vl-theme rel="stylesheet" href="/assets/vl-theme.css">');
-        if (!html.includes('name="theme-color"')) {
-          assets.push('<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2EEE4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0C0A">');
-        }
       }
     }
     if (prefix !== 'crm/' && !prefix.startsWith('games/') && !prefix.startsWith('teardown/') && !html.includes('/assets/command-hud.js')) {
@@ -123,8 +120,14 @@ async function attachPublicHud(dir, prefix = '') {
     if (!/<body[^>]*\bclass="[^"]*\bvl-themed\b/.test(html)) {
       html = html.replace(/<body(\s[^>]*)?>/i, (tag) => tag.includes('class=') ? tag.replace(/class="([^"]*)"/, 'class="$1 vl-themed"') : tag.replace('<body', '<body class="vl-themed"'));
     }
-    if (/<meta name="theme-color"(?![^>]*prefers-color-scheme)/i.test(html)) {
-      html = html.replace(/<meta name="theme-color"[^>]*>/i, '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2EEE4"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0C0A">');
+    // Brand controls the browser chrome; remove legacy OS-dependent variants.
+    const themeColor = '<meta name="theme-color" content="#FFFFFF">';
+    const themePattern = /<meta\b(?=[^>]*\bname=["']theme-color["'])[^>]*>/gi;
+    if (html.search(themePattern) !== -1) {
+      let seen = false;
+      html = html.replace(themePattern, () => seen ? '' : (seen = true, themeColor));
+    } else {
+      assets.push(themeColor);
     }
     if (!html.includes('/assets/fonts.css')) assets.push('<link rel="stylesheet" href="/assets/fonts.css">');
     if (!html.includes('/assets/vl-nav.css')) assets.push('<link rel="stylesheet" href="/assets/vl-nav.css">');

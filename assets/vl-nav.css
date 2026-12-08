@@ -9,7 +9,7 @@ body{font-family:var(--vl-font-sans);font-size:17px}
 .vl-masthead[data-vl-header]::before,.vl-masthead[data-vl-header]::after{content:none!important;display:none!important}
 .vl-masthead-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(100% - 32px,1320px);min-height:64px;margin:0 auto;padding:0}
 .vl-masthead .vl-wordmark{display:inline-flex;align-items:baseline;min-height:44px;color:var(--vl-color-text);font:600 17px/1 var(--vl-font-sans);letter-spacing:-.035em;text-decoration:none;white-space:nowrap}
-.vl-masthead .vl-wordmark span{margin-left:3px;color:inherit;font-weight:400}
+.vl-masthead .vl-wordmark span{margin-left:3px;color:var(--vl-color-accent);font-weight:400}
 .vl-menu-toggle{display:inline-flex;align-items:center;justify-content:space-between;gap:20px;min-width:94px;min-height:44px;padding:0 13px;border:1px solid var(--vl-color-line);border-radius:0;background:transparent;color:var(--vl-color-text);font:500 14px/1.2 var(--vl-font-sans);cursor:pointer}
 .vl-menu-toggle span:last-child{color:var(--vl-color-muted);font:400 17px/1 var(--vl-font-mono)}
 .vl-menu-toggle:hover,.vl-menu-close:hover,.vl-theme-toggle:hover{border-color:var(--vl-color-accent)}

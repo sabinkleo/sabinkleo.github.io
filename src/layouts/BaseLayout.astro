@@ -12,10 +12,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2EEE4" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0C0A" />
+    <meta name="theme-color" content="#FFFFFF" />
     <meta name="referrer" content="no-referrer" />
-    {privateBrief && <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d3fa43' d='M1 4h8l7 15 7-15h8L16 32z'/%3E%3C/svg%3E" />}
+    {privateBrief && <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23622EB0' d='M1 4h8l7 15 7-15h8L16 32z'/%3E%3C/svg%3E" />}
     {privateBrief && <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'self'" />}
     <link rel="stylesheet" href="/assets/fonts.css" />
     <link data-vl-theme rel="stylesheet" href="/assets/vl-theme.css" />
@@ -75,7 +74,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
         </nav>
         <div class="vl-menu-meta">
           <div class="vl-language-switch" aria-label={en ? 'Language' : 'Idioma'}><a href="/" lang="en" hreflang="en" aria-current={en ? 'page' : undefined}>EN</a><span aria-hidden="true">/</span><a href="/pt/" lang="pt-BR" hreflang="pt-BR" aria-current={!en ? 'page' : undefined}>PT</a></div>
-          <button class="vl-theme-toggle" type="button" data-theme-toggle><span data-theme-label>{en ? 'Use light theme' : 'Usar tema claro'}</span><span aria-hidden="true">◐</span></button>
+          <button class="vl-theme-toggle" type="button" data-theme-toggle><span data-theme-label>{en ? 'Use lavender background' : 'Usar fundo lavanda'}</span><span aria-hidden="true">◐</span></button>
         </div>
         <div class="vl-menu-other"><span class="vl-menu-label">{en ? 'ALSO IN THE WORKSHOP' : 'TAMBÉM NA OFICINA'}</span><a href="/games/">{en ? 'Arcade' : 'Arcade'} ↗</a><a href="/crm/">CRM ↗</a><span data-hud-trigger></span></div>
       </div>
