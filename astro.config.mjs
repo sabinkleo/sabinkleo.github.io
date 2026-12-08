@@ -122,7 +122,7 @@ async function attachPublicHud(dir, prefix = '') {
     }
     // Brand controls the browser chrome; remove legacy OS-dependent variants.
     const themeColor = '<meta name="theme-color" content="#FFFFFF">';
-    const themePattern = /<meta\b(?=[^>]*\bname=["']theme-color["'])[^>]*>/gi;
+    const themePattern = /<meta\b(?=[^>]*\sname\s*=\s*(?:"theme-color"|'theme-color'|theme-color(?=[\s/>])))[^>]*>/gi;
     if (html.search(themePattern) !== -1) {
       let seen = false;
       html = html.replace(themePattern, () => seen ? '' : (seen = true, themeColor));

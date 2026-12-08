@@ -49,7 +49,10 @@ test('White and purple default under both OS schemes, including old dark prefere
       await expect(page.locator('body')).toHaveClass(/\bvl-themed\b/);
       await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
       await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#FFFFFF');
-      await expect(page.locator('.vl-wordmark span')).toHaveCSS('color', 'rgb(98, 46, 176)');
+      const accent = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--vl-color-accent').trim());
+      expect(accent.toLowerCase(), route).toBe('#622eb0');
+      // The CRM intentionally uses its isolated shell rather than shared navigation.
+      if (route !== '/crm/') await expect(page.locator('.vl-wordmark span')).toHaveCSS('color', 'rgb(98, 46, 176)');
       await expect(page.locator('[data-vl-theme]')).toHaveCount(1);
     }
   }
