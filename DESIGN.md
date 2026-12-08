@@ -2,9 +2,9 @@
 
 ## Direction and comparison
 
-The site is an editorial publication joined to a working inspection bench. The chosen direction is ink, warm paper and a controlled lime signal, with a large Instrument Serif headline, mono field labels and an inline technical drawing that changes when a tool runs.
+The site is an editorial publication joined to a working inspection bench. The chosen direction is plum ink, white paper and a saturated purple signal, with a large Instrument Serif headline, mono field labels and an inline technical drawing that changes when a tool runs.
 
-Two browser directions were rendered at 360×800 and 1440×900. Direction A used the ink and lime system with a single inspection sheet. Direction B used paper, rust and a registration sidebar. A keeps the headline and sheet legible at 360px, makes the state change easier to follow, and gives the same visual system a more recognizable silhouette. The sidebar in B compressed the main reading column on mobile. B's rust/sidebar styling was removed after comparison.
+Two browser directions were rendered at 360×800 and 1440×900. Direction A used the ink and lime system with a single inspection sheet. Direction B used paper, rust and a registration sidebar. A kept the headline and sheet legible at 360px, makes the state change easier to follow, and gives the same visual system a more recognizable silhouette. The sidebar in B compressed the main reading column on mobile. B's rust/sidebar styling was removed after comparison.
 
 The homepage is composed around one inspection sheet, three numbered sections and an asymmetric 12-column desktop grid. The phone layout is one column with a left rule and section numbers. The navigation stays one row: wordmark and Menu. The full-screen menu contains the main destinations, language switch, theme control and secondary workshop links.
 
@@ -17,17 +17,17 @@ The homepage is composed around one inspection sheet, three numbered sections an
 
 ## Color tokens
 
-| Role | Token | Light | Dark |
+| Role | Token | White (default) | Lavender (optional) |
 | --- | --- | --- | --- |
-| Ground | `--vl-color-ground` | `#F2EEE4` | `#0B0C0A` |
-| Surface | `--vl-color-surface` | `#E9E4D6` | `#12140F` |
-| Line | `--vl-color-line` | `#CFC8B4` | `#262A20` |
-| Text | `--vl-color-text` | `#12130F` | `#ECEBE4` |
-| Muted | `--vl-color-muted` | `#6B6A5C` | `#8B8F80` |
-| Accent text | `--vl-color-accent` | `#3E5A00` | `#C6FF3D` |
-| Accent fill | `--vl-color-accent-fill` | `#C6FF3D` | `#C6FF3D` |
+| Ground | `--vl-color-ground` | `#FFFFFF` | `#F5EEFF` |
+| Surface | `--vl-color-surface` | `#F5EEFF` | `#FFFFFF` |
+| Line | `--vl-color-line` | `#8C78A0` | Same |
+| Text | `--vl-color-text` | `#241637` | Same |
+| Muted | `--vl-color-muted` | `#5B496F` | Same |
+| Accent and active fill | `--vl-color-accent`, `--vl-color-accent-fill` | `#622EB0` | Same |
+| Text on accent | `--vl-color-on-accent` | `#FFFFFF` | Same |
 
-In light mode, lime is only a fill behind dark text; text and outlines use the darker green. Lime and error marks always have a written state beside them. The page follows the system theme until a visitor chooses light or dark in the menu; that choice is stored locally.
+White is the default under either OS preference. The bilingual menu can switch to a lavender ground, and that choice is stored locally. Legacy dark selections fall back to white. Accents never replace written status labels.
 
 ## Shape and layout
 
@@ -59,8 +59,10 @@ Each state has text in an `aria-live` status and a result list. Native buttons a
 
 ## Accessibility and motion
 
-Keep visible focus rings, keyboard operation, system light/dark support, explicit theme control, status text beside visual marks, and reduced-motion support. The full-screen menu uses a native modal dialog with Escape close and a keyboard focus loop.
+Keep visible focus rings, keyboard operation, the white/lavender theme control, status text beside visual marks, and reduced-motion support. The full-screen menu uses a native modal dialog with Escape close and a keyboard focus loop.
 
 ## Change log
 
 - 2026-12-07: Replaced the burgundy field-register and nested workbench composition with the ink-and-lime inspection-sheet direction. Added self-hosted display/body/label fonts, a one-row shared masthead, full-screen menu, bilingual home, and deterministic three-mode inspection behavior.
+
+- 2026-12-08: Switched the shared shell, controls and inspection sheet to white and purple on both locales. Retained an optional light lavender background.

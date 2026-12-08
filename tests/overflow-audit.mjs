@@ -35,8 +35,8 @@ const violations = [];
 const documentOverflows = [];
 
 try {
-  for (const theme of ['light','dark']) {
-    const context = await browser.newContext({ viewport:{ width:360, height:800 }, colorScheme:theme });
+  for (const theme of ['light','lavender']) {
+    const context = await browser.newContext({ viewport:{ width:360, height:800 }, colorScheme:'dark' });
     await context.addInitScript(value => {
       localStorage.setItem('vl-theme', value);
       localStorage.setItem('vertice_measurement_consent_v2', 'none');

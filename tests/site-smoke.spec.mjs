@@ -37,17 +37,22 @@ function isMetaRefreshRoute(route) {
   return /<meta\b[^>]*http-equiv=["']?refresh/i.test(readFileSync(file, 'utf8'));
 }
 
-test('Shared palette follows the operating system on Astro and legacy routes', async ({ page }) => {
+test('White and purple default under both OS schemes, including old dark preference', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('vl-theme', 'dark'));
   const themeRoutes = ['/', '/pt/', '/perps/', '/crm/', '/games/', '/games/embercrown/', '/klein/', '/n1/'];
   for (const scheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme: scheme });
-    const expectedGround = scheme === 'light' ? '#F2EEE4' : '#0B0C0A';
+
     for (const route of themeRoutes) {
       const response = await page.goto(origin + route, { waitUntil: 'domcontentloaded' });
       expect(response?.status(), route + ' in ' + scheme).toBe(200);
       await expect(page.locator('body')).toHaveClass(/\bvl-themed\b/);
-      const ground = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--vl-color-ground').trim());
-      expect(ground.toLowerCase(), route + ' in ' + scheme).toBe(expectedGround.toLowerCase());
+      await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+      await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#FFFFFF');
+      const accent = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--vl-color-accent').trim());
+      expect(accent.toLowerCase(), route).toBe('#622eb0');
+      // The CRM intentionally uses its isolated shell rather than shared navigation.
+      if (route !== '/crm/') await expect(page.locator('.vl-wordmark span')).toHaveCSS('color', 'rgb(98, 46, 176)');
       await expect(page.locator('[data-vl-theme]')).toHaveCount(1);
     }
   }
@@ -138,12 +143,18 @@ test('Shared menu stays one row and supports language, theme, focus trap and Esc
   await page.keyboard.press('Tab');
   await expect(dialog.locator('[data-menu-close]')).toBeFocused();
   await dialog.locator('[data-theme-toggle]').click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
-  expect(await page.evaluate(() => localStorage.getItem('vl-theme'))).toBe('light');
+  await expect(page.locator('html')).toHaveAttribute('data-theme','lavender');
+  expect(await page.evaluate(() => localStorage.getItem('vl-theme'))).toBe('lavender');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(245, 238, 255)');
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(opener).toBeFocused();
   await expect(opener).toHaveAttribute('aria-expanded','false');
+  await page.goto(origin + '/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'lavender');
+  await page.locator('[data-menu-open]').click();
+  await page.getByRole('button', { name:'Use white background' }).click();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
 });
 
 test('Skip link moves keyboard focus to the main content', async ({ page }) => {
@@ -172,9 +183,10 @@ test('All built pages fit a 360px viewport in both themes', async ({ page }) => 
   const pages = builtHtmlRoutes();
   expect(pages.length).toBeGreaterThan(40);
   await page.setViewportSize({ width:360, height:800 });
-  await page.addInitScript(() => { localStorage.removeItem('vl-theme'); localStorage.setItem('vertice_measurement_consent_v2', 'none'); });
-  for (const theme of ['light','dark']) {
-    await page.emulateMedia({ colorScheme:theme });
+  await page.addInitScript(() => localStorage.setItem('vertice_measurement_consent_v2', 'none'));
+  for (const theme of ['light','lavender']) {
+    await page.goto(origin + '/');
+    await page.evaluate(value => localStorage.setItem('vl-theme', value), theme);
     for (const route of pages) {
       const response = await page.goto(origin + route, { waitUntil:'domcontentloaded', timeout:45000 });
       expect(response?.status(), `${route} (${theme})`).toBe(200);

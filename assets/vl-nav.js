@@ -9,17 +9,20 @@
   const themeLabel = dialog.querySelector('[data-theme-label]');
   const isPortuguese = root.lang.toLowerCase().startsWith('pt');
 
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  root.dataset.theme = 'light';
   try {
     const saved = localStorage.getItem('vl-theme');
-    if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+    if (saved === 'light' || saved === 'lavender') root.dataset.theme = saved;
   } catch {}
 
-  const currentTheme = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const targetTheme = () => root.dataset.theme === 'lavender' ? 'light' : 'lavender';
   const syncThemeLabel = () => {
-    const target = currentTheme() === 'dark' ? 'light' : 'dark';
+    const target = targetTheme();
+    themeMeta?.setAttribute('content', target === 'light' ? '#F5EEFF' : '#FFFFFF');
     const label = target === 'light'
-      ? (isPortuguese ? 'Usar tema claro' : 'Use light theme')
-      : (isPortuguese ? 'Usar tema escuro' : 'Use dark theme');
+      ? (isPortuguese ? 'Usar fundo branco' : 'Use white background')
+      : (isPortuguese ? 'Usar fundo lavanda' : 'Use lavender background');
     if (themeLabel) themeLabel.textContent = label;
     if (themeButton) themeButton.setAttribute('aria-label', label);
   };
@@ -58,7 +61,7 @@
     }
   });
   themeButton?.addEventListener('click', () => {
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    const next = targetTheme();
     root.dataset.theme = next;
     try { localStorage.setItem('vl-theme', next); } catch {}
     syncThemeLabel();

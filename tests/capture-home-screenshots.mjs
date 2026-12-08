@@ -9,9 +9,9 @@ const browser = await chromium.launch({ headless:true });
 
 try {
   for (const [lang, route] of [['en','/'],['pt','/pt/']]) {
-    for (const theme of ['light','dark']) {
+    for (const theme of ['light','lavender']) {
       for (const [width,height] of [[360,800],[1440,900]]) {
-        const context = await browser.newContext({ viewport:{width,height}, colorScheme:theme });
+        const context = await browser.newContext({ viewport:{width,height}, colorScheme:'dark' });
         await context.addInitScript(({ theme }) => {
           localStorage.setItem('vl-theme', theme);
           localStorage.setItem('vertice_measurement_consent_v2', 'none');
@@ -23,13 +23,13 @@ try {
         await page.evaluate(() => document.fonts.ready);
         const state = await page.evaluate(() => ({
           width:document.documentElement.scrollWidth,
-          ground:getComputedStyle(document.documentElement).getPropertyValue('--vl-color-ground').trim(),
+          ground:getComputedStyle(document.body).backgroundColor,
           theme:document.documentElement.dataset.theme,
           h1:document.querySelector('h1')?.textContent?.trim(),
         }));
         assert.ok(state.width <= width, `${route} overflows at ${width}px`);
         assert.equal(state.theme, theme, `${route} did not apply ${theme} theme`);
-        assert.equal(state.ground.toLowerCase(), theme === 'light' ? '#f2eee4' : '#0b0c0a');
+        assert.equal(state.ground, theme === 'light' ? 'rgb(255, 255, 255)' : 'rgb(245, 238, 255)');
         assert.ok(state.h1, `Missing homepage headline for ${route}`);
         const filename = `${out}/home-${lang}-${theme}-${width}x${height}.png`;
         await page.screenshot({ path:filename, fullPage:false, animations:'disabled' });
