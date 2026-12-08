@@ -11,10 +11,10 @@
   },
   {
     "id": "github-changelog",
-    "url": "https://github.blog/changelog/feed/",
+    "url": "https://blog.github.com/changelog/feed/",
     "format": "xml",
     "publisher": "GitHub",
-    "host": "github.blog",
+    "host": "blog.github.com",
     "country": "US",
     "category": "Tecnologia",
     "sector": "Tecnologia"
