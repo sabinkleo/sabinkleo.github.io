@@ -47,12 +47,9 @@ test('White and purple default under both OS schemes, including old dark prefere
       const response = await page.goto(origin + route, { waitUntil: 'domcontentloaded' });
       expect(response?.status(), route + ' in ' + scheme).toBe(200);
       await expect(page.locator('body')).toHaveClass(/\bvl-themed\b/);
-      const ground = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--vl-color-ground').trim());
-      expect(ground.toUpperCase(), route + ' in ' + scheme).toBe('#FFFFFF');
       await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
       await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#FFFFFF');
-      const accent = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--vl-color-accent').trim());
-      expect(accent.toUpperCase(), route).toBe('#622EB0');
+      await expect(page.locator('.vl-wordmark span')).toHaveCSS('color', 'rgb(98, 46, 176)');
       await expect(page.locator('[data-vl-theme]')).toHaveCount(1);
     }
   }
