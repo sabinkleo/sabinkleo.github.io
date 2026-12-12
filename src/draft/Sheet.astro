@@ -47,7 +47,10 @@
 #desk #entry:has([name=r]) button{flex:auto}
 #desk #entry:has([name=t]) label:not(:has([name=t])){max-width:25%}
 #desk .sub{font-size:13px;color:#5b496f}
-@media(max-height:520px){#desk:has(input:focus) header,#desk:has(input:focus) #actions{display:none}#desk svg{min-height:55px}}
+/* Keep the tray in place across focus loss between touch-down and click. */
+@media(max-height:520px){#desk svg{min-height:32px}}
+@media(max-height:420px){#desk header,#desk #actions{display:none}#desk aside{margin:0 auto}}
+@media(max-height:315px){#desk aside nav:first-of-type{display:none}#desk section{min-height:20px;font-size:11px}}
 </style>
 </head>
 <body>

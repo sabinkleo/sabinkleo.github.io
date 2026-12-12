@@ -1,6 +1,7 @@
 // Modal project, object and layer commands.
 // Numeric transform arguments use millimeters or counterclockwise degrees.
 // Worksheet owns all writes and validates every result.
+import { dxf } from "./dxf.mjs";
 import { blank, numberMm } from "./sheet.mjs";
 import { download, svgFile } from "./io.mjs";
 export function menus({
@@ -91,7 +92,8 @@ export function menus({
         (dim
           ? button(
               "measure",
-              tr("Dimensions", "Cotas") + (item.measure ? " ✓" : ""),
+              tr("Linked dimensions", "Cotas vinculadas") +
+                (item.measure ? " ✓" : ""),
             )
           : "") +
         '</p><div style="display:flex;gap:6px">' +
@@ -183,6 +185,7 @@ export function menus({
         "</b><p>" +
         button("new", tr("New drawing", "Novo desenho")) +
         button("export", "SVG") +
+        button("dxf", "DXF") +
         button("objects", tr("Objects", "Objetos")) +
         "</p>" +
         check("auto", tr("Dimension new geometry", "Cotar novas formas")) +
@@ -206,6 +209,21 @@ export function menus({
     run("export", () =>
       download("Draft.svg", svgFile(doc, pt), "image/svg+xml"),
     );
+    $("#dxf").onclick = () => {
+      const { bytes, warning } = dxf(doc, pt);
+      modal(
+        "<b>DXF · mm</b><p>" +
+          warning +
+          "</p><p>" +
+          tr(
+            "Geometry only · layer names simplified. Keep the JSON project.",
+            "Só geometria · nomes de camadas simplificados. Guarde o projeto JSON.",
+          ) +
+          "</p>" +
+          button("downloadDXF", tr("Download DXF", "Baixar DXF")),
+      );
+      run("downloadDXF", () => download("Draft.dxf", bytes, "application/dxf"));
+    };
     $("#objects").onclick = list;
     run("prefs", () => {
       const step = numberMm($("#grid").value);

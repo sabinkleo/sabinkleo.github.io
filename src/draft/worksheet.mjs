@@ -64,8 +64,8 @@ function labels() {
     tool,
     Object.keys(specs),
     tr(
-      "Rectangle|Circle|Line|Polyline|Slot|Note|H dimension|V dimension|Circle + Ø|Arc",
-      "Retângulo|Círculo|Linha|Polilinha|Rasgo|Nota|Cota H|Cota V|Círculo + Ø|Arco",
+      "Rectangle|Circle|Line|Polyline|Slot|Note|Independent H|Independent V|Linked Ø|Arc",
+      "Retângulo|Círculo|Linha|Polilinha|Rasgo|Nota|H livre|V livre|Ø vinculado|Arco",
     ),
   );
   options(
@@ -124,7 +124,18 @@ function fields() {
     '<button type="submit">' +
     (selected >= 0 ? tr("Apply", "Aplicar") : tr("Add", "Criar")) +
     "</button>";
-  say(tr("Tap a point or enter values", "Toque ou digite as medidas"));
+  if (["vertical", "horizontal"].includes(tool.value))
+    say(
+      tr(
+        "Independent · verify after edits",
+        "Cota livre · confira após editar",
+      ),
+    );
+  else if (tool.value === "diameter")
+    say(
+      tr("Linked Ø · center and diameter", "Ø vinculado · centro e diâmetro"),
+    );
+  else say(tr("Tap a point or enter values", "Toque ou digite as medidas"));
   view.draw();
 }
 
@@ -370,8 +381,8 @@ $("#settings").onclick = () => {
 $("#help").onclick = () =>
   modal(
     tr(
-      "<b>First angle · 100 × 50 × 75 mm</b><p>Draw a stepped base with a Ø40 boss, Ø20 bore and end slot. Place the top view below the front and the left view to its right.</p><p>Origin at lower left. Tap start and end for lines and dimensions. Rectangles and slots use lower left and size. Circles use center and diameter. Polyline adds connected segments. Snap finds centers, ends and line midpoints.</p><p>Pinch or wheel to zoom. Esc cancels, Ctrl+Z undoes. Save before leaving. Print A4 at actual size (100%) and check the bar.</p><p>Use Circle + Ø or Select twice → object → Dimensions. Select an edge to edit. V selects, Delete removes, Ctrl+Shift+Z redoes. Files sets automatic dimensions. Arc uses center, radius, start and CCW sweep. Start near zero to shift the page origin. Files adjusts the offset.</p>",
-      "<b>1º diedro · 100 × 50 × 75 mm</b><p>Desenhe uma base escalonada com ressalto Ø40, furo Ø20 e rasgo na ponta. Coloque a vista superior abaixo da frontal e a lateral esquerda à direita.</p><p>Origem no canto inferior esquerdo. Toque no início e no fim das linhas e cotas. Para retângulos e rasgos, informe canto inferior esquerdo e tamanho. Para círculos, centro e diâmetro. A polilinha cria segmentos ligados. O ímã encontra centros, pontas e meios de linha.</p><p>Use dois dedos ou a roda do mouse. Esc cancela e Ctrl+Z desfaz. Salve antes de sair. Imprima em A4 a 100% e confira a barra.</p><p>Use Círculo + Ø ou Selecionar duas vezes → objeto → Cotas. V seleciona, Delete apaga, Ctrl+Shift+Z refaz. Em Mais, ative cotas automáticas. O arco usa centro, raio, início e giro anti-horário. Ajuste a origem em Mais.</p>",
+      "<b>First angle · 100 × 50 × 75 mm</b><p>Draw a stepped base with a Ø40 boss, Ø20 bore and end slot. Place the top view below the front and the left view to its right.</p><p>Origin at lower left. Tap start and end for lines and dimensions. Rectangles and slots use lower left and size. Circles use center and diameter. Polyline adds connected segments. Snap finds centers, ends and line midpoints.</p><p>Pinch or wheel to zoom. Esc cancels, Ctrl+Z undoes. Download a copy with Save. Browser autosave can be cleared. H/V use independent witness points. Linked dimensions follow the object. Print A4 at actual size (100%) and check the bar.</p><p>Use Linked Ø or Select twice → object → Dimensions. Select an edge to edit. V selects, Delete removes, Ctrl+Shift+Z redoes. Files sets automatic dimensions. Arc uses center, radius, start and CCW sweep. Start near zero to shift the page origin. Files adjusts the offset.</p>",
+      "<b>1º diedro · 100 × 50 × 75 mm</b><p>Desenhe uma base escalonada com ressalto Ø40, furo Ø20 e rasgo na ponta. Coloque a vista superior abaixo da frontal e a lateral esquerda à direita.</p><p>Origem no canto inferior esquerdo. Toque no início e no fim das linhas e cotas. Para retângulos e rasgos, informe canto inferior esquerdo e tamanho. Para círculos, centro e diâmetro. A polilinha cria segmentos ligados. O ímã encontra centros, pontas e meios de linha.</p><p>Use dois dedos ou a roda do mouse. Esc cancela e Ctrl+Z desfaz. Baixe uma cópia com Salvar. O navegador pode apagar os dados locais. Cotas H/V usam pontos independentes. As vinculadas acompanham o objeto. Imprima em A4 a 100% e confira a barra.</p><p>Use Ø vinculado ou Selecionar duas vezes → objeto → Cotas. V seleciona, Delete apaga, Ctrl+Shift+Z refaz. Em Mais, ative cotas automáticas. O arco usa centro, raio, início e giro anti-horário. Ajuste a origem em Mais.</p>",
     ),
   );
 document.addEventListener("keydown", (e) => {
@@ -419,14 +430,27 @@ const menu = menus({
   },
 });
 if (location.protocol !== "file:" && "serviceWorker" in navigator) {
+  const ready = (ok) => {
+    const indicator = $("#deskReady");
+    indicator.textContent = ok ? "✓" : "!";
+    indicator.title = ok
+      ? tr("Ready offline", "Disponível offline")
+      : tr(
+          "Offline update failed. Save a copy.",
+          "Falha na atualização offline. Baixe uma cópia.",
+        );
+    indicator.setAttribute("aria-label", indicator.title);
+    if (!ok) say(indicator.title);
+  };
   navigator.serviceWorker.addEventListener("message", (e) => {
-    if (e.data === "cached") $("#deskReady").textContent = "✓";
+    if (e.data === "cached" || e.data === "unavailable")
+      ready(e.data === "cached");
   });
   navigator.serviceWorker
     .register("./sw.js", { scope: "./" })
     .then(() => navigator.serviceWorker.ready)
     .then((reg) => reg.active.postMessage("prepare"))
-    .catch(() => {});
+    .catch(() => ready(false));
 }
 form.addEventListener("focusin", (e) => {
   if (e.target.tagName === "INPUT")
