@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"/>
+<title>Vértice Draft</title>
+<style is:inline data-vl-theme>
+*{box-sizing:border-box}
+body{margin:0}
+#draft{position:fixed;inset:0;z-index:10000;background:white;color:#241637;display:flex;flex-direction:column;font:15px 'Space Grotesk',system-ui,sans-serif}
+#draft header,#draft nav,#draft form,#draft section{display:flex;align-items:center;gap:6px;padding:6px 10px}
+#draft header{border-bottom:1px solid #dacfe9}
+#draft strong{font-size:19px;letter-spacing:-.8px;margin-right:auto}
+#draft b{color:#622eb0}
+#draft button,#draft input{font:inherit;color:inherit;min-height:44px;border:1px solid #bcadd1;background:white;border-radius:5px;padding:0 9px;min-width:0}
+#draft button{cursor:pointer;font-weight:600}
+#draft button:disabled{opacity:.45}
+#draft button[aria-pressed=true],#draft form button{background:#622eb0;color:white;border-color:#622eb0}
+#draft svg{display:block;width:100%;flex:1;min-height:100px;touch-action:none;user-select:none;cursor:crosshair;background:#fcfaff}
+#draft section{justify-content:space-between;background:#f5eeff;font:12px monospace;min-height:34px}
+#draft aside{width:min(100%,560px);margin:auto;padding-bottom:env(safe-area-inset-bottom)}
+#draft label{flex:1;min-width:0;font:12px monospace}
+#draft [hidden]{display:none!important}
+#draft input{display:block;width:100%;font:16px monospace;margin-top:4px}
+#draft form{align-items:end}
+#draft nav button{flex:auto}
+#draft{overflow:auto}
+</style>
+</head>
+<body>
+<main id="draft">
+<header data-vl-header><strong>Vértice <b>Draft</b></strong><button id="open">Open</button><button id="save">Save</button><input hidden id="file" type="file" accept=".json"/></header>
+<svg id="sheet" aria-label="Drawing in millimeters"></svg>
+<section><output id="status" aria-live="polite"></output><span id="scale"></span></section>
+<aside>
+<nav><button id="rect">▭ Plate</button><button id="hole">◎ Hole</button><button id="undo">Undo</button><button id="fit">Fit</button></nav>
+<form><label>X · mm<input required inputmode="decimal"/></label><label>Y · mm<input required inputmode="decimal"/></label><label><span>Width</span><input required inputmode="decimal"/></label><label>Height<input required inputmode="decimal"/></label><button>Apply</button></form>
+</aside>
+</main>
+<script>import '../../../draft/editor.mjs'</script>
+</body></html>
