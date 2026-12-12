@@ -12,6 +12,18 @@ export function change(doc, index, op, args = []) {
     v = e.v;
   const segment = specs[e.kind] === "xyab";
   if (op === "delete") items.splice(index, 1);
+  else if (op === "trim") {
+    items.splice(
+      index,
+      1,
+      ...args.map((part) => ({
+        ...old,
+        ...(Array.isArray(part) ? { v: part } : part),
+        measure: args.length === 1 && old.measure,
+      })),
+    );
+  } else if (op === "offset")
+    items.push(...(Array.isArray(args) ? args : [args]));
   else if (op === "replace") items[index] = args;
   else {
     if (op === "rotate") {
@@ -32,7 +44,11 @@ export function change(doc, index, op, args = []) {
     else items[index] = e;
   }
   // Independent two-point dimensions cannot prove their references survived an edit.
-  if (op !== "copy" && !["horizontal", "vertical", "note"].includes(old.kind)) {
+  if (
+    op !== "copy" &&
+    op !== "offset" &&
+    !["horizontal", "vertical", "note"].includes(old.kind)
+  ) {
     items.forEach((it, i) => {
       if (["horizontal", "vertical"].includes(it.kind))
         items[i] = { ...it, detached: true };

@@ -2,6 +2,7 @@
 // Coordinates in millimeters, origin at bottom left.
 // Used by worksheet controls and both output renderers.
 import { anchors } from "./geometry.mjs";
+import { validatePlate } from "./plate.mjs";
 import { valid } from "./model.mjs";
 export const specs = {
   rect: "xywh",
@@ -15,6 +16,7 @@ export const specs = {
 
   diameter: "xyd",
   arc: "xyrsu",
+  plate: "xywhdij",
 };
 export const blank = () => ({
   version: 3,
@@ -103,6 +105,7 @@ export function parseDraft(d) {
           v.length === specs[kind].length &&
           ["solid", "hidden", "center"].includes(style),
       );
+      if (kind === "plate") validatePlate(v);
       v.forEach((n, i) => {
         const key = specs[kind][i];
         check(
