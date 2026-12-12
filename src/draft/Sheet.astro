@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang={Astro.props.lang}>
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"/>
+<title>Vértice Draft · A4</title>
+<style is:inline data-vl-theme>
+#desk [hidden]{display:none!important}
+#desk *{box-sizing:border-box}
+#desk{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:white;color:#241637;font:15px 'Space Grotesk',system-ui,sans-serif;overflow:auto}
+#desk header,#desk nav,#desk form,#desk section{display:flex;align-items:center;gap:5px;padding:5px 8px}
+#desk header{justify-content:space-between}
+#desk strong{letter-spacing:-.6px;font-size:18px}
+#desk b{color:#622eb0}
+#desk button,#desk select,#desk input{font:inherit;color:inherit;background:white;border:1px solid #bcaed1;border-radius:5px;min-height:44px;min-width:0;padding:0 7px;cursor:pointer}
+#desk button:disabled{opacity:.45}
+#desk button[type=submit],#desk select:first-child{background:#622eb0;color:white;font-weight:bold}
+#desk svg{display:block;width:100%;flex:1;min-height:110px;touch-action:none;user-select:none;cursor:crosshair;background:#e6dff2}
+#desk aside{width:min(100%,690px);margin:auto;padding-bottom:env(safe-area-inset-bottom)}
+#desk section{background:#f5eeff;font:13px monospace;min-height:32px;justify-content:space-between}
+#desk nav>*{flex:auto}
+#desk form{flex-wrap:wrap;align-items:end}
+#desk label{font:12px monospace;flex:1 1 18%;min-width:0}
+#desk input{display:block;width:100%;font:16px monospace;margin-top:4px}
+#desk dialog{border:1px solid #8c78a0;color:inherit;width:min(95%,450px)}
+#desk dialog label{display:block;margin:8px 0}
+#desk dialog::backdrop{background:#24163777}
+#desk dialog button{margin:4px}
+#desk output{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main id="desk">
+<header data-vl-header><strong>Vértice <b>Draft</b></strong><button id="lang"></button><button id="open"></button><button id="save"></button><button id="pdf">PDF</button></header>
+<input id="file" type="file" hidden accept=".json"/>
+<svg id="paper"></svg>
+<section><output aria-live="polite"></output><span>mm</span></section>
+<aside>
+<nav><select id="tool"></select><select id="style"></select><button id="fit"></button><button id="settings">A4</button></nav>
+<form id="entry"></form>
+<nav><button id="undo"></button><button id="cancel"></button><button id="snap"></button><button id="help">?</button></nav>
+</aside>
+<dialog id="panel"></dialog>
+</main>
+<script>import './worksheet.mjs'</script>
+</body></html>
