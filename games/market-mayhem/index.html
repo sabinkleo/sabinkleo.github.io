@@ -256,26 +256,48 @@ local function split(s,sep)
  for x in string.gmatch(s,"[^"..sep.."]+") do a[#a+1]=x end
  return a
 end
-function G.new(save,random,allowDraw)
+-- Native presets contain only whitelisted nodes and typed input indices.
+local function decode(text)
+ local g,links={},{}
+ if text=="-" then return g end
+ for i,item in ipairs(split(text,";")) do
+  local k,a,b=item:match("^(%a+),(%d+),(%d+)$")
+  if i>12 or not B.types[k] then return nil end
+  g[i]=B.node(k);links[i]={tonumber(a),tonumber(b)}
+ end
+ for i,ports in ipairs(links) do
+  for j,id in ipairs(ports) do
+   if id~=0 and not B.connect(g,id,i,j+1) then return nil end
+  end
+ end
+ return g
+end
+local function encode(g)
+ local out={}
+ for i,n in ipairs(g) do out[i]=table.concat(n,",") end
+ return #out==0 and "-" or table.concat(out,";")
+end
+function G.new(save,random,allowDraw,noRewards)
  local s={page="desk",won={},items={},g={B.node("Transfer"),B.node("Alert")},step=1,selected=0,skin=0}
  local function count(t) local c=0 for i=1,6 do if t[i] then c=c+1 end end return c end
  local function bits(t) local v="" for i=1,6 do v=v..(t[i] and "1" or "0") end return v end
  function s:pack()
   local g={}
   for i,n in ipairs(self.g) do g[i]=table.concat(n,",") end
-  return table.concat({bits(self.won),bits(self.items),self.skin,self.pt and 1 or 0,self.page,self.step,self.decision or "-",(#g==0 and "-" or table.concat(g,";")),self.repaired and 1 or 0,self.motion and 1 or 0,self.wired and 1 or 0,self.returnTo or "-",self.returnStep or 1},"/")
+  return table.concat({bits(self.won),bits(self.items),self.skin,self.pt and 1 or 0,self.page,self.step,self.decision or "-",(#g==0 and "-" or table.concat(g,";")),self.repaired and 1 or 0,self.motion and 1 or 0,self.wired and 1 or 0,self.returnTo or "-",self.returnStep or 1,self.pin or 0,self.book or "-",self.name or 1,self.savedPin or 0,self.resume or "-",self.resumeStep or 1},"/")
  end
  if save and save~="" then
   local a=split(save,"/")
   for i=1,6 do s.won[i]=a[1]:sub(i,i)=="1";s.items[i]=a[2]:sub(i,i)=="1" end
   s.skin=tonumber(a[3]);s.pt=a[4]=="1";s.page=a[5];s.step=tonumber(a[6]);s.decision=a[7]
-  s.g={}
-  for i,item in ipairs(split(a[8]=="-" and "" or a[8],";")) do local z=split(item,",");s.g[i]=B.node(z[1],tonumber(z[2]),tonumber(z[3])) end
+  s.g=decode(a[8]) or {B.node("Transfer"),B.node("Alert",1)}
+  s.pin=tonumber(a[14]) or 0;s.book=a[15] or "-";s.name=tonumber(a[16]) or 1;s.savedPin=tonumber(a[17]) or 0
+  s.resume=a[18];s.resumeStep=tonumber(a[19])
   s.repaired=a[9]=="1";s.motion=a[10]=="1";s.wired=a[11]=="1";s.returnTo=a[12]~="-" and a[12] or nil;s.returnStep=tonumber(a[13])
  end
  local function T(a,b) if s.pt then return b else return a end end
  local function go(p,i) s.audit=false;s.page=p;s.step=i or 1;s.selected=0;s.trace=false;s.msg=nil;s.prize=nil end
- local function award(i) if not s.won[i] then s.won[i]=true;s.earned=true end end
+ local function award(i) if not s.won[i] then s.won[i]=true;s.earned=not noRewards end end
  function s:press(id)
   local f=self.handlers[id]
   if not f then return false end
@@ -319,7 +341,18 @@ function G.new(save,random,allowDraw)
    end
    return a,b
   end
-  if p=="desk" then
+  local function pause()
+   s.resume=p;s.resumeStep=s.step;go("saved")
+  end
+  local function exits(retry)
+   btn("retry",T("Retry","Tentar de novo"),retry)
+   btn("leave",T("Save & leave","Salvar e sair"),pause)
+  end
+  if p=="saved" then
+   head(T("Case closed for now","Investigação pausada"))
+   txt(T("Your circuit and case are parked. You can close this screen.","Circuito e caso guardados. Você pode fechar a tela."))
+   hot("resume",T("Continue","Continuar"),function()go(s.resume or "report",s.resumeStep)end)
+  elseif p=="desk" then
    head(T("A whale just moved 800 credits.","Uma baleia moveu 800 créditos."))
    txt(T("The boss says “SELL-OFF!” Catch the signal first.","O chefe gritou “VENDA!” Capture o sinal primeiro."))
    if not s.wired then
@@ -335,6 +368,7 @@ function G.new(save,random,allowDraw)
     hot("start",T("Inspect both tapes","Investigar as duas fitas"),function() go("whale") end)
    end
   elseif p=="whale" then
+   note(T("I TOLD YOU SO!  —  Boss, before checking either tape","EU AVISEI!  —  Chefe, antes de conferir as fitas"))
    head(T("01 / Panic on the loading dock","01 / Pânico na doca"))
    note(T("A + B    09:00    Deposit +800    Price 100","A + B    09:00    Depósito +800    Preço 100"))
    txt(T("Both tapes stop here. What do you tell the room?","As duas fitas param aqui. O que você anuncia?"))
@@ -348,6 +382,7 @@ function G.new(save,random,allowDraw)
    hot("a",T("A only · execution recorded","Só A · venda registrada"),function()go("report");award(1)end)
    btn("both",T("Both · same deposit","Ambas · mesmo depósito"),function()incorrect(T("B has no execution. Look at tick 02.","Não houve venda em B. Veja o instante 02."))end)
   elseif p=="report" then
+   exits(function()go("whale")end)
    head(T("The boss stamped the wrong box.","O chefe carimbou a caixa errada."))
    debrief(T("A sold. B only deposited.","A vendeu. B só depositou."),T("A deposit alone cannot prove panic.","Só o depósito não prova pânico."),T("The sender’s intent.","A intenção de quem enviou."))
    hot("repair",T("Repair the alarm","Corrigir o alarme"),function()go("bench");s.g={B.node("Transfer"),B.node("Price"),B.node("Compare",2),B.node("Memory",1),B.node("AND",4,0),B.node("Alert",1)} end)
@@ -355,12 +390,34 @@ function G.new(save,random,allowDraw)
   elseif p=="bench" then
    head(T("Bot bench","Bancada de robôs"))
    txt(T("Goal: silence at deposit, then alert only on A. Combine last tick’s transfer with a price below 95. Tap a source and an input. Tap an input alone to unplug.","Meta: silêncio no depósito e alerta só em A. Combine a transferência anterior com preço abaixo de 95. Toque na origem e na entrada. Uma entrada sozinha desconecta."))
+   local names={T("Whale watch","Vigia da baleia"),T("Quiet tide","Maré calma")}
+   local function bookmark()
+    s.book=encode(s.g);s.savedPin=s.pin or 0;s.name=s.name or 1;s.savedNow=true
+   end
    if not s.trace then
+    if s.book and s.book~="-" and decode(s.book) then
+     btn("load",T("Reopen · ","Reabrir · ")..names[s.name],function()
+      s.g=decode(s.book);s.pin=s.savedPin;s.selected=0
+     end)
+    end
     btn("hint",T("Show preset repair","Mostrar solução do modelo"),function()s.help=not s.help end)
     if s.help then note("#3 → #5 B   /   #5 → #6 A") end
    end
    if s.trace then
     local a,b=pair()
+    local hits=(a[1].action=="Wait" and 1 or 0)+(a[2].action=="Alert" and 1 or 0)+(b[2].action=="Wait" and 1 or 0)
+    note(hits..T("/3 decisions matched · wait on deposit, alert on A, wait on B.","/3 decisões corretas · esperar no depósito, alertar em A e esperar em B."))
+    if (s.pin or 0)>0 then
+     local right=(s.pin==1)==(b[2].action=="Alert")
+     txt(T("B alert predicted: ","Alerta em B previsto: ")..(s.pin==1 and T("yes","sim") or T("no","não"))..(right and T(" · confirmed"," · confirmado") or T(" · contradicted"," · refutado")))
+    end
+    for j,log in ipairs({a,b}) do
+     local id=log[2].port
+     if id>0 then
+      local src=s.g[id][2]
+      txt((j==1 and "A" or "B").." · #"..src.." "..labels[s.g[src][1]].." = 1 → #"..id.." "..labels[log[2].action])
+     else txt((j==1 and "A" or "B")..T(" · No active output → WAIT"," · Nenhuma saída ativa → ESPERAR")) end
+    end
     for i,n in ipairs(s.g) do
      local function val(x) if type(x)=="number" then return tostring(x) end return x and "1" or "0" end
      local function trace(x)return val(x[1].values[i]).."→"..val(x[2].values[i]) end
@@ -369,6 +426,10 @@ function G.new(save,random,allowDraw)
     note(T("First active sink wins. One action per tick, one simulated unit max. No signal means WAIT.","Primeira saída ativa vence. Uma ação por instante, no máximo uma unidade simulada. Sem sinal, espere."))
     if s.matches then note(T("The bot caught a fake panic.","O robô detectou um pânico falso.")) end
     txt(T("A price drop after a deposit can justify checking. Only the trade record proves execution.","Uma queda após o depósito merece atenção. Só o registro de venda comprova execução."))
+    btn("name",T("Replay name · ","Nome da fita · ")..names[s.name or 1],function()s.name=s.name==2 and 1 or 2;s.savedNow=false end)
+    btn("saveReplay",T("Save replay · ","Salvar fita · ")..names[s.name or 1],bookmark)
+    if s.savedNow then note(T("Saved with the circuit and prediction.","Circuito e previsão salvos.")) end
+    exits(function()s.trace=false;s.savedNow=false end)
     hot("edit",T("Edit circuit","Editar circuito"),function()s.trace=false end)
     if s.won[1] then link("loans",T("02 / Frozen loans","02 / Crédito travado"),"loan") end
    else
@@ -380,15 +441,24 @@ function G.new(save,random,allowDraw)
      if sig:sub(1,1)~="x" then btn("src"..i,title.."  ·  "..(sig:sub(1,1)=="n" and "123" or "0/1").." →",function()s.selected=i end)
      else txt(title) end
      for port=2,#sig do
-      btn("in"..i..port,"↳ #"..i.." "..(port==2 and "A" or "B").."  ←  "..(n[port]==0 and "○" or "#"..n[port]),function()
+      local compatible=false
+      if s.selected>0 then
+       local old=n[port]
+       compatible=B.connect(s.g,s.selected,i,port)
+       n[port]=old
+      end
+      local tag=(compatible and "✓ " or "")..(sig:sub(port,port)=="b" and "0/1 " or "123 ")
+      local portButton=compatible and hot or btn
+      portButton("in"..i..port,tag.."↳ #"..i.." "..(port==2 and "A" or "B").."  ←  "..(n[port]==0 and "○" or "#"..n[port]),function()
        if s.selected==0 then n[port]=0
        elseif not B.connect(s.g,s.selected,i,port) then incorrect(T("Type mismatch or instant loop.","Tipo incompatível ou ciclo instantâneo.")) end
        s.selected=0
       end)
      end
     end
+    btn("pin",T("Predict an alert on B? ","Alerta em B? ")..({[0]="—",T("Yes","Sim"),T("No","Não")})[s.pin or 0],function()s.pin=(s.pin or 0)%2+1 end)
     hot("run",T("Run both tapes","Rodar as duas fitas"),function()
-     s.trace=true;s.selected=0
+     s.trace=true;s.savedNow=false;s.selected=0
      local a,b=replay(731),replay(732)
      s.matches=false
      if a[1].action=="Wait" and a[2].action=="Alert" and b[2].action=="Wait" and s.won[1] then s.matches=true;s.repaired=true;award(4) end
@@ -421,6 +491,7 @@ function G.new(save,random,allowDraw)
    end
    txt(T("Bot on refusal · ","Robô na recusa · ")..labels[test[1].action])
   elseif p=="loanDone" then
+   exits(function()go("loan")end)
    head(T("Three locks, one error message.","Três travas, uma mensagem."))
    debrief(T("The loan failed.","O empréstimo falhou."),T("An empty pool affects everyone. A personal limit affects one account. A shutdown overrides both.","Reserva vazia afeta todos. Limite pessoal afeta uma conta. Suspensão bloqueia as duas."),T("When access returns.","Quando o acesso volta."))
    hot("dip",T("03 / The rebound","03 / A recuperação"),function()go("dip")end)
@@ -445,6 +516,7 @@ function G.new(save,random,allowDraw)
     btn("four",T("Both","As duas"),function()incorrect(T("At 78, 4 × 78 − 300 = 12. The position closed.","A 78, 4 × 78 − 300 = 12. A posição encerrou."))end)
    end
   elseif p=="recap" then
+   exits(function()go("dip")end)
    head(T("Case files · ","Arquivos · ")..count({s.won[1],s.won[2],s.won[3]}).."/3")
    note(s.repaired and T("I built a bot that caught a fake market panic.","Montei um robô que detectou um pânico falso.") or T("One whale. Two stories. One very loose sign.","Uma baleia. Duas histórias. Uma placa solta."))
    txt(T("01   A sold, B held.   02   Pool / account / service.","01   A vendeu, B não.   02   Reserva / conta / serviço."))
@@ -465,7 +537,7 @@ function G.new(save,random,allowDraw)
    if #missing==0 then note(T("Set complete.","Coleção completa."))
    elseif stock>0 then
     if allowDraw then
-     hot("draw",T("Uniform draw · 1/","Sorteio uniforme · 1/")..#missing..T(" each"," cada"),function()take(missing[random(#missing)])end)
+     btn("draw",T("Uniform draw · 1/","Sorteio uniforme · 1/")..#missing..T(" each"," cada"),function()take(missing[random(#missing)])end)
     end
     txt(T("Choose directly · one capsule","Escolha direta · uma cápsula"))
     for _,i in ipairs(missing) do btn("pick"..i,items[i],function()take(i)end) end
@@ -477,8 +549,10 @@ function G.new(save,random,allowDraw)
   end
   if s.earned then row("note","","+1 "..T("Evidence capsule","Cápsula de provas")) end
   if s.msg then table.insert(rows,2,{"error","",s.msg}) end
-  if s.won[1] and p~="mint" then
+  if s.won[1] and p~="mint" and p~="saved" then
+   if not noRewards then
    btn("mint",T("Evidence capsules · ","Cápsulas de provas · ")..stock,function()s.returnTo=p;s.returnStep=s.step;go("mint")end)
+   end
    if p~="bench" and p~="parts" then link("bench",T("Bot bench","Bancada"),"bench") end
    if s.won[2] and p=="bench" then link("continue",T("03 / The rebound","03 / A recuperação"),"dip") end
    if s.won[3] and p~="recap" then link("recap",T("My recap","Meu resumo"),"recap") end
@@ -523,7 +597,8 @@ function render(id){
  lang=br==='1';document.documentElement.lang=lang?'pt-BR':'en'
  document.body.className='inside '+(flip==='1'?'flip ':'')+(still==='1'?'still':'')
  $('sign').textContent=flip==='1'?(lang?'VEJA O REGISTRO':'CHECK THE LEDGER'):(lang?'CONFIA EM MIM':'TRUST ME')
- $('sign').setAttribute('font-size',flip==='1'?14:18)
+ if(next==='whale')$('sign').textContent=lang?'EU AVISEI!':'I TOLD YOU SO!'
+ $('sign').setAttribute('font-size',flip==='1'||next==='whale'?14:18)
  $('badge').textContent='BOT LAB  /  '+(lang?'DETETIVE':'DETECTIVE')
  $('skin').style.color=['white','#ffda72','#ff978e','#bda2ff','#ffd473','#92ceff','#94e4a2'][style]
  $('skin').textContent=skin?'✦ '+skin:''
@@ -534,7 +609,7 @@ function render(id){
  if(k){el.id=k;el.onclick=()=>render(k)}
  $('rows').append(el)
  }
- if(page!==next||id==='run'||id==='edit'||document.querySelector('.error'))window.scrollTo(0,0)
+ if(page!==next||id==='run'||id==='load'||id==='edit'||document.querySelector('.error'))window.scrollTo(0,0)
  page=next;check()
 }
 if(check()){
