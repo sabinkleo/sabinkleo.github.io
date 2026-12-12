@@ -102,7 +102,7 @@ function world(level, impact) {
           }),
         );
       }
-      if (speed > 2) impact(a.position, speed);
+      if (speed > 2) impact(a.position, speed, a.label === 'coin', b.label);
     }
   });
   state.tick = () => {

@@ -29,11 +29,28 @@ function beep(hz) {
   o.start();
   o.stop(t + 0.12);
 }
-function impact(p, s) {
-  beep(90 + s * 16);
-  if (!reduce.matches && sparks.length < 36)
-    for (let i = 0; i < 7; i++)
-      sparks.push({ ...p, vx: i - 3, vy: (-i % 4) - 1, life: 20 });
+let pauseMs = 0,
+  bigHit = false,
+  lastCrack = -100;
+function impact(p, s, strike, other) {
+  if (!strike && sim.age - lastCrack < 9) return;
+  if (!strike) lastCrack = sim.age;
+  beep(strike ? 660 + s * 18 : 135);
+  if (reduce.matches) return;
+  if (!bigHit && strike && other !== 'floor' && s > 8) {
+    pauseMs = 42;
+    bigHit = true;
+  }
+  const n = strike ? 7 : 13;
+  for (let i = 0; i < n && sparks.length < 55; i++) {
+    sparks.push({
+      ...p,
+      vx: (i - n / 2) * (strike ? 2 : 0.7),
+      vy: -2 - (i % 5),
+      life: strike ? 17 : 37,
+      color: strike ? red : i % 2 ? kraft : mint,
+    });
+  }
 }
 let earned = 0;
 function equip(id) {
@@ -43,10 +60,13 @@ function equip(id) {
 }
 function go(level) {
   data.level = level;
-  equip(level);
+  equip(level < 3 ? level : 0);
 }
 $('levels').onclick = (e) => {
   if (e.target.dataset.level) go(+e.target.dataset.level);
+};
+$('auctions').onchange = (e) => {
+  if (e.target.value) go(Number(e.target.value));
 };
 $('kit').onchange = (e) => {
   equip(+e.target.value);
@@ -60,8 +80,8 @@ function reset() {
   flying = false;
   result = '';
   drag = null;
-  dx = [96, 112, 124][data.level];
-  dy = [0, 16, -12][data.level];
+  dx = [96, 112, 124][data.level] ?? 84;
+  dy = [0, 16, -12][data.level] ?? 0;
   earned = 0;
   sparks = [];
   finish = 0;
@@ -70,8 +90,11 @@ function reset() {
 }
 function ui() {
   const l = levels[data.level];
+  document.querySelector('header b').textContent =
+    'RUG PULL / ' + String(data.level + 1).padStart(2, '0') + ' · 103';
   $('title').textContent = l.name[+pt];
   $('levels').innerHTML = levels
+    .slice(0, 3)
     .map(
       (_, i) =>
         '<button ' +
@@ -85,6 +108,29 @@ function ui() {
         '</button>',
     )
     .join(' ');
+  // Keep the three starter unlocks separate from collectible coins.
+  const auctions = $('auctions');
+  auctions.hidden = !data.claims.includes(6);
+  if (!auctions.hidden) {
+    auctions.innerHTML =
+      '<option value="">' +
+      tr('Auctions', 'Leilões') +
+      '</option>' +
+      levels
+        .slice(3)
+        .map(
+          (entry, j) =>
+            '<option value="' +
+            (j + 3) +
+            '" ' +
+            (data.claims.includes((j + 2) * 3) ? '' : 'disabled') +
+            '>' +
+            entry.name[+pt] +
+            '</option>',
+        )
+        .join('');
+    auctions.value = data.level >= 3 ? String(data.level) : '';
+  }
   $('msg').textContent =
     result === 'win'
       ? tr('Boss down!', 'Chefe no chão!')
@@ -108,7 +154,7 @@ function ui() {
             tr('Decoy', 'Isca'),
           ][kind]
       : tr('Launch', 'Lançar');
-  $('next').hidden = result !== 'win' || data.level === 2;
+  $('next').hidden = result !== 'win' || data.level === levels.length - 1;
   $('next').textContent = tr('Next →', 'Avançar →');
   $('bank').hidden = !data.claims.length;
   $('bank').textContent =
@@ -172,6 +218,9 @@ function action() {
     ui();
     return;
   }
+  pauseMs = 0;
+  bigHit = false;
+  lastCrack = -100;
   sim.fire(dx, dy, kind);
   count++;
   flying = true;
@@ -179,7 +228,7 @@ function action() {
   ui();
 }
 function defaultAim() {
-  aim([96, 112, 124][data.level], [0, 16, -12][data.level]);
+  aim([96, 112, 124][data.level] ?? 84, [0, 16, -12][data.level] ?? 0);
 }
 function aim(a, b) {
   const scale = Math.min(1, 135 / Math.hypot(a, b));
@@ -190,6 +239,7 @@ function aim(a, b) {
 c.onpointerdown = (e) => {
   if (drag || result || !e.isPrimary || e.button !== 0) return;
   if (flying) return action();
+  c.setPointerCapture(e.pointerId);
   drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
   move(e);
 };
@@ -246,6 +296,12 @@ window.onkeydown = (e) => {
 let last = 0,
   acc = 0;
 function frame(now) {
+  if (flying && pauseMs > 0) {
+    pauseMs -= now - last;
+    requestAnimationFrame(frame);
+    last = now;
+    return;
+  }
   acc +=
     Math.min(65, now - last) *
     (flying && [1, 2, 3].includes(kind) && !sim.used && sim.age < 46
@@ -259,9 +315,11 @@ function frame(now) {
       for (const p of sparks) {
         p.x += p.vx * 0.5;
         p.y += p.vy * 0.5;
+        p.vy += 0.23;
         p.life--;
       }
       sparks = sparks.filter((p) => p.life > 0);
+      if (pauseMs > 0) break;
       if (sim.won && !finish) finish = sim.age + 105;
       if (finish ? sim.age >= finish : sim.age >= 360) {
         flying = false;

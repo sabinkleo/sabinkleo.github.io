@@ -141,18 +141,101 @@
         aspect-ratio: 800/550;
       }
     }
+    body {
+      background: #fae7c7;
+      color: #211d18;
+      max-width: min(960px, calc(150vh - 192px));
+    }
+    header {
+      border: 0;
+      padding: 0;
+    }
+    b,
+    #guide {
+      color: inherit;
+    }
+    button,
+    select {
+      background: transparent;
+      border: 2px solid;
+      border-radius: 2px;
+      font: bold 14px monospace;
+    }
+    .on,
+    button:hover:enabled,
+    #bank {
+      background: #254e40;
+      color: #fff0ce;
+    }
+    nav {
+      margin: 5px 0;
+      border-block: 2px solid;
+      padding: 5px 0;
+    }
+    h2 {
+      font: bold 23px monospace;
+      margin: 0;
+      margin-right: auto;
+    }
+    #board {
+      outline: none;
+      border-radius: 0;
+    }
+    #info {
+      background: none;
+      padding: 9px 0;
+      margin: 0;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    #hint {
+      margin: 0;
+    }
+    #loot,
+    #guide,
+    #challenge {
+      font: 13px monospace;
+    }
+    #levels {
+      display: inline-block;
+      margin-right: 8px;
+      margin-top: 12px;
+    }
+    @media (max-width: 520px) {
+      body {
+        max-width: none;
+        padding: 10px;
+      }
+      h2 {
+        font-size: 15px;
+      }
+      nav button {
+        font-size: 12px;
+        padding: 4px;
+      }
+      #shots {
+        letter-spacing: 0;
+        font-size: 11px;
+      }
+      #info {
+        display: grid;
+        padding: 16px 0;
+      }
+      #actions > * {
+        padding: 5px;
+        font-size: 13px;
+      }
+    }
   </style>
   <header>
-    <b>◈ VÉRTICE / ARCADE</b>
+    <b>RUG PULL / 01</b>
     <div><button id="lang"></button> <button id="mute"></button></div>
   </header>
-  <div class="row">
-    <h1>RUG <em>PULL</em></h1>
-    <small>COIN CATAPULT<br />GACHA EDITION</small>
-  </div>
   <nav>
     <h2 id="title"></h2>
-    <div id="levels"></div>
+    <b id="shots"></b><button id="retry"></button>
   </nav>
   <canvas
     width="1600"
@@ -163,14 +246,13 @@
   ></canvas>
   <section id="info">
     <div class="row">
-      <strong id="msg" aria-live="polite"></strong><b id="shots"></b>
+      <strong id="msg" aria-live="polite"></strong>
     </div>
     <p id="hint"></p>
     <div id="loot"></div>
   </section>
   <div id="actions" class="row">
-    <button id="retry"></button
-    ><select aria-label="Coin" id="kit"></select
+    <select aria-label="Coin" id="kit"></select
     ><button class="on" id="act"></button><button id="next" hidden></button
     ><button hidden id="bank"></button>
   </div>
@@ -333,6 +415,8 @@
       margin: 12px 0;
     }
   </style>
+  <div id="levels"></div>
+  <select id="auctions" aria-label="Auctions / Leilões" hidden></select>
   <p id="challenge"></p>
   <dialog id="mint">
     <div class="row">
