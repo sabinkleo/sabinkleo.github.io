@@ -1,6 +1,7 @@
 // Owns worksheet schema, numeric boundary and snap candidates.
 // Coordinates in millimeters, origin at bottom left.
 // Used by worksheet controls and both output renderers.
+import { anchors } from "./geometry.mjs";
 import { valid } from "./model.mjs";
 export const specs = {
   rect: "xywh",
@@ -11,10 +12,14 @@ export const specs = {
   note: "xyt",
   horizontal: "xyab",
   vertical: "xyab",
+
   diameter: "xyd",
+  arc: "xyrsu",
 };
 export const blank = () => ({
-  version: 2,
+  version: 3,
+  layers: [{ name: "01", visible: true, locked: false }],
+  origin: [0, 0],
   landscape: false,
   margin: 10,
   title: "",
@@ -42,10 +47,28 @@ export function parseDraft(d) {
         style: "solid",
         v: [d.hole.x, d.hole.y, d.hole.d],
       });
-    d = { ...blank(), items };
+    d = { ...blank(), items, origin: [35 - x, 55 - y] };
   }
+  if (d.version === 2) d = { ...blank(), ...d, version: 3 };
   check(
-    d.version === 2 &&
+    Array.isArray(d.layers) &&
+      d.layers.length > 0 &&
+      d.layers.length <= 48 &&
+      d.layers.every(
+        (l) =>
+          text(l.name) &&
+          l.name.trim() &&
+          typeof l.visible === "boolean" &&
+          typeof l.locked === "boolean",
+      ),
+  );
+  check(
+    Array.isArray(d.origin) &&
+      d.origin.length === 2 &&
+      d.origin.every((n) => Number.isFinite(n) && Math.abs(n) <= 100000),
+  );
+  check(
+    d.version === 3 &&
       typeof d.landscape === "boolean" &&
       text(d.title) &&
       Number.isFinite(d.margin) &&
@@ -54,49 +77,72 @@ export function parseDraft(d) {
       Array.isArray(d.items) &&
       d.items.length <= 10000,
   );
-  for (const { kind, v, style } of d.items) {
-    check(
-      typeof kind === "string" &&
-        Object.hasOwn(specs, kind) &&
-        Array.isArray(v) &&
-        v.length === specs[kind].length &&
-        ["solid", "hidden", "center"].includes(style),
-    );
-    v.forEach((n, i) => {
-      const key = specs[kind][i];
+  const items = d.items.map(
+    ({
+      kind,
+      v,
+      style,
+      layer = 0,
+      angle = 0,
+      measure = false,
+      detached = false,
+    }) => {
       check(
-        key === "t"
-          ? text(n) && n.trim()
-          : Number.isFinite(n) &&
-              Math.abs(n) <= 100000 &&
-              (!"whd".includes(key) || n > 0),
+        Number.isInteger(layer) &&
+          !!d.layers[layer] &&
+          Number.isFinite(angle) &&
+          Math.abs(angle) <= 360 &&
+          (!angle || kind === "rect" || kind === "slot") &&
+          typeof measure === "boolean" &&
+          typeof detached === "boolean",
       );
-    });
-    if (specs[kind] === "xyab") check(v[0] !== v[2] || v[1] !== v[3]);
-  }
-  return d;
+      check(
+        typeof kind === "string" &&
+          Object.hasOwn(specs, kind) &&
+          Array.isArray(v) &&
+          v.length === specs[kind].length &&
+          ["solid", "hidden", "center"].includes(style),
+      );
+      v.forEach((n, i) => {
+        const key = specs[kind][i];
+        check(
+          key === "t"
+            ? text(n) && n.trim()
+            : Number.isFinite(n) &&
+                Math.abs(n) <= 100000 &&
+                (!"whdr".includes(key) || n > 0),
+        );
+      });
+      if (specs[kind] === "xyab") check(v[0] !== v[2] || v[1] !== v[3]);
+
+      if (kind === "arc") check(v[4] > 0 && v[4] <= 360);
+      return { kind, v, style, layer, angle, measure, detached };
+    },
+  );
+  return {
+    version: 3,
+    origin: d.origin,
+    title: d.title,
+    margin: d.margin,
+    landscape: d.landscape,
+    items,
+    layers: d.layers.map(({ name, locked, visible }) => ({
+      name,
+      locked,
+      visible,
+    })),
+  };
 }
 export function nearest(items, p, z) {
   let best = 16,
     result;
-  for (const {
-    kind,
-    v: [x, y, a, b],
-  } of items) {
-    let pts = [[x, y]];
-    if (kind === "rect" || kind === "slot")
-      pts.push([x + a / 2, y + b / 2], [x + a, y + b], [x + a, y], [x, y + b]);
-    if (kind === "line" || kind === "chain")
-      pts.push([a, b], [(x + a) / 2, (y + b) / 2]);
-    if (kind === "circle" || kind === "diameter")
-      pts.push([x + a / 2, y], [x - a / 2, y], [x, y + a / 2], [x, y - a / 2]);
-    for (const q of pts) {
+  for (const item of items)
+    for (const q of anchors(item)) {
       const distance = z * Math.hypot(p[0] - q[0], p[1] - q[1]);
       if (distance < best) {
         best = distance;
         result = q;
       }
     }
-  }
   return result;
 }

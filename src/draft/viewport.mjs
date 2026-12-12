@@ -13,7 +13,7 @@ export function viewport(svg, get, tap) {
     e.clientY - svg.getBoundingClientRect().top,
   ];
   function draw(marker, locked) {
-    const { doc, pt } = get();
+    const { doc, pt, selected, grid, snap, guides } = get();
     const [w, h] = page(doc);
     let html =
       '<g transform="translate(' +
@@ -29,7 +29,35 @@ export function viewport(svg, get, tap) {
       '" height="' +
       h +
       '" fill="white"/>';
-    for (const { points, style, x, y, t, size } of scene(doc, pt)) {
+    const [x0, y0] = doc.origin;
+    if (snap && grid * z >= 5) {
+      html +=
+        '<defs><pattern id="dots" patternUnits="userSpaceOnUse" x="' +
+        x0 +
+        '" y="' +
+        y0 +
+        '" width="' +
+        grid +
+        '" height="' +
+        grid +
+        '"><circle cx=".25" cy=".25" r=".25" fill="#aa95c4"/></pattern></defs><polygon points="0,0 ' +
+        w +
+        ",0 " +
+        w +
+        "," +
+        h +
+        " 0," +
+        h +
+        '" fill="url(#dots)"/>';
+    }
+    if (x0 || y0)
+      html +=
+        '<g transform="translate(' +
+        x0 +
+        " " +
+        y0 +
+        ')"><line x1="-3" x2="5" stroke="#622eb0" stroke-width=".35"/><line y1="-3" y2="5" stroke="#622eb0" stroke-width=".35"/></g>';
+    for (const { id, points, style, x, y, t, size } of scene(doc, pt)) {
       if (points) {
         const d = points
           .map((p, i) => (!i ? "M" : p.length === 2 ? "L" : "C") + p.join(" "))
@@ -38,7 +66,11 @@ export function viewport(svg, get, tap) {
           '<path fill="none" d="' +
           d +
           '" stroke="' +
-          (style === "dim" || style === "center" ? "#622eb0" : "#241637") +
+          (id >= 0 && id === selected
+            ? "#df5200"
+            : style === "dim" || style === "center"
+              ? "#622eb0"
+              : "#241637") +
           '" stroke-width="' +
           Math.max(0.85 / z, style === "solid" ? 0.4 : 0.22) +
           '" stroke-dasharray="' +
@@ -55,6 +87,35 @@ export function viewport(svg, get, tap) {
           '" font-family="Arial,sans-serif">' +
           t.replaceAll("&", "&amp;").replaceAll("<", "&lt;") +
           "</text>";
+    }
+    if (marker) marker = marker.map((v, i) => v + doc.origin[i]);
+    if (guides) {
+      const left = w * 0.63,
+        top = h * 0.5;
+      html +=
+        '<g fill="#74579b" font-size="4" text-anchor="middle"><path d="M' +
+        left +
+        " 32V" +
+        (h - 10) +
+        "M10 " +
+        top +
+        "H" +
+        (w - 10) +
+        '" stroke="#9772bb" stroke-width=".3" stroke-dasharray="3 2"/>';
+      for (const [x, y, en, br] of [
+        [left / 2, h - 19, "FRONT", "FRONTAL"],
+        [(left + w) / 2, h - 19, "LEFT", "ESQUERDA"],
+        [left / 2, top - 10, "TOP", "SUPERIOR"],
+      ])
+        html +=
+          '<text transform="translate(' +
+          x +
+          " " +
+          y +
+          ') scale(1 -1)">' +
+          (pt ? br : en) +
+          "</text>";
+      html += "</g>";
     }
     svg.innerHTML =
       html +
