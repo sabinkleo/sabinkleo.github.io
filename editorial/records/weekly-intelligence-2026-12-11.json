@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "id": "weekly-intelligence-2026-12-11",
+  "slug": "weekly-intelligence-2026-12-11",
+  "title": "Síntese semanal 03: agentes de IA e a portabilidade do contexto",
+  "event_date": "2026-12-09",
+  "published_at": null,
+  "updated_at": "2026-12-11T22:08:00-03:00",
+  "category": "Síntese semanal",
+  "sector": "Software e serviços empresariais",
+  "country": "Global",
+  "event_type": "announcement",
+  "brazil_status": "unconfirmed",
+  "brazil_note": "O Google anunciou expansão gradual. A disponibilidade depende do plano e da fase de implantação; não foi testada em uma conta brasileira. Minis de equipe começam em preview. A iniciativa de interoperabilidade não é um lançamento comercial.",
+  "sources": [
+    {
+      "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace",
+      "title": "Welcome to the agentic workspace: introducing the Gemini agent and minis in Google Workspace",
+      "publisher": "Google",
+      "date": "2026-12-09",
+      "kind": "primary",
+      "anchor": "We are starting to roll out minis in preview, starting with team minis."
+    },
+    {
+      "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "title": "Gemini agent for business expands globally",
+      "publisher": "Google",
+      "date": "2026-12-09",
+      "kind": "primary",
+      "anchor": "global expansion of the Gemini agent for businesses"
+    },
+    {
+      "url": "https://www.investing.com/news/stock-market-news/nvidia-openai-microsoft-to-form-consortium-to-make-ai-agents-interoperable-bloomberg-news-reports-5071503",
+      "title": "Nvidia, OpenAI, Microsoft to form consortium to make AI agents interoperable",
+      "publisher": "Reuters",
+      "date": "2026-12-07",
+      "kind": "independent",
+      "anchor": "help users exchange data between different artificial intelligence agents"
+    },
+    {
+      "url": "https://interoperable-context.org/",
+      "title": "Interoperable Context",
+      "publisher": "Interoperable Context",
+      "date": "2026-12-07",
+      "kind": "primary"
+    }
+  ],
+  "summary": "Entre 5 e 11 de dezembro de 2026, duas linhas de desenvolvimento apontam para maior reutilização de contexto e execução empresarial por agentes. A expansão do Gemini foi confirmada pelo Google; a iniciativa de interoperabilidade foi relatada pela Reuters, mas sua carta original não pôde ser reaberta nesta rodada.",
+  "what_changed": "Em 7 de dezembro, a Reuters relatou uma iniciativa com OpenAI, NVIDIA, Microsoft e Notion para facilitar a transferência de contexto entre agentes. Em 9 de dezembro, o Google anunciou expansão gradual do agente Gemini para empresas, integração ao Workspace e minis especializados em fase de prévia. O anúncio distingue novos clientes elegíveis de clientes existentes, que entram em etapas posteriores. São desenvolvimentos independentes: não há integração demonstrada entre a iniciativa e o Gemini.",
+  "who_is_affected": "PMEs que utilizam documentos, atendimento ou rotinas administrativas e desenvolvedores que mantêm integrações com provedores de IA.",
+  "how_to_adapt": [
+    "Documente uma rotina repetitiva e mantenha os arquivos de trabalho em formatos exportáveis.",
+    "Teste uma tarefa real com dados não sensíveis em dois ambientes e compare tempo, qualidade e esforço de migração.",
+    "Restrinja permissões ao necessário e mantenha aprovação humana para ações externas."
+  ],
+  "limitations": "A carta primária de interoperabilidade não foi acessível nesta verificação. A disponibilidade brasileira, preço local e desempenho não foram testados. A recuperação integral dos Radares de 5 a 11 de dezembro não foi possível; esta é uma proposta de análise suplementar, não uma consolidação de todas as pautas aprovadas. A hipótese perde força se as implementações permanecerem incompatíveis ou se o custo de migração não cair.",
+  "business_opportunity": "Hipótese: melhorias mensuráveis em rotinas existentes podem valer mais que a instalação de agentes genéricos. Em pequenas indústrias, testar manualmente a análise de registros de paradas de produção, sem compra de hardware ou desenvolvimento adicional. Não há demanda pagante demonstrada por esta análise.",
+  "opportunity_status": "hypothesis",
+  "related_tool": "/solucoes/",
+  "content_status": "candidate",
+  "risk": "standard",
+  "rubric": {
+    "relevance": 4,
+    "adaptation": 4,
+    "urgency": 2,
+    "evidence": 3,
+    "novelty": 4
+  },
+  "social_package": {
+    "reel": [
+      {
+        "title": "Switch agents. Keep your context?",
+        "voice": "E se trocar de agente não exigisse ensinar tudo de novo?"
+      },
+      {
+        "title": "Interoperabilidade",
+        "voice": "A Reuters relata uma iniciativa para compartilhar contexto entre plataformas."
+      },
+      {
+        "title": "Gemini agent",
+        "voice": "O Google anunciou expansão gradual do agente empresarial e minis em prévia."
+      },
+      {
+        "title": "Limites",
+        "voice": "São iniciativas separadas. Compatibilidade universal e disponibilidade brasileira não estão demonstradas."
+      },
+      {
+        "title": "Teste real",
+        "voice": "Documente uma tarefa e compare o esforço de executá-la em dois ambientes."
+      }
+    ],
+    "carousel": [
+      {
+        "title": "Trocar de agente sem perder contexto?",
+        "body": "A portabilidade é uma proposta, não uma capacidade universal demonstrada.",
+        "alt": "Trocar de agente sem perder contexto?: A portabilidade é uma proposta, não uma capacidade universal demonstrada."
+      },
+      {
+        "title": "7 de dezembro",
+        "body": "Reuters relata iniciativa de OpenAI, NVIDIA, Microsoft e Notion para compartilhar contexto entre agentes.",
+        "alt": "7 de dezembro: Reuters relata iniciativa de OpenAI, NVIDIA, Microsoft e Notion para compartilhar contexto entre agentes."
+      },
+      {
+        "title": "9 de dezembro",
+        "body": "Google anuncia expansão gradual do Gemini agent e minis em preview.",
+        "alt": "9 de dezembro: Google anuncia expansão gradual do Gemini agent e minis em preview."
+      },
+      {
+        "title": "Brasil",
+        "body": "Elegibilidade, ativação e preço local precisam ser conferidos por conta.",
+        "alt": "Brasil: Elegibilidade, ativação e preço local precisam ser conferidos por conta."
+      },
+      {
+        "title": "O que fazer",
+        "body": "Documentar processos, restringir acessos e testar uma tarefa real em dois ambientes.",
+        "alt": "O que fazer: Documentar processos, restringir acessos e testar uma tarefa real em dois ambientes."
+      },
+      {
+        "title": "O que falta comprovar",
+        "body": "A interoperabilidade efetiva e a economia obtida na prática.",
+        "alt": "O que falta comprovar: A interoperabilidade efetiva e a economia obtida na prática."
+      }
+    ],
+    "stories": [
+      {
+        "title": "Trocar de agente sem perder contexto?",
+        "body": "A portabilidade é uma proposta, não uma capacidade universal demonstrada.",
+        "alt": "Trocar de agente sem perder contexto?: A portabilidade é uma proposta, não uma capacidade universal demonstrada."
+      },
+      {
+        "title": "9 de dezembro",
+        "body": "Google anuncia expansão gradual do Gemini agent e minis em preview.",
+        "alt": "9 de dezembro: Google anuncia expansão gradual do Gemini agent e minis em preview."
+      },
+      {
+        "title": "O que falta comprovar",
+        "body": "A interoperabilidade efetiva e a economia obtida na prática.",
+        "alt": "O que falta comprovar: A interoperabilidade efetiva e a economia obtida na prática."
+      }
+    ],
+    "captions": {
+      "instagram": "AI agents are evolving. Portable business context is the goal, not a proven universal capability.",
+      "linkedin": "A expansão de agentes empresariais e a discussão sobre portabilidade de contexto merecem testes práticos, não promessas de compatibilidade universal.",
+      "shorts": "Switch AI Agents. Keep Your Context? #AI #Shorts",
+      "whatsapp": "Síntese semanal: contexto de negócios, agentes e limites da interoperabilidade."
+    },
+    "rss": {
+      "title": "Síntese semanal 03: agentes e contexto",
+      "summary": "Análise dos anúncios de dezembro e das limitações de portabilidade e implantação."
+    }
+  },
+  "history": [
+    {
+      "status": "candidate",
+      "at": "2026-12-11T22:08:00-03:00",
+      "note": "Proposta de síntese suplementar; aprovação humana pendente. Google verificado diretamente; carta de interoperabilidade inacessível, cobertura Reuters recuperada. Não publicar automaticamente."
+    }
+  ]
+}
