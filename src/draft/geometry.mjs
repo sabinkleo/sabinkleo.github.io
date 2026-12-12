@@ -104,3 +104,90 @@ export function hit(items, point, z) {
   });
   return chosen;
 }
+
+// Finite boundaries only. Parameters below are distances along the target in mm.
+const eps = 1e-9;
+function edges(item) {
+  if (["line", "chain"].includes(item.kind)) return [item.v];
+  if (item.kind !== "rect") return [];
+  const corners = anchors(item).slice(5);
+  return corners.map((p, i) => [...p, ...corners[(i + 1) % 4]]);
+}
+export function trimSegment(target, boundaries, point, tolerance = 0) {
+  if (target.kind !== "line") throw Error("target");
+  const [x, y, a, b] = target.v,
+    length = Math.hypot(a - x, b - y);
+  const dx = (a - x) / length,
+    dy = (b - y) / length;
+  const along = (u, v) => (u - x) * dx + (v - y) * dy;
+  const side = (u, v) => (v - y) * dx - (u - x) * dy;
+  const where = along(...point);
+  if (where < 0 || where > length) throw Error("target");
+  const cuts = [];
+  for (const item of boundaries) {
+    if (item === target) continue;
+    for (const [u, v, r, s] of edges(item)) {
+      const h = side(u, v),
+        k = side(r, s),
+        first = along(u, v),
+        last = along(r, s);
+      if (Math.abs(h) <= eps && Math.abs(k) <= eps) {
+        if (
+          Math.min(length, Math.max(first, last)) -
+            Math.max(0, Math.min(first, last)) >
+          eps
+        )
+          throw Error("overlap");
+        continue;
+      }
+      if ((h > eps && k > eps) || (h < -eps && k < -eps)) continue;
+      const t = first + (last - first) * Math.max(0, Math.min(1, h / (h - k)));
+      if (t > eps && t < length - eps) cuts.push(t);
+    }
+  }
+  if (!cuts.length) throw Error("crossing");
+  let left = 0,
+    right = length;
+  for (const cut of cuts) {
+    if (Math.abs(cut - where) <= Math.max(tolerance, eps)) throw Error("near");
+    if (cut < where) left = Math.max(left, cut);
+    else right = Math.min(right, cut);
+  }
+  const at = (t) =>
+    t === 0 ? [x, y] : t === length ? [a, b] : [x + t * dx, y + t * dy];
+  const kept = [];
+  if (left > 0) kept.push([x, y, ...at(left)]);
+  if (right < length) kept.push([...at(right), a, b]);
+  return { kept, removed: [...at(left), ...at(right)] };
+}
+export function offsetItem(item, d, [u, v]) {
+  if (!Number.isFinite(d) || d <= 0) throw Error("distance");
+  const [x, y, a, b] = item.v;
+  const copy = { ...item, measure: false };
+  if (item.kind === "rect" && !(item.angle % 90)) {
+    const [px, py] = turn([u, v], [x, y], -(item.angle || 0));
+    const gap = Math.min(px - x, py - y, x + a - px, y + b - py);
+    if (Math.abs(gap) <= eps) throw Error("side");
+    const delta = gap > 0 ? d : -d;
+    if (2 * delta >= Math.min(a, b)) throw Error("collapse");
+    return {
+      ...copy,
+      v: [
+        ...turn([x + delta, y + delta], [x, y], item.angle || 0),
+        a - 2 * delta,
+        b - 2 * delta,
+      ],
+    };
+  }
+  if (!["line", "chain"].includes(item.kind)) throw Error("target");
+  const length = Math.hypot(a - x, b - y),
+    nx = (y - b) / length,
+    ny = (a - x) / length;
+  const side = (u - x) * nx + (v - y) * ny;
+  if (Math.abs(side) <= eps) throw Error("side");
+  const shift = Math.sign(side) * d;
+  return {
+    ...copy,
+    v: [x + nx * shift, y + ny * shift, a + nx * shift, b + ny * shift],
+  };
+}

@@ -10,6 +10,7 @@ export function menus({
   modal,
   commit,
   edit,
+  stage,
   choose,
   reset,
   view,
@@ -100,6 +101,8 @@ export function menus({
         input("dx", "ΔX") +
         input("dy", "ΔY") +
         "</div>" +
+        button("trim", tr("Trim", "Aparar")) +
+        button("offset", tr("Offset", "Deslocar")) +
         button("move", tr("Move", "Mover")) +
         button("copy", tr("Duplicate", "Duplicar")) +
         (rotate
@@ -122,6 +125,7 @@ export function menus({
       $("#target").add(o);
     });
     $("#target").value = item.layer;
+    for (const op of ["trim", "offset"]) run(op, () => stage(op));
     run("values", () => {});
     run("assign", () =>
       edit("replace", { ...item, layer: +$("#target").value }),

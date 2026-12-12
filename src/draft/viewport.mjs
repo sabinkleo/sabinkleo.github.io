@@ -1,6 +1,7 @@
 // Owns camera fit, gesture suppression and SVG output.
 // World mm map to CSS px with inverted Y.
 // Worksheet supplies current document and receives released taps.
+import { anchors } from "./geometry.mjs";
 import { page } from "./sheet.mjs";
 import { scene, dash } from "./scene.mjs";
 export function viewport(svg, get, tap) {
@@ -13,7 +14,7 @@ export function viewport(svg, get, tap) {
     e.clientY - svg.getBoundingClientRect().top,
   ];
   function draw(marker, locked) {
-    const { doc, pt, selected, grid, snap, guides } = get();
+    const { doc, pt, selected, grid, snap, guides, preview } = get();
     const [w, h] = page(doc);
     let html =
       '<g transform="translate(' +
@@ -87,6 +88,28 @@ export function viewport(svg, get, tap) {
           '" font-family="Arial,sans-serif">' +
           t.replaceAll("&", "&amp;").replaceAll("<", "&lt;") +
           "</text>";
+    }
+    if (preview) {
+      const { item, remove } = preview;
+      const points =
+        item.kind === "rect"
+          ? anchors(item).slice(5)
+          : anchors(item).slice(0, 2);
+      const path =
+        points.map((p) => p.join(" ")).join("L") +
+        (item.kind === "rect" ? "Z" : "");
+      html +=
+        '<path data-preview="" transform="translate(' +
+        x0 +
+        " " +
+        y0 +
+        ')" d="M' +
+        path +
+        '" fill="none" stroke="' +
+        (remove ? "#d02246" : "#007b69") +
+        '" stroke-width="' +
+        3 / z +
+        '" stroke-linecap="round"/>';
     }
     if (marker) marker = marker.map((v, i) => v + doc.origin[i]);
     if (guides) {

@@ -5,7 +5,7 @@ import { blank, specs, parseDraft, numberMm, nearest } from "./sheet.mjs";
 import { viewport } from "./viewport.mjs";
 import { pdf } from "./pdf.mjs";
 import { journal, change } from "./document.mjs";
-import { hit } from "./geometry.mjs";
+import { hit, trimSegment, offsetItem } from "./geometry.mjs";
 import { restore, store, download, readProject, svgFile } from "./io.mjs";
 import { menus } from "./menus.mjs";
 const $ = (s) => document.querySelector("#desk " + s);
@@ -29,9 +29,114 @@ const trLayer = () => doc.layers[active];
 const tr = (a, b) => (pt ? b : a);
 const say = (s) => ($("output").textContent = s);
 const fmt = (n) => String(+n.toFixed(7)).replace(".", pt ? "," : ".");
+let operation, preview, pending;
+function clearPreview() {
+  preview = pending = null;
+  if (operation) form.querySelector("button").disabled = true;
+  view.draw();
+}
+function stage(op) {
+  const item = doc.items[selected];
+  if (
+    op === "trim"
+      ? item.kind !== "line"
+      : !(
+          ["line", "chain"].includes(item.kind) ||
+          (item.kind === "rect" && !(item.angle % 90))
+        )
+  ) {
+    reset();
+    return say(
+      op === "trim"
+        ? tr("Choose a standalone line", "Escolha uma linha simples")
+        : tr(
+            "Line or axis-aligned rectangle",
+            "Linha ou retângulo sem inclinação",
+          ),
+    );
+  }
+  operation = op;
+  tool.disabled = style.disabled = true;
+  const offset = op === "offset";
+  form.innerHTML =
+    (offset
+      ? "<label>" +
+        tr("Distance · mm", "Distância · mm") +
+        '<input required inputmode="decimal" name="distance"></label>'
+      : "") +
+    '<button type="submit" disabled>' +
+    (offset ? tr("Offset", "Deslocar") : tr("Trim", "Aparar")) +
+    "</button>";
+  clearPreview();
+  const hint = offset
+    ? item.kind === "rect"
+      ? tr(
+          "Enter mm · tap inside or outside",
+          "Digite mm · toque dentro ou fora",
+        )
+      : tr("Enter mm · tap a side", "Digite mm · toque de um lado")
+    : tr("Tap the part to remove", "Toque no trecho a remover");
+  say(hint);
+  if (offset)
+    form.elements.distance.oninput = () => {
+      clearPreview();
+      say(hint);
+    };
+}
+function previewEdit(point, z) {
+  clearPreview();
+  const item = doc.items[selected],
+    remove = operation === "trim";
+  try {
+    let args, ghost;
+    if (remove) {
+      if (hit([item], point, z) < 0) throw Error("target");
+      const { kept, removed } = trimSegment(
+        item,
+        doc.items.filter((e) => doc.layers[e.layer].visible),
+        point,
+        4 / z,
+      );
+      args = kept;
+      ghost = { ...item, v: removed };
+    } else {
+      args = ghost = offsetItem(
+        item,
+        numberMm(form.elements.distance.value),
+        point,
+      );
+    }
+    pending = parseDraft(change(doc, selected, operation, args));
+    preview = { item: ghost, remove };
+    form.querySelector("button").disabled = false;
+    say(
+      remove
+        ? tr("Remove red portion?", "Remover trecho vermelho?")
+        : tr("Add green copy?", "Criar cópia verde?"),
+    );
+    view.draw();
+  } catch (err) {
+    const hints = {
+      target: tr("Tap the selected line", "Toque na linha selecionada"),
+      near: tr("Tap farther from the cut", "Toque longe do corte"),
+      overlap: tr("Overlapping lines", "Linhas sobrepostas"),
+      crossing: tr("No crossing", "Sem interseção"),
+      side: tr("Tap away from the edge", "Toque fora da borda"),
+      collapse: tr("Inset too large", "Recuo grande demais"),
+    };
+    say(
+      hints[err.message] ||
+        tr(
+          "Check positive distance and limits",
+          "Confira distância positiva e limites",
+        ),
+    );
+  }
+}
+
 const view = viewport(
   $("svg"),
-  () => ({ doc, pt, selected, grid, snap, guides }),
+  () => ({ doc, pt, selected, grid, snap, guides, preview }),
   tap,
 );
 const options = (node, keys, labels) => {
@@ -139,7 +244,12 @@ function fields() {
   view.draw();
 }
 
+function endOperation() {
+  operation = preview = pending = null;
+  tool.disabled = style.disabled = false;
+}
 function reset() {
+  endOperation();
   selected = -1;
   picking = false;
   labels();
@@ -154,6 +264,7 @@ function choose(i) {
         "Escolha um objeto visível e livre",
       ),
     );
+  endOperation();
   selected = i;
   picking = false;
   tool.value = item.kind;
@@ -169,6 +280,7 @@ function choose(i) {
 }
 function tap(point, z) {
   const p = point.map((n, i) => n - doc.origin[i]);
+  if (operation) return previewEdit(p, z);
   if (picking) {
     const i = hit(
       doc.items.map((e) =>
@@ -230,6 +342,10 @@ function edit(op, args) {
 }
 form.onsubmit = (e) => {
   e.preventDefault();
+  if (operation) {
+    if (pending) commit(pending);
+    return;
+  }
   const kind = tool.value;
   try {
     const v = [...form.querySelectorAll("input")].map((f) =>
@@ -281,6 +397,7 @@ $("#ortho").onclick = () => {
   labels();
 };
 $("#select").onclick = () => {
+  if (operation) choose(selected);
   if (selected >= 0) return menu.object();
   if (picking) return menu.list();
   picking = true;
@@ -415,6 +532,7 @@ const menu = menus({
   modal,
   commit,
   edit,
+  stage,
   choose,
   reset,
   view,
