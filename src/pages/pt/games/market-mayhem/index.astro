@@ -1,5 +1,11 @@
 ---
-import {readFileSync} from 'node:fs';
-const game = readFileSync('games/market-mayhem/index.html','utf8').replace('<html lang="en">','<html lang="pt-BR">');
+import { readFileSync } from 'node:fs';
+const enPath = 'https://verticelabs.me/games/market-mayhem/';
+const ptPath = 'https://verticelabs.me/pt/games/market-mayhem/';
+const game = readFileSync('games/market-mayhem/index.html', 'utf8')
+  .replace('<html lang="en">', '<html lang="pt-BR">')
+  .replaceAll('Wire a bot and investigate a fictional market panic. Play offline without an account.', 'Monte um robô e investigue um pânico de mercado fictício. Jogue offline sem criar conta.')
+  .replace(`rel="canonical" href="${enPath}"`, `rel="canonical" href="${ptPath}"`)
+  .replace(`property="og:url" content="${enPath}"`, `property="og:url" content="${ptPath}"`);
 ---
 <Fragment set:html={game} />
