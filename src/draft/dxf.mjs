@@ -1,6 +1,30 @@
 // ASCII DXF geometry export, in model millimeters with no sheet offset.
 // The Files menu shows omissions before offering the download.
+import { expand } from "./plate.mjs";
 import { turn } from "./geometry.mjs";
+function exchangeParts(item) {
+  if (item.kind !== "slot") return expand(item);
+  const [x, y, w, h] = item.v,
+    r = Math.min(w, h) / 2;
+  const angle = (item.angle || 0) + (w < h ? 90 : 0);
+  const a = turn([x + r, y + r], [x, y], item.angle || 0);
+  const b = turn([a[0] + Math.abs(w - h), a[1]], a, angle);
+  if (w === h) return [{ ...item, kind: "circle", v: [...a, 2 * r] }];
+  const side = (t) => ({
+    ...item,
+    kind: "line",
+    v: [
+      ...turn([a[0], a[1] + t], a, angle),
+      ...turn([b[0], b[1] + t], b, angle),
+    ],
+  });
+  return [
+    side(r),
+    side(-r),
+    { ...item, kind: "arc", v: [...a, r, angle + 90, 180] },
+    { ...item, kind: "arc", v: [...b, r, angle - 90, 180] },
+  ];
+}
 export function dxf(doc, pt) {
   const lines = [];
   const put = (...parts) => lines.push(...parts);
@@ -79,6 +103,8 @@ export function dxf(doc, pt) {
   put(0, "ENDTAB");
   end();
   section("ENTITIES");
+  if (doc.items.some((e) => e.kind === "plate"))
+    skipped.add(pt ? "cotas paramétricas" : "driving dimensions");
   for (const {
     kind,
     layer,
@@ -86,7 +112,7 @@ export function dxf(doc, pt) {
     angle,
     style,
     measure,
-  } of doc.items) {
+  } of doc.items.flatMap(exchangeParts)) {
     const name = layers[layer];
     if (style !== "solid")
       skipped.add(pt ? "traços especiais" : "stroke patterns");
@@ -134,9 +160,7 @@ export function dxf(doc, pt) {
         }
         break;
       }
-      case "slot":
-        skipped.add(pt ? "rasgos" : "slots");
-        break;
+
       case "note":
         skipped.add(pt ? "notas" : "notes");
         break;

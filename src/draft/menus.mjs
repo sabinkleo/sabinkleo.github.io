@@ -1,6 +1,8 @@
 // Modal project, object and layer commands.
 // Numeric transform arguments use millimeters or counterclockwise degrees.
 // Worksheet owns all writes and validates every result.
+import { turn } from "./geometry.mjs";
+import { expand } from "./plate.mjs";
 import { dxf } from "./dxf.mjs";
 import { blank, numberMm } from "./sheet.mjs";
 import { download, svgFile } from "./io.mjs";
@@ -10,6 +12,8 @@ export function menus({
   modal,
   commit,
   edit,
+  stage,
+  startPattern,
   choose,
   reset,
   view,
@@ -79,6 +83,11 @@ export function menus({
     const dim = ["rect", "line", "chain", "circle", "arc", "slot"].includes(
       item.kind,
     );
+    const segment = ["line", "chain"].includes(item.kind);
+    const holes = ["circle", "diameter"].includes(item.kind);
+    const source = holes || item.kind === "plate";
+    const cut = holes || ["line", "chain", "arc"].includes(item.kind);
+    const offset = cut || (item.kind === "rect" && !(item.angle % 90));
     const rotate = ["rect", "line", "chain", "slot", "arc"].includes(item.kind);
     modal(
       "<b>#" +
@@ -100,8 +109,27 @@ export function menus({
         input("dx", "ΔX") +
         input("dy", "ΔY") +
         "</div>" +
+        (cut ? button("trim", tr("Trim", "Aparar")) : "") +
+        (offset ? button("offset", tr("Offset", "Deslocar")) : "") +
+        (source
+          ? button("delta", tr("Repeat Δ", "Repetir Δ")) +
+            button("pattern", tr("Hole grid", "Matriz de furos")) +
+            '<details id="seeds"><summary>' +
+            tr("Choose holes", "Escolher furos") +
+            "</summary></details>"
+          : "") +
         button("move", tr("Move", "Mover")) +
         button("copy", tr("Duplicate", "Duplicar")) +
+        (segment
+          ? '<details id="polar"><summary>' +
+            tr("Length and angle", "Comprimento e ângulo") +
+            '</summary><div style="display:flex;gap:6px">' +
+            input("length", tr("Length · mm", "Comprimento · mm")) +
+            input("bearing", tr("Angle · °", "Ângulo · °")) +
+            "</div>" +
+            button("setPolar", tr("Apply", "Aplicar")) +
+            "</details>"
+          : "") +
         (rotate
           ? input(
               "degrees",
@@ -122,6 +150,53 @@ export function menus({
       $("#target").add(o);
     });
     $("#target").value = item.layer;
+    if (segment) {
+      const [x, y, a, b] = item.v;
+      const format = (n) => String(+n.toFixed(10)).replace(".", tr(".", ","));
+      $("#length").value = format(Math.hypot(a - x, b - y));
+      $("#bearing").value = format((Math.atan2(b - y, a - x) * 180) / Math.PI);
+      run("setPolar", () => {
+        const length = numberMm($("#length").value),
+          degrees = numberMm($("#bearing").value);
+        if (length <= 0) throw Error();
+        edit("replace", {
+          ...item,
+          v: [x, y, ...turn([x + length, y], [x, y], degrees)],
+        });
+      });
+    }
+    if (cut) run("trim", () => stage("trim"));
+    if (offset) run("offset", () => stage("offset"));
+    if (source) {
+      const seeds = [];
+      doc.items.forEach((obj, i) =>
+        expand(obj).forEach((e, k) => {
+          const l = doc.layers[e.layer];
+          if (
+            !["circle", "diameter"].includes(e.kind) ||
+            !l.visible ||
+            l.locked
+          )
+            return;
+          const id = "hole" + i + "-" + k;
+          $("#seeds").insertAdjacentHTML(
+            "beforeend",
+            check(id, "#" + (i + 1) + " · " + e.v.join(" / ")),
+          );
+          $("#" + id).checked = i === selected;
+          seeds.push([e, $("#" + id)]);
+        }),
+      );
+      for (const op of ["delta", "pattern"])
+        run(op, () => {
+          const group = seeds.filter(([, box]) => box.checked).map(([e]) => e);
+          if (!group.length) throw Error();
+          startPattern(op, group, [
+            numberMm($("#dx").value),
+            numberMm($("#dy").value),
+          ]);
+        });
+    }
     run("values", () => {});
     run("assign", () =>
       edit("replace", { ...item, layer: +$("#target").value }),
