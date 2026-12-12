@@ -16,13 +16,14 @@ export function change(doc, index, op, args = []) {
     items.splice(
       index,
       1,
-      ...args.map((v) => ({
+      ...args.map((part) => ({
         ...old,
-        v,
+        ...(Array.isArray(part) ? { v: part } : part),
         measure: args.length === 1 && old.measure,
       })),
     );
-  } else if (op === "offset") items.push(args);
+  } else if (op === "offset")
+    items.push(...(Array.isArray(args) ? args : [args]));
   else if (op === "replace") items[index] = args;
   else {
     if (op === "rotate") {

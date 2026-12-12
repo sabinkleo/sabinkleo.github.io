@@ -1,6 +1,7 @@
 // Geometry in model space, independent of the camera.
 // Angles run counterclockwise from +X, distances are millimeters.
 // Shared by snaps, editing, hit testing and vector output.
+import { plateParts } from "./plate.mjs";
 export function turn([x, y], [a, b], degrees) {
   const angle = (degrees * Math.PI) / 180;
   const c = Math.cos(angle),
@@ -55,6 +56,17 @@ export function anchors({ kind, v: [x, y, a, b, c], angle = 0 }) {
   }
 }
 export function hit(items, point, z) {
+  if (items.some((e) => e?.kind === "plate")) {
+    const ids = [],
+      parts = [];
+    items.forEach((item, i) => {
+      for (const part of item?.kind === "plate" ? plateParts(item) : [item]) {
+        ids.push(i);
+        parts.push(part);
+      }
+    });
+    return ids[hit(parts, point, z)] ?? -1;
+  }
   let best = 15 / z,
     chosen = -1;
   items.forEach((item, i) => {
@@ -107,63 +119,21 @@ export function hit(items, point, z) {
 
 // Finite boundaries only. Parameters below are distances along the target in mm.
 const eps = 1e-9;
-function edges(item) {
-  if (["line", "chain"].includes(item.kind)) return [item.v];
-  if (item.kind !== "rect") return [];
-  const corners = anchors(item).slice(5);
-  return corners.map((p, i) => [...p, ...corners[(i + 1) % 4]]);
-}
-export function trimSegment(target, boundaries, point, tolerance = 0) {
-  if (target.kind !== "line") throw Error("target");
-  const [x, y, a, b] = target.v,
-    length = Math.hypot(a - x, b - y);
-  const dx = (a - x) / length,
-    dy = (b - y) / length;
-  const along = (u, v) => (u - x) * dx + (v - y) * dy;
-  const side = (u, v) => (v - y) * dx - (u - x) * dy;
-  const where = along(...point);
-  if (where < 0 || where > length) throw Error("target");
-  const cuts = [];
-  for (const item of boundaries) {
-    if (item === target) continue;
-    for (const [u, v, r, s] of edges(item)) {
-      const h = side(u, v),
-        k = side(r, s),
-        first = along(u, v),
-        last = along(r, s);
-      if (Math.abs(h) <= eps && Math.abs(k) <= eps) {
-        if (
-          Math.min(length, Math.max(first, last)) -
-            Math.max(0, Math.min(first, last)) >
-          eps
-        )
-          throw Error("overlap");
-        continue;
-      }
-      if ((h > eps && k > eps) || (h < -eps && k < -eps)) continue;
-      const t = first + (last - first) * Math.max(0, Math.min(1, h / (h - k)));
-      if (t > eps && t < length - eps) cuts.push(t);
-    }
-  }
-  if (!cuts.length) throw Error("crossing");
-  let left = 0,
-    right = length;
-  for (const cut of cuts) {
-    if (Math.abs(cut - where) <= Math.max(tolerance, eps)) throw Error("near");
-    if (cut < where) left = Math.max(left, cut);
-    else right = Math.min(right, cut);
-  }
-  const at = (t) =>
-    t === 0 ? [x, y] : t === length ? [a, b] : [x + t * dx, y + t * dy];
-  const kept = [];
-  if (left > 0) kept.push([x, y, ...at(left)]);
-  if (right < length) kept.push([...at(right), a, b]);
-  return { kept, removed: [...at(left), ...at(right)] };
-}
+export { trimSegment } from "./precision.mjs";
 export function offsetItem(item, d, [u, v]) {
   if (!Number.isFinite(d) || d <= 0) throw Error("distance");
   const [x, y, a, b] = item.v;
   const copy = { ...item, measure: false };
+  if (["circle", "diameter", "arc"].includes(item.kind)) {
+    const arc = item.kind === "arc";
+    if (arc && item.v.length !== 5) throw Error("target");
+    const radius = arc ? a : a / 2;
+    const gap = Math.hypot(u - x, v - y) - radius;
+    if (Math.abs(gap) <= eps) throw Error("side");
+    const r = radius + Math.sign(gap) * d;
+    if (r <= 0) throw Error("collapse");
+    return { ...copy, v: [x, y, arc ? r : 2 * r, ...item.v.slice(3)] };
+  }
   if (item.kind === "rect" && !(item.angle % 90)) {
     const [px, py] = turn([u, v], [x, y], -(item.angle || 0));
     const gap = Math.min(px - x, py - y, x + a - px, y + b - py);

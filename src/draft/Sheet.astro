@@ -12,7 +12,7 @@
 #desk header{justify-content:space-between}
 #desk strong{letter-spacing:-.6px;font-size:18px}
 #desk b{color:#622eb0}
-#desk button,#desk select,#desk input{font:inherit;color:inherit;background:white;border:1px solid #bcaed1;border-radius:5px;min-height:44px;min-width:0;padding:0 7px;cursor:pointer}
+#desk button,#desk select,#desk input{font:inherit;color:inherit;background:white;border:1px solid #bcaed1;border-radius:4px;min-height:44px;min-width:0;padding:0 7px;cursor:pointer}
 #desk button:disabled{opacity:.45}
 #desk button[type=submit],#desk select:first-child{background:#622eb0;color:white;font-weight:bold}
 #desk svg{display:block;width:100%;flex:1;min-height:110px;touch-action:none;user-select:none;cursor:crosshair;background:#e6dff2}
@@ -35,7 +35,7 @@
 #desk #actions button[aria-pressed=true],#desk #snap[aria-pressed=true]{background:#f5eeff;border-color:#622eb0;color:#56269d}
 #desk #tool{width:36%}
 #desk #style{width:27%}
-#desk button{font-size:14px;min-width:42px;padding:0 6px}
+#desk button{font-size:14px;min-width:44px;padding:0 6px}
 #desk #undo,#desk #redo{font-size:23px}
 #desk dialog select{max-width:100%}
 #desk dialog input[type=checkbox]{display:inline-block;vertical-align:middle;width:24px}
@@ -51,18 +51,79 @@
 @media(max-height:520px){#desk svg{min-height:32px}}
 @media(max-height:420px){#desk header,#desk #actions{display:none}#desk aside{margin:0 auto}}
 @media(max-height:315px){#desk aside nav:first-of-type{display:none}#desk section{min-height:20px;font-size:11px}}
+#desk button:focus-visible,#desk select:focus-visible{outline:2px solid #622eb0;outline-offset:1px}
+#desk header strong{margin-right:auto}
+#desk header{gap:4px}
+#desk #entry{background:#faf8ff;border-block:1px solid #ded4ea;padding-block:5px}
+#desk #entry input{border-color:#8c78a0;padding:0 4px}
+#desk #entry label{color:#5b496f}
+#desk #entry input{color:#241637}
+#desk #actions>*{flex:auto}
+#desk #actions button{padding-inline:4px}
+#desk #whole{width:100%;color:#9e1433}
+#desk summary{cursor:pointer;min-height:44px;line-height:44px}
+#desk section span{white-space:nowrap}
+#desk dialog input[type=checkbox]{width:26px;margin:0 8px 0 0;accent-color:#622eb0}
+#desk dialog label:has(input[type=checkbox]){min-height:44px;font-size:15px}
+#desk dialog b{display:block;margin:4px 0 10px}
+#desk dialog{border-radius:4px}
+#desk #panel{padding:12px}
+#desk dialog select{min-width:54px}
+@media(max-width:760px){
+  #desk header strong{font-size:16px}
+  #desk nav,#desk #actions{padding:2px 6px;gap:4px}
+  #desk aside{padding-top:3px}
+  #desk #entry{padding:3px 6px;gap:3px 5px;margin:2px 0}
+  #desk #entry input{margin-top:2px}
+  #desk #entry label{min-width:48px}
+  #desk #actions button{font-size:13px}
+  #desk dialog{margin:auto auto 0;width:100%;max-width:100%;border-radius:4px 4px 0 0}
+}
+@media(min-width:761px){
+  #desk{display:grid;grid-template-columns:minmax(0,1fr) 352px;grid-template-rows:auto minmax(0,1fr) auto}
+  #desk header{grid-column:1/-1;padding:8px 18px;gap:8px}
+  #desk header strong{font-size:21px}
+  #desk header button{min-width:64px}
+  #desk svg{grid-column:1;grid-row:2;height:100%}
+  #desk section{grid-row:3;padding:10px 16px}
+  #desk aside{grid-row:2/4;grid-column:2;align-self:stretch;margin:0;border-left:1px solid #8c78a0;overflow:auto;padding:14px 6px}
+  #desk #persist{position:absolute;top:64px;left:8px}
+  #desk #entry{margin-block:12px;padding:16px 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+  #desk #entry button,#desk #entry label:has([name=t]){grid-column:1/-1}
+  #desk #entry:has([name=t]) label:not(:has([name=t])){max-width:none}
+  #desk #actions button{font-size:13px;padding-inline:3px}
+  #desk #actions{flex-wrap:wrap}
+}
+@media(max-height:420px) and (max-width:760px){#desk aside nav:first-of-type{display:none}}
+#desk #entry.driving{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#desk #entry.driving label{font-size:11px;white-space:nowrap}
+#desk #entry.driving label:nth-child(n+3){font-weight:bold;color:#56269d}
+#desk #entry.driving label:nth-child(n+3) input{border-color:#622eb0;background:#f5eeff}
+@media(min-width:761px){#desk #entry.driving{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+#desk #entry .join{display:flex;align-items:center;gap:4px;min-width:92px;cursor:pointer}
+#desk #entry .join input{accent-color:#622eb0;width:44px;margin:0}
+#desk #skipped{color:#933419;overflow-wrap:anywhere}
+#desk #replaceDXF{background:#622eb0;color:white}
+#desk #entry label:has([name=distance]){flex-basis:35%}
+#desk #entry label.join{min-width:94px}
+#desk #entry label.join input{min-height:44px}
+#desk dialog label:has(input[type=checkbox]){cursor:pointer}
+#desk dialog input[type=checkbox]{width:44px}
+#desk #entry.driving label:nth-child(n+3) input:focus{background:white}
+#desk #entry.driving input{font-size:16px}
+#desk #entry label:has([name=countX]),#desk #entry label:has([name=countY]){flex-basis:15%}
 </style>
 </head>
 <body>
 <main id="desk">
 <header data-vl-header><strong>Vértice <b>Draft</b></strong><button id="lang"></button><button id="open"></button><button id="save"></button><button id="pdf">PDF</button></header>
-<div id="persist" hidden></div><input id="file" type="file" hidden accept=".json"/>
+<div id="persist" hidden></div><input id="file" type="file" hidden accept=".json,.dxf"/>
 <svg id="paper"></svg>
 <section><output aria-live="polite"></output><span><small id="deskReady"></small> mm</span></section>
 <aside>
-<div id="actions"><button id="select"></button><button id="layers"></button><button id="ortho"></button><button id="more">•••</button></div>
+<div id="actions"><button id="select"></button><button id="layers"></button><button id="ortho"></button><button id="modes"></button><button id="more">•••</button></div>
 <nav><select id="tool"></select><select id="style"></select><button id="fit"></button><button id="settings">A4</button></nav>
-<form id="entry"></form>
+<form id="entry"></form><button hidden id="whole"></button>
 <nav><button id="undo"></button><button id="redo">↷</button><button id="cancel"></button><button id="snap"></button><button id="help">?</button></nav>
 </aside>
 <dialog id="panel"></dialog>

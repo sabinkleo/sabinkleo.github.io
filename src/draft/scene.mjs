@@ -1,9 +1,10 @@
 // Constructs shared drafting primitives for sheet and print.
 // Each path is a list of move, line and cubic coordinates in mm.
 // Consumed by the SVG viewport and PDF writer.
+import { plateParts } from "./plate.mjs";
 import { turn, arcPath } from "./geometry.mjs";
 import { page } from "./sheet.mjs";
-export function scene(doc, pt) {
+export function scene(doc, pt, geometryOnly = false) {
   const out = [];
   let style = "solid";
   let id = -1,
@@ -46,15 +47,17 @@ export function scene(doc, pt) {
   }
   const [W, H] = page(doc),
     m = doc.margin;
-  rect(m, m, W - 2 * m, H - 2 * m);
-  line(m, m + 17, W - m, m + 17);
-  label(m + 3, m + 10, doc.title || "Vértice Draft", 3.6);
-  label(W - m - 33, m + 4, "A4   1:1   mm");
-  style = "bar";
-  line(m + 3, m + 4, m + 103, m + 4);
-  style = "solid";
-  for (const a of [m + 3, m + 103]) line(a, m + 2, a, m + 6);
-  label(m + 105, m + 3, "100 mm");
+  if (!geometryOnly) {
+    rect(m, m, W - 2 * m, H - 2 * m);
+    line(m, m + 17, W - m, m + 17);
+    label(m + 3, m + 10, doc.title || "Vértice Draft", 3.6);
+    label(W - m - 33, m + 4, "A4   1:1   mm");
+    style = "bar";
+    line(m + 3, m + 4, m + 103, m + 4);
+    style = "solid";
+    for (const a of [m + 3, m + 103]) line(a, m + 2, a, m + 6);
+    label(m + 105, m + 3, "100 mm");
+  }
   const fmt = (n) =>
     String(+Math.abs(n).toFixed(6)).replace(".", pt ? "," : ".");
   const diameters = new Map();
@@ -80,6 +83,54 @@ export function scene(doc, pt) {
     }
     style = s;
     switch (kind) {
+      case "plate": {
+        const [, , w, h, d, mx, my] = item.v;
+        rect(x, y, w, h);
+        const r = d / 2;
+        for (const {
+          v: [cx, cy],
+        } of plateParts(item).slice(1)) {
+          style = s;
+          slot(cx - r, cy - r, d, d);
+          style = "center";
+          line(cx - r - 2, cy, cx + r + 2, cy);
+          line(cx, cy - r - 2, cx, cy + r + 2);
+        }
+        style = "dim";
+        function dimension(vertical, base, span, start, offset) {
+          const at = (u, v) => (vertical ? [v, u] : [u, v]);
+          const l = start + offset;
+          line(...at(base, l), ...at(base + span, l));
+          for (const k of [base, base + span]) {
+            line(...at(k, start), ...at(k, l + Math.sign(offset) * 2));
+            line(...at(k - 1, l - 1), ...at(k + 1, l + 1));
+          }
+          const text = fmt(span);
+          label(
+            ...at(
+              base + span / 2 - (vertical ? 1 : text.length * 0.95),
+              l + (vertical ? 1.5 : 1.7),
+            ),
+            text,
+            3.6,
+          );
+        }
+        dimension(false, x, w, y, -10);
+        dimension(true, y, h, x, -11);
+        dimension(false, x, mx, y + h, 9);
+        dimension(true, y, my, x + w, 9);
+        const cx = x + mx,
+          cy = y + h - my;
+        line(cx, cy, cx, y + h);
+        line(x + w - mx, y + my, x + w, y + my);
+        const tx = x + w / 2,
+          ty = y + h / 2;
+        const len = Math.hypot(tx - cx, ty - cy);
+        line(cx + ((tx - cx) * r) / len, cy + ((ty - cy) * r) / len, tx, ty);
+        line(tx, ty, tx + 17, ty);
+        label(tx + 1, ty + 1.8, "4 × Ø" + fmt(d), 3.6);
+        break;
+      }
       case "arc":
         path(...arcPath(item.v));
         if (measure) label(x, y, "R" + fmt(a));
