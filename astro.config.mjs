@@ -71,6 +71,7 @@ async function attachPublicHud(dir, prefix = '') {
       continue;
     }
     if (!entry.name.endsWith('.html')) continue;
+    if (['games/rug-pull/', 'pt/games/rug-pull/'].includes(prefix)) continue; // self-contained Arcade game
     let html = await readFile(url, 'utf8');
     const en = /^en\//.test(prefix) || /<html\b[^>]*\blang=["']en(?:-[^"']+)?["']/i.test(html);
     html = html.replace(/<link\b[^>]*fonts\.googleapis\.com[^>]*>/gi, '').replace(/<link\b[^>]*fonts\.gstatic\.com[^>]*>/gi, '');

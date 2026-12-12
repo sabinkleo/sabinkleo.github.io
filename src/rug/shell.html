@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="LANG">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><link rel="icon" href="data:," /><title>Rug Pull • Coin Catapult</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      padding: 12px;
+      max-width: 888px;
+      color: #241637;
+      background: #fff;
+      font:
+        16px Arial,
+        sans-serif;
+    }
+    header,
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #cbbbdc;
+      padding-bottom: 8px;
+    }
+    b,
+    small {
+      font: bold 12px monospace;
+      letter-spacing: 1px;
+    }
+    b,
+    em {
+      color: #622eb0;
+    }
+    h1 {
+      font: italic 1000 clamp(38px, 7vw, 64px) / 1 Arial;
+      letter-spacing: -0.07em;
+      margin: 16px 0 4px;
+    }
+    h2 {
+      margin: 6px 0;
+      letter-spacing: -0.04em;
+    }
+    p {
+      line-height: 1.35;
+      margin: 8px 0;
+    }
+    button,
+    select {
+      cursor: pointer;
+      min-height: 42px;
+      padding: 8px 12px;
+      font: bold 15px Arial;
+      color: inherit;
+      background: white;
+      border: 1px solid #8c78a0;
+      border-radius: 4px;
+      touch-action: manipulation;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .on,
+    button:hover:enabled {
+      background: #622eb0;
+      color: white;
+    }
+    nav {
+      margin: 16px 0 8px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      border-radius: 4px;
+      touch-action: none;
+      cursor: crosshair;
+      background: #efeaff;
+      outline: 2px solid #241637;
+    }
+    #info {
+      padding: 12px;
+      background: #f5eeff;
+      margin: 2px 0 12px;
+    }
+    #msg {
+      font-weight: bold;
+    }
+    #guide {
+      color: #5b496f;
+      font-size: 14px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #bank {
+      background: #241637;
+      color: white;
+    }
+    #actions {
+      justify-content: flex-start;
+    }
+    #actions > * {
+      flex: auto;
+    }
+    @media (max-width: 520px) {
+      body {
+        padding: 12px;
+      }
+      header button {
+        font-size: 13px;
+        padding: 6px;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      #info {
+        padding: 10px;
+      }
+      nav {
+        margin-top: 10px;
+      }
+      nav button {
+        padding: 6px 8px;
+      }
+      h2 {
+        font-size: 19px;
+      }
+      #challenge {
+        font-size: 13px;
+      }
+      canvas {
+        aspect-ratio: 800/550;
+      }
+    }
+  </style>
+  <header>
+    <b>◈ VÉRTICE / ARCADE</b>
+    <div><button id="lang"></button> <button id="mute"></button></div>
+  </header>
+  <div class="row">
+    <h1>RUG <em>PULL</em></h1>
+    <small>COIN CATAPULT<br />GACHA EDITION</small>
+  </div>
+  <nav>
+    <h2 id="title"></h2>
+    <div id="levels"></div>
+  </nav>
+  <canvas
+    width="1600"
+    height="900"
+    tabindex="0"
+    id="board"
+    aria-label="Coin Catapult"
+  ></canvas>
+  <section id="info">
+    <div class="row">
+      <strong id="msg" aria-live="polite"></strong><b id="shots"></b>
+    </div>
+    <p id="hint"></p>
+    <div id="loot"></div>
+  </section>
+  <div id="actions" class="row">
+    <button id="retry"></button
+    ><select aria-label="Coin" id="kit"></select
+    ><button class="on" id="act"></button><button id="next" hidden></button
+    ><button hidden id="bank"></button>
+  </div>
+  <p id="guide"></p>
+  <style>
+    dialog {
+      width: min(94vw, 390px);
+      padding: 16px;
+      border: 2px solid #241637;
+      color: #241637;
+      border-radius: 4px;
+    }
+    dialog::backdrop {
+      background: #241637aa;
+    }
+    #machine {
+      background: #622eb0;
+      border: 5px solid #241637;
+      border-radius: 10px;
+      height: 166px;
+      position: relative;
+      overflow: hidden;
+      margin: 10px auto;
+      transform: rotate(-1deg);
+    }
+    #machine:before {
+      content: '⚠  ERR  04';
+      position: absolute;
+      color: #ffce49;
+      background: #241637;
+      right: 8px;
+      top: 9px;
+      padding: 7px;
+      font: bold 12px monospace;
+    }
+    #slot {
+      position: absolute;
+      background: #e6dbff;
+      border: 4px solid #241637;
+      left: 10px;
+      top: 10px;
+      bottom: 10px;
+      width: 60%;
+      border-radius: 6px;
+    }
+    #clerk {
+      position: absolute;
+      right: 17px;
+      top: 58px;
+      background: #64ebbd;
+      border: 3px solid #241637;
+      width: 64px;
+      height: 60px;
+      text-align: center;
+      font: bold 20px monospace;
+      border-radius: 12px;
+      transform: rotate(10deg);
+    }
+    #capsule {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      margin: -40px -31px;
+      width: 62px;
+      height: 80px;
+    }
+    #capsule i {
+      display: block;
+      height: 50%;
+      background: #ffb533;
+      border: 3px solid #241637;
+      border-radius: 32px 32px 0 0;
+      text-align: center;
+      font: bold 30px monospace;
+    }
+    #capsule i + i {
+      background: white;
+      border-radius: 0 0 32px 32px;
+    }
+    #stamp {
+      position: absolute;
+      top: 63px;
+      left: 9%;
+      background: white;
+      color: #b02242;
+      font: bold 15px monospace;
+      border: 3px solid;
+      padding: 4px;
+      transform: rotate(-12deg);
+      opacity: 0;
+    }
+    .rolling #clerk {
+      animation: smack 0.8s;
+    }
+    .rolling #stamp {
+      animation: stamp 1.45s;
+    }
+    .rolling #capsule {
+      animation: flip 1.45s forwards;
+    }
+    .rolling i + i {
+      animation: pop 1.45s forwards;
+    }
+    .done #stamp {
+      opacity: 1;
+    }
+    .done #capsule {
+      transform: rotate(180deg);
+    }
+    .done i + i {
+      transform: translateY(24px);
+    }
+    @keyframes smack {
+      50% {
+        transform: translateX(-65px) rotate(-20deg);
+      }
+    }
+    @keyframes stamp {
+      25% {
+        opacity: 0;
+        scale: 2;
+      }
+      30%,
+      100% {
+        opacity: 1;
+        scale: 1;
+      }
+    }
+    @keyframes flip {
+      0% {
+        translate: 0 -110px;
+      }
+      20%,
+      48% {
+        translate: 0;
+        rotate: 0deg;
+      }
+      75%,
+      100% {
+        rotate: 180deg;
+      }
+    }
+    @keyframes pop {
+      76% {
+        transform: none;
+      }
+      100% {
+        transform: translateY(24px);
+      }
+    }
+    #out {
+      font-weight: bold;
+      min-height: 20px;
+    }
+    #choices button {
+      font-size: 13px;
+      padding: 6px;
+    }
+    #choices {
+      margin: 12px 0;
+    }
+  </style>
+  <p id="challenge"></p>
+  <dialog id="mint">
+    <div class="row">
+      <h2 id="mintTitle"></h2>
+      <b id="stock"></b>
+    </div>
+    <div id="machine">
+      <div id="slot">
+        <div id="capsule"><i>?</i><i></i></div>
+      </div>
+      <div id="clerk">
+        ▀-▀<br />
+        ︶
+      </div>
+      <canvas
+        id="prize"
+        width="100"
+        height="100"
+        style="
+          width: 54px;
+          position: absolute;
+          bottom: 7px;
+          right: 18px;
+          outline: none;
+          background: none;
+          cursor: auto;
+        "
+        hidden
+      ></canvas>
+      <div id="stamp">TOTALLY AUDITED</div>
+    </div>
+    <p id="out" aria-live="polite"></p>
+    <p id="odds"></p>
+    <div id="choices" class="row"></div>
+    <div class="row">
+      <button id="later"></button><button class="on" id="open"></button>
+    </div>
+  </dialog>
+  GAME
+</html>
