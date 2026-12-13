@@ -11,7 +11,7 @@
 <meta property="og:title" content="Bancada de Mecatrônica | Vértice Labs — projeto estudantil">
 <meta property="og:description" content="Bancada de Mecatrônica da Vértice Labs: ferramentas didáticas de eletricidade, resistores e programação em C. Projeto estudantil independente.">
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/assets/mechatronics.css">
     <style>
         body { font-family: 'Inter', sans-serif; }
         code, pre, .font-mono, .font-mono-code { font-family: 'Fira Code', monospace; }
@@ -175,9 +175,9 @@
                 <div class="bg-gradient-to-r from-[#003893] to-[#0047B6] text-white px-5 py-3 flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <span class="bg-[#E30613] text-white text-[10px] font-black px-2 py-0.5 rounded uppercase">Gabarito Rápido da Lousa</span>
-                        <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide">
+                        <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide">
                             Comparativo Direto na Lousa: Exercícios a), b) e c) Todos em Paralelo
-                        </h3>
+                        </h2>
                     </div>
                     <span class="text-[11px] font-mono text-blue-100">Clique em qualquer cartão para carregar os valores na calculadora abaixo</span>
                 </div>
@@ -252,13 +252,13 @@
                         <div class="space-y-3">
                             <!-- R1 -->
                             <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 space-y-1">
-                                <label class="text-xs font-bold text-sky-300 flex justify-between">
+                                <label for="assoc-r1" class="text-xs font-bold text-sky-300 flex justify-between">
                                     <span>Resistor R₁:</span>
                                     <span id="assoc-r1-sci-badge" class="font-mono text-[11px] text-slate-400">1 · 10³ Ω</span>
                                 </label>
                                 <div class="flex gap-2">
                                     <input type="number" id="assoc-r1" value="1" step="any" oninput="updateAssocCalculator()" class="w-full bg-slate-900 border border-slate-700 rounded px-3 py-1.5 text-sm font-mono text-white">
-                                    <select id="assoc-r1-unit" onchange="updateAssocCalculator()" class="bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs font-mono text-white">
+                                    <select aria-label="Unidade de R1" id="assoc-r1-unit" onchange="updateAssocCalculator()" class="bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs font-mono text-white">
                                         <option value="1">Ω (Ohms)</option>
                                         <option value="1000" selected>kΩ (× 10³ Ω)</option>
                                         <option value="1000000">MΩ (× 10⁶ Ω)</option>
@@ -268,13 +268,13 @@
 
                             <!-- R2 -->
                             <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 space-y-1">
-                                <label class="text-xs font-bold text-amber-300 flex justify-between">
+                                <label for="assoc-r2" class="text-xs font-bold text-amber-300 flex justify-between">
                                     <span>Resistor R₂:</span>
                                     <span id="assoc-r2-sci-badge" class="font-mono text-[11px] text-slate-400">10 · 10³ Ω</span>
                                 </label>
                                 <div class="flex gap-2">
                                     <input type="number" id="assoc-r2" value="10" step="any" oninput="updateAssocCalculator()" class="w-full bg-slate-900 border border-slate-700 rounded px-3 py-1.5 text-sm font-mono text-white">
-                                    <select id="assoc-r2-unit" onchange="updateAssocCalculator()" class="bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs font-mono text-white">
+                                    <select aria-label="Unidade de R2" id="assoc-r2-unit" onchange="updateAssocCalculator()" class="bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs font-mono text-white">
                                         <option value="1">Ω (Ohms)</option>
                                         <option value="1000" selected>kΩ (× 10³ Ω)</option>
                                         <option value="1000000">MΩ (× 10⁶ Ω)</option>
@@ -284,13 +284,13 @@
 
                             <!-- R3 -->
                             <div id="assoc-box-r3" class="bg-slate-950 p-3 rounded-lg border border-emerald-500/40 space-y-1">
-                                <label class="text-xs font-bold text-emerald-300 flex justify-between">
+                                <label for="assoc-r3" class="text-xs font-bold text-emerald-300 flex justify-between">
                                     <span>Resistor R₃ (3º Ramo em Paralelo):</span>
                                     <span id="assoc-r3-sci-badge" class="font-mono text-[11px] text-slate-400">15 · 10³ Ω</span>
                                 </label>
                                 <div class="flex gap-2">
                                     <input type="number" id="assoc-r3" value="15" step="any" oninput="updateAssocCalculator()" class="w-full bg-slate-900 border border-slate-700 rounded px-3 py-1.5 text-sm font-mono text-white">
-                                    <select id="assoc-r3-unit" onchange="updateAssocCalculator()" class="bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs font-mono text-white">
+                                    <select aria-label="Unidade de R3" id="assoc-r3-unit" onchange="updateAssocCalculator()" class="bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs font-mono text-white">
                                         <option value="1">Ω (Ohms)</option>
                                         <option value="1000" selected>kΩ (× 10³ Ω)</option>
                                         <option value="1000000">MΩ (× 10⁶ Ω)</option>
@@ -301,11 +301,11 @@
                             <!-- Tensão da Fonte e Valor Medido na Prática -->
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                                 <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 space-y-1">
-                                    <label class="text-[11px] font-bold text-slate-300 block">Tensão V da Fonte (opcional):</label>
+                                    <label for="assoc-v" class="text-[11px] font-bold text-slate-300 block">Tensão V da Fonte (opcional):</label>
                                     <input type="number" id="assoc-v" value="12" step="any" oninput="updateAssocCalculator()" class="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs font-mono text-white">
                                 </div>
                                 <div class="bg-slate-950 p-3 rounded-lg border border-blue-500/40 space-y-1">
-                                    <label class="text-[11px] font-bold text-blue-300 block">Medido no Multímetro (Ω):</label>
+                                    <label for="assoc-measured-ohms" class="text-[11px] font-bold text-blue-300 block">Medido no Multímetro (Ω):</label>
                                     <input type="number" id="assoc-measured-ohms" value="857" step="any" oninput="updateAssocCalculator()" class="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs font-mono text-emerald-300">
                                 </div>
                             </div>

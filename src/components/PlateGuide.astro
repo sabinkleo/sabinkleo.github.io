@@ -1,0 +1,41 @@
+---
+import Lab from '../layouts/Lab.astro';
+import PlateProof from './PlateProof.astro';
+const { lang } = Astro.props;
+const en = lang === 'en';
+const cad = en ? '/tools/cad/' : '/pt/tools/cad/';
+const title = en ? 'How to draw a four-hole plate | Vértice Draft' : 'Como desenhar uma placa com quatro furos | Vértice Draft';
+const description = en
+  ? 'Practice 2D drafting in millimeters. Resize a plate in Vértice Draft, check its hole centers and save an editable JSON drawing or A4 PDF.'
+  : 'Pratique desenho técnico 2D em milímetros. Altere a largura da placa no Vértice Draft, confira os centros dos furos e salve em JSON editável ou PDF A4.';
+---
+<Lab publicService {lang} {title} {description}>
+  <main id="conteudo" tabindex="-1" class="guide">
+    <article>
+      <a href={en ? '/' : '/pt/'}>{en ? 'Vértice Labs home' : 'Início da Vértice Labs'}</a>
+      <h1>{en ? 'Draw a four-hole plate' : 'Desenhe uma placa com quatro furos'}</h1>
+      <p>{en ? 'Vértice Draft is a browser-based 2D editor for students and anyone practicing mechanical drawing. This example checks hole placement in millimeters. It does not validate tolerances, strength or fit.' : 'O Vértice Draft é um editor 2D no navegador para quem estuda desenho mecânico. Neste exercício, confira a posição dos furos em milímetros. O desenho não valida tolerâncias, resistência ou encaixe.'}</p>
+      <a class="open" href={cad}>{en ? 'Open Vértice Draft' : 'Abrir Vértice Draft'}</a>
+      <h2>{en ? 'Try the default plate' : 'Teste a placa padrão'}</h2>
+      <ol>
+        <li>{en ? 'Choose “4-hole plate” and press Add. Keep the defaults of 100 × 75 mm, Ø10 mm and 15 mm margins.' : 'Escolha “Placa 4 furos” e toque em Criar. Mantenha os valores iniciais de 100 × 75 mm, Ø10 mm e margens de 15 mm.'}</li>
+        <li>{en ? 'Set the width to 120 mm and press Apply. The right centers move from x = 85 to 105 mm. The left centers stay at x = 15 mm.' : 'Mude a largura para 120 mm e toque em Aplicar. Os centros à direita passam de x = 85 para 105 mm. Os da esquerda ficam em x = 15 mm.'}</li>
+        <li>{en ? 'Save the JSON, then reopen it with Open. Export a PDF for A4. At 100% print size, check the 100 mm reference bar with a ruler.' : 'Salve o JSON e use Abrir para retomar o desenho. Exporte o PDF A4. Imprima em tamanho real (100%) e confira a barra de 100 mm com uma régua.'}</li>
+      </ol>
+      <a download href="/tools/cad/plate-120.json">{en ? 'Download the 120 × 75 mm example (JSON)' : 'Baixar o exemplo de 120 × 75 mm (JSON)'}</a>
+      <p>{en ? 'The editor can reopen offline after its first successful cache. Browser data can be cleared. Keep a saved file.' : 'O editor pode reabrir sem internet depois de concluir o primeiro armazenamento local. Os dados do navegador podem ser apagados. Guarde o arquivo salvo.'}</p>
+    </article>
+    <PlateProof {en}/>
+  </main>
+</Lab>
+<style>
+  .guide{--paper:var(--vl-color-paper);--rule:var(--vl-color-line);max-width:1220px;margin:auto;padding:48px 24px;display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:6%;line-height:1.55}
+  h1,h2{font:400 clamp(48px,5vw,74px)/1 var(--vl-font-display);margin:16px 0}
+  h2{font-size:38px}
+  a{display:inline-flex;align-items:center;min-height:44px;line-height:1.4;font-weight:600;color:var(--vl-color-accent);text-decoration:underline}
+  a.open{color:white;background:var(--vl-color-accent);padding:12px 18px;border-radius:4px;text-decoration:none;margin:8px 0}
+  a.open:hover{background:var(--vl-color-text)}
+  ol{list-style:decimal;padding-left:1.3em}
+  li,p{margin-bottom:12px}
+  @media(max-width:850px){.guide{grid-template-columns:100%;gap:22px;padding:20px 18px 42px}}
+</style>

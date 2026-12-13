@@ -648,6 +648,8 @@ $("#cancel").onclick = () => {
 $("#fit").onclick = view.fit;
 $("#lang").onclick = () => {
   pt = !pt;
+  $("#guide").href = tr("/tools/cad/guide/", "/pt/tools/cad/guide/");
+  $("#guide").ariaLabel = tr("Vértice Draft · Plate guide", "Vértice Draft · Guia da placa");
   reset();
 };
 for (const id of ["undo", "redo"])

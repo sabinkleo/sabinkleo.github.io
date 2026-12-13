@@ -1,6 +1,7 @@
 :root {
   color-scheme: light;
   --vl-color-ground: #FFFFFF;
+  --vl-color-paper: #fffcf8;
   --vl-color-surface: #F5EEFF;
   --vl-color-raised: #ECE0FC;
   --vl-color-text: #241637;

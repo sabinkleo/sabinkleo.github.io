@@ -1,0 +1,31 @@
+---
+const { title, description, lang, canonical = Astro.url.pathname, schema, noindex = false } = Astro.props;
+const url = new URL(canonical, Astro.site);
+const path = url.pathname;
+const base = path.replace(/^\/pt\//, '/');
+const paired = ['/', '/agentic-commerce/', '/geo/', '/tools/cad/', '/tools/cad/guide/'].includes(base);
+const image = base.startsWith('/tools/cad/') || base === '/' ? 'draft' : 'labs';
+const structured = schema && {
+  '@context':'https://schema.org', '@type':schema, name:title, description, url:url.href, inLanguage:lang,
+  ...(schema === 'WebApplication' && { applicationCategory:'DesignApplication', operatingSystem:'Web browser' })
+};
+---
+<title>{title}</title>
+<meta name="description" content={description}/>
+<link rel="canonical" href={url.href}/>
+{noindex && <meta name="robots" content="noindex,nofollow"/>}
+{paired && !noindex && Astro.url.pathname === path && <>
+  <link rel="alternate" hreflang="en" href={new URL(base, Astro.site).href}/>
+  <link rel="alternate" hreflang="pt-BR" href={new URL('/pt'+base, Astro.site).href}/>
+  <link rel="alternate" hreflang="x-default" href={new URL(base, Astro.site).href}/>
+</>}
+<meta property="og:type" content="website"/>
+<meta property="og:url" content={url.href}/>
+<meta property="og:locale" content={lang === 'en' ? 'en_US' : 'pt_BR'}/>
+<meta property="og:title" content={title}/>
+<meta property="og:description" content={description}/>
+<meta property="og:image" content={new URL('/social/'+image+'-'+lang.slice(0,2)+'.png', Astro.site).href}/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content={title}/>
+<meta name="twitter:description" content={description}/>
+{structured && <script is:inline type="application/ld+json" set:html={JSON.stringify(structured).replace(/</g,'\\u003c')}/>}
