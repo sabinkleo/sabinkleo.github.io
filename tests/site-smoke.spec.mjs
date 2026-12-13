@@ -769,7 +769,12 @@ test('CRM operator can create, edit, filter and reopen a lead on mobile', async 
 test('an unconfigured container leaves measurement dormant', async ({page}) => {
   await page.route('**/assets/measurement.js', async route => {
     const response = await route.fetch();
-    const body = (await response.text()).replace(/var GTM_ID = '[^']*';/, "var GTM_ID = '';");
+    // The minifier can rename the variable and change string quotes.
+    const source = await response.text();
+    const container = /["']GTM-[A-Z0-9]+["']/g;
+    expect(source.match(container)).toHaveLength(1);
+    const body = source.replace(container, "''");
+    expect(body).not.toMatch(container);
     await route.fulfill({response, body});
   });
   await page.goto(origin + '/solucoes/');
