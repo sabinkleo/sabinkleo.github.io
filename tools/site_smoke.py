@@ -54,7 +54,7 @@ class Document(HTMLParser):
 def expected_url(relative: Path) -> str:
     if relative.as_posix() == "index.html":
         return ORIGIN + "/pt/catalogo/"  # Legacy source is copied here by Astro.
-    directory = relative.parent.as_posix()
+    directory = relative.parent.as_posix().removeprefix("public/")  # Astro serves public files at the site root.
     return ORIGIN + ("/" if directory == "." else "/" + directory + "/")
 
 
