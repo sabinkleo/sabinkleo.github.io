@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Narrative X-Ray · Vértice Labs</title>
+<link rel="canonical" href="https://verticelabs.me/narrative-xray/">
+<meta property="og:url" content="https://verticelabs.me/narrative-xray/">
+<meta property="og:title" content="Narrative X-Ray · Vértice Labs">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Compare openings, inspect pacing and export an outline in English or Portuguese.">
+<meta name="description" content="Inspect pacing in stories, video scripts and sales letters, compare opening chapters and export a writing outline. Text stays in your browser.">
+<link rel="stylesheet" href="./studio.css">
+<header><a href="https://verticelabs.me/">◩ &nbsp; Vértice Labs</a><button id="lang">PT-BR</button></header>
+<main>
+<h1>Narrative <i>X-Ray</i></h1>
+<p data-pt="Encontre mudanças de ritmo e teste um novo pico de tensão.">Find shifts in pacing and test a different peak.</p>
+<div class="grid">
+<section>
+<label for="mode" data-pt="01 / Material">01 / Source</label>
+<select id="mode"><option value="fiction" data-pt="Ficção">Fiction</option><option value="romance_spice" data-pt="Romance">Romance</option><option value="youtube">YouTube</option><option value="vsl" data-pt="Carta de vendas">Sales letter</option><option value="triage" data-pt="Comparar aberturas">Compare openings</option></select>
+<label for="preset" data-pt="Exemplos">Sample library</label><select id="preset"></select>
+<textarea id="src" aria-label="Text / Texto" placeholder="…"></textarea>
+<input id="files" type="file" multiple accept=".txt,.md" aria-label="TXT / MD">
+<small id="hint"></small>
+<button class="primary" id="run" data-pt="Analisar texto ↗">Analyze text ↗</button>
+<small role="status" id="status"></small>
+</section>
+<section>
+<div class="row"><label data-pt="02 / Curva de tensão">02 / Tension curve</label><strong id="stats"></strong></div>
+<div id="chart"></div>
+<div class="row"><label for="unit" data-pt="Simular trecho">Simulate unit</label><select id="unit"></select><input type="range" min="1" max="10" id="slider" aria-label="Tension / Tensão"><output id="level"></output></div>
+<small data-pt="A simulação altera apenas o gráfico.">The slider changes the chart only.</small>
+<div id="mix"></div><div id="rank"></div>
+<p id="advice"></p>
+<small data-pt="Estimativas por palavras-chave. Não medem retenção nem aprovação da plataforma.">Keyword estimates. Audience retention and platform approval are unknown.</small>
+</section>
+</div>
+<section><label data-pt="03 / Trechos e exportação">03 / Units and exports</label>
+<div class="row actions"><button id="json">JSON</button><button id="md">Markdown</button><button id="outline" data-pt="Esqueleto">Writing outline</button><button id="kit" data-pt="Kit vertical ↓">9:16 kit ↓</button></div><div id="units"></div></section>
+</main><script src="./studio.js"></script></html>
