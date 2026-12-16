@@ -1,12 +1,12 @@
 {
   "origem": "6f5109c263bf2c4c8cc91ff10df46af0c3bd26f1",
   "hashes": {
-    "state/paper_state.json": "d9b690e72c86154e39e99b32c444cc2589267c1191f1be8324b337cd53986e19",
+    "state/paper_state.json": "2d0e8a951e154c67cac8db2e25f8f0f5e2b8684808c3b325d466dff595b437c3",
     "state/trades.csv": "2c3301f0e5fccebfee34e05d94a83e4238bb3a96d8f387b5a38b2731232c99da",
-    "results/paper.json": "847df15934560587c779bc594abd4b2e17b8826ecba7e61366a3074d633cba4d"
+    "results/paper.json": "54daf6e1e1c0a922b17dcb57d8566185395a16dc81b8e6adaca56df28b40f48c"
   },
   "contrato": "167b0cc0b7e9fbff41ec0a5e55bfb59909f725f227acb3139d3767ba49e54d3c",
-  "abertura": 1797379200000,
+  "abertura": 1797422400000,
   "estrategia": {
     "ema_rapida": 20,
     "ema_lenta": 50,
