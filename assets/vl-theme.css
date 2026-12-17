@@ -117,7 +117,7 @@ body.vl-themed {
   color: var(--vl-color-text);
   background-color: var(--vl-color-surface);
 }
-.vl-themed :is(.primary, [data-primary], .vl-nav-cta, .cta) {
+.vl-themed :is(.primary, [data-primary], .vl-nav-cta, .cta, a.tool[data-campaign]) {
   color: var(--vl-color-on-accent);
   background-color: var(--vl-color-accent-fill);
 }

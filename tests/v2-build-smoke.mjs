@@ -6,8 +6,8 @@ const en = read('dist/index.html');
 const pt = read('dist/pt/index.html');
 assert.match(en, /<html lang="en"/);
 assert.match(pt, /<html lang="pt-BR"/);
-assert.match(en.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ' '), /What did the count miss\?/);
-assert.match(pt.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ' '), /O que a contagem deixou passar\?/);
+assert.match(en.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ' '), /Draw a part\s+in your browser\./);
+assert.match(pt.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, ' '), /Desenhe uma peça\s+no navegador\./);
 assert.match(en, /href="\/pt\/"[^>]*hreflang="pt-BR"/);
 assert.match(pt, /href="\/"[^>]*hreflang="en"/);
 for (const [html, observatoryRoute, catalogRoute] of [[en, '/en/observatory/', '/agentic-commerce/'], [pt, '/observatorio/', '/pt/agentic-commerce/']]) {
@@ -20,10 +20,12 @@ for (const [html, observatoryRoute, catalogRoute] of [[en, '/en/observatory/', '
   assert.ok(html.includes('data-theme-toggle'), 'Missing theme control');
   assert.ok(html.includes('vl-masthead'), 'Missing shared masthead');
   assert.ok(html.includes('vl-global-footer'), 'Missing shared footer');
-  for (const route of [observatoryRoute, '/raio-x-vendas/', '/solucoes/', '/en/', '/estudos/mecatronica/', '/en/lab/', '/games/', '/crm/']) assert.ok(html.includes('href="' + route + '"'), route);
+  for (const route of [observatoryRoute, '/raio-x-vendas/', '/solucoes/', '/en/', '/estudos/mecatronica/', '/en/lab/', '/games/', '/pt/catalogo/', en === html ? '/tools/cad/' : '/pt/tools/cad/']) assert.ok(html.includes('href="' + route + '"'), route);
   assert.ok(html.includes('href="' + catalogRoute), 'Catalog audit link');
   for (const route of [observatoryRoute, '/raio-x-vendas/', '/solucoes/', '/en/', '/estudos/mecatronica/', '/en/lab/', '/games/', '/crm/', catalogRoute]) assert.ok(existsSync('dist' + route + 'index.html'), 'Missing built route: ' + route);
-  assert.ok(html.includes('/assets/measurement.js'));
+  assert.equal(html.includes('/assets/measurement.js'), html === en);
+  assert.ok(!html.includes('href="/crm/"'));
+  assert.ok(html.includes('name="width"') && html.includes('value="120"'));
   assert.ok(html.includes('/assets/fonts.css'));
   assert.ok(!html.includes('fonts.googleapis.com'));
   assert.ok(!html.includes('fonts.gstatic.com'));

@@ -1,16 +1,14 @@
 # Vértice Labs visual system
 
-## Direction and comparison
+## Workbench
 
-The site is an editorial publication joined to a working inspection bench. The chosen direction is plum ink, white paper and a saturated purple signal, with a large Instrument Serif headline, mono field labels and an inline technical drawing that changes when a tool runs.
+The bilingual homepage starts with a single Draft action and an editable width example. The plate diagram uses the editor's geometry and native radio controls. Its isometric thickness is illustrative. Width, height, diameter and edge distances come from the 2D model. Keep both measurement states usable without JavaScript.
 
-Two browser directions were rendered at 360×800 and 1440×900. Direction A used the ink and lime system with a single inspection sheet. Direction B used paper, rust and a registration sidebar. A kept the headline and sheet legible at 360px, makes the state change easier to follow, and gives the same visual system a more recognizable silhouette. The sidebar in B compressed the main reading column on mobile. B's rust/sidebar styling was removed after comparison.
-
-The homepage is composed around one inspection sheet, three numbered sections and an asymmetric 12-column desktop grid. The phone layout is one column with a left rule and section numbers. The navigation stays one row: wordmark and Menu. The full-screen menu contains the main destinations, language switch, theme control and secondary workshop links.
+Tools, commercial scope, research, engineering and games have separate rows. Below them, the inspection sheet keeps inventory, maintenance and catalog demos available by deep link.
 
 ## Typography
 
-- Display: self-hosted Instrument Serif, regular, `clamp(2.6rem, 9vw, 6.5rem)` with tight leading.
+- Display: self-hosted Instrument Serif, regular with tight leading.
 - Body: self-hosted Space Grotesk, 17px.
 - Field labels: self-hosted IBM Plex Mono, 11px, uppercase, `.08em` tracking.
 - Font assets and OFL licenses live in `assets/fonts/`; no Google Fonts request is used.
@@ -19,6 +17,7 @@ The homepage is composed around one inspection sheet, three numbered sections an
 
 | Role | Token | White (default) | Lavender (optional) |
 | --- | --- | --- | --- |
+| Home paper | `--vl-color-paper` | `#FFFCF8` | Lavender ground |
 | Ground | `--vl-color-ground` | `#FFFFFF` | `#F5EEFF` |
 | Surface | `--vl-color-surface` | `#F5EEFF` | `#FFFFFF` |
 | Line | `--vl-color-line` | `#8C78A0` | Same |
@@ -32,11 +31,10 @@ White is the default under either OS preference. The bilingual menu can switch t
 ## Shape and layout
 
 - Maximum radius: 4px. Rules and window frames use 1px lines.
-- No shadows or blur. No gradients; the hero drawing uses one faint technical grid.
-- Desktop headline spans eight columns; the inspection sheet starts in column five and overlaps the method section by 48px.
-- Mobile has a single content column, a left rule and section indexes 01, 02 and 03. The sheet does not overlap the next section on a phone.
-- Accent is reserved for active controls, the result drawing and the maintenance timeline.
-- Use list rows and editorial sections instead of repeated rounded cards.
+- Use a faint grid only on the technical drawing.
+- Desktop pairs the headline with the drawing. On phones the action precedes the plate and both width choices remain in the first view at 360 × 800.
+- Use labeled editorial rows with a single primary action in the hero.
+- Keep the direct language switch visible on the homepage. The full menu contains the appearance control.
 
 ## Inspection sheet behavior
 
@@ -66,3 +64,5 @@ Keep visible focus rings, keyboard operation, the white/lavender theme control, 
 - 2026-12-07: Replaced the burgundy field-register and nested workbench composition with the ink-and-lime inspection-sheet direction. Added self-hosted display/body/label fonts, a one-row shared masthead, full-screen menu, bilingual home, and deterministic three-mode inspection behavior.
 
 - 2026-12-08: Switched the shared shell, controls and inspection sheet to white and purple on both locales. Retained an optional light lavender background.
+
+- 2026-12-12 — Introduced the dimensioned plate and localized tool guides.

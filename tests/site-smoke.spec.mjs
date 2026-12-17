@@ -86,11 +86,11 @@ test('Legacy global navigation is replaced while section navigation stays', asyn
   await expect(page.locator('nav.vl-nav[aria-label="Navegação"]')).toBeVisible();
 });
 
-test('Homepage replaces the card wall with a bilingual inspection-led index', async ({ page }) => {
+test('Bilingual CAD entry preserves the inspection demos and public directory', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('vertice_measurement_consent_v2', 'none'));
   for (const t of [
-    { route:'/', width:360, h1:'What did the count miss?', theme:'dark' },
-    { route:'/pt/', width:1440, h1:'O que a contagem deixou passar?', theme:'light' },
+    { route:'/', width:360, h1:'Draw a part in your browser.', theme:'dark' },
+    { route:'/pt/', width:1440, h1:'Desenhe uma peça no navegador.', theme:'light' },
   ]) {
     await page.setViewportSize({ width:t.width, height:900 });
     await page.emulateMedia({ colorScheme:t.theme });
@@ -100,8 +100,9 @@ test('Homepage replaces the card wall with a bilingual inspection-led index', as
     await expect(page.locator('.home-copy h1')).toHaveCSS('font-family', /Instrument Serif/);
     await expect(page.locator('.sheet-head')).toContainText(/Fictional data|Dados fictícios/);
     await expect(page.locator('.workshop-row')).toHaveCount(5);
+    await expect(page.locator('a[href="/crm/"]')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(t.width);
-    for (const href of ['/solucoes/','/raio-x-vendas/','/en/','/estudos/mecatronica/','/en/lab/','/games/','/crm/']) {
+    for (const href of ['/solucoes/','/raio-x-vendas/','/en/','/estudos/mecatronica/','/en/lab/','/games/','/pt/catalogo/',t.route+'tools/cad/']) {
       await expect(page.locator(`.vl-home a[href="${href}"]`), href).toHaveCount(1);
     }
   }
@@ -264,13 +265,14 @@ async function stubGtm(page) {
   return requests;
 }
 
-const consentDialog = page => page.getByRole('dialog', { name: 'Preferências de cookies' });
-const consentSettings = page => page.getByRole('button', { name: 'Preferências de cookies' });
-const banner = page => page.getByRole('region', { name: 'Sua privacidade importa' });
-const personalize = page => banner(page).getByRole('button', { name: 'Personalizar' });
-const reject = scope => scope.getByRole('button', { name: 'Recusar opcionais' });
-const accept = scope => scope.getByRole('button', { name: 'Aceitar todos' });
-const save = page => consentDialog(page).getByRole('button', { name: 'Salvar escolhas' });
+const cookieLabel = (page, en, pt) => new URL(page.url()).pathname === '/' ? en : pt;
+const consentDialog = page => page.getByRole('dialog', { name: cookieLabel(page, 'Cookie settings', 'Preferências de cookies') });
+const consentSettings = page => page.getByRole('button', { name: cookieLabel(page, 'Cookie settings', 'Preferências de cookies') });
+const banner = page => page.getByRole('region', { name: cookieLabel(page, 'Cookie choices', 'Sua privacidade importa') });
+const personalize = page => banner(page).getByRole('button', { name: cookieLabel(page, 'Customize', 'Personalizar') });
+const reject = scope => scope.getByRole('button', { name: cookieLabel(scope.page(), 'Reject optional', 'Recusar opcionais') });
+const accept = scope => scope.getByRole('button', { name: cookieLabel(scope.page(), 'Accept all', 'Aceitar todos') });
+const save = page => consentDialog(page).getByRole('button', { name: cookieLabel(page, 'Save choices', 'Salvar escolhas') });
 const siteEvents = page => page.evaluate(() => window.dataLayer.filter(item => item.event?.startsWith('vl_')));
 
 test('GTM waits for consent, persists rejection and stops loading after revocation', async ({ page }) => {
@@ -315,7 +317,7 @@ test('Ads-only emits only the landing-page event and respects excluded routes', 
   await page.goto(origin + '/');
   const dialog = consentDialog(page);
   await personalize(page).click();
-  await dialog.getByLabel('Publicidade').check();
+  await dialog.getByLabel('Advertising').check();
   await save(page).click();
   await expect.poll(() => requests.length).toBe(1);
   expect(await siteEvents(page)).toEqual([{ event: 'vl_ads_page_view', route: '/' }]);
@@ -767,7 +769,12 @@ test('CRM operator can create, edit, filter and reopen a lead on mobile', async 
 test('an unconfigured container leaves measurement dormant', async ({page}) => {
   await page.route('**/assets/measurement.js', async route => {
     const response = await route.fetch();
-    const body = (await response.text()).replace(/var GTM_ID = '[^']*';/, "var GTM_ID = '';");
+    // The minifier can rename the variable and change string quotes.
+    const source = await response.text();
+    const container = /["']GTM-[A-Z0-9]+["']/g;
+    expect(source.match(container)).toHaveLength(1);
+    const body = source.replace(container, "''");
+    expect(body).not.toMatch(container);
     await route.fulfill({response, body});
   });
   await page.goto(origin + '/solucoes/');
@@ -976,7 +983,7 @@ test('The catalog audit remains reachable and corrects its sample records', asyn
   ]) {
     await page.setViewportSize({width:360,height:830});
     await page.goto(origin+t.home,{waitUntil:'domcontentloaded'});
-    await page.locator('.catalog-row a').click();
+    await page.locator(`.workshop-row a[href="${t.dest}#catalog-audit"]`).click();
     expect(new URL(page.url()).pathname).toBe(t.dest);
     expect(new URL(page.url()).hash).toBe('#catalog-audit');
     const audit=page.locator('catalog-audit');

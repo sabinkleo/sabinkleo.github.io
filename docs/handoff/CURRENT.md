@@ -1,5 +1,7 @@
 # Current handoff
 
+See the [bilingual homepage and discovery handoff](bench.md) for the December 12 branch. The notes below describe earlier work.
+
 Updated: 2026-12-07
 
 ## Current state

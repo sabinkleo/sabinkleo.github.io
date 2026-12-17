@@ -1,0 +1,106 @@
+---
+import { plateParts, validatePlate } from '../draft/plate.mjs';
+const { en } = Astro.props;
+const widths = [100, 120];
+const h = 75, margin = 15, diameter = 10;
+// Parallel projection of the editable outline. The side faces illustrate depth only.
+const dx = 2.75, dy = 1.55, angle = Math.atan2(dy, dx) * 180 / Math.PI;
+const length = Math.hypot(dx, dy);
+const views = widths.map(w => {
+  const v = [0, 0, w, h, diameter, margin, margin];
+  validatePlate(v);
+  const [, ...holes] = plateParts({ kind: 'plate', v });
+  const xy = (x, y) => [320 + dx * (x - y - (w-h)/2), 200 + dy * ((w+h)/2 - x - y)];
+  const [a,b,c,d] = [xy(0,0),xy(w,0),xy(w,h),xy(0,h)];
+  const side = (p, q) => [p,q,[q[0],q[1]+22],[p[0],p[1]+22]].join(' ');
+  return { w, holes, xy, a, b, c, d, side };
+});
+---
+<figure class="proof">
+  <figcaption>
+    <span>{en ? 'Mounting plate' : 'Placa de fixação'}</span>
+    <span>{en ? 'Dimensions in mm' : 'Cotas em mm'}</span>
+  </figcaption>
+  <fieldset>
+    <legend>{en ? 'Plate width' : 'Largura da placa'}</legend>
+    {widths.map(w => <label><input type="radio" name="width" value={w} checked={w === 120}/><span>{w} mm</span></label>)}
+  </fieldset>
+  <div class="drawing">
+    {views.map(({ w, holes, xy, a, b, c, d, side }) => (
+      <svg viewBox="0 0 640 442" class={'w'+w} role="img" aria-label={en
+        ? w+' × 75 mm plate, four 10 mm holes centered 15 mm from the edges'
+        : 'Placa de '+w+' × 75 mm, quatro furos de 10 mm com centros a 15 mm das bordas'}>
+        <defs>
+          <pattern id={'dots'+w} width="16" height="16" patternUnits="userSpaceOnUse">
+            <circle cx="8" cy="8" r="1" fill="currentColor" opacity=".19"/>
+          </pattern>
+          <pattern id={'hatch'+w} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+            <path d="M0 0V5" stroke="currentColor" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <rect width="640" height="442" fill={'url(#dots'+w+')'}/>
+        <g stroke="currentColor" stroke-width="1.4" fill="none">
+          <path d="M0 9H18M9 0V18M622 9H640M631 0V18M0 433H18M9 424V442M622 433H640M631 424V442"/>
+          <g stroke-linejoin="round" stroke-width="2.3">
+            <polygon points={side(d,a)} fill="var(--vl-color-accent)"/>
+            <polygon points={side(a,b)} fill="#b593ef"/>
+            <polygon points={side(a,b)} fill={'url(#hatch'+w+')'}/>
+            <polygon points={[a,b,c,d].join(' ')} fill="#e5d7fc"/>
+          </g>
+          <path d={'M'+a+' L'+b+' L'+c} stroke="#fff" stroke-width="2" transform="translate(0 -2.7)"/>
+          {holes.map(({v:[x,y,size]}) => (
+            <g transform={'translate('+xy(x,y)+')'} data-center={x+','+y}>
+              <ellipse rx={size*dx/Math.SQRT2} ry={size*dy/Math.SQRT2} fill="#442080" stroke-width="2"/>
+              <path d="M-17 4Q0 -8 17 4Q0 17 -17 4" fill="#7544c6" stroke="none"/>
+              <path d="M-30 0H30M0 -19V19" stroke-width="1" stroke-dasharray="14 3 4 3"/>
+              <path d="M-12 0H12M0 -8V8" stroke="white" stroke-width="1.1"/>
+            </g>
+          ))}
+          {[[a,-angle,w,66],[d,angle,h,66],[d,-angle,margin,-35]].map(([from,rotation,mm,offset]) => (
+            <g transform={'translate('+from+') rotate('+rotation+')'}>
+              <path d={`M0 ${Math.sign(offset)*4}V${offset*1.14} M${mm*length} ${Math.sign(offset)*4}V${offset*1.14}`}/>
+              <g transform={'translate(0 '+offset+')'}>
+                <path d={`M0 0H${mm*length}`}/>
+                <path d={`M0 0l11 -3v6Z M${mm*length} 0l-11 -3v6Z`} fill="currentColor"/>
+                <text x={mm*length/2} y="-8" text-anchor="middle">{mm}</text>
+              </g>
+            </g>
+          ))}
+          <path d={'M'+xy(margin,h)+' L'+xy(margin,h-margin)} stroke-dasharray="4 3"/>
+          <path d={'M'+xy(w-margin,margin)+' L516 63H614'}/>
+          <text x="565" y="52" text-anchor="middle">4× Ø10</text>
+        </g>
+      </svg>
+    ))}
+  </div>
+</figure>
+<style>
+  .proof{margin:0;display:grid;min-width:0;color:var(--vl-color-accent);background:var(--paper);border:1px solid var(--rule);border-radius:4px}
+  figcaption,fieldset{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:12px 20px;min-width:0;border:0}
+  figcaption{font:500 12px/1.5 var(--vl-font-mono);letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--rule)}
+  figcaption span:last-child{color:var(--vl-color-muted);font-weight:400}
+  .drawing{grid-row:2;padding:12px}
+  svg{width:100%;height:auto;display:block;color:#46217e}
+  text{font:500 23px var(--vl-font-mono);fill:currentColor;stroke:none}
+  .w100,.proof:has([value="100"]:checked) .w120{display:none}
+  .proof:has([value="100"]:checked) .w100{display:block}
+  fieldset{border-top:1px solid var(--rule);color:var(--vl-color-text);gap:0}
+  legend{float:left;margin-right:auto;font-weight:500;font-size:16px}
+  label{position:relative;cursor:pointer}
+  input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  label span{display:grid;place-items:center;min-height:44px;padding:0 18px;border:1px solid var(--vl-color-line);font:500 14px var(--vl-font-mono)}
+  label:first-of-type span{border-radius:3px 0 0 3px;border-right:0}
+  label:last-of-type span{border-radius:0 3px 3px 0}
+  label:hover span{background:var(--vl-color-raised)}
+  input:checked+span{color:white;background:var(--vl-color-accent);border-color:var(--vl-color-accent)}
+  input:focus-visible+span{outline:3px solid var(--vl-color-text);outline-offset:3px}
+  @media(max-width:600px){
+    figcaption,fieldset{padding:9px 10px}
+    .drawing{padding:5px}
+    figcaption{font-size:10px;letter-spacing:.015em}
+    legend{font-size:14px}
+    label span{padding:0 10px;font-size:12px}
+    text{font-size:26px}
+  }
+  @media(max-width:350px){label span{padding-inline:6px}legend{font-size:13px}}
+</style>

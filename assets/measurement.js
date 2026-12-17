@@ -183,39 +183,40 @@
   function initialize() {
     var controls = document.createElement('div');
     controls.className = 'vl-consent';
+    var text = document.documentElement.lang === 'en' ? function (en) { return en; } : function (_, pt) { return pt; };
     controls.innerHTML = `
       <section class="vl-consent-card" aria-labelledby="vl-cookie-title" hidden>
-        <h2 id="vl-cookie-title">Sua privacidade importa</h2>
-        <p>Usamos cookies opcionais para analisar o uso das ferramentas e medir campanhas. Você pode aceitar, recusar ou personalizar suas escolhas.</p>
+        <h2 id="vl-cookie-title">${text('Cookie choices', 'Sua privacidade importa')}</h2>
+        <p>${text('Optional cookies measure tool usage and campaigns. You can change your choice at any time.', 'Usamos cookies opcionais para analisar o uso das ferramentas e medir campanhas. Você pode aceitar, recusar ou personalizar suas escolhas.')}</p>
         <div class="vl-consent-actions">
-          <button type="button" data-choice="both">Aceitar todos</button>
-          <button type="button" data-choice="none">Recusar opcionais</button>
-          <button type="button" data-open>Personalizar</button>
+          <button type="button" data-choice="both">${text('Accept all', 'Aceitar todos')}</button>
+          <button type="button" data-choice="none">${text('Reject optional', 'Recusar opcionais')}</button>
+          <button type="button" data-open>${text('Customize', 'Personalizar')}</button>
         </div>
-        <a href="/politica-de-privacidade/">Política de privacidade</a>
+        <a href="/politica-de-privacidade/">${text('Privacy policy (PT)', 'Política de privacidade')}</a>
       </section>
-      <button class="vl-consent-settings" type="button" data-open hidden>Preferências de cookies</button>
+      <button class="vl-consent-settings" type="button" data-open hidden>${text('Cookie settings', 'Preferências de cookies')}</button>
       <dialog class="vl-consent-card" aria-labelledby="vl-cookie-settings">
         <div class="vl-consent-heading">
-          <h2 id="vl-cookie-settings" tabindex="-1">Preferências de cookies</h2>
-          <button type="button" data-close aria-label="Fechar preferências">×</button>
+          <h2 id="vl-cookie-settings" tabindex="-1">${text('Cookie settings', 'Preferências de cookies')}</h2>
+          <button type="button" data-close aria-label="${text('Close settings', 'Fechar preferências')}">×</button>
         </div>
         <div class="vl-consent-option">
-          <span><strong>Essenciais</strong><small>Guardam sua escolha de privacidade.</small></span>
-          <span>Sempre ativos</span>
+          <span><strong>${text('Essential', 'Essenciais')}</strong><small>${text('Remember your privacy choice.', 'Guardam sua escolha de privacidade.')}</small></span>
+          <span>${text('Always on', 'Sempre ativos')}</span>
         </div>
         <label class="vl-consent-option">
-          <span><strong>Analytics</strong><small>Mede o uso das páginas e ferramentas.</small></span>
+          <span><strong>Analytics</strong><small>${text('Measure page and tool usage.', 'Mede o uso das páginas e ferramentas.')}</small></span>
           <input type="checkbox" name="analytics" aria-label="Analytics">
         </label>
         <label class="vl-consent-option">
-          <span><strong>Publicidade</strong><small>Mede campanhas na página inicial e em Soluções.</small></span>
-          <input type="checkbox" name="ads" aria-label="Publicidade">
+          <span><strong>${text('Advertising', 'Publicidade')}</strong><small>${text('Measure campaigns on the home and solutions pages.', 'Mede campanhas na página inicial e em Soluções.')}</small></span>
+          <input type="checkbox" name="ads" aria-label="${text('Advertising', 'Publicidade')}">
         </label>
         <div class="vl-consent-actions">
-          <button type="button" data-choice="both">Aceitar todos</button>
-          <button type="button" data-choice="none">Recusar opcionais</button>
-          <button type="button" data-choice="save">Salvar escolhas</button>
+          <button type="button" data-choice="both">${text('Accept all', 'Aceitar todos')}</button>
+          <button type="button" data-choice="none">${text('Reject optional', 'Recusar opcionais')}</button>
+          <button type="button" data-choice="save">${text('Save choices', 'Salvar escolhas')}</button>
         </div>
       </dialog>`;
     var banner = controls.querySelector('section');
@@ -226,7 +227,7 @@
     var opener;
 
     consentUi = function () {
-      var container = choice ? document.querySelector('footer') || document.body : document.body;
+      var container = choice || path === '/' ? document.querySelector('footer') || document.body : document.body;
       if (controls.parentNode !== container) container.appendChild(controls);
       banner.hidden = choice !== null;
       settings.hidden = choice === null;

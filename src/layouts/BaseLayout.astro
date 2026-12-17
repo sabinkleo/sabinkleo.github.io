@@ -1,11 +1,16 @@
 ---
 import '../styles/lab.css';
+import PageHead from '../components/PageHead.astro';
 
-const { title, description, home = false, technical = false, privateBrief = false, publicService = false, lang = "pt" } = Astro.props;
+const { canonical, title, description, home = false, technical = false, privateBrief = false, publicService = false, lang = "pt" } = Astro.props;
 const en = lang === "en";
-const servicePath = Astro.url.pathname.includes("agentic-commerce") ? "/agentic-commerce/" : "/geo/";
+const path = canonical ?? Astro.url.pathname;
+const base = path.replace(/^\/pt\//, '/');
+const translated = home || publicService;
+const hidden = privateBrief || !(home || technical || publicService);
+const schema = home ? 'WebSite' : path === '/en/' ? 'CollectionPage' : 'WebPage';
 const homePath = en ? "/" : "/pt/";
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
 ---
 <!doctype html>
 <html lang={en ? "en" : "pt-BR"}>
@@ -16,6 +21,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="referrer" content="no-referrer" />
     {privateBrief && <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23622EB0' d='M1 4h8l7 15 7-15h8L16 32z'/%3E%3C/svg%3E" />}
     {privateBrief && <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'self'" />}
+    {home && <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous"/>}
     <link rel="stylesheet" href="/assets/fonts.css" />
     <link data-vl-theme rel="stylesheet" href="/assets/vl-theme.css" />
     <link rel="stylesheet" href="/assets/vl-nav.css" />
@@ -25,40 +31,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <script is:inline defer src="/assets/command-hud.js"></script>
     {import.meta.env.PUBLIC_CONTACT_EMAIL && <meta name="vl-contact-email" content={import.meta.env.PUBLIC_CONTACT_EMAIL} />}
     </>}
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    {home || technical || publicService ? (
-      <>
-        <link rel="canonical" href={canonical} />
-        {publicService && <><link rel="alternate" hreflang="en" href={new URL(servicePath, Astro.site).href} /><link rel="alternate" hreflang="pt-BR" href={new URL("/pt" + servicePath, Astro.site).href} /><link rel="alternate" hreflang="x-default" href={new URL(servicePath, Astro.site).href} /></>}
-        {home && <>
-        <link rel="alternate" hreflang="en" href="https://verticelabs.me/" />
-        <link rel="alternate" hreflang="pt-BR" href="https://verticelabs.me/pt/" />
-        <link rel="alternate" hreflang="x-default" href="https://verticelabs.me/" />
-        </>}
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={canonical} />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={description} />
-        {technical && <script is:inline type="application/ld+json" set:html={JSON.stringify({
-          '@context': 'https://schema.org', '@type': Astro.url.pathname === '/en/' ? 'CollectionPage' : 'WebPage',
-          name: title, description, url: canonical, inLanguage: 'en'
-        }).replace(/</g, '\\u003c')} />}
-        {!privateBrief && <>
-        <link rel="stylesheet" href="/assets/consent.css" />
-        <script is:inline defer src="/assets/measurement.js"></script>
-        </>}
-      </>
-    ) : <meta name="robots" content="noindex,nofollow" />}
+    <PageHead {title} {description} lang={en ? 'en' : 'pt-BR'} canonical={path} noindex={hidden} schema={!hidden && schema}/>
+    {!hidden && Astro.url.pathname === '/' && <>
+      <link rel="stylesheet" href="/assets/consent.css" />
+      <script is:inline defer src="/assets/measurement.js"></script>
+    </>}
   </head>
   <body class:list={[{'product-shell':home || (technical && !privateBrief)}]}>
     <a class="skip" href="#conteudo">{en ? "Skip to content" : "Ir para o conteúdo"}</a>
-    <header class="vl-masthead" data-vl-header>
+    <header class="vl-masthead" data-home={home || undefined} data-vl-header>
       <div class="vl-masthead-inner">
-        <a class="vl-wordmark" href={homePath} aria-label={en ? "Vértice Labs, home" : "Vértice Labs, início"}>Vértice<span>Labs</span></a>
+        <a class="vl-wordmark" href={homePath} aria-label={en ? "Vértice Labs, home" : "Vértice Labs, início"}>{home && <svg aria-hidden="true" viewBox="0 0 36 32" width="32" height="30"><path fill="currentColor" d="M0 3h9l10 19-5 9zM14 3h8l2 4-4 9zM27 3h9L22 31h-6z"/></svg>}Vértice<span>Labs</span></a>
+        {home && <nav class="quick-links" aria-label={en ? 'Main' : 'Principal'}>
+          <a href="#tools">{en ? 'Tools' : 'Ferramentas'}</a>
+          <a href="/solucoes/">{en ? 'Solutions (PT)' : 'Soluções'}</a>
+          <a href={en ? '/en/observatory/' : '/observatorio/'}>{en ? 'Observatory' : 'Observatório'}</a>
+        </nav>}
+        {home && <a class="quick-language" href={en ? '/pt/' : '/'} lang={en ? 'pt-BR' : 'en'} hreflang={en ? 'pt-BR' : 'en'}>{en ? 'PT' : 'EN'}</a>}
         <button class="vl-menu-toggle" type="button" aria-controls="vl-site-menu" aria-expanded="false" data-menu-open><span>{en ? 'Menu' : 'Menu'}</span><span aria-hidden="true">+</span></button>
       </div>
     </header>
@@ -68,22 +57,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
         <nav class="vl-menu-links" aria-label={en ? 'Site menu' : 'Menu do site'}>
           <a href={homePath + '#inspection'}>{en ? 'Tools' : 'Ferramentas'}<span>01</span></a>
           <a href={en ? '/en/observatory/' : '/observatorio/'}>{en ? 'Observatory' : 'Observatório'}<span>02</span></a>
-          <a href="/solucoes/">{en ? 'Solutions' : 'Soluções'}<span>03</span></a>
+          <a href="/solucoes/">{en ? 'Solutions (PT)' : 'Soluções'}<span>03</span></a>
           <a data-attribution href="/en/">{en ? 'Engineering' : 'Engenharia'}<span>04</span></a>
-          <a href="/raio-x-vendas/">{en ? 'Free diagnosis' : 'Diagnóstico grátis'}<span>05</span></a>
+          <a href="/raio-x-vendas/">{en ? 'Sales diagnostic (PT)' : 'Diagnóstico grátis'}<span>05</span></a>
         </nav>
         <div class="vl-menu-meta">
-          <div class="vl-language-switch" aria-label={en ? 'Language' : 'Idioma'}><a href="/" lang="en" hreflang="en" aria-current={en ? 'page' : undefined}>EN</a><span aria-hidden="true">/</span><a href="/pt/" lang="pt-BR" hreflang="pt-BR" aria-current={!en ? 'page' : undefined}>PT</a></div>
+          {translated && <div class="vl-language-switch" aria-label={en ? 'Language' : 'Idioma'}><a href={base} lang="en" hreflang="en" aria-current={en ? 'page' : undefined}>EN</a><span aria-hidden="true">/</span><a href={"/pt"+base} lang="pt-BR" hreflang="pt-BR" aria-current={!en ? 'page' : undefined}>PT</a></div>}
           <button class="vl-theme-toggle" type="button" data-theme-toggle><span data-theme-label>{en ? 'Use lavender background' : 'Usar fundo lavanda'}</span><span aria-hidden="true">◐</span></button>
         </div>
-        <div class="vl-menu-other"><span class="vl-menu-label">{en ? 'ALSO IN THE WORKSHOP' : 'TAMBÉM NA OFICINA'}</span><a href="/games/">{en ? 'Arcade' : 'Arcade'} ↗</a><a href="/crm/">CRM ↗</a><span data-hud-trigger></span></div>
+        <div class="vl-menu-other"><span class="vl-menu-label">{en ? 'ALSO IN THE WORKSHOP' : 'TAMBÉM NA OFICINA'}</span><a href="/games/">{en ? 'Arcade' : 'Arcade'} ↗</a><span data-hud-trigger></span></div>
       </div>
     </dialog>
+    <noscript>
+      <style is:inline>[data-menu-open]{display:none}</style>
+      {translated && !home && <a href={en ? '/pt'+base : base}>{en ? 'Português' : 'English'}</a>}
+    </noscript>
     <slot />
     <footer class="vl-global-footer">
       <div class="vl-global-footer-inner">
         <span class="vl-footer-signature">VÉRTICE LABS / {en ? "CURITIBA, BR" : "CURITIBA, BR"}</span>
-        <nav aria-label={en ? 'Footer links' : 'Links do rodapé'}><a href={en ? '/en/observatory/' : '/observatorio/'}>{en ? 'Observatory' : 'Observatório'}</a><a href="/games/">Arcade</a><a href="/crm/">CRM</a><a href="/politica-de-privacidade/">{en ? 'Privacy' : 'Privacidade'}</a></nav>
+        <nav aria-label={en ? 'Footer links' : 'Links do rodapé'}><a href={en ? '/en/observatory/' : '/observatorio/'}>{en ? 'Observatory' : 'Observatório'}</a><a href="/games/">Arcade</a><a href="/politica-de-privacidade/">{en ? 'Privacy' : 'Privacidade'}</a></nav>
         {!privateBrief && <a class="footer-contact" href={en ? "https://wa.me/5541997857043?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20project%20with%20V%C3%A9rtice%20Labs." : "https://wa.me/5541997857043?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto%20com%20a%20V%C3%A9rtice%20Labs."} target="_blank" rel="noopener noreferrer">{en ? "Contact via WhatsApp" : "Fale pelo WhatsApp"} ↗</a>}
       </div>
     </footer>
