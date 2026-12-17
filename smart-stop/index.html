@@ -1,8 +1,15 @@
 <!doctype html>
 <html lang="pt-BR">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vértice · Smart-Stop v2</title>
+<meta name="description" content="Simulador educativo de distância de parada para fresadoras.">
+<meta property="og:title" content="Vértice · Smart-Stop v2">
+<meta property="og:description" content="Simulador educativo de distância de parada para fresadoras.">
+<meta property="og:url" content="https://verticelabs.me/smart-stop/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://verticelabs.me/smart-stop/">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#10151e;color:#e7edf5;font:16px system-ui,sans-serif}
 main{max-width:950px;margin:auto;padding:24px}h1{margin-bottom:5px}p{color:#aab9cb}
@@ -12,6 +19,8 @@ label{display:block;margin:10px 0;color:#d4dfec}input[type=range],select{width:1
 output{color:#67e8f9;font-weight:700}canvas{width:100%;height:210px;background:#111827;border-radius:8px}
 small{color:#aab9cb}.warn{color:#fbbf24}.metric{font-size:2rem;font-weight:bold;color:#67e8f9}
 </style>
+</head>
+<body>
 <main>
 <h1>Smart-Stop v2</h1>
 <p>Simulação de distância de parada para uma fresadora, com escala linear 1:1.</p>
@@ -70,4 +79,5 @@ function render() {
 document.querySelectorAll("input,select").forEach(e => e.addEventListener("input",render));
 window.addEventListener("resize",render); render();
 </script>
+</body>
 </html>

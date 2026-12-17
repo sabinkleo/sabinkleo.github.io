@@ -69,8 +69,8 @@ def canonical(record):
     return BASE + record["slug"] + "/"
 
 
-def page(title, description, canonical_url, data, body, article=None):
-    up = "../" if article else "./"
+def page(title, description, canonical_url, data, body, article=None, nested=False):
+    up = "../" if article or nested else "./"
     extra = ""
     if article:
         extra = (f'<meta property="article:published_time" content="{esc(article["published_at"])}">\n'
@@ -157,9 +157,10 @@ def homepage(records):
     if not cards:
         cards = "<p>A edição estreia com a primeira matéria aprovada pela redação.</p>"
     count = len(records)
+    radar_link = '<p><a href="./hyper-radar/">Abrir Radar Vértice</a></p>' if BASE.endswith("/observatorio/") else ""
     body = f"""
 <section class="mast" aria-labelledby="mast-title"><p class="eyebrow">Observatório</p>
-<h1 id="mast-title">Vértice <em>Intelligence</em></h1><p class="pitch">{PITCH}</p><p><a href="./hyper-radar/">Abrir Radar Vértice</a></p></section>
+<h1 id="mast-title">Vértice <em>Intelligence</em></h1><p class="pitch">{PITCH}</p>{radar_link}</section>
 <section id="arquivo" aria-labelledby="archive-title"><div class="section-title">
 <h2 id="archive-title">Arquivo editorial</h2><span class="count" id="contagem" role="status">{count} {'matéria' if count == 1 else 'matérias'}</span></div>
 <form id="filtros" role="search" hidden><label class="search">Buscar matéria<input name="busca" type="search" placeholder="Palavra-chave" autocomplete="off"></label>
@@ -257,8 +258,10 @@ def build(records, output: Path):
     public = sorted((r for r in records if r["content_status"] in PUBLIC),
                     key=lambda r: (r["published_at"], r["slug"]), reverse=True)
     from .hyper_radar import render as render_hyper_radar
-    radar = render_hyper_radar(public)
-    pages = {"index.html": homepage(public), "hyper-radar/index.html": radar.pop("hyper-radar/index.html")}
+    radar = render_hyper_radar(public) if BASE.endswith("/observatorio/") else {}
+    pages = {"index.html": homepage(public)}
+    if radar:
+        pages["hyper-radar/index.html"] = radar.pop("hyper-radar/index.html")
     for record in public:
         slug = record["slug"]
         if not SLUG.fullmatch(slug) or slug == "assets" or f"{slug}/index.html" in pages:
