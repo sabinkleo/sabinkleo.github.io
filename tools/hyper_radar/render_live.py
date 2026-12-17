@@ -13,13 +13,25 @@ def re_search_unsafe(text):
     return bool(re.search(r"[<>@]|https?://", text, re.I))
 
 
+def head():
+    url = "https://verticelabs.me/observatorio/radar-ao-vivo/"
+    title = "Radar ao vivo | Vértice Labs"
+    description = "Coleta automática de fontes públicas sobre tecnologia e engenharia."
+    return ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>' + title + '</title><meta name="description" content="' + description + '">'
+            '<link rel="canonical" href="' + url + '">'
+            '<meta property="og:title" content="' + title + '">'
+            '<meta property="og:description" content="' + description + '">'
+            '<meta property="og:url" content="' + url + '">'
+            '<meta property="og:type" content="website">')
+
+
 def render(data):
     if data == {"date": None, "candidates": []}:
-        html = ('<!doctype html><html lang="pt-BR"><meta charset="utf-8">'
-                '<meta name="viewport" content="width=device-width,initial-scale=1">'
-                '<title>Radar ao vivo | Vértice Labs</title><main><h1>Radar ao vivo</h1>'
+        html = (head() + '</head><body><main><h1>Radar ao vivo</h1>'
                 '<p>Aguardando a primeira coleta automática.</p>'
-                '<a href="/observatorio/hyper-radar/">Matérias editoriais</a></main></html>\n')
+                '<a href="/observatorio/hyper-radar/">Matérias editoriais</a></main></body></html>\n')
         return html, "# Radar ao vivo\n\nAguardando a primeira coleta automática.\n", data
     date = str(data.get("date", ""))[:10]
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
@@ -48,9 +60,7 @@ def render(data):
         lines.append("- [" + safe_title + "](" + url + ") · " + source)
     if not cards:
         raise ValueError("Nenhum item público válido")
-    html = ('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">'
-            '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<title>Radar ao vivo | Vértice Labs</title><style>'
+    html = (head() + '<style>'
             'body{background:#10131b;color:#e9edf6;font:16px/1.5 system-ui;margin:0}'
             'main{max-width:850px;margin:auto;padding:24px}article{border-top:1px solid #41485b;padding:12px 0}'
             'a{color:#a9c8ff}h2{font-size:1.25rem}p{color:#c3c9d6}</style></head><body><main>'
