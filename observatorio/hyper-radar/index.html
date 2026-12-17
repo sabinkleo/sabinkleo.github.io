@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vértice · Radar</title>
+<style>
+body{font:16px system-ui,sans-serif;color:#18233a;background:#f4f6fa;margin:0}
+main{max-width:760px;margin:auto;padding:24px}article{background:white;border:1px solid #d7deeb;border-radius:12px;padding:16px;margin:12px 0}
+a{color:#3547a8}small{color:#526079}h1{margin-bottom:4px}
+</style>
+<main><h1>Radar Vértice</h1><p>Candidatos públicos para revisão editorial.</p>
+<small id="date"></small><div id="items"></div><p><a href="./RADAR_HOJE.md">Versão em Markdown</a></p></main>
+<script>
+fetch("./data.json").then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+ document.getElementById("date").textContent = data.date || "Aguardando coleta";
+ const parent=document.getElementById("items");
+ for(const row of data.candidates || []){
+   const url=new URL(row.url); if(url.protocol!=="https:")continue;
+   const card=document.createElement("article"),a=document.createElement("a"),p=document.createElement("p"),s=document.createElement("small");
+   a.href=url.href;a.textContent=row.title;a.rel="noopener noreferrer";
+   p.textContent=row.summary;s.textContent=row.source+" · relevância "+row.score+"/10 · revisão pendente";
+   card.append(a,p,s);parent.append(card);
+ }
+}).catch(()=>{document.getElementById("date").textContent="Dados temporariamente indisponíveis."});
+</script>
+</html>

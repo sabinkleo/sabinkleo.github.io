@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vértice · Smart-Stop v2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151e;color:#e7edf5;font:16px system-ui,sans-serif}
+main{max-width:950px;margin:auto;padding:24px}h1{margin-bottom:5px}p{color:#aab9cb}
+section{background:#1b2432;border:1px solid #334155;border-radius:14px;padding:18px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}
+label{display:block;margin:10px 0;color:#d4dfec}input[type=range],select{width:100%}select{background:#111827;color:white;padding:8px;border:1px solid #475569;border-radius:6px}
+output{color:#67e8f9;font-weight:700}canvas{width:100%;height:210px;background:#111827;border-radius:8px}
+small{color:#aab9cb}.warn{color:#fbbf24}.metric{font-size:2rem;font-weight:bold;color:#67e8f9}
+</style>
+<main>
+<h1>Smart-Stop v2</h1>
+<p>Simulação de distância de parada para uma fresadora, com escala linear 1:1.</p>
+<section class="warn">Modelo educativo. Os resultados dependem das hipóteses informadas e não validam uma função de segurança. A aplicação em máquina exige apreciação de riscos e projeto por profissional habilitado.</section>
+<div class="grid"><section>
+<h2>Movimento</h2>
+<label>Velocidade <output id="speedV"></output><input id="speed" type="range" min="0" max="100" value="40"></label>
+<label>Desaceleração nominal <output id="decelV"></output><input id="decel" type="range" min="10" max="1000" value="200"></label>
+<label>Carga adicional <output id="loadV"></output><input id="load" type="range" min="0" max="200" value="25"></label>
+<label>Coeficiente EMA <output id="alphaV"></output><input id="alpha" type="range" min="1" max="100" value="30"></label>
+</section><section>
+<h2>Entradas simuladas</h2>
+<label>Tempo de comutação<select id="switch"><option value="45">Relé · 45 ms</option><option value="1">PhotoMOS · 1 ms</option></select></label>
+<label>Latência adicional <output id="delayV"></output><input id="delay" type="range" min="0" max="100" value="10"></label>
+<label>Direção<select id="direction"><option value="1">Direita</option><option value="-1">Esquerda</option></select></label>
+<label><input id="right" type="checkbox" checked> NC direita fechado</label>
+<label><input id="left" type="checkbox" checked> NC esquerda fechado</label>
+<label><input id="emi" type="checkbox"> Falha de sinal / EMI simulada</label>
+</section></div>
+<section aria-live="polite">
+<h2>Resultado estimado</h2><div class="metric" id="distance"></div>
+<p id="details"></p><p id="state"></p>
+<canvas id="plot" aria-label="Distância simulada ao longo do tempo"></canvas>
+<small>Curva de posição durante a latência e a frenagem. A carga usa uma relação ilustrativa inversa com a desaceleração. A EMA recebe amostras sintéticas durante a frenagem.</small>
+</section>
+</main>
+<script src="./smart_stop_model.js"></script>
+<script>
+const m = SmartStopModel, $ = id => document.getElementById(id);
+function render() {
+  const speed = +$("speed").value, nominal = +$("decel").value, load = +$("load").value;
+  const alpha = +$("alpha").value / 100, delay = +$("delay").value, sw = +$("switch").value;
+  $("speedV").textContent = speed + " mm/s"; $("decelV").textContent = nominal + " mm/s²";
+  $("loadV").textContent = load + "%"; $("alphaV").textContent = alpha.toFixed(2);
+  $("delayV").textContent = delay + " ms";
+  const physical = nominal / (1 + load / 100);
+  let estimate = nominal, velocity = speed;
+  for (let i = 0; i < 12 && velocity > 0; i++) {
+    const dt = Math.min(0.01, velocity / physical), next = Math.max(0, velocity - physical * dt);
+    estimate = m.ema(estimate, m.estimateDeceleration(velocity, next, dt), alpha);
+    velocity = next;
+  }
+  const latency = (delay + sw) / 1000, d = m.stoppingDistance(speed, estimate, latency);
+  $("distance").textContent = d.toFixed(2) + " mm";
+  $("details").textContent = "Desaceleração estimada " + estimate.toFixed(1) + " mm/s² · latência " + (delay + sw) + " ms";
+  const state = m.directionalState(+$("direction").value, $("right").checked, $("left").checked, $("emi").checked);
+  $("state").textContent = {allow:"Movimento permitido no cenário simulado", stop:"Parada direcional solicitada", fault:"Falha simulada, parada solicitada"}[state];
+  const canvas = $("plot"), ctx = canvas.getContext("2d");
+  canvas.width = Math.max(320, canvas.clientWidth * devicePixelRatio); canvas.height = 210 * devicePixelRatio;
+  const w = canvas.width, h = canvas.height, pad = 30 * devicePixelRatio;
+  ctx.strokeStyle = "#475569"; ctx.beginPath(); ctx.moveTo(pad,pad); ctx.lineTo(pad,h-pad); ctx.lineTo(w-pad,h-pad); ctx.stroke();
+  const pts = m.trajectory(speed, estimate, latency), end = pts.at(-1).t || 1;
+  ctx.strokeStyle = "#67e8f9"; ctx.lineWidth = 2 * devicePixelRatio; ctx.beginPath();
+  pts.forEach((p,i) => {const x = pad + p.t/end*(w-2*pad), y = h-pad-p.x/Math.max(d,0.001)*(h-2*pad); if(i) ctx.lineTo(x,y); else ctx.moveTo(x,y);}); ctx.stroke();
+}
+document.querySelectorAll("input,select").forEach(e => e.addEventListener("input",render));
+window.addEventListener("resize",render); render();
+</script>
+</html>

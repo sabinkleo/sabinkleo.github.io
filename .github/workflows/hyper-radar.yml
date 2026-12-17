@@ -1,0 +1,64 @@
+name: Hyper Radar
+on:
+  pull_request:
+    paths:
+      - 'tools/hyper_radar/**'
+      - 'observatorio/hyper-radar/**'
+      - 'smart-stop/**'
+      - '.github/workflows/hyper-radar.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2,8,14,20 * * *'
+    - cron: '0 10 * * *'
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: hyper-radar
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tools/hyper_radar -v
+      - run: node --test tools/hyper_radar/smart_stop.test.cjs
+  collect:
+    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tools/hyper_radar -v
+      - name: Collect public candidates
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GROQ_GUARD_MODEL: ${{ vars.GROQ_GUARD_MODEL }}
+          GROQ_SUMMARY_MODEL: ${{ vars.GROQ_SUMMARY_MODEL }}
+          NVIDIA_DECISION_MODEL: ${{ vars.NVIDIA_DECISION_MODEL }}
+        run: python tools/hyper_radar/collect.py
+      - name: Propose generated radar for review
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ github.token }}
+          branch: automation/hyper-radar
+          title: Atualiza candidatos do Radar Vértice
+          commit-message: Atualiza candidatos públicos do radar
+          add-paths: |
+            observatorio/hyper-radar/data.json
+            observatorio/hyper-radar/RADAR_HOJE.md
+          body: Coleta automática de títulos públicos. Revise as fontes antes de publicar.
