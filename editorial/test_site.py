@@ -53,7 +53,7 @@ class PublicEditionTests(unittest.TestCase):
         self.assertEqual(rss.findtext("channel/item/link"), canonical)
         self.assertEqual(rss.findtext("channel/item/title"), self.record["social_package"]["rss"]["title"])
         sitemap = ET.parse(self.out / "sitemap.xml")
-        self.assertEqual([el.text for el in sitemap.findall(".//{*}loc")], [sitegen.BASE, sitegen.BASE + "hyper-radar/", canonical])
+        self.assertEqual([el.text for el in sitemap.findall(".//{*}loc")], [sitegen.BASE, sitegen.BASE + "hyper-radar/", sitegen.BASE + "radar-ao-vivo/", canonical])
 
     def test_unapproved_editions_are_absent_and_obsolete_generated_pages_are_removed(self):
         sitegen.build([self.record], self.out)
