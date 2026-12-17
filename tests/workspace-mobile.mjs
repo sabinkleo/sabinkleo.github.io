@@ -1,21 +1,23 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { verifyDiscovery } from './discovery.mjs';
 
 const browser = await chromium.launch();
 try {
+  await verifyDiscovery(browser);
   for (const width of [320,375,390,768,1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     for (const t of [
-      { path:'/', language:'en', title:'What did the count miss?', inventory:'2 of 3 flagged', queue:'3 items queued', catalog:'2 of 3 SKUs flagged', repaired:'0 of 3 flagged', modes:['Inventory','Maintenance','Catalog audit'], window:'30 days' },
-      { path:'/pt/', language:'pt-BR', title:'O que a contagem deixou passar?', inventory:'2 de 3 com divergências', queue:'3 itens na fila', catalog:'2 de 3 SKUs com falhas', repaired:'0 de 3 com falhas', modes:['Estoque','Manutenção','Auditoria de catálogo'], window:'Próximos 30 dias' },
+      { path:'/', language:'en', title:'Draw a part in your browser.', inventory:'2 of 3 flagged', queue:'3 items queued', catalog:'2 of 3 SKUs flagged', repaired:'0 of 3 flagged', modes:['Inventory','Maintenance','Catalog audit'], window:'30 days' },
+      { path:'/pt/', language:'pt-BR', title:'Desenhe uma peça no navegador.', inventory:'2 de 3 com divergências', queue:'3 itens na fila', catalog:'2 de 3 SKUs com falhas', repaired:'0 de 3 com falhas', modes:['Estoque','Manutenção','Auditoria de catálogo'], window:'Próximos 30 dias' },
     ]) {
       const response = await page.goto('http://127.0.0.1:4321' + t.path);
       assert.equal(response.status(), 200);
       assert.equal(await page.locator('html').getAttribute('lang'), t.language);
-      assert.equal(await page.getByRole('heading', { level:1 }).innerText(), t.title);
+      assert.equal((await page.getByRole('heading', { level:1 }).innerText()).replace(/\s+/g, ' '), t.title);
       assert.equal(await page.locator('.method-section').count(), 1);
       assert.equal(await page.locator('.workshop-row').count(), 5);
-      for (const href of ['/raio-x-vendas/','/solucoes/','/crm/','/en/','/estudos/mecatronica/','/en/lab/','/games/']) {
+      for (const href of ['/raio-x-vendas/','/solucoes/','/pt/catalogo/',t.path+'tools/cad/','/en/','/estudos/mecatronica/','/en/lab/','/games/']) {
         assert.equal(await page.locator(`.vl-home a[href="${href}"]`).count(), 1, `${t.path} ${href}`);
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px ${t.path} overflow`);

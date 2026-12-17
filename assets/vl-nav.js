@@ -39,9 +39,9 @@
   closeButton?.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
     openButton.setAttribute('aria-expanded', 'false');
-    openButton.focus();
+    // Native dialogs restore focus. Never steal it back after the next Tab.
+    if (document.activeElement === document.body) openButton.focus();
   });
-  dialog.addEventListener('cancel', () => openButton.setAttribute('aria-expanded', 'false'));
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
     if (event.target instanceof Element && event.target.closest('a[href]')) dialog.close();

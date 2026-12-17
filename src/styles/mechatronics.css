@@ -1,0 +1,6 @@
+@import "tailwindcss" source(none);
+@source "../../estudos/mecatronica/index.html";
+
+/* Keep the original white and yellow labels on the blue course banner. */
+body.vl-themed h1.text-white span { color: inherit; }
+body.vl-themed h1.text-white .text-amber-300 { color: #ffe383; }

@@ -211,3 +211,13 @@ footer .vl-consent button.vl-consent-settings {
     font-size: 12px;
   }
 }
+
+/* Keep a first visit to the workbench unobstructed. Consent still defaults to denied. */
+footer .vl-consent section.vl-consent-card {
+  margin: 0 auto 18px;
+  width: min(100% - 36px, 720px);
+  box-shadow: none;
+  border-radius: var(--vl-radius-panel);
+  font-family: var(--vl-font-sans);
+  letter-spacing: normal;
+}

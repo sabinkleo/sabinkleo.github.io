@@ -1,16 +1,27 @@
+---
+import PageHead from '../components/PageHead.astro';
+const { lang } = Astro.props;
+const en = lang === 'en';
+const title = en ? 'Vértice Draft | 2D CAD editor for A4 drawings' : 'Vértice Draft | Editor CAD 2D para desenhos em A4';
+const description = en
+  ? 'Draw in millimeters, edit a four-hole plate and save your work as JSON or an A4 PDF directly in your browser.'
+  : 'Desenhe em milímetros, edite uma placa com quatro furos e salve o projeto em JSON ou PDF A4 direto no navegador.';
+---
 <!doctype html>
 <html lang={Astro.props.lang}>
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"/>
-<title>Vértice Draft · A4</title>
+<PageHead {title} {description} {lang} schema="WebApplication"/>
 <style is:inline data-vl-theme>
 #desk [hidden]{display:none!important}
 #desk *{box-sizing:border-box}
 #desk{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;background:white;color:#241637;font:15px 'Space Grotesk',system-ui,sans-serif;overflow:auto}
 #desk header,#desk nav,#desk form,#desk section{display:flex;align-items:center;gap:5px;padding:5px 8px}
 #desk header{justify-content:space-between}
-#desk strong{letter-spacing:-.6px;font-size:18px}
+#desk h1{margin:0;font:700 18px/1.1 'Space Grotesk',sans-serif;letter-spacing:-.6px}
+#desk h1 a{color:inherit;display:flex;align-items:center;min-height:44px;text-underline-offset:4px;text-decoration-color:#bcaed1}
+#desk h1 b{margin-left:4px}
 #desk b{color:#622eb0}
 #desk button,#desk select,#desk input{font:inherit;color:inherit;background:white;border:1px solid #bcaed1;border-radius:4px;min-height:44px;min-width:0;padding:0 7px;cursor:pointer}
 #desk button:disabled{opacity:.45}
@@ -116,7 +127,8 @@
 </head>
 <body>
 <main id="desk">
-<header data-vl-header><strong>Vértice <b>Draft</b></strong><button id="lang"></button><button id="open"></button><button id="save"></button><button id="pdf">PDF</button></header>
+<header data-vl-header><h1><a id="guide" href={en ? '/tools/cad/guide/' : '/pt/tools/cad/guide/'} aria-label={en ? 'Vértice Draft · Plate guide' : 'Vértice Draft · Guia da placa'}>Vértice <b>Draft</b></a></h1><button id="lang">{en ? 'PT' : 'EN'}</button><button id="open">{en ? 'Open' : 'Abrir'}</button><button id="save">{en ? 'Save' : 'Salvar'}</button><button id="pdf">PDF</button></header>
+<noscript><p>{description}</p><a href={en ? '/tools/cad/guide/' : '/pt/tools/cad/guide/'}>{en ? 'View the example without JavaScript' : 'Ver exemplo sem JavaScript'}</a> · <a href={en ? '/pt/tools/cad/' : '/tools/cad/'}>{en ? 'Português' : 'English'}</a></noscript>
 <div id="persist" hidden></div><input id="file" type="file" hidden accept=".json,.dxf"/>
 <svg id="paper"></svg>
 <section><output aria-live="polite"></output><span><small id="deskReady"></small> mm</span></section>

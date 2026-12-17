@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { cp, readdir, readFile, writeFile } from 'node:fs/promises';
+import { transform } from 'esbuild';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -27,16 +28,19 @@ async function buildArticleContexts(dir) {
   }
 }
 
-function sharedHeader(en) {
+function sharedHeader(en, html) {
+  // Reuse real translations from the editorial build, including article slugs.
+  const pairs = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="(en|pt-BR)" href="https:\/\/verticelabs\.me(\/[^"]*)"/g)]
+    .map(([, locale, path]) => [locale, path]));
   const home = en ? '/' : '/pt/';
   const labels = en
     ? { index:'VÉRTICE / INDEX', tools:'Tools', observatory:'Observatory', solutions:'Solutions', engineering:'Engineering', diagnosis:'Free diagnosis', language:'Language', theme:'Use lavender background', workshop:'ALSO IN THE WORKSHOP', arcade:'Arcade' }
     : { index:'VÉRTICE / ÍNDICE', tools:'Ferramentas', observatory:'Observatório', solutions:'Soluções', engineering:'Engenharia', diagnosis:'Diagnóstico grátis', language:'Idioma', theme:'Usar fundo lavanda', workshop:'TAMBÉM NA OFICINA', arcade:'Arcade' };
-  return `<header class="vl-masthead" data-vl-header><div class="vl-masthead-inner"><a class="vl-wordmark" href="${home}" aria-label="Vértice Labs">Vértice<span>Labs</span></a><button class="vl-menu-toggle" type="button" aria-controls="vl-site-menu" aria-expanded="false" data-menu-open><span>Menu</span><span aria-hidden="true">+</span></button></div></header><dialog class="vl-menu-sheet" id="vl-site-menu" data-menu-sheet aria-labelledby="vl-menu-title"><div class="vl-menu-inner"><div class="vl-menu-head"><p id="vl-menu-title" class="vl-menu-label">${labels.index}</p><button class="vl-menu-close" type="button" aria-label="${en ? 'Close menu' : 'Fechar menu'}" data-menu-close>×</button></div><nav class="vl-menu-links" aria-label="${en ? 'Site menu' : 'Menu do site'}"><a href="${home}#inspection">${labels.tools}<span>01</span></a><a href="${en ? '/en/observatory/' : '/observatorio/'}">${labels.observatory}<span>02</span></a><a href="/solucoes/">${labels.solutions}<span>03</span></a><a data-attribution href="/en/">${labels.engineering}<span>04</span></a><a href="/raio-x-vendas/">${labels.diagnosis}<span>05</span></a></nav><div class="vl-menu-meta"><div class="vl-language-switch" aria-label="${labels.language}"><a href="/" lang="en" hreflang="en"${en ? ' aria-current="page"' : ''}>EN</a><span aria-hidden="true">/</span><a href="/pt/" lang="pt-BR" hreflang="pt-BR"${en ? '' : ' aria-current="page"'}>PT</a></div><button class="vl-theme-toggle" type="button" data-theme-toggle><span data-theme-label>${labels.theme}</span><span aria-hidden="true">◐</span></button></div><div class="vl-menu-other"><span class="vl-menu-label">${labels.workshop}</span><a href="/games/">${labels.arcade} ↗</a><a href="/crm/">CRM ↗</a><span data-hud-trigger></span></div></div></dialog>`;
+  return `<header class="vl-masthead" data-vl-header><div class="vl-masthead-inner"><a class="vl-wordmark" href="${home}" aria-label="Vértice Labs">Vértice<span>Labs</span></a><button class="vl-menu-toggle" type="button" aria-controls="vl-site-menu" aria-expanded="false" data-menu-open><span>Menu</span><span aria-hidden="true">+</span></button></div></header><dialog class="vl-menu-sheet" id="vl-site-menu" data-menu-sheet aria-labelledby="vl-menu-title"><div class="vl-menu-inner"><div class="vl-menu-head"><p id="vl-menu-title" class="vl-menu-label">${labels.index}</p><button class="vl-menu-close" type="button" aria-label="${en ? 'Close menu' : 'Fechar menu'}" data-menu-close>×</button></div><nav class="vl-menu-links" aria-label="${en ? 'Site menu' : 'Menu do site'}"><a href="${home}#inspection">${labels.tools}<span>01</span></a><a href="${en ? '/en/observatory/' : '/observatorio/'}">${labels.observatory}<span>02</span></a><a href="/solucoes/">${labels.solutions}<span>03</span></a><a data-attribution href="/en/">${labels.engineering}<span>04</span></a><a href="/raio-x-vendas/">${labels.diagnosis}<span>05</span></a></nav><div class="vl-menu-meta">${pairs.en && pairs['pt-BR'] ? `<div class="vl-language-switch" aria-label="${labels.language}"><a href="${pairs.en}" lang="en" hreflang="en"${en ? ' aria-current="page"' : ''}>EN</a><span aria-hidden="true">/</span><a href="${pairs['pt-BR']}" lang="pt-BR" hreflang="pt-BR"${en ? '' : ' aria-current="page"'}>PT</a></div>` : ''}<button class="vl-theme-toggle" type="button" data-theme-toggle><span data-theme-label>${labels.theme}</span><span aria-hidden="true">◐</span></button></div><div class="vl-menu-other"><span class="vl-menu-label">${labels.workshop}</span><a href="/games/">${labels.arcade} ↗</a><span data-hud-trigger></span></div></div></dialog>`;
 }
 
 function sharedFooter(en) {
-  return `<div class="vl-legacy-footer-links"><span class="vl-footer-signature">VÉRTICE LABS / CURITIBA, BR</span><nav aria-label="${en ? 'Footer links' : 'Links do rodapé'}"><a href="${en ? '/en/observatory/' : '/observatorio/'}">${en ? 'Observatory' : 'Observatório'}</a><a href="/games/">Arcade</a><a href="/crm/">CRM</a><a href="/politica-de-privacidade/">${en ? 'Privacy' : 'Privacidade'}</a></nav></div>`;
+  return `<div class="vl-legacy-footer-links"><span class="vl-footer-signature">VÉRTICE LABS / CURITIBA, BR</span><nav aria-label="${en ? 'Footer links' : 'Links do rodapé'}"><a href="${en ? '/en/observatory/' : '/observatorio/'}">${en ? 'Observatory' : 'Observatório'}</a><a href="/games/">Arcade</a><a href="/politica-de-privacidade/">${en ? 'Privacy' : 'Privacidade'}</a></nav></div>`;
 }
 
 function ensureSkipTarget(html) {
@@ -76,7 +80,7 @@ async function attachPublicHud(dir, prefix = '') {
     const en = /^en\//.test(prefix) || /<html\b[^>]*\blang=["']en(?:-[^"']+)?["']/i.test(html);
     html = html.replace(/<link\b[^>]*fonts\.googleapis\.com[^>]*>/gi, '').replace(/<link\b[^>]*fonts\.gstatic\.com[^>]*>/gi, '');
     if (!html.includes('data-vl-header')) {
-      const header = sharedHeader(en);
+      const header = sharedHeader(en, html);
       // Replace shared legacy headers while preserving route-specific navigation.
       const navPattern = /<nav\b(?:(?=[^>]*class=["'][^"']*\bvl-unified-nav\b[^"']*["'])|(?=[^>]*class=["'][^"']*\bvl-nav\b[^"']*["'])(?=[^>]*aria-label=["']Menu da Vértice["']))[^>]*>[\s\S]*?<\/nav>/i;
       const hasSkip = /<a\b[^>]*class=["'][^"']*(?:vl-public-skip|\bskip\b)[^"']*["']/i.test(html);
@@ -94,6 +98,12 @@ async function attachPublicHud(dir, prefix = '') {
       } else html = html.replace(/<\/body>/i, `<footer class="vl-global-footer">${footerLinks}</footer></body>`);
     }
     if (prefix !== 'crm/') html = ensureSkipTarget(html);
+    if (['observatorio/github-cli-eventos-pr/', 'en/observatory/github-cli-eventos-pr/'].includes(prefix)) {
+      const example = en
+        ? 'Example for teams monitoring a pull request with preview access. Compare one CI event with a check every 30 seconds. Over 5 minutes, that means 10 checks if the first runs at 30 seconds. Log the actual wait. This calculation does not establish a time saving.'
+        : 'Exemplo para equipes com acesso à prévia que acompanham um pull request. Compare um evento de CI com uma consulta a cada 30 segundos. Em 5 minutos, são 10 consultas se a primeira ocorrer aos 30 segundos. Meça a espera real. Essa conta não comprova economia de tempo.';
+      html = html.replace('<div class="byline">', `<p>${example} <a href="#fontes">${en ? 'Check the GitHub sources' : 'Consultar fontes do GitHub'}</a></p><div class="byline">`);
+    }
     if (prefix === 'solucoes/' && entry.name === 'index.html') {
       const email = process.env.PUBLIC_CONTACT_EMAIL || '';
       if (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email)) {
@@ -101,6 +111,10 @@ async function attachPublicHud(dir, prefix = '') {
       }
     }
     const assets = [];
+    if (!html.includes('property="og:image"') && html.includes('property="og:title"')) {
+      const card = {'raio-x-vendas/':'sales-pt', 'solucoes/':'solutions-pt', 'pt/catalogo/':'catalog-pt', 'games/':'arcade-pt'}[prefix];
+      assets.push(`<meta property="og:image" content="https://verticelabs.me/social/${card || (en ? 'labs-en' : 'labs-pt')}.png">`);
+    }
     if (/^(?:n1|drops|tuning|tunning|raio-x-vendas|estudos|horoscopo|klein)\//.test(prefix) && !html.includes('/assets/product-tools.css')) {
       assets.push('<link rel="stylesheet" href="/assets/product-tools.css">');
     }
@@ -156,6 +170,10 @@ export default defineConfig({
           { recursive: true, filter: (source) => !source.endsWith('/vision-worker') },
         )));
         await cp(new URL('index.html', import.meta.url), new URL('pt/catalogo/index.html', dir), { recursive: true });
+        // The shared consent UI ships outside Vite's asset pipeline.
+        const consent = new URL('assets/measurement.js', dir);
+        const { code } = await transform(await readFile(consent, 'utf8'), { minify: true });
+        await writeFile(consent, code);
         await buildArticleContexts(dir);
         const output = fileURLToPath(dir);
         // The index and navigation must see the final translated and legacy routes.

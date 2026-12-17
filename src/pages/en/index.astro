@@ -5,11 +5,16 @@ import LabSection from '../../components/LabSection.astro';
 import LabCard from '../../components/LabCard.astro';
 import { verticals } from '../../data/diagnostics';
 ---
-<BaseLayout technical lang="en" title="Technical tracks | Vértice Labs" description="Assess inference routing, Linux host controls or dyno telemetry with evidence-based diagnostics and a concrete delivery plan.">
+<BaseLayout technical lang="en" title="Technical tracks | Vértice Labs" description="AI cost engineering, infrastructure sovereignty, Linux host controls and dyno telemetry with evidence-based diagnostics and a concrete delivery plan.">
   <main id="conteudo" class="frame" tabindex="-1">
     <header class="vertical-hero"><div><p class="eyebrow">VÉRTICE / ENGINEERING</p><h1>Technical tracks<span class="accent">.</span></h1>
       <p class="intro">Choose the system you work on. Review a sample trace, inspect the deliverables and score your current setup.</p><AiEntry client:visible><div class="ai-entry" data-ai-entry="intent"></div></AiEntry></div></header>
     <a class="button" href="/en/lab/">Open interactive lab →</a>
+    <LabSection id="ai-cost-engineering" title="AI Cost Engineering &amp; Infrastructure Sovereignty">
+      <p>Control the cost of successful work, not just the price of tokens. Start with a workload baseline; compare model quality, latency, retries and total cost. Route routine jobs to suitable lower-cost models and preserve frontier models for decisions that need them.</p>
+      <p>Evaluate provider failover, caching, deterministic alternatives and open-weight or self-managed inference where the workload justifies it. We treat savings, quality and availability as measurable acceptance criteria, not guaranteed outcomes.</p>
+      <div class="row-links"><a class="button" data-attribution href="/en/ai-ops/">Inspect AI operations →</a> <a class="button" data-attribution href="/en/teardown/">Model a cost scenario →</a></div>
+    </LabSection>
     <LabSection id="tracks" title="Choose a diagnostic">
       <div class="lab-cards">{verticals.map(v => <LabCard title={v.name}><p>{v.description}</p><a data-attribution href={'/en/' + v.slug + '/'}>Explore {v.name} →</a></LabCard>)}</div>
     </LabSection>

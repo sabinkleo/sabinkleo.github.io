@@ -4,14 +4,15 @@ Static GitHub Pages site for `https://verticelabs.me/`.
 
 ## Routes
 
-- `/` — extensible Vértice Labs module catalog.
+- `/` and `/pt/` — English and Portuguese workbenches. See [routes and checks](docs/handoff/bench.md).
+- `/tools/cad/` and `/pt/tools/cad/` — direct editor links. Append `guide/` for the plate exercise.
 - `/n1/` — local inventory, movements and reconciliation across five stockroom profiles. The page includes a downloadable offline HTML and two demonstration rounds.
 - [Guia da equipe N1](https://verticelabs.me/n1/equipe/) — Portuguese instructions, two independent practice tasks with CSV handoffs, and a guide to working on the same stockroom dataset.
 - [N1 Visão](https://verticelabs.me/n1/visao/) — QR shelf checks and an optional [on-device photo comparison](https://verticelabs.me/n1/visao/fotos/). Photo comparison downloads TensorFlow.js and MobileNet V1 on demand and runs inference on the browser's CPU backend.
 - `/tuning/` — automotive pre-dyno intake tool.
 - `/tunning/` — compatibility redirect to `/tuning/`.
 
-The site preserves `CNAME` for `verticelabs.me` and has no build step. The inventory core is self-contained. The tuning module keeps its configured WhatsApp
+The site preserves `CNAME` for `verticelabs.me` and overlays the Astro build on the Jekyll output. The inventory core is self-contained. The tuning module keeps its configured WhatsApp
 destination, performs all assessment locally in the browser, and does not
 claim that a WhatsApp click is a confirmed sale or qualified lead.
 
@@ -39,7 +40,7 @@ O [guia de configuração e teste](ops/MEASUREMENT_SETUP.md) descreve o contêin
 
 ## Prévia V2
 
-Na branch `feat/vertice-v2`, use `npm ci`, `npm run build` e `npm run preview`.
+Para conferir o site localmente, use `npm ci`, `npm run build` e `npm run preview`.
 Abra a URL local exibida pelo preview. A pasta `dist/` combina a nova home
 Astro/Tailwind com as páginas e os arquivos estáticos existentes. A home HTML
 da raiz continua sendo a entrada usada pelo fluxo legado do GitHub Pages.
