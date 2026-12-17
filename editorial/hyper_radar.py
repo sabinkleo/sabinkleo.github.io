@@ -16,7 +16,7 @@ def render(records):
         + escape(r["category"]) + ' · ' + escape(r["published"][:10]) + '</small></article>'
         for r in rows
     )
-    body = '<section><h1>Radar Vértice</h1><p>Matérias aprovadas pela redação.</p>' + cards + '<p><a href="./RADAR_HOJE.md">Versão em Markdown</a></p></section>'
+    body = '<section><h1>Radar Vértice</h1><p>Matérias aprovadas pela redação.</p><p><a href="/observatorio/radar-ao-vivo/">Abrir coleta ao vivo</a></p>' + cards + '<p><a href="./RADAR_HOJE.md">Versão em Markdown</a></p></section>'
     schema = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Radar Vértice",
               "url": BASE + "hyper-radar/", "inLanguage": "pt-BR"}
     html = page("Radar Vértice | Observatório", "Matérias aprovadas pelo Observatório Vértice.",

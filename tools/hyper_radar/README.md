@@ -1,7 +1,7 @@
 # Radar público
 
-O coletor cria candidatos de fontes públicas para revisão em um artefato de Actions. As fontes de `llun/feeds` são listadas em [feeds.opml](https://github.com/llun/feeds/blob/main/feeds.opml). O radar publicado em `/observatorio/hyper-radar/` é gerado pelo fluxo editorial a partir de matérias aprovadas.
+O coletor consulta fontes públicas e gera candidatos a cada seis horas, às 07:00 de São Paulo e por execução manual. As matérias aprovadas continuam em `/observatorio/hyper-radar/`.
 
-O workflow executa às 02:23, 08:23, 14:23 e 20:23 UTC e às 10:00 UTC, equivalentes a 07:00 em São Paulo. A publicação depende da revisão e do merge do PR editorial.
+Após a coleta, o workflow publica títulos, fontes e resumos disponíveis em `/observatorio/radar-ao-vivo/` e atualiza `RADAR_HOJE.md`. A publicação automática exige permissão de escrita em `main` e integração de deploy do site. Se a proteção da branch impedir o push, o artefato permanece disponível no Actions por três dias.
 
-Os modelos opcionais são configurados por variáveis `GROQ_GUARD_MODEL`, `GROQ_SUMMARY_MODEL`, `NVIDIA_DECISION_MODEL` e secrets correspondentes. Sem configuração, a ordenação usa palavras-chave. A verificação por modelo é auxiliar.
+Os modelos opcionais são configurados por variáveis `GROQ_GUARD_MODEL`, `GROQ_SUMMARY_MODEL`, `NVIDIA_DECISION_MODEL` e secrets correspondentes. Confira preço e cota antes de habilitar. Sem configuração, a ordenação usa palavras-chave. A classificação por modelo pode falhar e os títulos ao vivo exigem conferência na fonte.

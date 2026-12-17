@@ -17,3 +17,18 @@ class RadarTests(unittest.TestCase):
         self.assertEqual(rows[0]["review"], "pendente")
         with self.assertRaises(ValueError):
             parse(source, b"<!DOCTYPE x><rss/>", now)
+
+class EnrichmentTests(unittest.TestCase):
+    def test_guard_blocks_unknown_verdict(self):
+        from unittest.mock import patch
+        from collect import enrich
+        with patch.dict("os.environ", {"GROQ_API_KEY": "test", "GROQ_GUARD_MODEL": "guard"}, clear=True):
+            with patch("collect.ai_json", return_value={"choices": [{"message": {"content": "malicious"}}]}):
+                self.assertIsNone(enrich({"title": "test", "score": 4}))
+
+    def test_guard_allows_benign(self):
+        from unittest.mock import patch
+        from collect import enrich
+        with patch.dict("os.environ", {"GROQ_API_KEY": "test", "GROQ_GUARD_MODEL": "guard"}, clear=True):
+            with patch("collect.ai_json", return_value={"choices": [{"message": {"content": "BENIGN"}}]}):
+                self.assertIsNotNone(enrich({"title": "test", "score": 4}))
