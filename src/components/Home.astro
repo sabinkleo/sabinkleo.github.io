@@ -6,18 +6,22 @@ const { lang = 'en' } = Astro.props;
 const en = lang === 'en';
 const observatory = en ? '/en/observatory/' : '/observatorio/';
 const copy = en ? {
-  title: 'Vértice Labs — Independent research and tools',
-  description: 'A publication and workshop for practical research, sales tools and engineering experiments.',
+  title: 'Vértice Labs — AI cost engineering and independent tools',
+  description: 'AI cost engineering, infrastructure sovereignty and practical tools for resilient operations.',
   eyebrow: 'FIELD NOTES / 01',
   headline: 'What did the count miss?',
   lede: 'A stock check, maintenance window and catalog audit change the same inspection sheet as you run them.',
   jump: 'Run the sample',
   method: 'METHOD',
-  methodTitle: 'Check the part. Record the deviation. Keep the next action visible.',
-  methodText: 'Each control changes the drawing and its result. The sample is fictional; every calculation runs in this browser.',
+  methodTitle: 'Keep AI useful. Keep infrastructure under your control.',
+  methodText: 'Measure cost per successful task, route routine work to suitable models, and reserve premium inference for complex decisions. The inspection sample is fictional and runs entirely in this browser.',
   observatory: 'Open the Observatory',
   paths: 'WORKSHOP / 03',
   pathsTitle: 'Research, tools and experiments.',
+  aiCost: 'AI Cost Engineering & Infrastructure Sovereignty',
+  aiCostText: 'Map inference spend, benchmark model routing and caching, test fallback behavior, and compare hosted versus self-managed infrastructure before committing to a provider.',
+  aiCostLink: 'Inspect AI operations',
+  aiCostPlan: 'Model your cost scenario',
   research: 'Read the evidence',
   researchText: 'Reported technology changes, source links and practical context.',
   business: 'Find the gap in the handoff',
@@ -36,18 +40,22 @@ const copy = en ? {
   catalog: 'Catalog readiness audit',
   catalogText: 'Run a three-record sample and apply a correction.',
 } : {
-  title: 'Vértice Labs — Pesquisa independente e ferramentas',
-  description: 'Publicação e oficina de pesquisa prática, ferramentas comerciais e experimentos de engenharia.',
+  title: 'Vértice Labs — Engenharia de custos de IA e ferramentas',
+  description: 'Engenharia de custos de IA, soberania de infraestrutura e ferramentas para operações resilientes.',
   eyebrow: 'CADERNO DE CAMPO / 01',
   headline: 'O que a contagem deixou passar?',
   lede: 'A conferência de estoque, a janela de manutenção e a auditoria mudam esta folha à medida que você executa cada teste.',
   jump: 'Executar a amostra',
   method: 'MÉTODO',
-  methodTitle: 'Confira a peça. Registre o desvio. Deixe visível a próxima ação.',
-  methodText: 'Cada controle muda o desenho e o resultado. A amostra é fictícia; todos os cálculos rodam neste navegador.',
+  methodTitle: 'Mantenha a IA útil e a infraestrutura sob seu controle.',
+  methodText: 'Meça o custo por tarefa bem-sucedida, encaminhe rotinas a modelos adequados e reserve a inferência premium para decisões complexas. A amostra de inspeção é fictícia e roda neste navegador.',
   observatory: 'Abrir o Observatório',
   paths: 'OFICINA / 03',
   pathsTitle: 'Pesquisa, ferramentas e experimentos.',
+  aiCost: 'Engenharia de custos de IA e soberania de infraestrutura',
+  aiCostText: 'Mapeie gastos de inferência, teste roteamento de modelos, cache e contingência, e compare APIs com infraestrutura própria antes de depender de um fornecedor.',
+  aiCostLink: 'Diagnóstico de IA (EN)',
+  aiCostPlan: 'Simular cenário de custos (EN)',
   research: 'Ler as evidências',
   researchText: 'Mudanças em tecnologia, links para as fontes e contexto prático.',
   business: 'Encontrar a falha no atendimento',
@@ -95,6 +103,11 @@ const copy = en ? {
         <h2 id="workshop-title">{copy.pathsTitle}</h2>
       </div>
       <div class="workshop-list">
+        <article class="workshop-row" id="ai-cost-engineering">
+          <span class="row-index">AI / 00</span>
+          <div><h3>{copy.aiCost}</h3><p>{copy.aiCostText}</p></div>
+          <div class="row-links"><a href="/en/ai-ops/">{copy.aiCostLink}<span aria-hidden="true">↗</span></a><a href="/en/teardown/">{copy.aiCostPlan}<span aria-hidden="true">↗</span></a></div>
+        </article>
         <article class="workshop-row">
           <span class="row-index">A / 01</span>
           <div><h3>{copy.research}</h3><p>{copy.researchText}</p></div>
