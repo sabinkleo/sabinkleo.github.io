@@ -14,7 +14,16 @@ def re_search_unsafe(text):
 
 
 def render(data):
+    if data == {"date": None, "candidates": []}:
+        html = ('<!doctype html><html lang="pt-BR"><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width,initial-scale=1">'
+                '<title>Radar ao vivo | Vértice Labs</title><main><h1>Radar ao vivo</h1>'
+                '<p>Aguardando a primeira coleta automática.</p>'
+                '<a href="/observatorio/hyper-radar/">Matérias editoriais</a></main></html>\n')
+        return html, "# Radar ao vivo\n\nAguardando a primeira coleta automática.\n", data
     date = str(data.get("date", ""))[:10]
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+        raise ValueError("Data inválida")
     cards, public, lines = [], [], ["# Radar ao vivo · " + date, "", "Títulos coletados automaticamente. Consulte a fonte.", ""]
     for row in data.get("candidates", [])[:20]:
         source = row.get("source", "")
@@ -50,6 +59,16 @@ def render(data):
             + '. Confira cada fonte antes de usar a informação.</p>' + "".join(cards)
             + '<p><a href="./RADAR_HOJE.md">Versão Markdown</a></p></main></body></html>\n')
     return html, "\n".join(lines) + "\n", {"date": date, "candidates": public}
+
+
+def validate_directory(directory):
+    data = json.loads((directory / "data.json").read_text(encoding="utf-8"))
+    html, markdown, public = render(data)
+    expected = {"index.html": html, "RADAR_HOJE.md": markdown,
+                "data.json": json.dumps(public, ensure_ascii=False, indent=2) + "\n"}
+    for name, content in expected.items():
+        if (directory / name).read_text(encoding="utf-8") != content:
+            raise ValueError("Radar ao vivo divergente: " + name)
 
 
 def main():
