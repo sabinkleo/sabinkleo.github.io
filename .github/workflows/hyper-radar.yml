@@ -11,8 +11,7 @@ on:
     - cron: '23 2,8,14,20 * * *'
     - cron: '0 10 * * *'
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 concurrency:
   group: hyper-radar
   cancel-in-progress: false
@@ -50,15 +49,10 @@ jobs:
           GROQ_GUARD_MODEL: ${{ vars.GROQ_GUARD_MODEL }}
           GROQ_SUMMARY_MODEL: ${{ vars.GROQ_SUMMARY_MODEL }}
           NVIDIA_DECISION_MODEL: ${{ vars.NVIDIA_DECISION_MODEL }}
-        run: python tools/hyper_radar/collect.py
-      - name: Propose generated radar for review
-        uses: peter-evans/create-pull-request@v7
+        run: python tools/hyper_radar/collect.py --output build/hyper-radar
+      - name: Retain candidates for editorial review
+        uses: actions/upload-artifact@v4
         with:
-          token: ${{ github.token }}
-          branch: automation/hyper-radar
-          title: Atualiza candidatos do Radar Vértice
-          commit-message: Atualiza candidatos públicos do radar
-          add-paths: |
-            observatorio/hyper-radar/data.json
-            observatorio/hyper-radar/RADAR_HOJE.md
-          body: Coleta automática de títulos públicos. Revise as fontes antes de publicar.
+          name: hyper-radar-candidates
+          path: build/hyper-radar/
+          retention-days: 3

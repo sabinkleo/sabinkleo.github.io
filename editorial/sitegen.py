@@ -159,7 +159,7 @@ def homepage(records):
     count = len(records)
     body = f"""
 <section class="mast" aria-labelledby="mast-title"><p class="eyebrow">Observatório</p>
-<h1 id="mast-title">Vértice <em>Intelligence</em></h1><p class="pitch">{PITCH}</p></section>
+<h1 id="mast-title">Vértice <em>Intelligence</em></h1><p class="pitch">{PITCH}</p><p><a href="./hyper-radar/">Abrir Radar Vértice</a></p></section>
 <section id="arquivo" aria-labelledby="archive-title"><div class="section-title">
 <h2 id="archive-title">Arquivo editorial</h2><span class="count" id="contagem" role="status">{count} {'matéria' if count == 1 else 'matérias'}</span></div>
 <form id="filtros" role="search" hidden><label class="search">Buscar matéria<input name="busca" type="search" placeholder="Palavra-chave" autocomplete="off"></label>
@@ -256,13 +256,15 @@ def build(records, output: Path):
     output = Path(output)
     public = sorted((r for r in records if r["content_status"] in PUBLIC),
                     key=lambda r: (r["published_at"], r["slug"]), reverse=True)
-    pages = {"index.html": homepage(public)}
+    from .hyper_radar import render as render_hyper_radar
+    radar = render_hyper_radar(public)
+    pages = {"index.html": homepage(public), "hyper-radar/index.html": radar.pop("hyper-radar/index.html")}
     for record in public:
         slug = record["slug"]
         if not SLUG.fullmatch(slug) or slug == "assets" or f"{slug}/index.html" in pages:
             raise ValueError(f"Invalid, reserved or duplicate article slug: {slug}")
         pages[f"{slug}/index.html"] = article_page(record)
-    generated = {}
+    generated = {name: data.encode("utf-8") for name, data in radar.items()}
     for name, node in zip(("feed.xml", "sitemap.xml"), feeds(public)):
         ET.indent(node)
         generated[name] = ET.tostring(node, encoding="utf-8", xml_declaration=True) + b"\n"
