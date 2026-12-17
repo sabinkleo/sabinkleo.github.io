@@ -10,7 +10,7 @@ const legacyPaths = [
   'bot/results', 'bot/state', 'crm/config.json', 'crm/crm.mjs', 'crm/index.html',
   'crm/style.css', 'crm/transfer.mjs', 'drops', 'games', 'duelo-bot', 'estudos', 'horoscopo', 'klein',
   'bot/perps/engine.mjs',
-  'n1', 'observatorio', 'perps', 'politica-de-privacidade', 'privacy',
+  'n1', 'observatorio', 'smart-stop', 'perps', 'politica-de-privacidade', 'privacy',
   'radar-ia-cripto', 'raio-x-vendas', 'signal-lab', 'solucoes', 'tuning', 'tunning',
 ];
 

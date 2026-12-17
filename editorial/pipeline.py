@@ -27,7 +27,7 @@ def fingerprint(record):
     # Invalidate the media QA receipt when any relevant rendering or verification code changes.
     digest = hashlib.sha256(json.dumps(record, ensure_ascii=False, sort_keys=True).encode())
     for name in ("pipeline.py", "sitegen.py", "media.py", "distribution.py", "model.py",
-                 "requirements.txt", "schema.json", "config.json"):
+                 "requirements.txt", "schema.json", "config.json", "hyper_radar.py"):
         digest.update((ROOT / "editorial" / name).read_bytes())
     return digest.hexdigest()
 

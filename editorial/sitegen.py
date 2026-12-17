@@ -238,6 +238,11 @@ def feeds(records):
     ET.SubElement(entry, "loc").text = BASE
     if records:
         ET.SubElement(entry, "lastmod").text = max(day(r["updated_at"]) for r in records).isoformat()
+    if BASE.endswith("/observatorio/"):
+        entry = ET.SubElement(sitemap, "url")
+        ET.SubElement(entry, "loc").text = BASE + "hyper-radar/"
+        if records:
+            ET.SubElement(entry, "lastmod").text = max(day(r["updated_at"]) for r in records).isoformat()
     for r in records:
         url = canonical(r)
         entry = ET.SubElement(sitemap, "url")
