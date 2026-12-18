@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USB/GIP · Bancada de pacotes | Vértice Labs</title>
+<meta name="description" content="Simule um controle USB, leia os bytes GIP e exporte uma captura PCAPNG local.">
+<link rel="canonical" href="https://verticelabs.me/lab/usb-gip/">
+<meta property="og:title" content="USB/GIP · Bancada de pacotes">
+<meta property="og:description" content="Do movimento do controle aos bytes de uma captura USB sintética.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://verticelabs.me/lab/usb-gip/">
+<meta property="og:image" content="https://verticelabs.me/observatorio/assets/compartilhar.png">
+<link rel="stylesheet" href="/assets/vl-tokens.css">
+<style>
+@font-face{font-family:Serif;src:url('/assets/fonts/instrument-serif-latin-400-normal.woff2')}
+*{box-sizing:border-box}body{margin:auto;padding:0 5vw 5rem;max-width:1360px;background:var(--vl-color-ground,#fff);color:#241637;font:16px/1.5 var(--vl-font-sans,system-ui)}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:18px 0;border-bottom:1px solid}a{color:#622eb0}header a{font-size:20px;text-decoration:none;color:inherit;font-weight:bold}em{color:#622eb0;font-weight:400}
+h1,h2{font:400 clamp(44px,6vw,82px)/1 Serif,Georgia;letter-spacing:-.04em;margin:12px 0}h2{font-size:34px}p{margin:8px 0 16px;color:#5b496f}small,label,summary,.tag{font:600 12px/1.55 var(--vl-font-mono,monospace);letter-spacing:.055em;text-transform:uppercase}
+main{margin-top:28px}button,select,input{font:inherit;border:1px solid #8c78a0;border-radius:3px;background:white;color:inherit;padding:9px 12px;min-height:44px;max-width:100%}button,select,summary,input[type=range]{cursor:pointer}button:hover,button:focus-visible{background:#ece0fc;color:#241637}.primary,button[aria-pressed=true]{background:#622eb0;color:white;border-color:#622eb0}
+.controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap;padding:16px;background:var(--vl-color-surface,#f5eeff)}label{display:grid;flex:1 1 128px;gap:5px}select{font:16px system-ui}input[type=range]{width:100%;padding:0;accent-color:#622eb0}
+section{border:1px solid #8c78a0;border-radius:4px;padding:20px;min-width:0}section+section{margin-top:14px}.bench{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin:16px 0}.bench section{margin:0}
+#scope{display:block;width:100%;height:180px;cursor:crosshair;touch-action:pan-y;background:linear-gradient(#8968ae1a 1px,transparent 1px),linear-gradient(90deg,#8968ae1a 1px,transparent 1px);background-size:24px 24px}
+#bytes{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:14px 0}#bytes button{padding:3px 0;font:bold 17px monospace}#bytes small{display:block;font-size:10px;font-weight:400}#bytes button:nth-child(-n+4):not([aria-pressed=true]){background:#ece0fc}
+#readout,#inspect,#detail{font:15px/1.6 monospace;overflow-wrap:anywhere}#readout{color:#622eb0}#seek{flex:1;min-width:70px}.bad{color:#a52a21}#log{max-height:225px;overflow:auto;margin-top:10px}#log button{display:grid;grid-template-columns:1fr 1fr 1fr 2fr;width:100%;border:0;border-top:1px solid #aaa;border-radius:0;text-align:left;font:14px/1.5 monospace;align-items:center}
+details{margin-top:22px;border-top:1px solid;padding-top:16px}#hex{width:100%;font:15px monospace;margin:10px 0}input[type=file]{width:100%;font-size:14px}output{display:block;margin-top:8px}li{margin-bottom:10px}
+@media(max-width:820px){.bench{grid-template-columns:1fr}section{padding:13px}.controls{gap:9px;padding:12px}.controls button{flex:auto}#scope{height:142px}h1{font-size:44px}#log button{padding:5px;font-size:12px}main{margin-top:16px}}
+</style></head>
+<body><header><a href="/pt/">Vértice <em>Labs</em></a><small>Engenharia / 01</small><button id="theme">Mudar tema</button></header>
+<main><small>USB · GIP · PCAPNG</small>
+<h1>Do controle <em>ao pacote</em></h1>
+<p>Movimente o eixo X por simulação. Escolha uma falha e veja onde a sequência muda. Tudo roda neste navegador.</p>
+<div class="controls">
+<label>Cenário<select id="mode"><option value="ok">Sinal normal</option><option value="loss">Perder pacote</option><option value="short">Truncar pacote</option><option value="delay">Atrasar pacote</option><option value="out">Inverter direção</option></select></label>
+<label>Cadência<select id="period"><option value="4">4 ms · 250 Hz</option><option value="8">8 ms · 125 Hz</option><option value="2">2 ms · 500 Hz</option></select></label>
+<label><span id="gainLabel">Amplitude 80%</span><input id="gain" type="range" min="0" max="100" value="80"></label>
+<button id="reset">Simular</button><button class="primary" id="save">Baixar PCAPNG ↓</button></div>
+<div class="bench">
+<section><div class="row"><small id="origin">Simulação local</small><b id="count"></b></div>
+<h2>Eixo X esquerdo</h2>
+<canvas id="scope" aria-label="Posição X por tempo. Use o seletor abaixo para percorrer os pacotes."></canvas>
+<div class="row"><small>0 ms</small><small id="duration"></small></div>
+<div class="row"><button id="play">Reproduzir</button><input type="range" id="seek" min="0" max="31" aria-label="Pacote"><button id="next" aria-label="Próximo pacote">→</button></div>
+<div id="readout"></div><output id="detail" aria-live="polite"></output>
+</section>
+<section><small id="packet"></small><h2>Bytes GIP</h2><div id="bytes"></div><div id="inspect"></div></section>
+</div>
+<section><div class="row"><h2>Eventos USB</h2><button id="jump">Ir à primeira falha</button></div>
+<small>Tempo · Endpoint · Sequência · Diagnóstico</small><div id="log"></div></section>
+<section><div class="row"><small>02 / Telemetria</small><b id="totals"></b></div>
+<h2>Do pacote ao coletor</h2><p id="event"></p>
+<div class="row"><button class="primary" id="csv">CSV v1 ↓</button><button id="legacy">CSV do coletor ↓</button><button id="jsonl">JSONL v1 ↓</button></div>
+<p>O contador de eventos começa em zero. O número GIP pode dar a volta. A sessão usa boot 1 para ensaios isolados. Uma falha USB não prova parada da máquina.</p></section>
+<section><small>03 / Win32 · simulação</small><h2>Dispositivo ou driver?</h2>
+<label>Segundo inventário<select id="snapshot"><option value="same">Sem alteração</option><option value="driver">Trocar driver</option><option value="link">Remover vínculo</option><option value="gone">Desconectar controle</option></select></label>
+<p id="correlation" aria-live="polite"></p><p>Identidade fictícia por instância. O endpoint sozinho não identifica o controle. O navegador não consulta dispositivos, drivers ou arquivos do Windows.</p></section>
+<section><h2>Decodificar outra amostra</h2>
+<label for="hex">Hexadecimal · entrada IN</label><input id="hex" value="20 00 01 0E 10 00 00 00 00 00 00 80 00 00 00 00 00 00" spellcheck="false">
+<button id="decode">Ler bytes</button> <button id="cut">Retirar último byte</button>
+<p>Ou reabra um arquivo gerado aqui. Perfil aceito: uma seção little-endian, uma interface USBPcap 249, relógio em µs, blocos EPB sem opções e até 512 eventos. Apenas dados sintéticos.</p>
+<input id="file" type="file" accept=".pcapng" aria-label="Abrir captura PCAPNG"><output id="error" class="bad" role="alert"></output>
+</section>
+<details open><summary>Aula de bancada · o que observar</summary>
+<p>O gráfico mostra amostras do analógico. A reprodução avança um pacote por vez em câmera lenta. O tempo gravado está no eixo horizontal. Pausas no navegador não mudam a captura.</p>
+<ol><li>Os quatro primeiros bytes são tipo, flags, sequência e comprimento. 0E em hexadecimal vale 14. Some 4 e espere 18 bytes neste perfil de gamepad.</li>
+<li>O bit 4 do byte 4 marca A. No eixo X, leia primeiro o byte menos significativo. 00 80 vira 0x8000, ou −32768 com sinal. Experimente trocar por FF 7F.</li>
+<li>O endpoint 81 indica IN pelo bit 7. A direção vem do USB. No GIP simplificado, a sequência passa de FF para 01. Um intervalo maior pode ser só inatividade em hardware real.</li>
+<li>O arquivo contém uma seção, a descrição da interface e um bloco por evento. O relógio começa numa época sintética. Não há captura do barramento físico, enumeração ou autenticação.</li></ol>
+<a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-gipusb/ff8092de-b56e-4bbc-8e6e-71957afa9172">Consultar o relatório de gamepad da Microsoft</a></details>
+<details><summary>Integrações da bancada</summary><p>A captura e os dois CSVs acima representam a mesma sessão. O arquivo de cinco colunas alimenta o coletor de manutenção. O formato v1 preserva a qualidade da observação. Explore também as outras bancadas do site.</p>
+<nav><a href="/pt/tools/cad/">Abrir Draft</a><a href="/estudos/mecatronica/">Mecatrônica</a><a href="/en/lab/">Dinamômetro (EN)</a></nav></details></main>
+<script id="codec">
+'use strict';
+const hex=n=>n.toString(16).toUpperCase().padStart(2,'0');
+const view=b=>new DataView(b.buffer,b.byteOffset,b.length);
+function generate(mode,dt,gain){
+ const rows=[];
+ for(let i=0;i<32;i++){
+  if(i===12&&mode==='loss')continue;
+  const b=new Uint8Array(18), v=view(b), a=i*Math.PI/8;
+  b.set([32,0,1+(247+i)%255,14,i%8<4?16:0]);
+  v.setUint16(6,i*32,true);
+  v.setInt16(10,Math.round(Math.sin(a)*32767*gain/100),true);
+  v.setInt16(12,Math.round(Math.cos(a)*32767*gain/100),true);
+  rows.push({t:dt*(i+(mode==='delay'&&i===12?0.75:0)),ep:mode==='out'&&i===12?1:129,b:mode==='short'&&i===12?b.slice(0,11):b});
+ }
+ return rows;
+}
+function telemetry(rows){
+ return rows.map((r,i)=>({schema_version:1,source_id:"gip-offline",boot_id:1,seq:i,
+  monotonic_ms:Math.floor(r.t),observed_at_utc:"null",machine_state:"unknown",
+  event_kind:r.issues.length?"warning":"sample",quality:"unobserved"}));
+}
+function serialize(events,format){
+ if(format==="jsonl")return events.map(e=>JSON.stringify(e)).join("\n")+"\n";
+ const legacy=format==="legacy";
+ const header=legacy?"source_id,boot_id,seq,scenario_time_ms,kind":Object.keys(events[0]).join(",");
+ const lines=events.map(e=>legacy?[e.source_id,e.boot_id,e.seq,e.monotonic_ms,e.event_kind==="warning"?"warning":"heartbeat"].join(","):Object.values(e).join(","));
+ return [header,...lines].join("\n")+"\n";
+}
+function compareSnapshot(mode){
+ const first={id:"USB-DEMO-01",driver:"WinUSB",link:"LAB01"};
+ const second={...first};
+ if(mode==="gone")return first.id+" · removido. A instância sumiu do segundo inventário.";
+ if(mode==="driver")second.driver="DemoHID";
+ if(mode==="link")second.link="";
+ return first.id+" · "+first.driver+" → "+second.driver+" · "+first.link+" → "+(second.link||"ausente")+". "+
+ (first.driver!==second.driver?"A instância permaneceu, mas o driver mudou.":first.link!==second.link?"O dispositivo continua presente sem o vínculo anterior.":"A mesma instância aparece nas duas leituras.");
+}
+function analyze(rows,dt){
+ let last;
+ return rows.map(({t,ep,b})=>{
+  const issues=[],seq=b[2];
+  if(ep!==129)issues.push('Direção OUT inesperada');
+  if(b.length<4)issues.push('Cabeçalho incompleto');
+  else if(b[0]!==32||b[1]!==0)issues.push('Fora do perfil 20 00');
+  else {
+   if(b[3]!==14)issues.push('Comprimento declarado inválido');
+   if(b.length!==4+b[3])issues.push(b.length<4+b[3]?'Truncado':'Bytes excedentes');
+   if(!seq)issues.push('Sequência zero reservada');
+   if(b.length===18&&(view(b).getUint16(6,true)>1023||view(b).getUint16(8,true)>1023))issues.push('Gatilho fora da faixa');
+   if(ep===129&&seq&&!issues.length){
+    if(last&&seq!==last.seq%255+1)issues.push('Salto de sequência');
+    if(last&&Math.abs(t-last.t-dt)>.0005)issues.push('Cadência irregular');
+    last={t,seq};
+   }
+  }
+  const valid=b.length===18&&b[0]===32&&b[1]===0&&b[3]===14&&ep===129&&seq;
+  return {t,b,ep,seq,x:valid?view(b).getInt16(10,true):null,issues};
+ });
+}
+function encode(rows){
+ const buf=new Uint8Array(48+rows.reduce((a,r)=>a+32+Math.ceil((27+r.b.length)/4)*4,0));
+ const v=view(buf),u=(p,n)=>v.setUint32(p,n,true),w=(p,n)=>v.setUint16(p,n,true);
+ u(0,0x0a0d0d0a);u(4,28);u(8,0x1a2b3c4d);w(12,1);buf.fill(255,16,24);u(24,28);
+ u(28,1);u(32,20);w(36,249);u(40,65535);u(44,20);
+ let p=48;
+ rows.forEach(({t,b,ep},i)=>{
+  const n=27+b.length,size=32+Math.ceil(n/4)*4,q=p+28;
+  const stamp=1700000000000000+Math.round(t*1000);
+  u(p,6);u(p+4,size);u(p+12,Math.floor(stamp/2**32));u(p+16,stamp);u(p+20,n);u(p+24,n);
+  w(q,27);u(q+2,i+1);w(q+14,9);buf[q+16]=ep>>7;w(q+17,1);w(q+19,2);
+  buf[q+21]=ep;buf[q+22]=1;u(q+23,b.length);buf.set(b,q+27);u(p+size-4,size);p+=size;
+ });
+ return buf;
+}
+function parse(buf){
+ const v=view(buf),u=p=>v.getUint32(p,true),w=p=>v.getUint16(p,true);
+ function check(ok){if(!ok)throw Error('Arquivo incompleto ou fora do perfil USBPcap desta bancada.')}
+ check(buf.length>=48&&buf.length<=262144&&u(0)===0x0a0d0d0a&&u(4)===28&&u(8)===0x1a2b3c4d&&u(12)===1&&u(24)===28);
+ check(u(28)===1&&u(32)===20&&w(36)===249&&u(44)===20);
+ let rows=[],start,prev=-1;
+ for(let p=48;p<buf.length;){
+  check(rows.length<512&&p+32<=buf.length&&u(p)===6&&u(p+8)===0);
+  const size=u(p+4),n=u(p+20),q=p+28;
+  check(n>=28&&n<=283&&n<=u(40)&&u(p+24)===n&&size===32+Math.ceil(n/4)*4&&p+size<=buf.length&&u(p+size-4)===size);
+  const stamp=u(p+12)*2**32+u(p+16);
+  check(Number.isSafeInteger(stamp)&&stamp>=prev&&w(q)===27&&buf[q+22]===1&&u(q+23)===n-27);
+  start??=stamp;prev=stamp;
+  rows.push({t:(stamp-start)/1000,ep:buf[q+21],b:buf.slice(q+27,q+n)});p+=size;
+ }
+ check(rows.length>0);return rows;
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+let events=[],data=[],pos=0,byte=2,timer,source='',raw=[];
+const names=['Tipo','Flags','Sequência','Tamanho','Botões','Botões','Gatilho E','Gatilho E','Gatilho D','Gatilho D','X esquerdo','X esquerdo','Y esquerdo','Y esquerdo','X direito','X direito','Y direito','Y direito'];
+function draw(){
+ const c=$('scope'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;
+ c.width=w*d;c.height=h*d;
+ const ctx=c.getContext('2d');ctx.scale(d,d);
+ const x=r=>10+(w-20)*r.t/(data.at(-1).t||1),y=r=>h/2-(r.x||0)*(h-28)/65536;
+ ctx.strokeStyle='#8c78a0';ctx.beginPath();ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();
+ data.forEach((r,i)=>{
+  const prev=data[i-1],a=x(r),b=y(r);
+  if(prev&&prev.x!==null&&r.x!==null&&!r.issues.length){
+   ctx.beginPath();ctx.moveTo(x(prev),y(prev));ctx.lineTo(a,b);ctx.strokeStyle='#622eb0';ctx.lineWidth=2;ctx.stroke();
+  }
+  ctx.fillStyle=r.issues.length?'#b7352b':'#622eb0';
+  if(r.issues.length)ctx.fillRect(a-2,1,4,8);
+  if(i===pos)ctx.fillRect(a-1,0,2,h);
+  ctx.beginPath();ctx.arc(a,b,i===pos?6:3,0,7);ctx.fill();
+ });
+}
+function show(i){
+ pos=(i+data.length)%data.length;const r=data[pos],b=r.b;
+ const ev=events[pos];
+ $('event').textContent='Evento '+ev.seq+' · '+ev.monotonic_ms+' ms · '+ev.event_kind+' · máquina sem observação';
+ $('seek').value=pos;$('packet').textContent='Pacote '+(pos+1)+' / '+data.length+' · '+b.length+' B';
+ $('readout').textContent=r.t+' ms · EP 0x'+hex(r.ep)+' · X '+(r.x??'indisponível')+(r.x===null?'':(b[4]&16?' · A pressionado':' · A solto'));
+ $('detail').textContent=r.issues.join(' + ')||'Sem falha detectada';$('detail').className=r.issues.length?'bad':'';
+ byte=Math.min(byte,b.length-1);
+ $('bytes').replaceChildren(...Array.from(b,(n,j)=>{
+  const el=document.createElement('button');el.innerHTML='<small>'+j+'</small>'+hex(n);
+  el.setAttribute('aria-pressed',j===byte);el.onclick=()=>{byte=j;show(pos);$('bytes').children[j].focus({preventScroll:true})};return el;
+ }));
+ const pair=byte&~1;
+ let value=byte>=4&&byte<18&&pair+1<b.length&&b[0]===32&&b[1]===0?
+  ' · par = '+(pair>=10?view(b).getInt16(pair,true):view(b).getUint16(pair,true)):'';
+ $('inspect').textContent=(byte<4||b[0]===32&&b[1]===0?names[byte]||'Dados':'Dados')+' · '+b[byte].toString(2).padStart(8,'0')+'₂ = '+b[byte]+value;
+ const log=$('log');Array.from(log.children).forEach((e,j)=>e.setAttribute('aria-pressed',j===pos));
+ log.scrollTop=log.children[pos].offsetTop-log.children[0].offsetTop-74;draw();
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Reproduzir'}
+function load(rows,title,index=0){
+ stop();raw=rows;source=title;data=analyze(rows,+$('period').value);
+ events=telemetry(data);
+ $('totals').textContent=events.length+' eventos · '+events.filter(e=>e.event_kind==='warning').length+' avisos';
+ $('origin').textContent=title;$('error').textContent='';
+ $('count').textContent=data.filter(r=>r.issues.length).length+' com alerta';
+ $('duration').textContent=data.at(-1).t+' ms';$('seek').max=data.length-1;
+ $('log').replaceChildren(...data.map((r,i)=>{
+  const e=document.createElement('button');e.className=r.issues.length?'bad':'';
+  for(const val of [r.t+' ms',hex(r.ep),r.seq===undefined?'—':hex(r.seq),r.issues.join(' + ')||'OK']){
+   const span=document.createElement('span');span.textContent=val;e.append(span)}
+  e.onclick=()=>{stop();show(i)};return e;
+ }));
+ $('jump').disabled=!data.some(r=>r.issues.length);show(index);
+}
+function simulate(){
+ $('gainLabel').textContent='Amplitude '+$('gain').value+'%';
+ load(generate($('mode').value,+$('period').value,+$('gain').value),'Simulação local',12);
+}
+$('play').onclick=()=>{if(timer)return stop();$('play').textContent='Pausar';timer=setInterval(()=>show(pos+1),180)};
+$('next').onclick=()=>{stop();show(pos+1)};
+$('jump').onclick=()=>{stop();show(data.findIndex(r=>r.issues.length))};
+$('scope').onclick=e=>{stop();const t=(e.offsetX-10)/Math.max(1,e.target.clientWidth-20)*data.at(-1).t;show(data.reduce((a,r,i)=>Math.abs(r.t-t)<Math.abs(data[a].t-t)?i:a,0))};
+$('seek').oninput=e=>{stop();show(+e.target.value)};
+$('reset').onclick=$('mode').onchange=$('gain').oninput=simulate;
+$('period').onchange=()=>source==='Simulação local'?simulate():load(raw,source,pos);
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([encode(raw)],{type:'application/octet-stream'}));
+ a.download='vertice-usb.pcapng';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value='';
+ try{if(f.size>262144)throw Error('Limite de 256 KiB');load(parse(new Uint8Array(await f.arrayBuffer())),'Arquivo · período de referência selecionado')}
+ catch(err){$('error').textContent=err.message}
+};
+function readHex(cut){
+ const s=$('hex').value.replace(/\s/g,'');
+ if(!/^(?:[\da-f]{2}){1,256}$/i.test(s)||cut&&s.length<=2){$('error').textContent='Use pares hexadecimais de 01 a 256 bytes.';return}
+ const pairs=s.match(/../g);if(cut)pairs.pop();$('hex').value=pairs.join(' ');
+ load([{t:0,ep:129,b:Uint8Array.from(pairs,x=>parseInt(x,16))}],'Hexadecimal manual');
+}
+$('decode').onclick=()=>readHex(false);$('cut').onclick=()=>readHex(true);
+$('theme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='lavender'?'light':'lavender';try{localStorage.setItem('vl-theme',d.dataset.theme)}catch{}};
+try{document.documentElement.dataset.theme=localStorage.getItem('vl-theme')==='lavender'?'lavender':'light'}catch{}
+$('snapshot').onchange=()=>{$('correlation').textContent=compareSnapshot($('snapshot').value)};
+$('snapshot').onchange();
+for(const fmt of ['csv','legacy','jsonl'])$(fmt).onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([serialize(events,fmt)],{type:'text/plain;charset=utf-8'}));
+ a.download='usb-'+(fmt==='legacy'?'collector.csv':'v1.'+fmt);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+window.addEventListener('resize',draw);simulate();
+</script></body></html>
