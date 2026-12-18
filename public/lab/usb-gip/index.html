@@ -44,6 +44,13 @@ details{margin-top:22px;border-top:1px solid;padding-top:16px}#hex{width:100%;fo
 </div>
 <section><div class="row"><h2>Eventos USB</h2><button id="jump">Ir à primeira falha</button></div>
 <small>Tempo · Endpoint · Sequência · Diagnóstico</small><div id="log"></div></section>
+<section><div class="row"><small>02 / Telemetria</small><b id="totals"></b></div>
+<h2>Do pacote ao coletor</h2><p id="event"></p>
+<div class="row"><button class="primary" id="csv">CSV v1 ↓</button><button id="legacy">CSV do coletor ↓</button><button id="jsonl">JSONL v1 ↓</button></div>
+<p>O contador de eventos começa em zero. O número GIP pode dar a volta. A sessão usa boot 1 para ensaios isolados. Uma falha USB não prova parada da máquina.</p></section>
+<section><small>03 / Win32 · simulação</small><h2>Dispositivo ou driver?</h2>
+<label>Segundo inventário<select id="snapshot"><option value="same">Sem alteração</option><option value="driver">Trocar driver</option><option value="link">Remover vínculo</option><option value="gone">Desconectar controle</option></select></label>
+<p id="correlation" aria-live="polite"></p><p>Identidade fictícia por instância. O endpoint sozinho não identifica o controle. O navegador não consulta dispositivos, drivers ou arquivos do Windows.</p></section>
 <section><h2>Decodificar outra amostra</h2>
 <label for="hex">Hexadecimal · entrada IN</label><input id="hex" value="20 00 01 0E 10 00 00 00 00 00 00 80 00 00 00 00 00 00" spellcheck="false">
 <button id="decode">Ler bytes</button> <button id="cut">Retirar último byte</button>
@@ -57,7 +64,7 @@ details{margin-top:22px;border-top:1px solid;padding-top:16px}#hex{width:100%;fo
 <li>O endpoint 81 indica IN pelo bit 7. A direção vem do USB. No GIP simplificado, a sequência passa de FF para 01. Um intervalo maior pode ser só inatividade em hardware real.</li>
 <li>O arquivo contém uma seção, a descrição da interface e um bloco por evento. O relógio começa numa época sintética. Não há captura do barramento físico, enumeração ou autenticação.</li></ol>
 <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-gipusb/ff8092de-b56e-4bbc-8e6e-71957afa9172">Consultar o relatório de gamepad da Microsoft</a></details>
-<details><summary>Mapa das férias · próximas bancadas</summary><p>Controle USB ou cartão NFC simulado → eventos com tempo e origem → eixo virtual com encoder → CAN e Modbus → OpenPLC e painel de paradas. O Draft fornece a trajetória DXF. Uma câmera virtual mede o desvio. Um leitor Win32 e um firmware de treino permitem comparar registros, bytes e versão do programa.</p>
+<details><summary>Integrações da bancada</summary><p>A captura e os dois CSVs acima representam a mesma sessão. O arquivo de cinco colunas alimenta o coletor de manutenção. O formato v1 preserva a qualidade da observação. Explore também as outras bancadas do site.</p>
 <nav><a href="/pt/tools/cad/">Abrir Draft</a><a href="/estudos/mecatronica/">Mecatrônica</a><a href="/en/lab/">Dinamômetro (EN)</a></nav></details></main>
 <script id="codec">
 'use strict';
@@ -76,6 +83,27 @@ function generate(mode,dt,gain){
  }
  return rows;
 }
+function telemetry(rows){
+ return rows.map((r,i)=>({schema_version:1,source_id:"gip-offline",boot_id:1,seq:i,
+  monotonic_ms:Math.floor(r.t),observed_at_utc:"null",machine_state:"unknown",
+  event_kind:r.issues.length?"warning":"sample",quality:"unobserved"}));
+}
+function serialize(events,format){
+ if(format==="jsonl")return events.map(e=>JSON.stringify(e)).join("\n")+"\n";
+ const legacy=format==="legacy";
+ const header=legacy?"source_id,boot_id,seq,scenario_time_ms,kind":Object.keys(events[0]).join(",");
+ const lines=events.map(e=>legacy?[e.source_id,e.boot_id,e.seq,e.monotonic_ms,e.event_kind==="warning"?"warning":"heartbeat"].join(","):Object.values(e).join(","));
+ return [header,...lines].join("\n")+"\n";
+}
+function compareSnapshot(mode){
+ const first={id:"USB-DEMO-01",driver:"WinUSB",link:"LAB01"};
+ const second={...first};
+ if(mode==="gone")return first.id+" · removido. A instância sumiu do segundo inventário.";
+ if(mode==="driver")second.driver="DemoHID";
+ if(mode==="link")second.link="";
+ return first.id+" · "+first.driver+" → "+second.driver+" · "+first.link+" → "+(second.link||"ausente")+". "+
+ (first.driver!==second.driver?"A instância permaneceu, mas o driver mudou.":first.link!==second.link?"O dispositivo continua presente sem o vínculo anterior.":"A mesma instância aparece nas duas leituras.");
+}
 function analyze(rows,dt){
  let last;
  return rows.map(({t,ep,b})=>{
@@ -87,9 +115,10 @@ function analyze(rows,dt){
    if(b[3]!==14)issues.push('Comprimento declarado inválido');
    if(b.length!==4+b[3])issues.push(b.length<4+b[3]?'Truncado':'Bytes excedentes');
    if(!seq)issues.push('Sequência zero reservada');
-   if(ep===129&&seq){
+   if(b.length===18&&(view(b).getUint16(6,true)>1023||view(b).getUint16(8,true)>1023))issues.push('Gatilho fora da faixa');
+   if(ep===129&&seq&&!issues.length){
     if(last&&seq!==last.seq%255+1)issues.push('Salto de sequência');
-    if(last&&Math.abs(t-last.t-dt)>dt*.25)issues.push('Cadência irregular');
+    if(last&&Math.abs(t-last.t-dt)>.0005)issues.push('Cadência irregular');
     last={t,seq};
    }
   }
@@ -132,7 +161,7 @@ function parse(buf){
 </script>
 <script>
 const $=id=>document.getElementById(id);
-let data=[],pos=0,byte=2,timer,source='',raw=[];
+let events=[],data=[],pos=0,byte=2,timer,source='',raw=[];
 const names=['Tipo','Flags','Sequência','Tamanho','Botões','Botões','Gatilho E','Gatilho E','Gatilho D','Gatilho D','X esquerdo','X esquerdo','Y esquerdo','Y esquerdo','X direito','X direito','Y direito','Y direito'];
 function draw(){
  const c=$('scope'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;
@@ -153,6 +182,8 @@ function draw(){
 }
 function show(i){
  pos=(i+data.length)%data.length;const r=data[pos],b=r.b;
+ const ev=events[pos];
+ $('event').textContent='Evento '+ev.seq+' · '+ev.monotonic_ms+' ms · '+ev.event_kind+' · máquina sem observação';
  $('seek').value=pos;$('packet').textContent='Pacote '+(pos+1)+' / '+data.length+' · '+b.length+' B';
  $('readout').textContent=r.t+' ms · EP 0x'+hex(r.ep)+' · X '+(r.x??'indisponível')+(r.x===null?'':(b[4]&16?' · A pressionado':' · A solto'));
  $('detail').textContent=r.issues.join(' + ')||'Sem falha detectada';$('detail').className=r.issues.length?'bad':'';
@@ -171,6 +202,8 @@ function show(i){
 function stop(){clearInterval(timer);timer=null;$('play').textContent='Reproduzir'}
 function load(rows,title,index=0){
  stop();raw=rows;source=title;data=analyze(rows,+$('period').value);
+ events=telemetry(data);
+ $('totals').textContent=events.length+' eventos · '+events.filter(e=>e.event_kind==='warning').length+' avisos';
  $('origin').textContent=title;$('error').textContent='';
  $('count').textContent=data.filter(r=>r.issues.length).length+' com alerta';
  $('duration').textContent=data.at(-1).t+' ms';$('seek').max=data.length-1;
@@ -211,5 +244,12 @@ function readHex(cut){
 $('decode').onclick=()=>readHex(false);$('cut').onclick=()=>readHex(true);
 $('theme').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='lavender'?'light':'lavender';try{localStorage.setItem('vl-theme',d.dataset.theme)}catch{}};
 try{document.documentElement.dataset.theme=localStorage.getItem('vl-theme')==='lavender'?'lavender':'light'}catch{}
+$('snapshot').onchange=()=>{$('correlation').textContent=compareSnapshot($('snapshot').value)};
+$('snapshot').onchange();
+for(const fmt of ['csv','legacy','jsonl'])$(fmt).onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([serialize(events,fmt)],{type:'text/plain;charset=utf-8'}));
+ a.download='usb-'+(fmt==='legacy'?'collector.csv':'v1.'+fmt);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
 window.addEventListener('resize',draw);simulate();
 </script></body></html>
