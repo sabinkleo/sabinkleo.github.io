@@ -60,7 +60,7 @@ export function mountEntry(root){
         out.textContent=v.vertical+' · '+v.urgency+'\n'+v.quick_reply.replace(/\s+/g,' ');
       }else{
         markdown=['## '+v.detected_setup,t('Risk','Risco')+' '+v.risk_score+'/100',...Object.entries(v.fields).map(([k,x])=>k+' · '+x),...v.priorities.map(x=>'- '+x),'',...v.plan].join('\n');
-        out.textContent=markdown;link.href='https://wa.me/5541998844684?text='+encodeURIComponent(v.whatsapp_summary);link.textContent='WhatsApp';copy.hidden=false;
+        out.textContent=markdown;link.href='https://wa.me/5541997857043?text='+encodeURIComponent(v.whatsapp_summary);link.textContent='WhatsApp';copy.hidden=false;
       }
       root.dataset.source=source;link.hidden=false;
     });

@@ -26,7 +26,7 @@
     [t('Auto Telemetry','Telemetria automotiva'),'/en/auto-telemetry/'],
     [t('Interactive lab','Laboratório interativo'),'/en/lab/'],
     [t('Jump to diagnostic','Ir ao diagnóstico'),diagnostic],
-    [t('Copy WhatsApp number','Copiar número do WhatsApp'),async()=>copy('+5541998844684')],
+    [t('Copy WhatsApp number','Copiar número do WhatsApp'),async()=>copy('+5541997857043')],
     [email?t('Copy email address','Copiar endereço de e-mail'):t('Copy email draft','Copiar rascunho de e-mail'),
       async()=>copy(email || t('Subject: Engineering diagnostic\n\nI would like to review this diagnostic: ',
                                'Assunto: Diagnóstico técnico\n\nQuero revisar este diagnóstico: ')+location.origin+location.pathname)],

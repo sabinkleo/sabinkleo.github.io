@@ -55,7 +55,7 @@ try {
   }
   await page.keyboard.press('Control+k');
   const input=page.getByRole('dialog').getByRole('combobox');await input.fill('WhatsApp');await input.press('Enter');
-  await page.waitForFunction(async()=>await navigator.clipboard.readText()==='+5541998844684');
+  await page.waitForFunction(async()=>await navigator.clipboard.readText()==='+5541997857043');
   await input.fill('Linux');await input.press('Enter');await page.waitForURL('**/en/linux-security/');
   assert.ok(await page.evaluate(()=>document.documentElement.classList.contains('vl-scan')));
   await page.emulateMedia({reducedMotion:'no-preference'});
