@@ -2,6 +2,28 @@
 // Simulation only. No network, device or actuator access.
 const Factory = (() => {
   const word = x => [x >>> 8 & 255, x & 255];
+  // One count per edge, 25 cycles/mm. The counter starts at the simulated home.
+  const gray=[0,1,3,2];
+  function decodeAB(states) {
+    let count=0;
+    if (!states.length || !gray.includes(states[0])) return null;
+    for(let i=1;i<states.length;i++){
+      if(!gray.includes(states[i])) return null;
+      const step=(gray.indexOf(states[i])-gray.indexOf(states[i-1])+4)%4;
+      if(step===2) return null;
+      count+=step===3?-1:step;
+    }
+    return count;
+  }
+  function edges(from,to) {
+    return Array.from({length:Math.abs(to-from)+1},(_,i)=>gray[(from+i*Math.sign(to-from))&3]);
+  }
+  // Synthetic manual scale only. Signed 24-bit two's complement, 0.01 mm.
+  function manual(bits){
+    if(!Array.isArray(bits)||bits.length!==24||bits.some(b=>b!==0&&b!==1))return null;
+    const n=bits.reduce((v,b,i)=>v|(b<<i),0);
+    return (n<<8)>>8;
+  }
   function crc(bytes) {
     let value = 0xffff;
     for (const byte of bytes) {
@@ -23,7 +45,7 @@ const Factory = (() => {
   }
   // Independent of measured machine state. All coordinates in hundredths of a mm.
   function run(rows, fault, limit) {
-    let actual=5000, reference=5000, previous=0;
+    let actual=5000, reference=5000, previous=0, counter=5000;
     return rows.map((row,i)=>{
       const active=i>=Math.min(12,rows.length-1);
       const valid=Number.isInteger(row.x)&&row.issues.length===0;
@@ -33,8 +55,11 @@ const Factory = (() => {
       const bound=x=>Math.min(10000,Math.max(0,x));
       reference=bound(reference+advance);
       if (!(active&&fault==='jam')) actual=bound(actual+advance);
+      const ab=edges(counter,actual);
+      const delta=decodeAB(ab);
+      counter+=delta;
       const can=active&&fault==='can'?null:
-        {id:385,dlc:8,bytes:[...word(actual).reverse(),...word(reference).reverse(),
+        {id:385,dlc:8,bytes:[...word(counter).reverse(),...word(reference).reverse(),
           i&255,Number(valid),0,0]};
       const measured=can?can.bytes[0]+256*can.bytes[1]:null;
       const values=[reference,measured??65535,Number(valid),Number(!!can)];
@@ -43,7 +68,7 @@ const Factory = (() => {
       if(active&&fault==='crc') response[response.length-1]^=1;
       const regs=registers(response);
       const code=!regs?3:!regs[3]?2:!regs[2]?1:Math.abs(regs[0]-regs[1])>limit?4:0;
-      return {i,t:row.t,reference,actual,measured,can,regs,code,
+      return {i,t:row.t,reference,actual,counter,delta,ab,measured,can,regs,code,
         rtuRequest:rtu([1,3,0,0,0,4]),rtuResponse:response,
         tcpRequest:tcp([1,3,0,0,0,4],i+1),tcpResponse:tcp(body,i+1)};
     });
@@ -99,6 +124,6 @@ END_CONFIGURATION
         targets:[{refId:'A',expr:['vertice_reference_mm','vertice_encoder_mm','vertice_alarm'][i],instant:true}]
       }))};
   }
-  return {run,crc,registers,plc,bridge,dashboard};
+  return {edges,decodeAB,manual,run,crc,registers,plc,bridge,dashboard};
 })();
 if(typeof module!=='undefined') module.exports=Factory;

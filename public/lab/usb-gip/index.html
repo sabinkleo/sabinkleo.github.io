@@ -25,11 +25,14 @@ details{margin-top:22px;border-top:1px solid;padding-top:16px}#hex{width:100%;fo
 #fabrica{margin:18px 0;scroll-margin-top:20px}#fBus{white-space:pre-wrap;overflow-wrap:anywhere;background:#241637;color:#fbf8ff;padding:16px;line-height:1.8;font-size:14px}
 #fTrace{display:flex;gap:1px;margin:8px 0}#fTrace span{flex:1;min-width:0;text-align:center;font:12px/20px monospace;color:white;overflow:hidden}
 #fabrica code{overflow-wrap:anywhere}#fabrica button:disabled{opacity:.65;cursor:default}
+#cnc{scroll-margin-top:14px}#digits{font:600 clamp(26px,5vw,48px) monospace;color:#622eb0}
+#cnc svg{display:block;width:100%;max-width:760px;margin:14px auto;background:#f5eeff;font:18px monospace}
+#cnc #waves{background:#241637}#waves path{fill:none;stroke-width:3}#manual{overflow-wrap:anywhere}
 </style></head>
 <body><header><a href="/pt/">Vértice <em>Labs</em></a><small>Engenharia / 01</small><button id="theme">Mudar tema</button></header>
 <main><small>USB · GIP · PCAPNG</small>
 <h1>Do controle <em>ao pacote</em></h1>
-<p>Movimente o eixo X por simulação. Escolha uma falha e veja onde a sequência muda. Tudo roda neste navegador. <a href="#fabrica">Ver a fábrica virtual ↓</a></p>
+<p>Movimente o eixo X por simulação. Escolha uma falha e veja onde a sequência muda. Tudo roda neste navegador. <a href="#fabrica">Ver a fábrica virtual ↓</a> · <a href="#cnc">DRO e Smart-Stop ↓</a></p>
 <div class="controls">
 <label>Cenário<select id="mode"><option value="ok">Sinal normal</option><option value="loss">Perder pacote</option><option value="short">Truncar pacote</option><option value="delay">Atrasar pacote</option><option value="out">Inverter direção</option></select></label>
 <label>Cadência<select id="period"><option value="4">4 ms · 250 Hz</option><option value="8">8 ms · 125 Hz</option><option value="2">2 ms · 500 Hz</option></select></label>
@@ -76,7 +79,7 @@ details{margin-top:22px;border-top:1px solid;padding-top:16px}#hex{width:100%;fo
 <div class="row"><b id="fRef" style="color:#622eb0"></b><b id="fEnc" style="color:#25633f"></b><b id="fErr"></b></div>
 <input id="fSeek" type="range" style="width:100%" aria-label="Percorrer a captura industrial" min="0">
 <div id="fTrace" aria-label="Histórico de diagnósticos"></div><p id="fTime"></p>
-<div class="row"><button id="fJump">Primeiro alerta</button><a href="#mode">Mudar o sinal USB ↑</a></div>
+<div class="row"><button id="fJump">Primeiro alerta</button><a href="#mode">Mudar o sinal USB ↑</a><a href="#cnc">Ver encoder e frenagem ↓</a></div>
 <details open><summary>Barramentos e diagnóstico do CLP</summary><pre id="fBus"></pre>
 <p>CAN 0x181 carrega posição e referência em centésimos de mm, byte baixo primeiro. Modbus lê quatro registros pela função 03. Eles representam referência, encoder, validade USB e validade CAN. FFFF indica encoder ausente. O CLP simulado verifica primeiro o CRC da resposta RTU. TCP é uma comparação independente.</p>
 <p>0 normal · 1 entrada USB inválida · 2 sem CAN · 3 CRC inválido · 4 desvio acima da tolerância. A simulação continua calculando a trajetória após o alerta. Sem comando físico.</p></details>
@@ -84,6 +87,33 @@ details{margin-top:22px;border-top:1px solid;padding-top:16px}#hex{width:100%;fo
 <p>O programa ST usa IW0 a IW3 para os registros e IW4 para a validade RTU (1 ou 0). MW0 recebe o diagnóstico. O CSV inclui os valores esperados a cada passo. Nenhuma saída física é mapeada.</p>
 <div class="row"><button id="fST">OpenPLC · ST ↓</button><button id="fCSV">Sinais · CSV ↓</button><button id="fNode">Node-RED ↓</button><button id="fGraf">Grafana ↓</button></div>
 <p>O fluxo Node-RED contém uma fotografia da amostra selecionada. Em uma instância local de teste, importe o fluxo e configure o Prometheus para ler <code>/vertice-sim/metrics</code> nessa instância. Importe o painel no Grafana selecionando o Prometheus. A página não conecta serviços externos.</p></details>
+</section>
+<section id="cnc">
+<div class="row"><small>05 / ESP32 · PCNT simulado</small><a href="#fabrica">Voltar ao eixo ↑</a></div>
+<h2>DRO e Smart-Stop</h2>
+<div class="row"><strong id="digits"></strong><b id="pulse"></b></div>
+<svg id="waves" viewBox="0 0 560 100" role="img" aria-label="Canais A e B em quadratura, últimas 24 transições">
+<text x="8" y="35" fill="white">A</text><text x="8" y="83" fill="white">B</text>
+<path id="wa" stroke="#d5afff"/><path id="wb" stroke="#76e3bb"/></svg>
+<div class="row"><span id="sample"></span><button id="zero">Zerar visor</button><button id="resetZero">Absoluto</button></div>
+<label>Percorrer captura USB<input type="range" id="cSeek" min="0"></label>
+<p>O contador lê as quatro bordas de cada ciclo A/B. Cada contagem vale 0,01 mm. O zero do visor não altera a posição transmitida ao CLP.</p>
+<h2>Onde o carro para?</h2>
+<p>Ensaio independente a partir da amostra selecionada. O alvo fica 12 mm à frente, no sentido do movimento. Compare a previsão com a parada sob carga.</p>
+<div class="controls">
+<label>Atraso simulado<select id="latency"><option value="1">PhotoMOS · 1 ms</option><option value="45">Relé · 45 ms</option></select></label>
+<label>Desaceleração<select id="decel"><option value="800">Normal · 800 mm/s²</option><option value="480">Carga alta · 480 mm/s²</option><option value="1200">Leve · 1.200 mm/s²</option></select></label>
+<label>Limites NC<select id="nc"><option value="ok">Fechados</option><option value="left">Esquerdo aberto</option><option value="right">Direito aberto</option><option value="both">Ambos abertos</option></select></label></div>
+<svg id="brake" viewBox="0 0 560 156" role="img" aria-label="Posição projetada ao longo do tempo, com alvo e frenagem">
+<path id="goal" stroke="#622eb0" stroke-dasharray="6 4"/><path id="curve" stroke="#25633f" stroke-width="4" fill="none"/>
+<circle id="cut" r="6" fill="#622eb0"/><circle id="end" r="6" fill="#25633f"/>
+<text x="12" y="149">Posição × tempo</text><text x="543" y="149" text-anchor="end" id="elapsed"></text></svg>
+<b id="result" role="status"></b><p id="prediction"></p>
+<div class="row"><button class="primary" id="learn">Aprender com a parada</button><button id="resetLearn">Restaurar estimativa</button><button id="cExport">Trajetória CSV ↓</button></div>
+<p>A linha tracejada marca o alvo. O ponto violeta indica o pedido de corte e o verde, a parada. A cada ensaio a média móvel incorpora 40% da desaceleração observada. Modelo idealizado, sem saídas físicas ou função de segurança.</p>
+<details><summary>Régua manual · quadro sintético de 24 bits</summary>
+<label>Leitura avulsa<select id="scale"><option value="1250">+12,50 mm</option><option value="-325">−3,25 mm</option><option value="short">Truncada</option><option value="none">Ausente</option></select></label>
+<p id="manual"></p>Complemento de dois, bit menos significativo primeiro. Esta régua é apenas um visor e não alimenta o CNC.</details>
 </section>
 <section><h2>Decodificar outra amostra</h2>
 <label for="hex">Hexadecimal · entrada IN</label><input id="hex" value="20 00 01 0E 10 00 00 00 00 00 00 80 00 00 00 00 00 00" spellcheck="false">
@@ -100,7 +130,9 @@ details{margin-top:22px;border-top:1px solid;padding-top:16px}#hex{width:100%;fo
 <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-gipusb/ff8092de-b56e-4bbc-8e6e-71957afa9172">Consultar o relatório de gamepad da Microsoft</a></details>
 <details><summary>Integrações da bancada</summary><p>A captura e os dois CSVs acima representam a mesma sessão. O arquivo de cinco colunas alimenta o coletor de manutenção. O formato v1 preserva a qualidade da observação. Explore também as outras bancadas do site.</p>
 <nav><a href="/pt/tools/cad/">Abrir Draft</a><a href="/estudos/mecatronica/">Mecatrônica</a><a href="/en/lab/">Dinamômetro (EN)</a></nav></details></main>
-<script src="./factory.js"></script>
+<script src="./factory.js?v=pcnt1"></script>
+<script src="./smart_stop_model.js"></script>
+<script src="./cnc.js"></script>
 <script id="codec">
 'use strict';
 const hex=n=>n.toString(16).toUpperCase().padStart(2,'0');
@@ -299,6 +331,7 @@ function recalculate(){
 }
 function mm(n){return n===null?'indisponível':(n/100).toFixed(2).replace('.',',')+' mm'}
 function displayFactory(){
+ renderCNC();
  const r=timeline[pos],m=r.regs?r.measured:null;
  $('fSeek').value=pos;
  $('fCar').setAttribute('transform','translate('+(50+6.2*r.actual/100)+',0)');
@@ -332,5 +365,55 @@ $('fST').onclick=()=>download('eixo.st',Factory.plc(+$('fLimit').value,+$('perio
 $('fCSV').onclick=()=>download('eixo.csv','t_ms,IW0,IW1,IW2,IW3,IW4,MW0_expected\n'+timeline.map(r=>[r.t,...(r.regs||[0,65535,0,0]),Number(!!r.regs),r.code].join(',')).join('\n')+'\n');
 $('fNode').onclick=()=>download('eixo-flow.json',JSON.stringify(Factory.bridge(timeline[pos]),null,2));
 $('fGraf').onclick=()=>download('eixo-grafana.json',JSON.stringify(Factory.dashboard(),null,2));
+let offset=0, estimate=800, projection;
+const fixed=x=>x.toFixed(2).replace('.',',');
+function renderCNC(){
+ const r=timeline[pos];
+ $('cSeek').max=timeline.length-1;
+ $('cSeek').value=pos;
+ $('digits').textContent='X '+mm(r.counter-offset);
+ $('pulse').textContent='PCNT '+r.counter+' · Δ '+r.delta;
+ $('sample').textContent='Amostra '+(pos+1)+' · '+r.t+' ms · '+(r.delta>0?'direita →':r.delta<0?'← esquerda':'parado');
+ const last=r.ab.slice(-25);
+ for(const [id,mask,y] of [['wa',2,39],['wb',1,87]]){
+  let line='';
+  last.forEach((v,i)=>{line+=(i?'V':'M36 ')+(y-(v&mask?25:0))+'H'+(36+510*(i+1)/last.length)});
+  $(id).setAttribute('d',line);
+ }
+ const p=projection=trial(timeline,pos,SmartStopModel,+$('latency').value,+$('decel').value,estimate,$('nc').value);
+ $('learn').disabled=$('cExport').disabled=!!p.reason;
+ $('brake').style.display=p.reason?'none':'block';
+ $('prediction').textContent='Estimativa '+fixed(estimate)+' mm/s²';
+ if(p.reason){$('result').textContent=p.reason;return}
+ const duration=p.points.at(-1).t;
+ const x=t=>15+525*t/duration;
+ const lo=Math.min(p.start,p.end,p.target), hi=Math.max(p.start,p.end,p.target);
+ const y=n=>120-104*(n-lo)/(hi-lo);
+ $('goal').setAttribute('d','M10 '+y(p.target)+'H550');
+ $('curve').setAttribute('d','M15 '+y(p.start)+p.points.map(a=>'L'+x(a.t)+' '+y(a.x)).join(''));
+ for(const [id,a] of [['cut',p.points[0]],['end',p.points.at(-1)]]){
+  $(id).setAttribute('cx',x(a.t));$(id).setAttribute('cy',y(a.x));
+ }
+ $('elapsed').textContent=fixed(duration*1000)+' ms';
+ $('result').textContent='Alvo '+fixed(p.target)+' mm · Parada '+fixed(p.end)+' mm · '+(Math.abs(p.error)<.005?'No alvo':fixed(Math.abs(p.error))+(p.error>0?' mm além':' mm antes'));
+ $('prediction').textContent+=' · '+fixed(p.v)+' mm/s · Corte em X '+fixed(p.cut)+' mm · Antecipação calculada '+fixed(p.lead)+' mm'+(p.lead>12?' · Distância insuficiente':'')+(p.end<0||p.end>100?' · Fora do curso':'');
+}
+$('zero').onclick=()=>{stop();offset=timeline[pos].counter;renderCNC()};
+$('resetZero').onclick=()=>{offset=0;renderCNC()};
+$('cSeek').oninput=e=>{stop();show(+e.target.value)};
+for(const id of ['latency','decel','nc'])$(id).onchange=()=>{stop();renderCNC()};
+$('learn').onclick=()=>{stop();estimate=projection.next;renderCNC()};
+$('resetLearn').onclick=()=>{estimate=800;renderCNC()};
+$('cExport').onclick=()=>{
+ stop();
+ const p=projection;
+ download('smart-stop.csv','time_s,x_mm,target_mm,phase\n'+[[0,p.start,p.target,'start'],...p.points.map((a,i)=>[a.t,a.x,p.target,i?'response':'cut'])].map(v=>v.join(',')).join('\n')+'\n');
+};
+$('scale').onchange=()=>{
+ const value=$('scale').value;
+ const bits=Array.from({length:value==='none'?0:value==='short'?15:24},(_,i)=>(Number(value)>>i)&1);
+ $('manual').textContent=(bits.join('')||'Sem quadro')+' · '+mm(Factory.manual(bits));
+};
+$('scale').onchange();
 window.addEventListener('resize',draw);simulate();
 </script></body></html>
