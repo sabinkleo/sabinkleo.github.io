@@ -22,11 +22,14 @@ section{border:1px solid #8c78a0;border-radius:4px;padding:20px;min-width:0}sect
 #readout,#inspect,#detail{font:15px/1.6 monospace;overflow-wrap:anywhere}#readout{color:#622eb0}#seek{flex:1;min-width:70px}.bad{color:#a52a21}#log{max-height:225px;overflow:auto;margin-top:10px}#log button{display:grid;grid-template-columns:1fr 1fr 1fr 2fr;width:100%;border:0;border-top:1px solid #aaa;border-radius:0;text-align:left;font:14px/1.5 monospace;align-items:center}
 details{margin-top:22px;border-top:1px solid;padding-top:16px}#hex{width:100%;font:15px monospace;margin:10px 0}input[type=file]{width:100%;font-size:14px}output{display:block;margin-top:8px}li{margin-bottom:10px}
 @media(max-width:820px){.bench{grid-template-columns:1fr}section{padding:13px}.controls{gap:9px;padding:12px}.controls button{flex:auto}#scope{height:142px}h1{font-size:44px}#log button{padding:5px;font-size:12px}main{margin-top:16px}}
+#fabrica{margin:18px 0;scroll-margin-top:20px}#fBus{white-space:pre-wrap;overflow-wrap:anywhere;background:#241637;color:#fbf8ff;padding:16px;line-height:1.8;font-size:14px}
+#fTrace{display:flex;gap:1px;margin:8px 0}#fTrace span{flex:1;min-width:0;text-align:center;font:12px/20px monospace;color:white;overflow:hidden}
+#fabrica code{overflow-wrap:anywhere}#fabrica button:disabled{opacity:.65;cursor:default}
 </style></head>
 <body><header><a href="/pt/">Vértice <em>Labs</em></a><small>Engenharia / 01</small><button id="theme">Mudar tema</button></header>
 <main><small>USB · GIP · PCAPNG</small>
 <h1>Do controle <em>ao pacote</em></h1>
-<p>Movimente o eixo X por simulação. Escolha uma falha e veja onde a sequência muda. Tudo roda neste navegador.</p>
+<p>Movimente o eixo X por simulação. Escolha uma falha e veja onde a sequência muda. Tudo roda neste navegador. <a href="#fabrica">Ver a fábrica virtual ↓</a></p>
 <div class="controls">
 <label>Cenário<select id="mode"><option value="ok">Sinal normal</option><option value="loss">Perder pacote</option><option value="short">Truncar pacote</option><option value="delay">Atrasar pacote</option><option value="out">Inverter direção</option></select></label>
 <label>Cadência<select id="period"><option value="4">4 ms · 250 Hz</option><option value="8">8 ms · 125 Hz</option><option value="2">2 ms · 500 Hz</option></select></label>
@@ -51,6 +54,37 @@ details{margin-top:22px;border-top:1px solid;padding-top:16px}#hex{width:100%;fo
 <section><small>03 / Win32 · simulação</small><h2>Dispositivo ou driver?</h2>
 <label>Segundo inventário<select id="snapshot"><option value="same">Sem alteração</option><option value="driver">Trocar driver</option><option value="link">Remover vínculo</option><option value="gone">Desconectar controle</option></select></label>
 <p id="correlation" aria-live="polite"></p><p>Identidade fictícia por instância. O endpoint sozinho não identifica o controle. O navegador não consulta dispositivos, drivers ou arquivos do Windows.</p></section>
+<section id="fabrica">
+<div class="row"><small>04 / Automação industrial · simulação local</small><b id="fAlarm" role="status"></b></div>
+<h2>Fábrica virtual</h2>
+<p>O analógico comanda a velocidade do carro. Compare a referência violeta com o encoder verde. Cada passo usa o tempo gravado na captura USB.</p>
+<div class="controls">
+<label>Falha industrial<select id="fFault"><option value="ok">Operação normal</option><option value="jam">Travar o carro</option><option value="can">Perder CAN</option><option value="crc">Corromper CRC</option></select></label>
+<label><span id="fLimitLabel">Tolerância 0,25 mm</span><input type="range" min="5" max="250" step="5" value="25" id="fLimit"></label>
+<button id="fRun" class="primary">Reproduzir eixo</button><button id="fStep">Passo →</button>
+</div>
+<svg viewBox="0 0 720 230" role="img" aria-label="Carro linear de 100 mm com posição de referência e encoder" style="display:block;width:100%;margin:10px auto;max-width:880px">
+<defs><pattern id="ticks" width="31" height="18" patternUnits="userSpaceOnUse" x="50"><path d="M0 0V18 M6 10V18 M12 10V18 M18 10V18 M24 10V18" stroke="#5b496f" stroke-width="2"/></pattern></defs>
+<rect x="24" y="59" width="672" height="100" rx="4" fill="#ece0fc" stroke="#8c78a0"/>
+<path d="M50 82H670M50 135H670" stroke="#5b496f" stroke-width="9"/>
+<path d="M50 108H670" stroke="#8c78a0" stroke-width="14" stroke-dasharray="4 5"/>
+<rect x="50" y="162" width="621" height="18" fill="url(#ticks)"/>
+<g font-family="monospace" font-size="21" fill="#241637" text-anchor="middle"><text x="50" y="209">0</text><text x="205" y="209">25</text><text x="360" y="209">50</text><text x="515" y="209">75</text><text x="655" y="209">100 mm</text></g>
+<g id="fCar" fill="#25633f"><rect x="-31" y="65" width="62" height="87" rx="4"/><path d="M-17 78H17M-17 139H17" stroke="white" stroke-width="5"/><path d="M-10 153H10L0 166Z"/></g>
+<g id="fMark" fill="#622eb0"><path d="M-13 21H13L0 40Z"/><path d="M0 35V160" stroke="#622eb0" stroke-dasharray="6 4" stroke-width="4"/></g>
+</svg>
+<div class="row"><b id="fRef" style="color:#622eb0"></b><b id="fEnc" style="color:#25633f"></b><b id="fErr"></b></div>
+<input id="fSeek" type="range" style="width:100%" aria-label="Percorrer a captura industrial" min="0">
+<div id="fTrace" aria-label="Histórico de diagnósticos"></div><p id="fTime"></p>
+<div class="row"><button id="fJump">Primeiro alerta</button><a href="#mode">Mudar o sinal USB ↑</a></div>
+<details open><summary>Barramentos e diagnóstico do CLP</summary><pre id="fBus"></pre>
+<p>CAN 0x181 carrega posição e referência em centésimos de mm, byte baixo primeiro. Modbus lê quatro registros pela função 03. Eles representam referência, encoder, validade USB e validade CAN. FFFF indica encoder ausente. O CLP simulado verifica primeiro o CRC da resposta RTU. TCP é uma comparação independente.</p>
+<p>0 normal · 1 entrada USB inválida · 2 sem CAN · 3 CRC inválido · 4 desvio acima da tolerância. A simulação continua calculando a trajetória após o alerta. Sem comando físico.</p></details>
+<details><summary>Exportar para OpenPLC, Node-RED e Grafana</summary>
+<p>O programa ST usa IW0 a IW3 para os registros e IW4 para a validade RTU (1 ou 0). MW0 recebe o diagnóstico. O CSV inclui os valores esperados a cada passo. Nenhuma saída física é mapeada.</p>
+<div class="row"><button id="fST">OpenPLC · ST ↓</button><button id="fCSV">Sinais · CSV ↓</button><button id="fNode">Node-RED ↓</button><button id="fGraf">Grafana ↓</button></div>
+<p>O fluxo Node-RED contém uma fotografia da amostra selecionada. Em uma instância local de teste, importe o fluxo e configure o Prometheus para ler <code>/vertice-sim/metrics</code> nessa instância. Importe o painel no Grafana selecionando o Prometheus. A página não conecta serviços externos.</p></details>
+</section>
 <section><h2>Decodificar outra amostra</h2>
 <label for="hex">Hexadecimal · entrada IN</label><input id="hex" value="20 00 01 0E 10 00 00 00 00 00 00 80 00 00 00 00 00 00" spellcheck="false">
 <button id="decode">Ler bytes</button> <button id="cut">Retirar último byte</button>
@@ -66,6 +100,7 @@ details{margin-top:22px;border-top:1px solid;padding-top:16px}#hex{width:100%;fo
 <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-gipusb/ff8092de-b56e-4bbc-8e6e-71957afa9172">Consultar o relatório de gamepad da Microsoft</a></details>
 <details><summary>Integrações da bancada</summary><p>A captura e os dois CSVs acima representam a mesma sessão. O arquivo de cinco colunas alimenta o coletor de manutenção. O formato v1 preserva a qualidade da observação. Explore também as outras bancadas do site.</p>
 <nav><a href="/pt/tools/cad/">Abrir Draft</a><a href="/estudos/mecatronica/">Mecatrônica</a><a href="/en/lab/">Dinamômetro (EN)</a></nav></details></main>
+<script src="./factory.js"></script>
 <script id="codec">
 'use strict';
 const hex=n=>n.toString(16).toUpperCase().padStart(2,'0');
@@ -181,7 +216,7 @@ function draw(){
  });
 }
 function show(i){
- pos=(i+data.length)%data.length;const r=data[pos],b=r.b;
+ pos=(i+data.length)%data.length;displayFactory();const r=data[pos],b=r.b;
  const ev=events[pos];
  $('event').textContent='Evento '+ev.seq+' · '+ev.monotonic_ms+' ms · '+ev.event_kind+' · máquina sem observação';
  $('seek').value=pos;$('packet').textContent='Pacote '+(pos+1)+' / '+data.length+' · '+b.length+' B';
@@ -199,10 +234,10 @@ function show(i){
  const log=$('log');Array.from(log.children).forEach((e,j)=>e.setAttribute('aria-pressed',j===pos));
  log.scrollTop=log.children[pos].offsetTop-log.children[0].offsetTop-74;draw();
 }
-function stop(){clearInterval(timer);timer=null;$('play').textContent='Reproduzir'}
+function stop(){clearInterval(timer);timer=null;$('fRun').textContent='Reproduzir eixo';$('play').textContent='Reproduzir'}
 function load(rows,title,index=0){
  stop();raw=rows;source=title;data=analyze(rows,+$('period').value);
- events=telemetry(data);
+ events=telemetry(data);recalculate();
  $('totals').textContent=events.length+' eventos · '+events.filter(e=>e.event_kind==='warning').length+' avisos';
  $('origin').textContent=title;$('error').textContent='';
  $('count').textContent=data.filter(r=>r.issues.length).length+' com alerta';
@@ -219,7 +254,7 @@ function simulate(){
  $('gainLabel').textContent='Amplitude '+$('gain').value+'%';
  load(generate($('mode').value,+$('period').value,+$('gain').value),'Simulação local',12);
 }
-$('play').onclick=()=>{if(timer)return stop();$('play').textContent='Pausar';timer=setInterval(()=>show(pos+1),180)};
+$('play').onclick=()=>{if(timer)return stop();$('play').textContent='Pausar';$('fRun').textContent='Pausar';timer=setInterval(()=>show(pos+1),180)};
 $('next').onclick=()=>{stop();show(pos+1)};
 $('jump').onclick=()=>{stop();show(data.findIndex(r=>r.issues.length))};
 $('scope').onclick=e=>{stop();const t=(e.offsetX-10)/Math.max(1,e.target.clientWidth-20)*data.at(-1).t;show(data.reduce((a,r,i)=>Math.abs(r.t-t)<Math.abs(data[a].t-t)?i:a,0))};
@@ -251,5 +286,51 @@ for(const fmt of ['csv','legacy','jsonl'])$(fmt).onclick=()=>{
  a.href=URL.createObjectURL(new Blob([serialize(events,fmt)],{type:'text/plain;charset=utf-8'}));
  a.download='usb-'+(fmt==='legacy'?'collector.csv':'v1.'+fmt);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
+let timeline=[];
+function recalculate(){
+ const limit=+$('fLimit').value;
+ $('fLimitLabel').textContent='Tolerância '+mm(limit);
+ timeline=Factory.run(data,$('fFault').value,limit);
+ $('fSeek').max=timeline.length-1;
+ $('fJump').disabled=!timeline.some(r=>r.code);
+ $('fTrace').replaceChildren(...timeline.map(r=>{
+  const s=document.createElement('span');s.style.background=r.code?'#b7352b':'#25633f';s.textContent=r.code||'·';return s;
+ }));
+}
+function mm(n){return n===null?'indisponível':(n/100).toFixed(2).replace('.',',')+' mm'}
+function displayFactory(){
+ const r=timeline[pos],m=r.regs?r.measured:null;
+ $('fSeek').value=pos;
+ $('fCar').setAttribute('transform','translate('+(50+6.2*r.actual/100)+',0)');
+ $('fCar').setAttribute('opacity',m===null?'.25':'1');
+ $('fMark').setAttribute('transform','translate('+(50+6.2*r.reference/100)+',0)');
+ $('fRef').textContent='Referência '+mm(r.reference);
+ $('fEnc').textContent='Encoder '+mm(m);
+ $('fErr').textContent=m===null?'Sem leitura':'Desvio '+mm(Math.abs(m-r.reference));
+ $('fTime').textContent='Amostra '+(pos+1)+' de '+timeline.length+' · '+r.t+' ms · '+timeline.filter(v=>v.code).length+' amostras com alerta';
+ $('fAlarm').textContent=['Operação normal','Entrada USB inválida','CAN ausente','CRC inválido','Desvio de posição'][r.code];
+ $('fAlarm').className=r.code?'bad':'';
+ $('fRun').textContent=timer?'Pausar':'Reproduzir eixo';
+ Array.from($('fTrace').children).forEach((s,i)=>s.style.outline=i===pos?'2px solid #241637':'none');
+ const dump=bytes=>bytes.map(hex).join(' ');
+ $('fBus').textContent=['CAN 181h  '+(r.can?dump(r.can.bytes):'sem quadro'),
+ 'RTU TX    '+dump(r.rtuRequest),'RTU RX    '+dump(r.rtuResponse),
+ 'TCP TX    '+dump(r.tcpRequest),'TCP RX    '+dump(r.tcpResponse),
+ 'IW0…3     '+(r.regs?r.regs.join(' / '):'descartados'),'MW0       '+r.code].join('\n');
+}
+$('fFault').onchange=()=>{stop();recalculate();show(Math.min(12,timeline.length-1))};
+$('fLimit').oninput=()=>{recalculate();displayFactory()};
+$('fSeek').oninput=e=>{stop();show(+e.target.value)};
+$('fJump').onclick=()=>{stop();show(timeline.findIndex(r=>r.code))};
+$('fRun').onclick=()=>$('play').click();
+$('fStep').onclick=()=>$('next').click();
+function download(name,s){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+$('fST').onclick=()=>download('eixo.st',Factory.plc(+$('fLimit').value,+$('period').value));
+$('fCSV').onclick=()=>download('eixo.csv','t_ms,IW0,IW1,IW2,IW3,IW4,MW0_expected\n'+timeline.map(r=>[r.t,...(r.regs||[0,65535,0,0]),Number(!!r.regs),r.code].join(',')).join('\n')+'\n');
+$('fNode').onclick=()=>download('eixo-flow.json',JSON.stringify(Factory.bridge(timeline[pos]),null,2));
+$('fGraf').onclick=()=>download('eixo-grafana.json',JSON.stringify(Factory.dashboard(),null,2));
 window.addEventListener('resize',draw);simulate();
 </script></body></html>
