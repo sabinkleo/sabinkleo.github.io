@@ -1,7 +1,6 @@
 """Read-only design review. Only selected public sources, never credentials, enter prompts."""
 import json
 import os
-import re
 import textwrap
 from pathlib import Path
 from urllib.error import HTTPError
@@ -42,8 +41,6 @@ def propose(url, key, model, context, plain=False):
                   "Títulos exatos na ordem: " + ", ".join(FIELDS))
     body = dict(model=model, max_tokens=1200, stream=False, messages=[
         dict(role='system', content=prompt), dict(role='user', content=context)])
-    if not plain and parts.hostname == 'models.github.ai':
-        body['response_format'] = {'type':'json_object'}
     req = Request(url.rstrip('/')+'/chat/completions', data=json.dumps(body).encode(),
                   headers={'Accept':'application/json','User-Agent':'vertice-ideas/1','Authorization':'Bearer '+key, 'Content-Type':'application/json'})
     with build_opener(NoRedirect()).open(req, timeout=45) as res:
@@ -60,6 +57,10 @@ def propose(url, key, model, context, plain=False):
                 data[title.strip(' #*-0123456789.)')] = value.strip()
     else:
         data, _ = json.JSONDecoder().raw_decode(raw[raw.index('{'):])
+    return format_idea(data, key)
+
+
+def format_idea(data, key=None):
     result = []
     for field in FIELDS:
         value = data[field]
@@ -68,8 +69,9 @@ def propose(url, key, model, context, plain=False):
         if not isinstance(value, str) or not 5 <= len(value.strip()) <= 1600:
             raise ValueError()
         value = ' '.join(value.split())
-        if any(x in value for x in ('://', '<', '>', key)):
+        if (key and key in value) or '://' in value or (key and ('<' in value or '>' in value)):
             raise ValueError()
+        value = value.replace('<','‹').replace('>','›')
         result.append('### '+field+'\n\n'+textwrap.fill(value, width=84, initial_indent='    ', subsequent_indent='    '))
     return '\n\n'.join(result)
 
@@ -81,35 +83,37 @@ def main():
     src = Path(path).read_text()
     start = (idx//len(TOPICS)*3200) % max(1,len(src)-3500)
     context = f'{topic} · {path}\n'+src[start:start+4200]
-    providers = [
-        ('FreeLLM', env('FREELLM_BASE_URL'), env('FREELLM_API_KEY'), env('FREELLM_MODEL','auto')),
-        ('GitHub Models','https://models.github.ai/inference',env('MODELS_TOKEN'),env('IDEAS_MODEL','openai/gpt-4.1-mini'))]
+    Path('build').mkdir(exist_ok=True)
     report = f"# Vértice Labs · {topic}\n\n`{path}` · `{env('GITHUB_SHA','local')[:12]}`\n\n"
-    providers.append(providers[-1])
-    for attempt, (name, base, key, model) in enumerate(providers):
-        if not base or not key:
-            print(name, 'sem configuração completa')
-            continue
-        try:
-            idea = propose(base, key, model, context, plain=attempt==2)
-        except HTTPError as exc:
-            print(name, 'HTTP', exc.code)
-        except Exception as exc:
-            print(name, type(exc).__name__)
-        else:
-            print('Proposta gerada por', name)
-            print('Título validado', ascii(idea.split('### Evidência')[0][:150]))
-            report += 'Proposta para revisão · '+name+'\n\n'+idea
-            break
+    if env('LOCAL_REVIEW') == '1':
+        name = 'Qwen 2.5 3B · CPU do Actions'
+        idea = format_idea(json.loads(Path('build/local.json').read_text()))
     else:
-        report += 'Sem resposta válida dos modelos. Nenhuma proposta gerada.'
+        name = 'FreeLLM'
+        key, base = env('FREELLM_API_KEY'), env('FREELLM_BASE_URL')
+        idea = None
+        if base and key:
+            for plain in (False, True):
+                try:
+                    idea = propose(base, key, env('FREELLM_MODEL','auto'), context, plain)
+                    break
+                except HTTPError as exc:
+                    print(name, 'HTTP', exc.code)
+                    break
+                except Exception as exc:
+                    print(name, type(exc).__name__)
+        if not idea:
+            print('FreeLLM indisponível. Preparando inferência local.')
+            Path('build/context.json').write_text(json.dumps(dict(context=context,fields=FIELDS)))
+            return
+    print('Proposta gerada por', name)
+    print('Título validado', ascii(idea.split('### Evidência')[0][:150]))
+    report += 'Proposta para revisão · '+name+'\n\n'+idea
     Path('build').mkdir(exist_ok=True)
     Path('build/ideas.md').write_text(report+'\n')
     if env('GITHUB_STEP_SUMMARY'):
         with open(env('GITHUB_STEP_SUMMARY'),'a') as out:
             print(report, file=out)
-    if 'Proposta para revisão · ' not in report:
-        raise SystemExit(1)
 
 
 if __name__ == '__main__':
