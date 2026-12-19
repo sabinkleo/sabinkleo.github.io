@@ -53,7 +53,7 @@ class PublicEditionTests(unittest.TestCase):
         self.assertEqual(rss.findtext("channel/item/link"), canonical)
         self.assertEqual(rss.findtext("channel/item/title"), self.record["social_package"]["rss"]["title"])
         sitemap = ET.parse(self.out / "sitemap.xml")
-        self.assertEqual([el.text for el in sitemap.findall(".//{*}loc")], [sitegen.BASE, canonical])
+        self.assertEqual([el.text for el in sitemap.findall(".//{*}loc")], [sitegen.BASE, sitegen.BASE + "hyper-radar/", sitegen.BASE + "radar-ao-vivo/", canonical])
 
     def test_unapproved_editions_are_absent_and_obsolete_generated_pages_are_removed(self):
         sitegen.build([self.record], self.out)
@@ -80,7 +80,7 @@ class PublicEditionTests(unittest.TestCase):
         self.assertIn(r"\u003cscript\u003e", text)
 
     def test_prevents_reserved_paths_unsafe_sources_and_unsafe_tool_urls(self):
-        for field, value in [("slug","../escape"), ("slug","assets"), ("related_tool","//external.test/")]:
+        for field, value in [("slug","../escape"), ("slug","assets"), ("slug","hyper-radar"), ("related_tool","//external.test/")]:
             with self.subTest(field=field, value=value):
                 bad = copy.deepcopy(self.record)
                 bad[field] = value
