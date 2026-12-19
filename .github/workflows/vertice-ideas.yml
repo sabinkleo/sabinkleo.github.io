@@ -1,0 +1,39 @@
+name: Vértice · ideias de engenharia
+on:
+  schedule:
+    - cron: '23 2,8,14,20 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/vertice-ideas.yml'
+      - 'tools/vertice_ideas.py'
+permissions:
+  contents: read
+  models: read
+concurrency:
+  group: vertice-ideas
+  cancel-in-progress: false
+jobs:
+  ideas:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Propor melhoria com contexto público
+        env:
+          FREELLM_API_KEY: ${{ secrets.FREELLM_API_KEY }}
+          FREELLM_BASE_URL: ${{ vars.FREELLM_BASE_URL }}
+          FREELLM_MODEL: ${{ vars.FREELLM_MODEL || 'auto' }}
+          MODELS_TOKEN: ${{ github.token }}
+          IDEAS_MODEL: ${{ vars.IDEAS_MODEL || 'openai/gpt-4.1-mini' }}
+        run: python3 tools/vertice_ideas.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ideias-${{ github.run_number }}
+          path: build/ideas.md
+          retention-days: 60

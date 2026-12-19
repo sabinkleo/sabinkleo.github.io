@@ -28,11 +28,13 @@ details{margin-top:22px;border-top:1px solid;padding-top:16px}#hex{width:100%;fo
 #cnc{scroll-margin-top:14px}#digits{font:600 clamp(26px,5vw,48px) monospace;color:#622eb0}
 #cnc svg{display:block;width:100%;max-width:760px;margin:14px auto;background:#f5eeff;font:18px monospace}
 #cnc #waves{background:#241637}#waves path{fill:none;stroke-width:3}#manual{overflow-wrap:anywhere}
+#cam{scroll-margin-top:12px}#cam input{width:100%;min-width:0}#cam label{min-width:0}#camSheet{display:block;width:100%;height:clamp(240px,46vw,420px);background:#f8f4fd;margin:12px 0;border:1px solid #d8cbe9}
+#camCode{background:#241637;color:white;padding:14px;max-height:280px;overflow:auto}#camXY{font:600 17px monospace;color:#622eb0}
 </style></head>
 <body><header><a href="/pt/">Vértice <em>Labs</em></a><small>Engenharia / 01</small><button id="theme">Mudar tema</button></header>
 <main><small>USB · GIP · PCAPNG</small>
 <h1>Do controle <em>ao pacote</em></h1>
-<p>Movimente o eixo X por simulação. Escolha uma falha e veja onde a sequência muda. Tudo roda neste navegador. <a href="#fabrica">Ver a fábrica virtual ↓</a> · <a href="#cnc">DRO e Smart-Stop ↓</a></p>
+<p>Movimente o eixo X por simulação. Escolha uma falha e veja onde a sequência muda. Tudo roda neste navegador. <a href="#fabrica">Ver a fábrica virtual ↓</a> · <a href="#cnc">DRO e Smart-Stop ↓</a> · <a href="#cam">Simular DXF ↓</a></p>
 <div class="controls">
 <label>Cenário<select id="mode"><option value="ok">Sinal normal</option><option value="loss">Perder pacote</option><option value="short">Truncar pacote</option><option value="delay">Atrasar pacote</option><option value="out">Inverter direção</option></select></label>
 <label>Cadência<select id="period"><option value="4">4 ms · 250 Hz</option><option value="8">8 ms · 125 Hz</option><option value="2">2 ms · 500 Hz</option></select></label>
@@ -115,6 +117,39 @@ details{margin-top:22px;border-top:1px solid;padding-top:16px}#hex{width:100%;fo
 <label>Leitura avulsa<select id="scale"><option value="1250">+12,50 mm</option><option value="-325">−3,25 mm</option><option value="short">Truncada</option><option value="none">Ausente</option></select></label>
 <p id="manual"></p>Complemento de dois, bit menos significativo primeiro. Esta régua é apenas um visor e não alimenta o CNC.</details>
 </section>
+<section id="cam">
+<div class="row"><small>06 / CAD → CNC · simulação XY</small><a href="/pt/tools/cad/">Abrir Vértice Draft ↗</a></div>
+<h2>Da peça à trajetória</h2>
+<p>Edite a placa com quatro furos ou exporte seu desenho no Draft e abra o DXF aqui. Cada divisão da grade vale 10 mm.</p>
+<div class="controls">
+<label>Largura (mm)<input type="number" id="cw" min="30" max="500" value="120"></label>
+<label>Altura (mm)<input type="number" id="ch" min="30" max="500" value="80"></label>
+<label>Furo Ø (mm)<input type="number" id="cd" min="1" max="19" value="8"></label>
+<button id="plateBtn">Gerar placa</button>
+<label>DXF local<input type="file" id="dxfFile" accept=".dxf"></label>
+</div>
+<p id="camError" role="alert" class="bad"></p>
+<div class="row"><b id="camInfo"></b><span id="camXY"></span></div>
+<svg id="camSheet" role="img" aria-label="Planta XY com trajetória programada e percurso já simulado" preserveAspectRatio="xMidYMid meet">
+<defs><pattern id="camGrid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" stroke="#d8cbe9" stroke-width=".25" fill="none"/></pattern></defs>
+<g transform="scale(1,-1)" fill="none">
+<rect id="paper" fill="url(#camGrid)"/>
+<path id="travel" stroke="#846b97" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+<path id="outline" stroke="#622eb0" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<path id="machined" stroke="#16724b" stroke-width="4" vector-effect="non-scaling-stroke"/>
+<circle id="toolXY" fill="#241637" stroke="white" stroke-width="2" vector-effect="non-scaling-stroke"/>
+</g></svg>
+<div class="row"><code id="camLine"></code><span id="camClock"></span></div>
+<label>Tempo da simulação<input type="range" min="0" max="10000" value="0" id="camSeek"></label>
+<div class="controls">
+<button id="camPlay" class="primary">Simular a 10×</button><button id="camNext">Próximo bloco</button>
+<label>Avanço<select id="camFeed"><option>600</option><option selected>1200</option><option>2400</option></select>mm/min</label>
+<button id="camSave">G-code · TXT ↓</button></div>
+<p>Violeta indica o desenho, verde o trecho percorrido e tracejado o deslocamento rápido. Os contadores XY simulam 0,01 mm por borda. O ensaio XY tem curso próprio e não altera a captura USB.</p>
+<details><summary>Ver programa e limites do simulador</summary>
+<p>DXF ASCII em mm até 256 KiB. LINE, CIRCLE e LWPOLYLINE reta, coordenadas de −500 a 500 mm. Círculos em 64 segmentos. A importação segue a ordem das entidades. G0 usa 3.000 mm/min. Sem eixo Z, compensação de ferramenta, aceleração ou comando de máquina. Não use o programa em equipamento real.</p>
+<pre id="camCode"></pre></details>
+</section>
 <section><h2>Decodificar outra amostra</h2>
 <label for="hex">Hexadecimal · entrada IN</label><input id="hex" value="20 00 01 0E 10 00 00 00 00 00 00 80 00 00 00 00 00 00" spellcheck="false">
 <button id="decode">Ler bytes</button> <button id="cut">Retirar último byte</button>
@@ -129,10 +164,11 @@ details{margin-top:22px;border-top:1px solid;padding-top:16px}#hex{width:100%;fo
 <li>O arquivo contém uma seção, a descrição da interface e um bloco por evento. O relógio começa numa época sintética. Não há captura do barramento físico, enumeração ou autenticação.</li></ol>
 <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-gipusb/ff8092de-b56e-4bbc-8e6e-71957afa9172">Consultar o relatório de gamepad da Microsoft</a></details>
 <details><summary>Integrações da bancada</summary><p>A captura e os dois CSVs acima representam a mesma sessão. O arquivo de cinco colunas alimenta o coletor de manutenção. O formato v1 preserva a qualidade da observação. Explore também as outras bancadas do site.</p>
-<nav><a href="/pt/tools/cad/">Abrir Draft</a><a href="/estudos/mecatronica/">Mecatrônica</a><a href="/en/lab/">Dinamômetro (EN)</a></nav></details></main>
+<nav><a href="/pt/tools/cad/">Abrir Draft</a><a href="/estudos/mecatronica/">Mecatrônica</a><a href="/en/lab/">Dinamômetro (EN)</a><a href="https://github.com/sabinkleo/sabinkleo.github.io/actions/workflows/vertice-ideas.yml">Ideias de engenharia no Actions</a></nav></details></main>
 <script src="./factory.js?v=pcnt1"></script>
 <script src="./smart_stop_model.js"></script>
 <script src="./cnc.js"></script>
+<script src="./cam.js"></script>
 <script id="codec">
 'use strict';
 const hex=n=>n.toString(16).toUpperCase().padStart(2,'0');
@@ -415,5 +451,66 @@ $('scale').onchange=()=>{
  $('manual').textContent=(bits.join('')||'Sem quadro')+' · '+mm(Factory.manual(bits));
 };
 $('scale').onchange();
+function setupCam(){
+ let paths,job,name,elapsed=0,frame=0,last=0,version=0;
+ function pause(){
+  cancelAnimationFrame(frame);frame=0;$('camPlay').textContent='Simular a 10×';
+ }
+ const seg=(a,b)=>'M'+a.join(' ')+'L'+b.join(' ');
+ function render(t){
+  elapsed=Math.min(t,job.time);
+  const {xy,m,index}=Cam.sample(job,elapsed,Factory);
+  const q=xy.map(n=>n/100);
+  $('camSeek').value=Math.round(elapsed/job.time*10000);
+  $('camClock').textContent=fixed(elapsed)+' / '+fixed(job.time)+' s';
+  $('camLine').textContent='N'+(index+1)+' · '+m.line;
+  $('camXY').textContent='X '+mm(xy[0])+' · Y '+mm(xy[1]);
+  $('camInfo').textContent=name+' · '+job.moves.length+' blocos';
+  $('toolXY').setAttribute('cx',q[0]);$('toolXY').setAttribute('cy',q[1]);
+  $('machined').setAttribute('d',job.moves.slice(0,index).filter(v=>v.cut).map(v=>seg(v.a,v.b)).join('')+(m.cut?seg(m.a,q):''));
+ }
+ function loadPart(part,title){
+  const next=Cam.plan(part,+$('camFeed').value);
+  pause();paths=part;job=next;name=title;
+  $('camError').textContent='';$('camCode').textContent=job.code;
+  const all=[[0,0],...part.flat()],xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+  const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;
+  const pad=Math.max(3,Math.max(w,h)*.07);
+  $('camSheet').setAttribute('viewBox',[x-pad,-y-h-pad,w+2*pad,h+2*pad].join(' '));
+  for(const [k,v] of Object.entries({x:x-pad,y:y-pad,width:w+2*pad,height:h+2*pad}))$('paper').setAttribute(k,v);
+  $('toolXY').setAttribute('r',pad*.27);
+  for(const id of ['outline','travel'])$(id).setAttribute('d',job.moves.filter(m=>m.cut===(id==='outline')).map(m=>seg(m.a,m.b)).join(''));
+  render(0);
+ }
+ function tick(now){
+  render(elapsed+Math.max(0,now-last)/100);last=now;
+  if(elapsed>=job.time)pause();else frame=requestAnimationFrame(tick);
+ }
+ $('camPlay').onclick=()=>{
+  if(frame)return pause();
+  stop();if(elapsed>=job.time)render(0);
+  last=performance.now();frame=requestAnimationFrame(tick);$('camPlay').textContent='Pausar XY';
+ };
+ $('camNext').onclick=()=>{pause();render(job.moves.find(m=>m.end>elapsed)?.end??0)};
+ $('camSeek').oninput=e=>{pause();render(job.time*e.target.value/10000)};
+ $('camFeed').onchange=()=>loadPart(paths,name);
+ $('camSave').onclick=()=>download('trajetoria-xy.txt',job.code);
+ $('plateBtn').onclick=()=>{
+  version++;
+  try{loadPart(Cam.plate(+$('cw').value,+$('ch').value,+$('cd').value),'Placa')}
+  catch{$('camError').textContent='Use lados de 30 a 500 mm e furos de 1 a menos de 20 mm. A peça anterior foi mantida.'}
+ };
+ $('dxfFile').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  const ticket=++version;e.target.value='';pause();
+  try{
+   if(file.size>262144)throw Error('Limite de 256 KiB.');
+   const part=Cam.parse(await file.text());
+   if(ticket===version)loadPart(part,'DXF local');
+  }catch(err){if(ticket===version)$('camError').textContent=err.message+' A peça anterior foi mantida.'}
+ };
+ $('plateBtn').click();
+}
+setupCam();
 window.addEventListener('resize',draw);simulate();
 </script></body></html>
