@@ -16,9 +16,21 @@ class Ideas(unittest.TestCase):
         def run(text):
             msg = json.dumps(dict.fromkeys(agent.FIELDS, text))
             raw = json.dumps({'choices':[{'message':{'content':msg}}]})
-            opener.return_value.open.return_value = io.BytesIO(raw.encode())
+            stream = io.BytesIO(raw.encode())
+            stream.status = 200
+            opener.return_value.open.return_value = stream
             return agent.propose('https://example.org', 'dummy', 'test','public')
         self.assertIn('Teste de aceitação', run('Alterar o painel'))
         for value in ['dummy', 'https://example.org', '<iframe>']:
             with self.assertRaises(ValueError):
                 run(value)
+
+    @patch.object(agent, 'build_opener')
+    def test_recovery(self, opener):
+        for plain, text in [(True, '\n'.join(k+': Alterar o painel' for k in agent.FIELDS)),
+                            (False,'Resultado: '+json.dumps(dict.fromkeys(agent.FIELDS,['Alterar','o painel'])))]:
+            raw = json.dumps({'choices':[{'message':{'content':text}}]})
+            stream = io.BytesIO(raw.encode())
+            stream.status = 200
+            opener.return_value.open.return_value = stream
+            self.assertIn('Alterar o painel',agent.propose('https://example.org','dummy','test','sample',plain))
