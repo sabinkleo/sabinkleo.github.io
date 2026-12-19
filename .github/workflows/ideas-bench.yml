@@ -1,0 +1,27 @@
+name: Vértice · comparação de modelos CPU
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tools/ideas-bench.mjs'
+      - '.github/workflows/ideas-bench.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    strategy:
+      fail-fast: false
+      matrix:
+        size: ['3b','4b','7b']
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bash tools/ideas-model.sh ${{ matrix.size }}
+      - run: node "$RUNNER_TEMP/ideas/ideas-bench.mjs" "$HOME/.cache/vertice/${{ matrix.size }}.gguf" ${{ matrix.size }}
