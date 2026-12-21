@@ -1,0 +1,84 @@
+---
+const videoId = "hymOcFUkCHU";
+const player = `https://www.youtube-nocookie.com/embed/${videoId}`;
+const original = `https://www.youtube.com/watch?v=${videoId}`;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Maitake Guruguru | Vértice Labs</title>
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <link rel="stylesheet" href="/assets/vl-tokens.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p lang="ja">まいたけダンス</p>
+        <h1>Maitake Guruguru</h1>
+      </header>
+      <figure>
+        <iframe
+          src={player}
+          title="Maitake Dance — vídeo oficial de Juufuutei Raden"
+          width="360"
+          height="640"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="encrypted-media; fullscreen; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+        <figcaption>
+          Juufuutei Raden · <a href={original}>Abrir no YouTube</a>
+        </figcaption>
+      </figure>
+    </main>
+  </body>
+</html>
+
+<style>
+  :global(html) { color-scheme: light; }
+  :global(body) {
+    margin: 0;
+    color: var(--vl-color-text, #241637);
+    background: var(--vl-color-paper, #fffcf8);
+    font: 1rem/1.45 "Space Grotesk", system-ui, sans-serif;
+  }
+  main {
+    box-sizing: border-box;
+    max-width: 42rem;
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 2rem);
+    text-align: center;
+  }
+  header p {
+    margin: 0;
+    color: var(--vl-color-muted, #5b496f);
+    font: 0.75rem/1.4 "IBM Plex Mono", monospace;
+    letter-spacing: 0.08em;
+  }
+  h1 {
+    margin: 0.15em 0 0.35em;
+    font: 400 clamp(2.15rem, 8vw, 3.6rem)/1 "Instrument Serif", Georgia, serif;
+  }
+  figure { margin: 0; }
+  iframe {
+    display: block;
+    box-sizing: border-box;
+    width: min(100%, 22.5rem, max(14rem, 45svh));
+    height: auto;
+    aspect-ratio: 9 / 16;
+    margin-inline: auto;
+    background: #140e1e;
+    border: 1px solid var(--vl-color-line, #8c78a0);
+    border-radius: 4px;
+  }
+  figcaption { margin-top: 0.65rem; font-size: 0.875rem; }
+  a { color: var(--vl-color-accent, #622eb0); text-underline-offset: 0.2em; }
+  a:focus-visible, iframe:focus-visible {
+    outline: 2px solid var(--vl-color-accent, #622eb0);
+    outline-offset: 4px;
+  }
+</style>
