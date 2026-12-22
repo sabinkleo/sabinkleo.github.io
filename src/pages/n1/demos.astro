@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const paths = [
+  { href: '/n1/visao/?treino=endereco', title: 'Conferir estoque', description: 'Compare o endereço da etiqueta ao endereço cadastrado. Reconheça a prateleira correta e uma troca de posição.' },
+  { href: '/n1/confiabilidade/', title: 'Ver evidência e lacuna', description: 'Separe parada observada, falta de telemetria e inspeção sem confirmação.' },
+  { href: '/n1/recursos/', title: 'Comparar consumo', description: 'Compare totais em kWh só quando as duas séries cobrirem a mesma janela por inteiro.' },
+];
+---
+<BaseLayout lang="pt" canonical="/n1/demos/" title="N1 | Demonstrações para o SENAI"
+  description="Três exercícios da bancada N1: endereço de estoque, evidência de parada e cobertura de consumo.">
+  <main id="conteudo" class="demo-index">
+    <header class="opening">
+      <p class="eyebrow">BANCADA N1 / GUIA DE DEMONSTRAÇÕES</p>
+      <h1>Escolha uma demonstração</h1>
+      <p class="lead">Três exercícios curtos para explorar a bancada. Todos usam dados sintéticos e não controlam equipamentos nem alteram estoque real.</p>
+    </header>
+    <nav class="directory" aria-labelledby="titulo-demos">
+      <h2 id="titulo-demos">Por onde começar</h2>
+      <ol>
+        {paths.map(({ href, title, description }, index) => (
+          <li>
+            <span class="number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <a href={href}>{title}</a>
+              <p>{description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <footer class="context">
+      <a href="/n1/bancada/">Ver a bancada completa</a>
+      <a href="/n1/">Ir para o N1</a>
+    </footer>
+  </main>
+</BaseLayout>
+
+<style>
+  .demo-index { inline-size: min(100% - 2rem, 52rem); margin-inline: auto; padding-block: clamp(2rem, 7vw, 4.5rem); color: var(--vl-color-text); font-family: var(--vl-font-sans); overflow-wrap: anywhere; }
+  .opening { padding-block-end: 1.5rem; }
+  .eyebrow, .number { color: var(--vl-color-muted); font: .75rem/1.5 var(--vl-font-mono); letter-spacing: .08em; }
+  .eyebrow { margin-block: 0 .6rem; }
+  h1, h2 { font-family: var(--vl-font-display); font-weight: 400; letter-spacing: -.02em; line-height: 1; }
+  h1 { margin: 0; font-size: clamp(2.7rem, 7vw, 5.2rem); }
+  h2 { margin-block: 0 .7rem; font-size: clamp(1.8rem, 5vw, 2.7rem); }
+  .lead, li p { max-inline-size: 58ch; color: var(--vl-color-muted); }
+  .lead { margin-block: .8rem 0; font-size: 1.1rem; }
+  ol { list-style: none; padding: 0; margin: 0; border-block-end: 1px solid var(--vl-color-line); }
+  li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: .85rem; border-block-start: 1px solid var(--vl-color-line); padding-block: .35rem .7rem; }
+  .number { padding-block-start: .9rem; font-variant-numeric: tabular-nums; }
+  a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--vl-color-accent); text-underline-offset: .2em; text-decoration: underline; }
+  li a { font-size: clamp(1.07rem, 3vw, 1.3rem); font-weight: 650; }
+  a:focus-visible { outline: 2px solid var(--vl-color-focus); outline-offset: 3px; }
+  a:hover { background: var(--vl-color-surface); }
+  li p { margin: 0; }
+  .context { display: flex; flex-wrap: wrap; gap: .15rem 1.2rem; padding-block-start: .55rem; }
+</style>
