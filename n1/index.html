@@ -48,6 +48,7 @@ tr.alerta td:first-child{border-left:4px solid var(--wn)}
 #msg{min-height:1.5em;color:var(--mu);margin:6px 0}
 #res{white-space:pre-wrap;background:var(--sf);border:1px solid var(--bd);border-radius:4px;padding:10px;margin-top:10px}
 details{margin:8px 0}textarea{width:100%;font-family:Consolas,monospace}
+label[for="imp"]{display:block;overflow-wrap:anywhere}
 .vl-nav{display:none}
 .sitebar{background:#10140e;border-top:4px solid #d3fa43;color:#ecebe2}.sitebar>div{max-width:1020px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}.sitebar a{color:#d3fa43;font-size:13px}.sitebar .brand{font-size:18px;font-weight:800;letter-spacing:-.8px;text-decoration:none;color:#ecebe2}.brand span{color:#d3fa43}.context{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.context label{font-size:13px}.context select{max-width:100%}.context-line{max-width:1020px;margin:auto;padding:0 16px 9px;font-size:13px;color:var(--mu)}#store-note{color:var(--er);font-weight:650}h1{font-size:clamp(21px,4vw,33px);letter-spacing:-.035em}#v{min-height:42vh}.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.tw th{white-space:normal}textarea:focus,button:focus-visible,a:focus-visible{outline-offset:2px}
 @media(max-width:650px){header{align-items:flex-start}.context{display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto}.context label{display:grid;gap:3px}.context select{width:100%}nav{gap:0}nav button{padding:9px 6px;font-size:13px}.sitebar>div{padding:8px 14px}.row select{max-width:100%}.tw{max-width:100%}}
@@ -116,6 +117,7 @@ let db, tab='cont', mode='demo', round='A', currentProfile='almox', currentKey='
 const cache=new Map();
 let lotOrder='fifo';
 let memoryOnly=false,storageMessage='';
+const memoryWarning='Armazenamento indisponível. Recarregar ou fechar pode fazer você perder as alterações. Baixe o backup.';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const knownProfile=p=>Object.hasOwn(PERF,p);
@@ -126,7 +128,8 @@ function readKey(key){
 }
 function writeKey(key,raw){
   cache.set(key,raw);
-  if(!memoryOnly)try{localStorage.setItem(key,raw)}catch{memoryOnly=true}
+  if(!memoryOnly)try{localStorage.setItem(key,raw);return true}catch{memoryOnly=true}
+  return false;
 }
 function validate(d){
   if(!d||!Array.isArray(d.itens)||!Array.isArray(d.mov)||!knownProfile(d.perfil))throw Error('Perfil ou listas inválidos.');
@@ -156,8 +159,9 @@ function ld(){
 }
 function sv(){
   if(readKey(currentKey)!==observed){ld();render();$('#store-note').textContent='Outra aba atualizou este perfil. Confira o saldo e repita a operação.';throw Error('Conflito de edição entre abas.')}
-  const raw=JSON.stringify(db);writeKey(currentKey,raw);observed=raw;storageMessage='';
-  if(memoryOnly)$('#store-note').textContent='Armazenamento indisponível. Baixe o backup antes de fechar.';
+  const raw=JSON.stringify(db),persistido=writeKey(currentKey,raw);observed=raw;storageMessage='';
+  $('#store-note').textContent=persistido?'':memoryWarning;
+  return persistido;
 }
 function trocar(nextMode,nextProfile,nextRound='A'){
   if(!knownProfile(nextProfile)||!['demo','meu'].includes(nextMode)||!['A','B'].includes(nextRound))return;
@@ -221,7 +225,7 @@ function render(){
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===tab));
   $('#pf').value=db.perfil;$('#amb').value=mode;
   $('#scope').textContent=mode==='demo'?'Dados fictícios de demonstração'+(currentProfile==='almox'?' · Rodada '+round:'')+'.':'Meu estoque · Dados locais deste perfil.';
-  $('#store-note').textContent=[storageMessage,memoryOnly?'Armazenamento indisponível. Baixe o backup antes de fechar.':''].filter(Boolean).join(' ');
+  $('#store-note').textContent=[storageMessage,memoryOnly?memoryWarning:''].filter(Boolean).join(' ');
 ({itens:rItens,mov:rMov,cont:rCont,dados:rDados})[tab]();$('#h').innerHTML='';
 }
 function msg(t){const m=$('#msg');if(m)m.textContent=t}
@@ -237,7 +241,12 @@ function rItens(){
   $('#v').innerHTML=`<h2>${P.item}s cadastrados (${db.itens.length}) ${db.perfil==='fifo'?'<span class="badge">Lotes</span>':''}</h2>
   ${db.perfil==='fifo'?`<label>Ordenar lotes <select onchange="lotOrder=this.value;rItens()"><option value="fifo" ${lotOrder==='fifo'?'selected':''}>Primeira entrada (FIFO)</option><option value="fefo" ${lotOrder==='fefo'?'selected':''}>Vencimento mais próximo (FEFO)</option></select></label>`:''}
   <div class="row"><input id="fid" placeholder="${P.ids}" aria-label="${P.ids}"><input id="fn" placeholder="Nome" aria-label="Nome"><input id="fl" placeholder="${P.loc}" aria-label="${P.loc}"><input id="fx" placeholder="${P.extra}" aria-label="${P.extra}"><input id="fs" type="number" placeholder="Saldo inicial" aria-label="Saldo inicial"><button onclick="addItem()">Adicionar ${P.item.toLowerCase()}</button></div>
-  <details><summary>Importar vários (código;nome;local;extra;saldo)</summary><textarea id="imp" rows="4"></textarea><button onclick="importar()">Importar linhas</button></details>
+  ${db.perfil==='ativo'?`<details><summary>Importar ativos</summary>
+    <label for="imp">Patrimônio;nome;setor;responsável;saldo inicial</label>
+    <p class="sub">Cole as colunas da planilha ou separe os campos com ponto e vírgula. Use códigos exatos, incluindo maiúsculas e zeros. Cole sem aspas de CSV. Sem saldo, o valor inicial é zero.</p>
+    <textarea id="imp" rows="4" oninput="document.getElementById('previa').replaceChildren()"></textarea>
+    <button onclick="previaAtivos()">Revisar linhas</button><div id="previa"></div></details>`:`
+  <details><summary>Importar vários (código;nome;local;extra;saldo)</summary><textarea id="imp" rows="4"></textarea><button onclick="importar()">Importar linhas</button></details>`}
   <p id="msg" role="status"></p>
   <div class="tw"><table><thead><tr><th>${P.ids}<th>Nome<th>${P.loc}<th>${P.extra}<th class="n">Saldo<th>Status<th></tr></thead><tbody>${sorted.map(i=>{const s=saldo(db,i.id),al=isAlerta(i,s);return`<tr class="${al?'alerta':''}"><td>${esc(i.id)}<td>${esc(i.nome)}<td>${esc(i.local||'')}<td>${esc(i.extra||'')}<td class="n">${s}<td>${al?'<b>'+al+'</b>':'OK'}<td><button class="g" data-i="${esc(i.id)}" onclick="hist(this.dataset.i)">Histórico</button>`}).join('')||'<tr><td colspan="7">Nenhum item. Cadastre acima ou carregue a demonstração na aba Dados e testes.'}</tbody></table></div>`;
 }
@@ -246,9 +255,107 @@ function novo(id,nome,loc,ext,q){if(!Number.isFinite(q)||q<0)return'Saldo inicia
   db.itens.push({id,nome,local:loc,extra:ext});if(q)mv(db,id,'inicial',q,'Saldo inicial');return''}
 function addItem(){const e=novo(cl($('#fid').value),$('#fn').value.trim(),$('#fl').value.trim(),$('#fx').value.trim(),Number($('#fs').value||0));
   if(e)return msg(e);sv();rItens();msg('Item adicionado.')}
+// Compare opening balances only. Subsequent movements must survive re-imports.
+function revisarAtivos(d,texto){
+  const saldos=new Map(), cadastros=new Map(), grupos=new Map(), linhas=[];
+  for(const m of d.mov)if(m.tp==='inicial')saldos.set(m.id,(saldos.get(m.id)||0)+m.q);
+  for(const i of d.itens)cadastros.set(i.id,{...i,q:saldos.get(i.id)||0});
+  const campos={nome:'nome',local:'setor',extra:'responsável',q:'saldo inicial'};
+  let primeira=true, erroCabecalho=null;
+  texto.split(/\r\n?|\n/).forEach((linha,k)=>{
+    if(!linha.trim())return;
+    const f=linha.split(linha.includes('\t')?'\t':';').map(x=>x.trim());
+    const [id,nome,local='',extra='',valor='0']=f;
+    const cabecalho=primeira&&/^(id|sku|c[oó]digo|patrim[oô]nio)$/i.test(id)&&/^(nome|item|descri[cç][aã]o)$/i.test(nome);
+    primeira=false;
+    if(cabecalho){
+      if(f.length>5||(f.length>=3&&!/^(local|setor|pátio|endereço)$/i.test(local))||
+         (f.length>=4&&!/^(extra|respons[aá]vel)$/i.test(extra))||
+         (f.length===5&&!/^saldo(?: inicial)?$/i.test(valor))){
+        erroCabecalho={linha:k+1,id,item:{},estado:'inválido',motivo:'Cabeçalho incompatível. Confira as cinco colunas.'};
+      }
+      return;
+    }
+    const q=Number(valor.replace(',','.'));
+    const item={id,nome,local,extra,q};
+    const reg={linha:k+1,id,item,estado:'inválido',motivo:''};
+    linhas.push(reg);
+    if(!id||id!==cl(id))reg.motivo='Confira o código';
+    else if(!nome||f.length>5||f.some(c=>c.startsWith('"')))reg.motivo='Confira o nome e as colunas. Cole da planilha sem aspas de CSV.';
+    else if(!/^\d+(?:[.,]\d+)?$/.test(valor||'0')||!Number.isFinite(q)||q>Number.MAX_SAFE_INTEGER)reg.motivo='Saldo inválido';
+    if(!grupos.has(id))grupos.set(id,[]);
+    grupos.get(id).push(reg);
+  });
+  if(erroCabecalho)return [erroCabecalho];
+  for(const [id,grupo] of grupos){
+    const salvo=cadastros.get(id), base=salvo||grupo[0].item;
+    const dif=Object.keys(campos).filter(c=>grupo.some(r=>r.item[c]!==base[c]));
+    const erro=grupo.some(r=>r.motivo);
+    grupo.forEach((r,k)=>{
+      if(r.motivo)return;
+      if(erro||dif.length){
+        r.estado='conflito';
+        r.motivo=erro?'Outra linha inválida com o mesmo código':
+          (salvo?'Diverge do cadastro em ':'Diferença no lote em ')+dif.map(c=>campos[c]).join(', ');
+      }else if(salvo||k){
+        r.estado='repetido';
+        r.motivo=salvo?'Já cadastrado':'Igual à linha '+grupo[0].linha;
+      }else r.estado='novo';
+    });
+  }
+  return linhas;
+}
+function quantidadeAtivos(n,termo){return n+' '+termo+(n===1?'':'s')}
+function previaAtivos(){
+  const entrada=$('#imp'), texto=entrada.value, painel=$('#previa');
+  const linhas=revisarAtivos(db,texto);
+  if(!linhas.length){painel.textContent='Cole pelo menos um ativo abaixo do cabeçalho.';return}
+  const novos=linhas.filter(r=>r.estado==='novo');
+  const repetidos=linhas.filter(r=>r.estado==='repetido').length;
+  const pendentes=linhas.length-novos.length-repetidos;
+  painel.innerHTML=`<p role="status">${quantidadeAtivos(novos.length,'novo')} · ${quantidadeAtivos(repetidos,'repetido')} · ${pendentes} para revisar. Nenhum saldo alterado.</p>
+    <div class="tw"><table><thead><tr><th>Linha<th>Resultado<th>Patrimônio<th>Detalhe<th>Nome<th>Setor<th>Responsável<th>Saldo inicial</tr></thead>
+    <tbody>${linhas.map(r=>`<tr class="${r.motivo&&r.estado!=='repetido'?'alerta':''}"><td>${r.linha}<td>${r.estado}<td>${esc(r.id)}<td>${esc(r.motivo)}<td>${esc(r.item.nome)}<td>${esc(r.item.local)}<td>${esc(r.item.extra)}<td>${r.estado==='inválido'?'—':r.item.q}</tr>`).join('')}</tbody></table></div>
+    <div class="row">${novos.length?'<button id="aplicar">Importar só os novos ('+novos.length+')</button>':''}
+    <button class="g" id="recibo">Baixar revisão em CSV</button></div>`;
+  const baixar=(resultado=null)=>{
+    const celula=v=>'"'+String(v).replace(/^(?=\s*[=+@＝＋＠－-])/,"'").replace(/"/g,'""')+'"';
+    const csv=linhas.map(r=>{
+      const novoAplicado=resultado!==null&&r.estado==='novo';
+      const detalhe=novoAplicado&&resultado==='temporário'?'Não gravado no navegador. Baixe o backup JSON.':r.motivo;
+      return [r.linha,r.id,novoAplicado?resultado:r.estado,detalhe].map(celula).join(';');
+    });
+    dl('revisao-ativos.csv','\ufefflinha;patrimonio;resultado;detalhe\r\n'+csv.join('\r\n'),'text/csv;charset=utf-8');
+  };
+  $('#recibo').onclick=()=>baixar();
+  if(!novos.length)return;
+  $('#aplicar').onclick=()=>{
+    if(entrada.value!==texto){previaAtivos();return}
+    if(storageMessage){msg('Restaure o backup antes de importar.');return}
+    if(readKey(currentKey)!==observed){ld();render();msg('Outra aba alterou os dados. Revise o lote novamente.');return}
+    for(const {item} of novos){
+      const {id,nome,local,extra,q}=item;
+      novo(id,nome,local,extra,q);
+    }
+    const persistido=sv();rItens();
+    const resumo=persistido?quantidadeAtivos(novos.length,'importado'):quantidadeAtivos(novos.length,'ativo')+' em sessão temporária. Não foi salvo no navegador';
+    msg(resumo+'. '+quantidadeAtivos(repetidos,'repetido')+'. '+pendentes+' para revisar. ');
+    const recibo=document.createElement('button');
+    recibo.className='g';recibo.textContent='Baixar recibo em CSV';recibo.onclick=()=>baixar(persistido?'importado':'temporário');
+    $('#msg').append(recibo);
+    if(!persistido){
+      const backup=document.createElement('button');
+      backup.className='g';backup.textContent='Baixar backup';
+      backup.onclick=()=>dl('backup-nucleo-n1.json',JSON.stringify(db),'application/json');
+      $('#msg').append(backup);
+    }
+    $('#imp').value=texto;
+    $('#imp').closest('details').open=pendentes>0;
+  };
+}
 function importar(){let n=0,er=[];$('#imp').value.split('\n').forEach((l,k)=>{if(!l.trim())return;const f=l.split(/[;\t]/);
   if(k===0&&/^(id|sku|c[oó]digo|patrim[oô]nio|lote|ca)$/i.test(f[0].trim())&&/^(nome|item|descri[cç][aã]o)$/i.test((f[1]||'').trim()))return;const e=novo(cl(f[0]),(f[1]||'').trim(),(f[2]||'').trim(),(f[3]||'').trim(),Number((f[4]||'0').trim().replace(',','.')));e?er.push('linha '+(k+1)+': '+e):n++});
-  sv();rItens();msg(n+' importados.'+(er.length?' Problemas: '+er.join(' | '):''))}
+  const persistido=sv();rItens();msg(n+(persistido?' importados.':' em sessão temporária. Não foram salvos no navegador.')+(er.length?' Problemas: '+er.join(' | '):''))}
 function rMov(){
   $('#v').innerHTML=`<h2>Registrar movimentação</h2>
   <div class="row"><select id="mi" aria-label="Item">${db.itens.map(i=>`<option value="${esc(i.id)}">${esc(i.id)} — ${esc(i.nome)}</option>`).join('')}</select>
@@ -284,7 +391,7 @@ function rDados(){$('#v').innerHTML=`<h2>Dados e testes</h2>
   <button onclick="dl('backup-nucleo-n1.json',JSON.stringify(db),'application/json')">Baixar backup</button>
   <label class="g" style="padding:6px 10px">Restaurar backup <input type="file" accept=".json" onchange="restaurar(this.files[0])"></label>
   <button class="d" onclick="if(confirm('Apagar os dados deste perfil no ambiente selecionado?')){db=empty(db.perfil);sv();go('itens')}">Limpar perfil</button></div>
-  <div id="res" role="status">Os dados ficam salvos localmente neste navegador (offline-first).</div>`}
+  <div id="res" role="status">${memoryOnly?'Sessão temporária: baixe um backup JSON para recuperar os dados após fechar ou recarregar.':'Os dados ficam salvos localmente neste navegador (offline-first).'}</div>`}
 function abrirDemo(){if(mode!=='demo')return trocar('demo',currentProfile,round);if(confirm('Reiniciar os dados fictícios desta demonstração?')){db=demo(currentProfile,round);sv();go('cont')}}
 function exportar(arquivo='conciliacao_n1.csv'){const q=s=>{let text=String(s);if(/^(?:[\t\r\n]|\s*[=+@\-＝＋＠－])/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"'};
   dl(arquivo,'\ufeff'+['codigo;nome;local;extra;sistema;contado;diferenca;situacao'].concat(concilia(db).map(x=>[q(x.id),q(x.nome),q(x.local||''),q(x.extra||''),x.s,x.c??'',x.df??'',x.st].join(';'))).join('\r\n'),'text/csv')}

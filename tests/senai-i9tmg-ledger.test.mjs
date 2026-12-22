@@ -1,0 +1,68 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { accountMaterial } from '../tools/senai/i9tmg-ledger.mjs';
+
+const measure = (fields = {}) => ({
+  eventId: 'E-01', lotId: 'SYN-LOT', type: 'measure',
+  input: 100, useful: 55, reusable: 30, loss: 15, ...fields,
+});
+const reserve = (fields = {}) => ({
+  eventId: 'E-02', lotId: 'SYN-LOT', type: 'reserve', ...fields,
+});
+const first = events => accountMaterial(events)[0];
+
+test('conserves 100 units as 55 useful, 30 reusable, 15 loss', () => {
+  assert.deepEqual(first([measure()]), {
+    lotId: 'SYN-LOT', input: 100, useful: 55, reusable: 30, loss: 15,
+    unmeasured: 0, classified: 100, reserved: 0, available: 30,
+  });
+});
+
+test('keeps unmeasured units separate from known loss', () => {
+  const row = first([measure({ loss: 5 })]);
+  assert.equal(row.loss, 5);
+  assert.equal(row.unmeasured, 10);
+  assert.equal(row.classified + row.unmeasured, row.input);
+});
+
+test('rejects over-classification and invalid integer amounts', () => {
+  assert.throws(() => first([measure({ input: 99 })]), /exceeds input/);
+  for (const loss of [-1, 0.5, NaN, '15', Number.MAX_SAFE_INTEGER + 1]) {
+    assert.throws(() => first([measure({ loss })]), /non-negative safe integer/);
+  }
+  assert.throws(() => first([measure({ input: Number.MAX_SAFE_INTEGER, useful: Number.MAX_SAFE_INTEGER, reusable: 1, loss: 0 })]), /exceeds input/);
+});
+
+test('replays events idempotently without changing the classifications', () => {
+  const m = measure();
+  const r = reserve();
+  const { eventId, ...rem } = m;
+  const row = first([m, r, { ...rem, eventId }, { ...r }]);
+  assert.equal(row.reusable, 30);
+  assert.equal(row.reserved, 30);
+  assert.equal(row.available, 0);
+  assert.equal(row.classified, 100);
+});
+
+test('rejects any second reservation of the same pool under a new event ID', () => {
+  assert.throws(() => first([measure(), reserve(), reserve({ eventId: 'E-03' })]), /already reserved/);
+});
+
+test('rejects reuse of an event ID with altered data', () => {
+  assert.throws(() => first([measure(), measure({ loss: 14 })]), /event ID collision/);
+  assert.throws(() => first([measure(), reserve(), reserve({ lotId: 'SYN-OTHER' })]), /event ID collision/);
+});
+
+test('rejects nonexistent pools, zero reusable area, and a repeated measure under a new ID', () => {
+  assert.throws(() => first([reserve()]), /measure before reserving/);
+  assert.throws(() => first([measure({ reusable: 0 }), reserve()]), /no reusable area/);
+  assert.throws(() => first([measure(), measure({ eventId: 'E-03' })]), /already measured/);
+});
+
+test('tracks independent lots and rejects ambiguous payloads', () => {
+  const rows = accountMaterial([measure(), measure({ eventId: 'E-09', lotId: 'SYN-SECOND' }), reserve()]);
+  assert.deepEqual(rows.map(x => [x.lotId, x.reserved]), [['SYN-LOT', 30], ['SYN-SECOND', 0]]);
+  assert.throws(() => accountMaterial(null), /expected an event array/);
+  assert.throws(() => first([measure({ lotId: '' })]), /invalid lotId/);
+  assert.throws(() => first([measure({ unknown: 1 })]), /unexpected field/);
+});
