@@ -12598,6 +12598,10 @@
       [
         "13",
         "verificações UI em mock local"
+      ],
+      [
+        "9",
+        "invariantes CSS autorais (não navegador)"
       ]
     ],
     "example": "Três códigos, quatro registros aceitos, dois rejeitados e um reenvio. R1 tem empréstimo declarado, transferência recusada, retorno e transferência posterior aceitos no cenário, endereço U2/A2.",
@@ -12610,6 +12614,10 @@
       [
         "Conflitos preservados",
         "Rejeições não mudam estado documental; reenvios idempotentes, busca e exportação."
+      ],
+      [
+        "Layout mobile",
+        "Controles e textos podem encolher/quebrar linha; sem esconder overflow global. Smoke de largura em 360px aguarda CI real."
       ]
     ],
     "next": "Validar requisitos de software em cenário autorizado, sem alegar reorganização física ou ganho real.",

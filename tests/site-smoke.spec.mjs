@@ -2320,9 +2320,9 @@ await expect(page.locator('#comparison')).toContainText('Correspondência');
 test('Studio W98: três protótipos sintéticos', async ({page}) => {
  await page.setViewportSize({width:360,height:800});
 await page.goto(origin+'/studio/apps/103/');
-await expect(page.locator('#summary')).toContainText('3 de 3 códigos · 4 aceitos · 2 rejeitados');
-await page.locator('#query').fill('U2 A1'); await page.locator('#queryForm button').click();
-await expect(page.locator('#summary')).toContainText('1 de 3 códigos');
+await expect(page.locator('#summary')).toContainText('3 de 3 códigos · 4 aceitos · 2 rejeitados'); await page.setViewportSize({width:360,height:800}); await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+await page.locator('#query').fill('U2 A1'); await page.locator('#queryForm button').click(); await expect(page.locator('#summary')).toContainText('1 de 3 códigos');
+await page.locator('#tab2').click(); await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360); await page.locator('#tab1').click();
 await page.goto(origin+'/studio/apps/887/');
 await expect(page.locator('h1')).toContainText('Séries A/B/Y fictícias');
 await expect(page.locator('#coverage')).toContainText('3/6');
