@@ -1101,3 +1101,52 @@ test('Oficina: estoque persistente, ordens e faixa de leitura',async({page})=>{
  const data=JSON.parse(readFileSync(await (await pending).path(),'utf8'));
  expect(data.events.map(x=>x.ref)).toEqual(['T1']);
 });
+
+test('Diário: perdas, peça padrão, inspeção, reposição e parada',async({page})=>{
+ await page.setViewportSize({width:320,height:760});
+ await page.goto(origin+'/studio/oficina/diario/#loss');
+ const save=async ref=>{await page.fill('#ref',ref);await page.click('#save')};
+ const area=async m=>page.selectOption('#mode',m);
+ const summary=page.locator('#summary');
+ await page.fill('#mass','2.5');await save('A');await page.selectOption('#stage','Corte');await save('B');
+ await expect(summary).toContainText('Perda total 5 kg');
+ await expect(summary).toContainText('Extrusão');
+ await area('piece');await page.fill('#color','R02');await page.fill('#width','40');await page.fill('#height','80');await save('P1');
+ await page.selectOption('#stage','Corte');await page.fill('#color','R20');await save('P1');
+ await expect(summary).toContainText('Divergência em cor');
+ await area('inspect');await page.fill('#revision','V1');await page.selectOption('#defect','Trinca');
+ await page.getByRole('button',{name:'C3',exact:true}).click();await save('Q1');
+ await expect(summary).toContainText('C3 · Trinca');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ await area('flow');await page.fill('#place','B-02');await page.fill('#qty','8');await save('L1');
+ await expect(summary).toContainText('B-02');
+ await area('minimum');await page.fill('#threshold','5');await save('S1');await area('stock');
+ await expect(summary).toContainText('repor');
+ await area('stop');await page.fill('#cause','Desgaste');await page.fill('#job','Troca');await page.fill('#duration','60');await page.fill('#cost','20');await save('OS2');
+ await expect(summary).toContainText('60 min · R$ 20');
+});
+
+test('Diário: 1000 conjuntos de limites por função sem gravação',async({page})=>{
+  await page.goto(origin+'/studio/oficina/diario/');
+  const failures=await page.evaluate(()=>{
+    const failed=[];
+    for(let i=0;i<1000;i++){
+      const row={code:'TEST',ref:'TEST-'+i};
+      const previous={...row,mode:'stock',action:'Entrada',qty:i};
+      let rejected=false;
+      try{evaluateEvent([previous],{...previous,action:'Saída',qty:i+1})}
+      catch(e){rejected=e.message.includes('Saldo insuficiente')}
+      if(!rejected)failed.push(['negative stock',i]);
+      const standard={...row,mode:'piece',stage:'Especificação',color:'R01',width:i+1,height:i+100};
+      const message=evaluateEvent([standard],{...standard,stage:'Corte',width:i+2});
+      if(!message.includes('largura'))failed.push(['width',i]);
+      if(standard.width!==1+i)failed.push(['mutation',i]);
+      const reading={...row,mode:'read',value:i/10-50,low:-15,high:23,margin:2,unit:'mm'};
+      const expected=(i<330||i>750)?'Fora':i>=370&&i<=710?'Dentro':'Inconclusivo';
+      if(!evaluateEvent([],reading).startsWith(expected))failed.push(['bounds',i]);
+      if(pending([{...row,action:'Abrir ordem'},{...row,action:'Concluir ordem'}]).length)failed.push(['pending',i]);
+    }
+    return failed;
+  });
+  expect(failures).toEqual([]);
+});
