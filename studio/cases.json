@@ -401,7 +401,7 @@
     "client": "SENAI · Manutenção",
     "title": "Confiabilidade de ferramentas",
     "desc": "Paradas únicas, cobertura e lacunas.",
-    "problem": "Medir confiabilidade de esmerilhadeiras no processo produtivo. Recorte hipotético: registro retrospectivo de uma ferramenta por janela e comparação de disponibilidade.",
+    "problem": "TSEA pretende reduzir intervenções e melhorar rastreabilidade de preparação e acabamento. Recorte demonstrado: registro retrospectivo de uma ferramenta, comparação de disponibilidade e lacunas.",
     "history": [
       "Klein abriu três frentes e pediu unificação no Studio.",
       "Astra publicou a calculadora LAB-8 e o diário de falhas; a soma simples não controla sobreposição ou lacunas.",
@@ -422,7 +422,7 @@
       ]
     ],
     "example": "390 min em operação, 60 min de ocorrências brutas com sobreposição de 10 min: 50 min parados únicos, 40 min sem observação, disponibilidade observada 88,6%.",
-    "limits": "Título e ficha D001 disponíveis; brief integral não localizado. Sem sensor, bancada, segurança operacional, MTBF/MTTR real ou autorização de intervenção.",
+    "limits": "Brief recuperado por Astra na Terra portátil; atendimento parcial. Registro retrospectivo não é monitoramento inteligente da soldagem, prognóstico de vida útil, sensor, bancada ou autorização de intervenção.",
     "ideas": [
       [
         "Paradas sobrepostas",
@@ -437,7 +437,8 @@
         "Comparar registros cegos entre operadores, sem inventar diagnósticos."
       ]
     ],
-    "next": "Definir registros retrospectivos e escopo com responsável habilitado; sem operar ou modificar máquinas."
+    "next": "Definir registros retrospectivos e escopo com responsável habilitado; sem operar ou modificar máquinas.",
+    "scope": "partial_prototype"
   },
   {
     "n": 792,
@@ -445,7 +446,7 @@
     "client": "SENAI · Móveis",
     "title": "Romaneio por peça",
     "desc": "Uma peça certa em cada etapa.",
-    "problem": "Acompanhar produção personalizada de móveis por peça, pedido e especificação; não compensar ausência com excedente.",
+    "problem": "O brief descreve erros e ambiguidade de romaneios físicos de tamanho e cor, gerando perdas e retrabalho. Acompanhar peças e validar especificações por setor.",
     "history": [
       "Klein abriu a frente central, com demanda serializada.",
       "Astra publicou LAB-792 e diário de especificação por peça. A contagem agregada não prova o fluxo completo.",
@@ -466,7 +467,7 @@
       ]
     ],
     "example": "18 expedições brutas, porém 17 peças completas: P4 faltante e G7 extra. Quatro etapas conformes de P4 levam a 18.",
-    "limits": "Título e D088 verificados; brief integral indisponível. Medidas e cor declaradas, sem tolerância industrial, ERP ou autorização de expedição.",
+    "limits": "Brief recuperado por Astra; recorte sintético responde à rastreabilidade e erros de escrita. Medidas e cor declaradas, sem tolerância industrial, ERP ou autorização de expedição.",
     "ideas": [
       [
         "Romaneio serializado",
@@ -481,7 +482,8 @@
         "Simular eventos fora de ordem, medir perda e divergências."
       ]
     ],
-    "next": "Definir etiquetas, etapas e tolerâncias reais com equipe autorizada."
+    "next": "Definir etiquetas, etapas e tolerâncias reais com equipe autorizada.",
+    "scope": "synthetic_prototype"
   },
   {
     "n": 1580,
@@ -489,7 +491,7 @@
     "client": "SENAI · Comercial",
     "title": "Kit L4OS",
     "desc": "Mensagem, materiais e revisão humana.",
-    "problem": "Estruturar posicionamento e kit de lançamento L4OS. Recorte hipotético: mensagem e quatro materiais de lançamento com requisitos declarados.",
+    "problem": "O brief da L4 descreve transformar L4OS em produto de mercado, sem nome comercial, site ou material de apresentação. Recorte demonstrado: mensagem e quatro materiais com requisitos declarados.",
     "history": [
       "Klein pediu que a frente reversa avançasse por uma demanda.",
       "Astra LAB-1580 já compunha mensagem com cinco campos, mas preenchimento não prova preparação dos materiais.",
@@ -510,7 +512,7 @@
       ]
     ],
     "example": "Mensagem preenchida, mas apenas 1/4 materiais preparados; o resultado é kit bloqueado. Com requisitos declarados, fica pronto somente para revisão humana.",
-    "limits": "Título e D180 disponíveis; brief integral indisponível. Quatro materiais são hipótese; aprovação, direitos e evidência não autenticados. Sem divulgação ou parceria.",
+    "limits": "Brief recuperado por Astra; atendimento parcial. Kit de quatro materiais é hipótese e não entrega marca comercial ou landing page pronta. Direitos e aprovação não autenticados. Sem divulgação ou parceria.",
     "ideas": [
       [
         "Mensagem por público",
@@ -525,6 +527,7 @@
         "Registrar fonte e revisão responsável antes de validar cada afirmação."
       ]
     ],
-    "next": "Obter brief do L4OS, materiais autorizados e revisão responsável antes de qualquer comunicação."
+    "next": "Obter brief do L4OS, materiais autorizados e revisão responsável antes de qualquer comunicação.",
+    "scope": "partial_prototype"
   }
 ]
