@@ -1196,5 +1196,5 @@ test('Studio W4: pesagem, fluxo e informação de acolhimento', async ({page}) =
  await expect(page.locator('#always-urgent')).toBeVisible();
  await page.getByRole('button',{name:'Conhecer canais de escuta'}).click();
  await expect(page.locator('a[href="tel:188"]')).toBeVisible();
- await page.locator('#urgent').click(); await expect(page.locator('a[href="tel:192"]')).toBeVisible();
+ await page.locator('#urgent').click(); await expect(page.locator('a[href="tel:192"]').first()).toBeVisible();
 });
