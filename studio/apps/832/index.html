@@ -1,0 +1,62 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2fc"><title>Testes de funções fixas · Vértice Studio 832</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f5f2fc;color:#2b2140}main{max-width:640px;margin:auto;padding:18px 16px 100px}h1{font-size:2.1rem;line-height:1.06;letter-spacing:-.055em;margin:10px 0}h2{font-size:1.25rem;margin:0 0 10px}h3{font-size:1rem;margin:14px 0 4px}.tag{font-size:.75rem;color:#6845aa;text-transform:uppercase;letter-spacing:.1em;font-weight:750}.badge{display:inline-block;background:#e9dcfa;color:#51318a;border-radius:100px;padding:6px 10px;font-size:.8rem;font-weight:750}.muted,small{color:#665875}.card{border-radius:22px;background:white;border:1px solid #ebe3f5;padding:18px;margin:14px 0;box-shadow:0 5px 20px #4828790a;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px;border-radius:14px;background:#f5f2fc;overflow-wrap:anywhere}.stat strong{font-size:1.65rem;display:block}.stat span{font-size:.8rem}.note,.error{padding:12px;border-radius:14px;font-size:.87rem;background:#eee6fa;border:1px solid #e3d6f7}.error{color:#812b43;background:#fce8ef}button,input,select{font:inherit;border-radius:12px;min-height:48px;width:100%;min-width:0;padding:10px 12px;border:1px solid #d3c4e7;color:inherit;background:white}button{background:#6241a6;color:white;border:0;font-weight:700;cursor:pointer;margin:10px 0 0}button.secondary{background:#eee7f8;color:#432974}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9674c8;outline-offset:2px}label{font-size:.87rem;font-weight:650;display:block;margin:12px 0 5px}.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:10px 0;border-bottom:1px solid #eee8f5;overflow-wrap:anywhere;align-items:center}.row:last-child{border:0}.row strong{max-width:100%}.row span{font-size:.83rem}.scroll{max-height:440px;overflow:auto}nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,640px);padding:8px 10px max(8px,env(safe-area-inset-bottom));border:1px solid #e6dfef;border-radius:20px 20px 0 0;background:white;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}nav button{margin:0;background:transparent;color:#5d526e;font-size:.85rem}nav button[aria-current=page]{background:#eee5fb;color:#4e2b8a}[hidden]{display:none!important}</style><meta name="description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:title" content="Testes de funções fixas · Vértice Studio 832"><meta property="og:description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:url" content="https://verticelabs.me/studio/apps/832/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/832/"></head>
+
+
+
+
+
+
+
+
+
+
+<body><div style="max-width:720px;margin:8px auto;padding:0 16px;font:14px system-ui"><a href="/studio/casos/832/">← Conhecer o caso</a></div><main><header><span class="tag">Vértice Studio · SENAI #12383</span><h1>Testes de funções fixas</h1><p class="muted">Laboratório de fixtures matemáticas inventadas.</p><span class="badge">832 · PARCIAL · SOFTWARE APENAS</span></header><p class="note" id="message" role="status">Exemplo de testes lógicos de software.</p>
+<section id="view" class="card"><h2>Resultados de fixtures</h2><div class="grid"><div class="stat"><strong id="pass">—</strong><span>PASS</span></div><div class="stat"><strong id="fail">—</strong><span>FAIL</span></div><div class="stat"><strong id="inconclusive">—</strong><span>Inconclusivo</span></div><div class="stat"><strong id="total">—</strong><span>Fixtures únicas</span></div></div><p class="note" id="contrast"></p><h3>Funções predefinidas</h3><div id="metrics"></div><h3>Resultados individuais de software</h3><div id="results" class="scroll"></div><p class="muted">PASS significa somente igualdade entre o resultado numérico de uma função fixa e o valor esperado da fixture. FAIL pode indicar expectativa incorreta; não avalia código de terceiros nem pessoas. Cobertura não é aprovação.</p></section>
+<section id="setup" class="card" hidden><h2>Adicionar fixture inventada</h2><p class="muted">Especificação fixa: soma a+b, mínimo min(a,b), máximo max(a,b). Nenhuma execução de código arbitrário.</p><form id="fixtureForm"><label for="fixtureNo">Número sintético</label><input id="fixtureNo" inputmode="numeric" required><label for="operation">Função fixa</label><select id="operation"><option value="">Selecione</option><option value="add">Soma</option><option value="min">Mínimo</option><option value="max">Máximo</option></select><div class="grid"><div><label for="a">Entrada A</label><input id="a" inputmode="text" placeholder="Ausente"></div><div><label for="b">Entrada B</label><input id="b" inputmode="text" placeholder="Ausente"></div></div><label for="expected">Resultado esperado da fixture</label><input id="expected" inputmode="text" placeholder="Ausente"><button>Adicionar e executar fixture</button></form><p class="muted">Reenvio idêntico deduplica. Conflito não sobrescreve. Entradas ou expectativa ausentes produzem inconclusivo.</p></section>
+<section id="data" class="card" hidden><h2>Fixtures e resultados</h2><div id="records" class="scroll"></div><button id="json" class="secondary">Exportar JSON completo</button><button id="csv" class="secondary">Exportar CSV por fixture</button><button id="reset" class="secondary">Restaurar exemplo</button><p class="muted">Dados só nesta aba; exporte antes de fechar.</p></section><aside class="note"><strong>Escopo parcial</strong><br>Apenas funções matemáticas fixas e fixtures inventadas. Sem pessoa, candidato, currículo, avaliação de competência, ranking, triagem, perfil, decisão de emprego, IA real ou execução arbitrária de código.</aside></main>
+<nav aria-label="Seções"><button aria-current="page" data-tab="view">Visão</button><button data-tab="setup">Registrar</button><button data-tab="data">Dados</button></nav><script>
+'use strict';
+const integer=(v,a,b)=>Number.isSafeInteger(v)&&v>=a&&v<=b;
+const nullable=(v,a,b)=>v===null||integer(v,a,b);
+const code=v=>typeof v==='string'&&v.length>=1&&v.length<=40&&!/[^A-Za-z0-9_-]/.test(v);
+const check=(v,m)=>{if(!v)throw new TypeError(m)};
+function exact(obj,keys){return obj&&typeof obj==='object'&&!Array.isArray(obj)&&Reflect.ownKeys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k)&&Object.hasOwn(Object.getOwnPropertyDescriptor(obj,k),'value'))}
+const operations=['add','min','max'];
+function summarize(fixtures){
+ check(Array.isArray(fixtures)&&fixtures.length>=1&&fixtures.length<=10000,'Fixtures inválidas');
+ const seen=new Map(),records=[],statusCounts={pass:0,fail:0,inconclusive:0},byOperation=Object.fromEntries(operations.map(op=>[op,{pass:0,fail:0,inconclusive:0}]));let duplicates=0;
+ for(const f of fixtures){
+  check(exact(f,['id','operation','a','b','expected'])&&code(f.id)&&operations.includes(f.operation)&&nullable(f.a,-1000000,1000000)&&nullable(f.b,-1000000,1000000)&&nullable(f.expected,-2000000,2000000),'Fixture inválida');
+  if(seen.has(f.id)){const p=seen.get(f.id);check(Object.keys(p).every(k=>p[k]===f[k]),'ID em conflito');duplicates++;continue}seen.set(f.id,{...f});
+  const actual=f.a===null||f.b===null?null:f.operation==='add'?f.a+f.b:f.operation==='min'?Math.min(f.a,f.b):Math.max(f.a,f.b),status=actual===null||f.expected===null?'inconclusive':actual===f.expected?'pass':'fail';
+  records.push({...f,actual,status});statusCounts[status]++;byOperation[f.operation][status]++;
+ }
+ return {total:records.length,duplicates,statusCounts,byOperation,records,completeCoverage:statusCounts.inconclusive===0,assessment:'not-assessed'};
+}
+function demo(){return {fixtures:[{id:'F1',operation:'add',a:2,b:3,expected:5},{id:'F2',operation:'min',a:2,b:3,expected:2},{id:'F3',operation:'max',a:2,b:3,expected:2},{id:'F4',operation:'add',a:null,b:3,expected:5},{id:'F5',operation:'max',a:-2,b:-3,expected:null},{id:'F6',operation:'add',a:-2,b:2,expected:0},{id:'F1',operation:'add',a:2,b:3,expected:5}]}}
+if(typeof module==='object'&&module.exports)module.exports={summarize,demo};
+
+const $=id=>document.getElementById(id);let state=demo();
+const fmt=v=>v===null?'Ausente':String(v);
+const names={add:'Soma',min:'Mínimo',max:'Máximo',pass:'PASS',fail:'FAIL',inconclusive:'Inconclusivo'};
+function msg(t,error=false){$('message').textContent=t;$('message').className=error?'error':'note'}
+function report(){return summarize(state.fixtures)}
+function row(parent,label,value){const d=document.createElement('div'),a=document.createElement('strong'),b=document.createElement('span');d.className='row';a.textContent=label;b.textContent=value;d.append(a,b);parent.append(d)}
+function render(){const r=report();
+$('pass').textContent=r.statusCounts.pass;$('fail').textContent=r.statusCounts.fail;$('inconclusive').textContent=r.statusCounts.inconclusive;$('total').textContent=r.total;
+$('contrast').textContent=(r.completeCoverage?'Todas as fixtures são calculáveis; isso não significa PASS.':'Há fixtures inconclusivas.')+' '+r.duplicates+' reenvios; '+r.total+' fixtures únicas.';
+for(const id of ['metrics','results','records'])$(id).replaceChildren();
+for(const [k,v] of Object.entries(r.byOperation))row($('metrics'),names[k],'PASS '+v.pass+' · FAIL '+v.fail+' · inconclusivo '+v.inconclusive);
+for(const x of r.records)row($('results'),x.id+' · '+names[x.operation]+' · '+names[x.status],fmt(x.a)+', '+fmt(x.b)+' · esperado '+fmt(x.expected)+' · obtido '+fmt(x.actual));
+for(const x of r.records)row($('records'),x.id+' · '+names[x.operation],names[x.status]+' · '+fmt(x.expected)+' → '+fmt(x.actual));
+}
+function set(next){summarize(next.fixtures);state=next;render()}
+function number(id,optional=false){const v=String($(id).value).trim();if(optional&&v==='')return null;if(!/^-?\d+$/.test(v))throw Error('Use números inteiros.');return Number(v)}
+function resetValues(){$('a').value='';$('b').value='';$('expected').value=''}
+$('fixtureNo').oninput=()=>{$('operation').value='';resetValues()};$('operation').onchange=resetValues;$('a').oninput=()=>{$('expected').value=''};$('b').oninput=()=>{$('expected').value=''};
+$('fixtureForm').onsubmit=e=>{e.preventDefault();try{const n=number('fixtureNo');if(!Number.isSafeInteger(n)||n<1||n>1000000)throw Error('Número sintético de 1 a 1000000');if(!$('operation').value)throw Error('Selecione a função.');const x={id:'F'+n,operation:$('operation').value,a:number('a',true),b:number('b',true),expected:number('expected',true)},old=report();set({...state,fixtures:[...state.fixtures,x]});resetValues();$('operation').value='';$('fixtureNo').value='';msg(report().duplicates>old.duplicates?'Reenvio idêntico; não contado novamente.':'Fixture executada.')}catch(error){msg(error.message,true)}};
+function save(format){const r=report(),safe=v=>v.startsWith('-')?"'"+v:v;const content=format==='json'?JSON.stringify({synthetic:true,demand:12383,partial:true,inputs:state,result:r},null,2):['synthetic,fixture_id,operation,a,b,expected,actual,status',...r.records.map(x=>[true,safe(x.id),x.operation,x.a,x.b,x.expected,x.actual,x.status].join(','))].join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:format==='json'?'application/json':'text/csv;charset=utf-8'}));a.href=url;a.download='vertice-12383-fixtures-ficticias.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Arquivo preparado.')}
+$('json').onclick=()=>save('json');$('csv').onclick=()=>save('csv');$('reset').onclick=()=>{if(confirm('Descartar cenário e restaurar exemplo?')){set(demo());resetValues();$('fixtureNo').value='';$('operation').value='';msg('Exemplo restaurado.')}};
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{for(const x of document.querySelectorAll('nav button')){const yes=x===b;if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');$(x.dataset.tab).hidden=!yes}window.scrollTo(0,0)};
+resetValues();render();
+</script></body></html>
