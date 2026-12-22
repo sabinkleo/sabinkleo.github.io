@@ -79,10 +79,31 @@ test('N1.3 a 360 px | prévia, três passagens, recibo, recarga e movimento',asy
   await page.getByText('Registrar',{exact:true}).click();
   await page.click('[data-t="itens"]');
   assert.match(await review(lote),/^0 novos · 15 repetidos/);
-  const mixed='P-100;Medidor 0;Outro setor;Equipe 1;1\nP-200;A\nP-200;B\nP-201;Chave\n=1+2;A;;;x\nP-202;<img src=x>';
+  const longCode='P-201-'+'X'.repeat(96);
+  const mixed='P-100;Medidor 0;Outro setor;Equipe 1;1\nP-200;A\nP-200;B\n'
+    +longCode+';Chave'+'Y'.repeat(96)+'\n=1+2;A;;;x\nP-202;<img src=x>';
   assert.match(await review(mixed),/^2 novos · 0 repetidos · 4 para revisar/);
   assert.equal(await page.locator('#previa img').count(),0);
-  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  for(const width of [360,320]){
+    await page.setViewportSize({width,height:800});
+    const report=await page.evaluate(()=>{
+      const label=document.querySelector('label[for="imp"]');
+      const table=document.querySelector('#previa .tw');
+      const bounds=selector=>{const {left,right}=document.querySelector(selector).getBoundingClientRect();return {left,right}};
+      return {
+        viewport:innerWidth,pageWidth:document.documentElement.scrollWidth,
+        labelRight:label.getBoundingClientRect().right,
+        tableWidth:table.clientWidth,tableScrollWidth:table.scrollWidth,
+        readReceipt:bounds('#recibo'),apply:bounds('#aplicar'),
+      };
+    });
+    assert.ok(report.pageWidth<=report.viewport,'overflow da página: '+JSON.stringify(report));
+    assert.ok(report.labelRight<=report.viewport,'rótulo excede a tela: '+JSON.stringify(report));
+    assert.ok(report.tableScrollWidth>report.tableWidth,'revisão longa deve rolar dentro da tabela');
+    for(const button of [report.readReceipt,report.apply]){
+      assert.ok(button.left>=0&&button.right<=report.viewport,'controle fora da tela: '+JSON.stringify(report));
+    }
+  }
   const [draft]=await Promise.all([page.waitForEvent('download'),page.click('#recibo')]);
   assert.match(await readFile(await draft.path(),'utf8'),/"'=1\+2"/);
   await page.click('#aplicar');
