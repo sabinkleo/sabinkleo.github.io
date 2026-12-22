@@ -3196,5 +3196,370 @@
     ],
     "next": "Requisitos técnicos reais precisam avaliação competente.",
     "scope": "partial_prototype"
+  },
+  {
+    "n": 29,
+    "id": 12893,
+    "client": "SENAI · Documentação",
+    "title": "Pedidos e OS documentais",
+    "desc": "Confirmação e revisão de ordens fictícias.",
+    "problem": "O brief pede rastreabilidade de pedidos e monitoramento de produção. Recorte: estado administrativo declarado.",
+    "history": [
+      "Klein pediu aplicação por demanda.",
+      "Astra recuperou o brief.",
+      "Tamá criou trilha de revisões, divergência, evidência e estado desconhecido."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "23/23",
+        "interface independente"
+      ],
+      [
+        "2400",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Cinco pedidos fictícios: um completo declarado, um em andamento declarado, um conflito, um desconhecido e um sem confirmação.",
+    "limits": "Não monitora produção real, WhatsApp, clientes, entrega, máquina ou autoriza operação.",
+    "ideas": [
+      [
+        "Conflitos",
+        "Preservar referências concorrentes."
+      ],
+      [
+        "Lacunas",
+        "Não avançar status sem referência."
+      ]
+    ],
+    "next": "Integrar somente dados administrativos autorizados após validação.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 813,
+    "id": 12711,
+    "client": "SENAI · Documentação",
+    "title": "Conferência documental de rótulos",
+    "desc": "Revisão de registros abstratos.",
+    "problem": "O brief pede padronizar montagem de estruturas em madeira; recorte exclusivamente documental.",
+    "history": [
+      "Klein pediu simulação.",
+      "Astra recuperou o brief.",
+      "Tamá separou coincidência declarada, evidência, lacunas e revisão."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "20/20",
+        "interface independente"
+      ],
+      [
+        "356",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Cinco verificações previstas, dez eventos brutos; duas documentadas, três lacunas, uma imprevista documentada.",
+    "limits": "Sem medidas, montagem, sequência física, tolerâncias, espaçamento, estrutura ou segurança.",
+    "ideas": [
+      [
+        "Revisão",
+        "Emenda invalida aprovação anterior."
+      ],
+      [
+        "Lacuna",
+        "Manter ausência de registro."
+      ]
+    ],
+    "next": "Requisitos de construção exigem profissional competente.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1559,
+    "id": 13737,
+    "client": "SENAI · Documentação",
+    "title": "Segmentos de empresas fictícias",
+    "desc": "Campos declarados e cobertura de dados.",
+    "problem": "O brief relata dados incompletos impedindo segmentação. Recorte: categorias fixas fictícias sem contatos.",
+    "history": [
+      "Klein pediu ferramenta individual.",
+      "Astra recuperou o brief.",
+      "Tamá modelou regra explícita de segmentos e desconhecidos."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "17/17",
+        "interface independente"
+      ],
+      [
+        "64",
+        "combinações autorais"
+      ]
+    ],
+    "example": "Cinco empresas fictícias, três classificáveis, duas desconhecidas; cobertura por campo 4/5,4/5,5/5.",
+    "limits": "Sem nome real, contatos, scraping, inferência privada, enriquecimento, anúncios, campanha ou envio.",
+    "ideas": [
+      [
+        "Cobertura",
+        "Mostrar campos ausentes."
+      ],
+      [
+        "Explicação",
+        "Segmentar só por atributos declarados."
+      ]
+    ],
+    "next": "Caso real requer dados autorizados e revisão de privacidade.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 30,
+    "id": 13576,
+    "client": "SENAI · Documentação",
+    "title": "Histórico de rótulos fictícios",
+    "desc": "Revisões declaratórias e lacunas.",
+    "problem": "O brief pede visibilidade da movimentação de cargas. Recorte exclusivamente documental abstrato.",
+    "history": [
+      "Klein pediu evidência e histórico por ID.",
+      "Astra recuperou o brief.",
+      "Tamá distinguiu revisões declaradas, desconhecidas, conflitantes e ausentes."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "22/22",
+        "interface independente"
+      ],
+      [
+        "2400",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Quatro itens: um rótulo declarado, um desconhecido, um conflito e um ausente.",
+    "limits": "Letras sem correspondência física. Não rastreia carga, porto, navio, local, rota, trânsito, operação ou telemetria.",
+    "ideas": [
+      [
+        "Rastreabilidade",
+        "Identificar revisões e referências."
+      ],
+      [
+        "Lacuna",
+        "Não presumir rótulo anterior como atual."
+      ]
+    ],
+    "next": "Qualquer uso real requer avaliação de responsáveis e dados autorizados.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 814,
+    "id": 13416,
+    "client": "SENAI · Documentação",
+    "title": "Intervalos administrativos por OS",
+    "desc": "União de registros fictícios sem tempo laboral.",
+    "problem": "O brief pede acompanhamento dos tempos de instalação; recorte retrospectivo documental.",
+    "history": [
+      "Klein pediu comparação e evidência.",
+      "Astra recuperou o brief.",
+      "Tamá comparou soma bruta e união por OS, preservando sobreposições e lacunas."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "23/23",
+        "interface independente"
+      ],
+      [
+        "1455",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Três OS; soma 14 índices abstratos, 12 em OS conhecida, união 8; excesso 4 e lacunas.",
+    "limits": "Sem pessoas, endereço, tempo laboral, produtividade, instalação, método, montagem ou avaliação de segurança.",
+    "ideas": [
+      [
+        "Sobreposição",
+        "Não somar intervalos sobrepostos da mesma OS."
+      ],
+      [
+        "Cobertura",
+        "Marcar ausência de informação."
+      ]
+    ],
+    "next": "Validar apenas registros administrativos autorizados.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1558,
+    "id": 13187,
+    "client": "SENAI · Documentação",
+    "title": "Cobertura de fontes simbólicas",
+    "desc": "Referências documentais fictícias A/B/C.",
+    "problem": "O brief pede centralização de dados de instrumentos. Recorte exclusivamente documental sem associação com infraestrutura.",
+    "history": [
+      "Klein pediu simulação.",
+      "Astra recuperou o brief.",
+      "Tamá comparou referências presentes, ausentes e repetidas somente em exemplos simbólicos."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "15/15",
+        "interface independente"
+      ],
+      [
+        "729",
+        "combinações autorais"
+      ]
+    ],
+    "example": "Três categorias, cobertura A2/3 B2/3 C1/3, quatro pares sem referência e uma repetição.",
+    "limits": "Sem ETA, instrumento, protocolo, rede, desenho de integração, telemetria, diagnóstico, parâmetros, tempo real ou operação.",
+    "ideas": [
+      [
+        "Lacuna",
+        "Separar referência ausente de registro ausente."
+      ],
+      [
+        "Repetição",
+        "Não contar duplicata como cobertura."
+      ]
+    ],
+    "next": "Manter exercício documental separado de infraestrutura real.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 31,
+    "id": 11328,
+    "client": "SENAI · Documentação",
+    "title": "Conciliação de lotes fictícios",
+    "desc": "Manifesto e recebimento declarado por ID.",
+    "problem": "O brief pede reduzir acompanhamento manual de lotes. Recorte administrativo de manifesto e registros fictícios.",
+    "history": [
+      "Klein pediu ferramentas verificáveis.",
+      "Astra recuperou o brief.",
+      "Tamá separou recebimento declarado, negativa, ausência, conflito, desconhecido e registro fora do manifesto."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "25/25",
+        "interface independente"
+      ],
+      [
+        "2100",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Dois lotes e seis pares: um em cada estado; destino não previsto jamais compensa lacuna.",
+    "limits": "Sem alimento real, dados de clientes, transporte, logística real, qualidade, segurança ou liberação.",
+    "ideas": [
+      [
+        "Manifesto",
+        "Comparar pares esperados e observados."
+      ],
+      [
+        "Conflito",
+        "Manter revisões concorrentes visíveis."
+      ]
+    ],
+    "next": "Validar fluxo administrativo real com responsável autorizado.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 815,
+    "id": 13691,
+    "client": "SENAI · Documentação",
+    "title": "Integridade documental de códigos",
+    "desc": "Revisão de fichas simbólicas.",
+    "problem": "O brief descreve desafios de execução física em coberturas. Recorte só de fichas administrativas inventadas.",
+    "history": [
+      "Klein pediu prova por demanda.",
+      "Astra recuperou o brief.",
+      "Tamá comparou códigos previstos e observados, revisão e emendas com lacunas."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "22/22",
+        "interface independente"
+      ]
+    ],
+    "example": "Seis fichas previstas, dez eventos brutos, seis IDs observados; uma coincidência revisada, cinco lacunas.",
+    "limits": "Não avalia risco, solda, qualidade física, tolerância, alinhamento, içamento, estrutura, andaime, método, segurança ou execução.",
+    "ideas": [
+      [
+        "Emenda",
+        "Invalidar revisão anterior."
+      ],
+      [
+        "Referência",
+        "Não confundir campo faltante com coincidência."
+      ]
+    ],
+    "next": "Qualquer solução física exige projeto e validação competente.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1557,
+    "id": 13152,
+    "client": "SENAI · Documentação",
+    "title": "Contagem documental por ID",
+    "desc": "Recebimentos, negativas e lacunas fictícias.",
+    "problem": "O brief pede automatizar retirada de embalagens. Recorte de contagens documentais simbólicas.",
+    "history": [
+      "Klein pediu solução por ID.",
+      "Astra recuperou o brief.",
+      "Tamá separou contagem de linhas versus IDs únicos e lacunas de evidência."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "18/18",
+        "interface independente"
+      ],
+      [
+        "64",
+        "combinações autorais"
+      ]
+    ],
+    "example": "Cinco esperados, cinco linhas, quatro únicas, uma duplicata; três positivos brutos contra dois IDs positivos; uma negativa e dois desconhecidos.",
+    "limits": "Sem alimento, método de envase, mecanismo, automação física, velocidade, retirada, controle, qualidade ou segurança.",
+    "ideas": [
+      [
+        "Duplicata",
+        "Não inflar contagem por repetição."
+      ],
+      [
+        "Estado",
+        "Distinguir ausência de negativa."
+      ]
+    ],
+    "next": "Manter revisão documental separada de projeto físico.",
+    "scope": "partial_prototype"
   }
 ]
