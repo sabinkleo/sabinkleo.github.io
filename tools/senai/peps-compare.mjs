@@ -142,39 +142,56 @@ function waitForPrefix(order, units) {
  * Demands: {id, sku, qty, requestedAt}.
  * currentLotOrder: permutação explícita dos IDs, inclusive os inelegíveis.
  * Até until (inclusivo), unidades sem saldo esperam pela próxima chegada.
- * Os deltas são PEPS menos atual; a espera pareada usa o prefixo de unidades
+ * Os deltas são a política candidata menos atual; a espera pareada usa o prefixo de unidades
  * atendidas em ambas as políticas, por demanda, e não compara coortes distintas.
  */
-export function comparePeps(input) {
+function comparePolicy(input, policy, orderLots) {
   const scenario = prepare(input);
   const demandedUnits = scenario.demands.reduce((n, row) => add(n, row.qty), 0);
   const stockUnits = scenario.lots.reduce((n, row) => add(n, row.qty), 0);
   const current = simulate(scenario, (a, b) => cmp(scenario.ranks.get(a.id), scenario.ranks.get(b.id)));
-  const peps = simulate(scenario, (a, b) => cmp(a.arrivedAt, b.arrivedAt) || cmp(a.id, b.id));
+  const candidate = simulate(scenario, orderLots);
 
   let matched = 0;
   let previousWait = 0;
-  let pepsWait = 0;
+  let candidateWait = 0;
   for (let i = 0; i < current.demandBalances.length; i += 1) {
     const before = current.demandBalances[i];
-    const after = peps.demandBalances[i];
+    const after = candidate.demandBalances[i];
     const units = Math.min(before.served, after.served);
     if (!units) continue;
     matched = add(matched, units);
     previousWait = add(previousWait, waitForPrefix(before, units));
-    pepsWait = add(pepsWait, waitForPrefix(after, units));
+    candidateWait = add(candidateWait, waitForPrefix(after, units));
   }
 
   return {
     evidence: 'synthetic-simulation', timeUnit: 'minute', until: scenario.until,
     cohort: { lots: scenario.lots.length, demands: scenario.demands.length, stockUnits, demandedUnits },
-    current, peps,
+    current, [policy]: candidate,
     comparison: {
-      allocatedDelta: peps.allocated - current.allocated,
+      allocatedDelta: candidate.allocated - current.allocated,
       matchedUnits: matched,
       currentMatchedMeanWaitMinutes: matched ? previousWait / matched : null,
-      pepsMatchedMeanWaitMinutes: matched ? pepsWait / matched : null,
-      matchedMeanWaitDeltaMinutes: matched ? (pepsWait - previousWait) / matched : null,
+      [`${policy}MatchedMeanWaitMinutes`]: matched ? candidateWait / matched : null,
+      matchedMeanWaitDeltaMinutes: matched ? (candidateWait - previousWait) / matched : null,
     },
   };
+}
+
+const arrivalOrder = (a, b) => cmp(a.arrivedAt, b.arrivedAt) || cmp(a.id, b.id);
+
+export function comparePeps(input) {
+  return comparePolicy(input, 'peps', arrivalOrder);
+}
+
+/**
+ * FEFO selects the earliest expiry among eligible lots; no-expiry lots rank
+ * after dated lots, with arrival then ID as deterministic tie-breaks.
+ * Like comparePeps, this is a synthetic counterfactual against currentLotOrder.
+ * Comparison deltas are FEFO minus current, with wait measured on paired units.
+ */
+export function compareFefo(input) {
+  return comparePolicy(input, 'fefo', (a, b) =>
+    cmp(a.expiresAt ?? Infinity, b.expiresAt ?? Infinity) || arrivalOrder(a, b));
 }
