@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { summarizeInspection } from '../tools/senai/inspection-evidence.mjs';
+import { summarizeInspection, summarizeInspectionByCheck } from '../tools/senai/inspection-evidence.mjs';
 
 const plan = [{ itemId: 'ITEM-A', requiredChecks: ['MARK', 'SURFACE'] }, {
   itemId: 'ITEM-B', requiredChecks: ['MARK'],
@@ -117,4 +117,79 @@ test('multiple reports neither multiply planned checks nor hide a supported fail
   assert.deepEqual(r.checkTotals, { total: 3, pass: 0, fail: 1, unknown: 2 });
   assert.equal(r.items[0].checks[0].observationCount, 2);
   assert.equal(r.items[0].disposition, 'NOT_RECORDED');
+});
+
+test('per-check triage distinguishes concentrated failures despite identical global totals', () => {
+  const input = ['I1', 'I2', 'I3'].map(itemId => ({ itemId, requiredChecks: ['MARK', 'SURFACE'] }));
+  const before = structuredClone(input);
+  function fixture(failed) {
+    const observed = input.slice(0, 2).flatMap((row, i) => row.requiredChecks.map((checkId, j) =>
+      event('E' + i + j, row.itemId, checkId, checkId === failed ? 'FAIL' : 'PASS', 'P' + i + j)));
+    const observations = [...observed, { ...observed[0] }];
+    const untouched = structuredClone(observations);
+    const report = summarizeInspectionByCheck(input, observations);
+    assert.deepEqual(observations, untouched);
+    assert.deepEqual(input, before);
+    assert.deepEqual(report, summarizeInspectionByCheck([...input].reverse(), [...observations].reverse()));
+    assert.deepEqual(report.byCheck, summarizeInspectionByCheck(input, observed).byCheck);
+    assert.equal(report.evidence, 'synthetic-inspection');
+    assert.deepEqual(report.itemTotals, { total: 3, pass: 0, fail: 2, unknown: 1 });
+    assert.deepEqual(report.checkTotals, { total: 6, pass: 2, fail: 2, unknown: 2 });
+    assert.deepEqual(report.eventTotals, { unique: 4, replays: 1 });
+    const original = summarizeInspection(input, observations);
+    for (const name of ['itemTotals', 'checkTotals', 'eventTotals']) assert.deepEqual(report[name], original[name]);
+    assert.equal(Object.hasOwn(report, 'items'), false);
+    assert.doesNotMatch(JSON.stringify(report), /"eventId"|"evidenceRef"|"disposition"/);
+    return report.byCheck;
+  }
+  const row = (checkId, fail) => ({
+    checkId, total: 3, pass: 2 - fail, fail, unknown: 1, determinate: 2,
+    determinateFailureRate: fail / 2,
+    unknownReasons: { NO_OBSERVATION: 1, INCOMPLETE_EVIDENCE: 0, CONFLICTING_OBSERVATIONS: 0 },
+  });
+  assert.deepEqual(fixture('MARK'), [row('MARK', 2), row('SURFACE', 0)]);
+  assert.deepEqual(fixture('SURFACE'), [row('SURFACE', 2), row('MARK', 0)]);
+});
+
+test('per-check unknown reasons are separate; no determinate checks means null rate', () => {
+  const input = ['I1', 'I2', 'I3'].map(itemId => ({ itemId, requiredChecks: ['MARK'] }));
+  const report = summarizeInspectionByCheck(input, [
+    event('e1', 'I1', 'MARK', 'PASS', 'P1'),
+    event('e2', 'I1', 'MARK', 'FAIL', 'P2'),
+    event('e3', 'I2', 'MARK', 'PASS'),
+  ]);
+  assert.deepEqual(report.byCheck, [{
+    checkId: 'MARK', total: 3, pass: 0, fail: 0, unknown: 3, determinate: 0,
+    determinateFailureRate: null,
+    unknownReasons: { NO_OBSERVATION: 1, INCOMPLETE_EVIDENCE: 1, CONFLICTING_OBSERVATIONS: 1 },
+  }]);
+  assert.equal(report.checkTotals.unknown, 3);
+  assert.equal(report.checkTotals.fail, 0);
+});
+
+test('per-check rankings tie by ID and count only planned checks across heterogeneous items', () => {
+  const input = [
+    { itemId: 'I1', requiredChecks: ['Z', 'A'] },
+    { itemId: 'I2', requiredChecks: ['Z'] },
+    { itemId: 'I3', requiredChecks: ['A', 'X'] },
+  ];
+  const observations = [
+    event('e1', 'I1', 'Z', 'FAIL', 'P1'),
+    event('e2', 'I1', 'A', 'FAIL', 'P2'),
+    event('e3', 'I2', 'Z', 'PASS', 'P3'),
+    event('e4', 'I3', 'A', 'UNKNOWN', 'P4'),
+  ];
+  const report = summarizeInspectionByCheck(input, observations);
+  assert.deepEqual(report.byCheck.map(row => row.checkId), ['A', 'Z', 'X']);
+  assert.deepEqual(report.byCheck.map(row => [row.total, row.pass, row.fail, row.unknown, row.determinate,
+    row.determinateFailureRate]), [[2, 0, 1, 1, 1, 1], [2, 1, 1, 0, 2, 0.5], [1, 0, 0, 1, 0, null]]);
+  for (const key of ['total', 'pass', 'fail', 'unknown']) {
+    assert.equal(report.byCheck.reduce((n, row) => n + row[key], 0), report.checkTotals[key]);
+  }
+  for (const row of report.byCheck) {
+    assert.equal(row.determinate + row.unknown, row.total);
+    assert.equal(Object.values(row.unknownReasons).reduce((n, count) => n + count, 0), row.unknown);
+  }
+  assert.throws(() => summarizeInspectionByCheck(input, [event('e9', 'I3', 'Z', 'FAIL', 'P5')]), /outside.*plan/i);
+  assert.throws(() => summarizeInspectionByCheck([], []), /plan.*empty/i);
 });
