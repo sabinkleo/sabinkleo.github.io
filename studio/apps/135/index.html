@@ -1,0 +1,177 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inventário documental | Vértice Studio</title><meta name="description" content="Consulta genérica de códigos, referências e revisões fictícios."><style>
+:root{color-scheme:light;--ink:#211b37;--muted:#6c647e;--accent:#5939b6;--paper:#f7f5fa;--line:#e1dced}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:20px 16px 96px}header{font-weight:750;letter-spacing:.05em;color:var(--accent);font-size:13px}h1{font-size:2rem;line-height:1.05;letter-spacing:-.06em;margin:16px 0 8px}h2{font-size:1.18rem;margin-top:0}p{margin:8px 0}small,.muted{color:var(--muted)}section,.card{background:#fff;border-radius:21px;padding:16px;margin:14px 0;box-shadow:0 3px 15px #30234f0c}a{color:var(--accent)}label{display:block;margin:6px 0;font-weight:600}input,select,button{font:inherit;width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}button{cursor:pointer;font-weight:650}button.primary,nav button[aria-selected=true]{background:var(--accent);color:white}button.secondary{background:#eee9ff;color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{background:#f3f0fb;border-radius:14px;padding:12px;overflow-wrap:anywhere}.stat strong{display:block;font-size:1.5rem}.row{border-top:1px solid var(--line);padding:11px 0}.row button{margin-top:6px}.message{color:#a2232a;font-weight:650;white-space:pre-wrap}nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px max(12px,calc((100vw - 700px)/2));background:#fff;border-top:1px solid var(--line);z-index:2}nav button{flex:1;min-width:0;font-size:.9rem}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1 1 140px} [hidden]{display:none!important}#list{overflow-wrap:anywhere}
+ .wrap{overflow-wrap:anywhere}.row{overflow-wrap:anywhere}
+/* Mobile intrinsic sizing: preserve full text and controls; never clip horizontal overflow. */
+main,section,.card,form,fieldset,.grid,.stat,.row,.actions,label,nav{min-inline-size:0;max-inline-size:100%}
+main{inline-size:100%}
+.grid>* ,.actions>* ,nav>*{min-inline-size:0;max-inline-size:100%}
+input,select,button,textarea{min-inline-size:0;max-inline-size:100%;inline-size:100%}
+button,label,header,h1,h2,p,small,.stat,.row,.message{overflow-wrap:anywhere;word-break:normal}
+button{white-space:normal}
+.actions button{flex:1 1 min(140px,100%)}
+nav button{flex:1 1 0}
+@media(max-width:480px){main{padding-inline:12px}section,.card{padding-inline:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{padding-inline:12px}}
+</style><meta property="og:title" content="Inventário documental | Vértice Studio"><meta property="og:description" content="Consulta genérica de códigos, referências e revisões fictícios."><meta property="og:url" content="https://verticelabs.me/studio/apps/135/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/135/"></head><body><main><header><a href="/studio/">← VÉRTICE STUDIO</a> / 135 · SENAI #12988</header><h1>Trilha de referências fictícias</h1><p>Exercício exclusivamente de metadados documentais fictícios por versão. Não resolve o aspecto físico do pedido, não representa condições reais e não serve para decisões. Não insira dados reais.</p>
+<div id="visao"><section><h2>Resumo documental</h2><div id="results" class="grid"></div><p id="summary" aria-live="polite"></p></section><section><h2>Versões declaradas</h2><p class="muted">Estados são exclusivamente rótulos de documentos fictícios; não indicam validade ou conformidade.</p><div id="versions"></div></section><section><h2>Referências por versão</h2><label>Filtro exato<select id="versionFilter"><option value="">Todas</option></select></label><label>Situação documental<select id="statusFilter"><option value="">Todas</option><option value="DECLARED">Declarado</option><option value="MISSING_RECORD">Sem registro</option><option value="MISSING_REFERENCE">Sem referência</option><option value="CONFLICT">Conflito documental</option></select></label><form id="queryForm"><label>Código ou trecho literal<input id="query" maxlength="40"></label><button class="primary">Buscar código</button></form><p id="queryError" class="message"></p><form id="revisionFilterForm"><label>Revisão selecionada exata (vazio = todas)<input id="revisionFilter" type="number" min="1" max="1000000" step="1"></label><button class="primary">Filtrar revisão</button></form><p id="revisionError" class="message"></p><form id="referenceFilterForm"><label>Referência simbólica ou trecho literal<input id="referenceFilter" maxlength="40"></label><button class="primary">Buscar referência</button></form><p id="referenceError" class="message"></p><p id="filterSummary"></p><p id="filterError" class="message"></p><div id="rows"></div></section><section><h2>Histórico consultável</h2><label>Escopo do histórico<select id="historyMode"><option value="SELECTED">Pares exibidos</option><option value="ALL">Todos os pares</option></select></label><p id="historyError" class="message"></p><form id="recordQueryForm"><label>ID do registro ou trecho literal<input id="recordQuery" maxlength="40"></label><button>Buscar registro</button></form><p id="recordQueryError" class="message"></p><form id="recordReferenceForm"><label>Referências históricas<select id="recordReferenceMode"><option value="ALL">Todas</option><option value="PRESENT">Declaradas</option><option value="MISSING">Lacunas</option></select></label><label>Referência histórica ou trecho literal<input id="recordReferenceQuery" maxlength="40"></label><button>Filtrar referências históricas</button></form><p id="recordReferenceError" class="message"></p><p id="historySummary"></p><div id="displayedHistory"></div></section><section><h2>Comparação literal de versões</h2><p>Comparação integral dos metadados das duas versões. Igualdade não valida documento ou condição real. Nenhuma interpretação ou avaliação técnica.</p><form id="compareForm"><label>Versão A<select id="compareA"></select></label><label>Versão B<select id="compareB"></select></label><button class="primary">Comparar metadados</button></form><p id="compareError" class="message"></p><form id="comparisonFilterForm"><label>Código ou trecho da comparação<input id="comparisonQuery" maxlength="40"></label><label>Situação da comparação<select id="comparisonFilter"><option value="">Todas</option><option value="ONLY_A">Apenas A</option><option value="ONLY_B">Apenas B</option><option value="METADATA_EQUAL">Metadados iguais</option><option value="METADATA_DIFFERENT">Metadados diferentes</option></select></label><button>Filtrar comparação</button></form><p id="comparisonFilterError" class="message"></p><p id="comparisonSummary"></p><div id="comparison"></div></section></div>
+<div id="registro" hidden><section><h2>Manifesto de documentos fictícios</h2><form id="docForm"><div class="grid"><label>Código<input id="doc" required pattern="[A-Za-z0-9_-]{1,40}" maxlength="40"></label><label>Versão<input id="version" required pattern="[A-Za-z0-9_-]{1,40}" maxlength="40"></label></div><button class="primary">Incluir documento</button></form><p id="docError" class="message"></p></section><section><h2>Registro de referência</h2><form id="form"><label>Documento / versão<select id="slot" required></select></label><label>Código do registro<input id="eid" required pattern="[A-Za-z0-9_-]{1,40}" maxlength="40"></label><label>Revisão<input id="revision" type="number" min="1" max="1000000" step="1" required></label><label>Referência simbólica (opcional)<input id="reference" pattern="[A-Za-z0-9_-]{1,40}" maxlength="40"></label><button class="primary">Acrescentar registro</button></form><p id="error" class="message"></p></section><section><h2>Histórico de revisões fictícias</h2><div id="records"></div></section></div>
+<section><h2>Artefato local</h2><div class="actions"><button id="reset">Restaurar exemplo</button><button id="export" class="secondary">Exportar JSON</button></div><p><a href="/studio/casos/135/">Ver documentação</a></p></section></main><nav><button id="tab1" aria-selected="true">Checklist</button><button id="tab2" aria-selected="false">Editar</button></nav><script>'use strict';
+// Reuso conceitual W56 matriz documental e W58 versões.
+function checklist(input){
+ const fail=s=>{throw Error(s)},symbol=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(x),exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.prototype.hasOwnProperty.call(x,y)),key=(id,v)=>id+':'+v;
+ if(!exact(input,['documents','records'])||!Array.isArray(input.documents)||input.documents.length>100||!Array.isArray(input.records)||input.records.length>1000)fail('Cenário inválido');
+ const docs=new Map(),versions=new Map();let duplicates=0;
+ for(const r of input.documents){if(!exact(r,['id','version'])||!symbol(r.id)||!symbol(r.version))fail('Documento inválido');const k=key(r.id,r.version);if(docs.has(k))fail('Documento e versão duplicados');docs.set(k,{id:r.id,version:r.version})}
+ for(const r of input.records){if(!exact(r,['id','documentId','version','revision','reference'])||![r.id,r.documentId,r.version].every(symbol)||!docs.has(key(r.documentId,r.version))||!Number.isInteger(r.revision)||r.revision<1||r.revision>1e6||!(r.reference===''||symbol(r.reference)))fail('Registro inválido');
+ const e={id:r.id,documentId:r.documentId,version:r.version,revision:r.revision,reference:r.reference},map=versions.get(e.id)||new Map();
+ if(map.size){let prior=map.values().next().value;if(key(prior.documentId,prior.version)!==key(e.documentId,e.version))fail('Código mudou de documento/versão')}
+ if(map.has(e.revision)){if(JSON.stringify(map.get(e.revision))!==JSON.stringify(e))fail('Revisão em conflito');duplicates++;continue}map.set(e.revision,e);versions.set(e.id,map)}
+ const active=new Map();for(const m of versions.values()){const e=m.get(Math.max(...m.keys())),k=key(e.documentId,e.version),a=active.get(k)||[];a.push(e);active.set(k,a)}
+ const accum=()=>({declared:0,missingRecord:0,missingReference:0,conflict:0}),counts={DECLARED:'declared',MISSING_RECORD:'missingRecord',MISSING_REFERENCE:'missingReference',CONFLICT:'conflict'},totals=accum(),summary=new Map(),rows=[];
+ for(const[k,d]of docs){const a=active.get(k)||[],r=a.length===1?a[0]:null,status=!a.length?'MISSING_RECORD':a.length>1?'CONFLICT':!r.reference?'MISSING_REFERENCE':'DECLARED';
+ rows.push({...d,status,reference:r?(r.reference||null):null,revision:r?r.revision:null});const g=summary.get(d.version)||accum();g[counts[status]]++;summary.set(d.version,g);totals[counts[status]]++}
+ const summaries=[...summary].map(([version,g])=>({version,...g,coverage:g.declared/Object.values(g).reduce((a,b)=>a+b,0)}));
+ return{rows,summaries,totals:{...totals,duplicates},physical:false,decisionAuthorized:false,solvesBrief:false}
+}
+function demo(){const d=(id,version)=>({id,version}),r=(id,documentId,version,revision,reference)=>({id,documentId,version,revision,reference});return{documents:[d('D1','V1'),d('D2','V1'),d('D3','V1'),d('D1','V2'),d('D2','V2')],records:[r('R1','D1','V1',1,'F1'),r('R1','D1','V1',2,''),r('R2','D2','V1',1,'F2'),r('R3','D1','V2',1,'F3'),r('R4','D1','V2',1,'F4'),r('R5','D2','V2',1,'F5'),r('R5','D2','V2',1,'F5')]}}
+if(typeof module!=='undefined')module.exports={checklist,demo}
+
+// W71: reuso integral W60, extensão somente histórico de revisões documentais.
+function inventory(input){
+ const result=checklist(input),seen=new Map();
+ for(const r of input.records){const e={id:r.id,documentId:r.documentId,version:r.version,revision:r.revision,reference:r.reference};seen.set(e.id+':'+e.revision,e)}
+ const history=[...seen.values()].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:a.revision-b.revision);
+ return{...result,history,synthetic:true}
+}
+function inventoryDemo(){const d=(id,version)=>({id,version}),r=(id,documentId,version,revision,reference)=>({id,documentId,version,revision,reference});return{documents:[d('A','V1'),d('B','V1'),d('C','V1'),d('A','V2')],records:[r('X','A','V1',1,'R1'),r('X','A','V1',2,'R2'),r('Y','B','V1',1,''),r('Z','A','V2',1,'R3'),r('W','A','V2',1,'R4'),r('X','A','V1',2,'R2')]}}
+if(typeof module!=='undefined')module.exports={checklist,inventory,demo:inventoryDemo}
+
+// W81: recorte genérico. Reuso W71, apenas filtro exato de metadados.
+function inspectDocuments(input){
+ const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.prototype.hasOwnProperty.call(x,y));
+ if(!exact(input,['documents','records','versionFilter'])||!(input.versionFilter===''||typeof input.versionFilter==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(input.versionFilter)))throw Error('Filtro inválido');
+ const result=inventory({documents:input.documents,records:input.records}),versionFilter=input.versionFilter;
+ return{...result,versionFilter,visibleRows:result.rows.filter(r=>!versionFilter||r.version===versionFilter),visibleHistory:result.history.filter(r=>!versionFilter||r.version===versionFilter)}
+}
+function inspectDemo(){return{...inventoryDemo(),versionFilter:'V1'}}
+if(typeof module!=='undefined')module.exports={inventory,inspectDocuments,demo:inspectDemo}
+
+// W95: segundo filtro estritamente documental; reuso integral W81.
+function documentReview(input){
+ const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.prototype.hasOwnProperty.call(x,y));
+ if(!exact(input,['documents','records','versionFilter','statusFilter'])||!['','DECLARED','MISSING_RECORD','MISSING_REFERENCE','CONFLICT'].includes(input.statusFilter))throw Error('Filtro de situação inválido');
+ const{statusFilter,...base}=input,r=inspectDocuments(base),reviewRows=r.visibleRows.filter(x=>!statusFilter||x.status===statusFilter);
+ return{...r,statusFilter,reviewRows,reviewCount:reviewRows.length}
+}
+function reviewDemo(){return{...inspectDemo(),statusFilter:''}}
+if(typeof module!=='undefined')module.exports={inspectDocuments,documentReview,demo:reviewDemo}
+
+// W96: busca literal de código em metadados genéricos, reuso W95.
+function searchDocuments(input){
+ const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.prototype.hasOwnProperty.call(x,y));
+ if(!exact(input,['documents','records','versionFilter','statusFilter','query'])||typeof input.query!=='string'||!/^[A-Za-z0-9_-]{0,40}$/.test(input.query))throw Error('Consulta documental inválida');
+ const {query,...base}=input,r=documentReview(base),q=query.toLowerCase(),searchRows=r.reviewRows.filter(x=>x.id.toLowerCase().includes(q));
+ return{...r,query,searchRows,searchCount:searchRows.length}
+}
+function searchDemo(){return{...reviewDemo(),query:''}}
+if(typeof module!=='undefined')module.exports={documentReview,searchDocuments,demo:searchDemo}
+
+// W105: filtro adicional de revisão documental exata; reuso W96.
+function revisionView(input){
+ const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.prototype.hasOwnProperty.call(x,y));
+ if(!exact(input,['documents','records','versionFilter','statusFilter','query','revisionFilter'])||!(input.revisionFilter===null||Number.isInteger(input.revisionFilter)&&input.revisionFilter>=1&&input.revisionFilter<=1e6))throw Error('Filtro de revisão inválido');
+ const {revisionFilter,...base}=input,r=searchDocuments(base),filteredRows=r.searchRows.filter(x=>revisionFilter===null||x.revision===revisionFilter);
+ return{...r,revisionFilter,filteredRows,filteredCount:filteredRows.length}
+}
+function revisionDemo(){return{...searchDemo(),revisionFilter:null}}
+if(typeof module!=='undefined')module.exports={searchDocuments,revisionView,demo:revisionDemo}
+// W110: filtro literal de referências documentais, sem interpretação técnica.
+function referenceView(input){
+ const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.prototype.hasOwnProperty.call(x,y));
+ if(!exact(input,['documents','records','versionFilter','statusFilter','query','revisionFilter','referenceFilter'])||typeof input.referenceFilter!=='string'||!/^[A-Za-z0-9_-]{0,40}$/.test(input.referenceFilter))throw Error('Filtro de referência inválido');
+ const {referenceFilter,...base}=input,r=revisionView(base),q=referenceFilter.toLowerCase(),referenceRows=r.filteredRows.filter(x=>!q||x.reference!==null&&x.reference.toLowerCase().includes(q));
+ return{...r,referenceFilter,referenceRows,referenceCount:referenceRows.length}
+}
+function referenceDemo(){return{...revisionDemo(),referenceFilter:''}}
+if(typeof module!=='undefined')module.exports={revisionView,referenceView,demo:referenceDemo}
+// W121: consulta de histórico de metadados, sem interpretação técnica.
+function historyView(input){
+ const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.prototype.hasOwnProperty.call(x,y));
+ if(!exact(input,['documents','records','versionFilter','statusFilter','query','revisionFilter','referenceFilter','historyMode'])||!['ALL','SELECTED'].includes(input.historyMode))throw Error('Modo histórico inválido');
+ const {historyMode,...base}=input,r=referenceView(base),pairs=new Set(r.referenceRows.map(x=>x.id+':'+x.version)),selectedHistory=r.history.filter(x=>pairs.has(x.documentId+':'+x.version)),displayedHistory=historyMode==='ALL'?r.history:selectedHistory;
+ return{...r,historyMode,selectedHistory,displayedHistory,displayedHistoryCount:displayedHistory.length}
+}
+function historyDemo(){return{...referenceDemo(),historyMode:'SELECTED'}}
+if(typeof module!=='undefined')module.exports={referenceView,historyView,demo:historyDemo}
+// W122: comparação literal de metadados fictícios entre versões de dossiê.
+function dossierView(input){
+ const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.prototype.hasOwnProperty.call(x,y)),sym=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(x);
+ if(!exact(input,['documents','records','versionFilter','statusFilter','query','revisionFilter','referenceFilter','historyMode','compareA','compareB'])||!(input.compareA===''&&input.compareB===''||sym(input.compareA)&&sym(input.compareB)&&input.compareA!==input.compareB))throw Error('Par de versões inválido');
+ const{compareA,compareB,...base}=input,r=historyView(base),versions=new Set(r.rows.map(x=>x.version));if(compareA&&(!versions.has(compareA)||!versions.has(compareB)))throw Error('Versão não declarada');
+ const A=new Map(r.rows.filter(x=>x.version===compareA).map(x=>[x.id,x])),B=new Map(r.rows.filter(x=>x.version===compareB).map(x=>[x.id,x])),comparisonRows=[];
+ for(let id of [...new Set([...A.keys(),...B.keys()])].sort()){let a=A.get(id)??null,b=B.get(id)??null,fields=a&&b?['status','revision','reference'].filter(k=>a[k]!==b[k]):[],status=!a?'ONLY_B':!b?'ONLY_A':fields.length?'METADATA_DIFFERENT':'METADATA_EQUAL';comparisonRows.push({id,a,b,fields,status})}
+ return{...r,compareA,compareB,comparisonRows}
+}
+function dossierDemo(){return{...historyDemo(),compareA:'V1',compareB:'V2'}}
+if(typeof module!=='undefined')module.exports={historyView,dossierView,demo:dossierDemo}
+// W123: filtro literal dos resultados da comparação documental, sem interpretação técnica.
+function dossierFilter(input){
+ const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.prototype.hasOwnProperty.call(x,y));
+ if(!exact(input,['documents','records','versionFilter','statusFilter','query','revisionFilter','referenceFilter','historyMode','compareA','compareB','comparisonFilter','comparisonQuery'])||!['','ONLY_A','ONLY_B','METADATA_EQUAL','METADATA_DIFFERENT'].includes(input.comparisonFilter)||typeof input.comparisonQuery!=='string'||!/^[A-Za-z0-9_-]{0,40}$/.test(input.comparisonQuery))throw Error('Filtro de comparação inválido');
+ const{comparisonFilter,comparisonQuery,...base}=input,r=dossierView(base),q=comparisonQuery.toLowerCase(),visibleComparison=r.comparisonRows.filter(x=>(!comparisonFilter||x.status===comparisonFilter)&&x.id.toLowerCase().includes(q));
+ return{...r,comparisonFilter,comparisonQuery,visibleComparison,visibleComparisonCount:visibleComparison.length}
+}
+function dossierFilterDemo(){return{...dossierDemo(),comparisonFilter:'',comparisonQuery:''}}
+if(typeof module!=='undefined')module.exports={dossierView,dossierFilter,demo:dossierFilterDemo}
+// W127: busca literal de identificador no histórico de metadados.
+function recordHistoryFilter(input){
+ const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.prototype.hasOwnProperty.call(x,y));
+ if(!exact(input,['documents','records','versionFilter','statusFilter','query','revisionFilter','referenceFilter','historyMode','compareA','compareB','comparisonFilter','comparisonQuery','recordQuery'])||typeof input.recordQuery!=='string'||!/^[A-Za-z0-9_-]{0,40}$/.test(input.recordQuery))throw Error('Consulta de registro inválida');
+ const {recordQuery,...base}=input,r=dossierFilter(base),q=recordQuery.toLowerCase(),recordHistory=r.displayedHistory.filter(v=>v.id.toLowerCase().includes(q));
+ return{...r,recordQuery,recordHistory,recordHistoryCount:recordHistory.length}
+}
+function recordHistoryDemo(){return{...dossierFilterDemo(),recordQuery:''}}
+if(typeof module!=='undefined')module.exports={dossierFilter,recordHistoryFilter,demo:recordHistoryDemo}
+// W128: consulta de lacunas de referência no histórico, sem análise técnica.
+function recordReferenceView(input){
+ const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.prototype.hasOwnProperty.call(x,y));
+ if(!exact(input,['documents','records','versionFilter','statusFilter','query','revisionFilter','referenceFilter','historyMode','compareA','compareB','comparisonFilter','comparisonQuery','recordQuery','recordReferenceMode','recordReferenceQuery'])||!['ALL','PRESENT','MISSING'].includes(input.recordReferenceMode)||typeof input.recordReferenceQuery!=='string'||!/^[A-Za-z0-9_-]{0,40}$/.test(input.recordReferenceQuery))throw Error('Filtro de referências históricas inválido');
+ const{recordReferenceMode,recordReferenceQuery,...base}=input,r=recordHistoryFilter(base),q=recordReferenceQuery.toLowerCase(),referenceHistory=r.recordHistory.filter(x=>(recordReferenceMode==='ALL'||(recordReferenceMode==='PRESENT')===!!x.reference)&&(!q||x.reference.toLowerCase().includes(q)));
+ return{...r,recordReferenceMode,recordReferenceQuery,referenceHistory,referenceHistoryCount:referenceHistory.length}
+}
+function recordReferenceDemo(){return{...recordHistoryDemo(),recordReferenceMode:'ALL',recordReferenceQuery:''}}
+if(typeof module!=='undefined')module.exports={recordHistoryFilter,recordReferenceView,demo:recordReferenceDemo}
+
+const $=id=>document.getElementById(id),docKey=d=>d.id+':'+d.version,recordKey=r=>r.documentId+':'+r.version,label={DECLARED:'Declarado',MISSING_RECORD:'Sem registro',MISSING_REFERENCE:'Sem referência',CONFLICT:'Conflito documental'};
+let input=recordReferenceDemo(),last;
+const el=(tag,text,cls)=>{let x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x};
+function tab(show){$('visao').hidden=!show;$('registro').hidden=show;$('tab1').setAttribute('aria-selected',show);$('tab2').setAttribute('aria-selected',!show)}
+$('tab1').onclick=()=>tab(true);$('tab2').onclick=()=>tab(false);
+function render(){last=recordReferenceView(input);$('results').replaceChildren();for(let [k,title] of [['declared','Declarado'],['missingRecord','Sem registro'],['missingReference','Sem referência'],['conflict','Conflito documental']]){let x=el('div',title,'stat');x.append(el('strong',last.totals[k]));$('results').append(x)}
+$('summary').textContent=last.rows.length+' documentos/versões · '+last.totals.duplicates+' reenvio(s)';$('versions').replaceChildren();for(let g of last.summaries){let x=el('div','','row');x.append(el('strong','Versão '+g.version),el('p','Referências declaradas: '+g.declared+' / '+(g.declared+g.missingRecord+g.missingReference+g.conflict)));$('versions').append(x)}
+let vf=$('versionFilter');vf.replaceChildren(el('option','Todas'));vf.firstChild.value='';for(let v of [...new Set(input.documents.map(d=>d.version))]){let o=el('option',v);o.value=v;vf.append(o)}vf.value=input.versionFilter;$('statusFilter').value=input.statusFilter;$('filterSummary').textContent=last.referenceCount+' de '+last.rows.length+' pares exibidos';$('rows').replaceChildren();for(let r of last.referenceRows){let x=el('div','','row');x.append(el('strong',docKey(r)+' · '+label[r.status]),el('p','Referência: '+(r.reference??'Não declarada')+' · Revisão: '+(r.revision??'Não selecionada')));$('rows').append(x)}
+$('historyMode').value=input.historyMode;$('historySummary').textContent=last.referenceHistoryCount+' de '+last.history.length+' revisões no histórico exibido';$('displayedHistory').replaceChildren();for(let r of last.referenceHistory)$('displayedHistory').append(el('p',r.id+' · '+recordKey(r)+' · rev '+r.revision+' · '+(r.reference||'Sem referência'),'row'));
+for(let k of ['compareA','compareB']){let a=$(k);a.replaceChildren();let o=el('option','Sem comparação');o.value='';a.append(o);for(let v of [...new Set(input.documents.map(d=>d.version))]){let o=el('option',v);o.value=v;a.append(o)}a.value=input[k]}
+const comparisonLabels={ONLY_A:'Apenas A',ONLY_B:'Apenas B',METADATA_DIFFERENT:'Metadados diferentes',METADATA_EQUAL:'Metadados iguais'};$('comparison').replaceChildren();for(let r of last.visibleComparison){let describe=x=>x?label[x.status]+' / rev '+(x.revision??'Lacuna')+' / ref '+(x.reference??'Lacuna'):'Ausente';$('comparison').append(el('p',r.id+' · '+comparisonLabels[r.status]+' · A: '+describe(r.a)+' · B: '+describe(r.b),'row'))}
+$('comparisonFilter').value=input.comparisonFilter;$('comparisonQuery').value=input.comparisonQuery;$('comparisonSummary').textContent=last.visibleComparisonCount+' de '+last.comparisonRows.length+' IDs na comparação exibida';
+$('recordQuery').value=input.recordQuery;
+$('recordReferenceMode').value=input.recordReferenceMode;$('recordReferenceQuery').value=input.recordReferenceQuery;
+let current=$('slot').value;$('slot').replaceChildren();input.documents.forEach(d=>{let o=el('option',docKey(d));o.value=docKey(d);$('slot').append(o)});if(input.documents.some(d=>docKey(d)===current))$('slot').value=current;
+$('records').replaceChildren();last.history.forEach(r=>{let x=el('div',r.id+' · '+recordKey(r)+' · revisão '+r.revision+' · '+(r.reference||'Sem referência'),'row'),copy=el('button','Preparar revisão');copy.onclick=()=>{let max=Math.max(...input.records.filter(e=>e.id===r.id).map(e=>e.revision));if(max===1e6){$('error').textContent='Limite de revisões atingido';return}$('slot').value=recordKey(r);$('eid').value=r.id;$('revision').value=max+1;$('reference').value='';$('error').textContent='';$('form').scrollIntoView()};x.append(copy);$('records').append(x)})}
+$('docForm').onsubmit=e=>{e.preventDefault();try{let d={id:$('doc').value,version:$('version').value},next={...input,documents:[...input.documents,d]};recordReferenceView(next);input=next;$('docForm').reset();$('docError').textContent='';render()}catch(err){$('docError').textContent=err.message}};
+$('versionFilter').onchange=()=>{try{const v=$('versionFilter').value;if(v!==''&&!input.documents.some(d=>d.version===v))throw Error('Versão não declarada');const next={...input,versionFilter:v};recordReferenceView(next);input=next;$('filterError').textContent='';render()}catch(err){$('versionFilter').value=input.versionFilter;$('filterError').textContent=err.message}};
+$('statusFilter').onchange=()=>{try{const next={...input,statusFilter:$('statusFilter').value};recordReferenceView(next);input=next;$('filterError').textContent='';render()}catch(err){$('statusFilter').value=input.statusFilter;$('filterError').textContent=err.message}};
+$('queryForm').onsubmit=e=>{e.preventDefault();try{const next={...input,query:$('query').value};recordReferenceView(next);input=next;$('queryError').textContent='';render()}catch(err){$('query').value=input.query;$('queryError').textContent=err.message}};
+$('revisionFilterForm').onsubmit=e=>{e.preventDefault();try{let revisionFilter=$('revisionFilter').value===''?null:Number($('revisionFilter').value);const next={...input,revisionFilter};recordReferenceView(next);input=next;$('revisionError').textContent='';render()}catch(err){$('revisionFilter').value=input.revisionFilter??'';$('revisionError').textContent=err.message}};
+$('referenceFilterForm').onsubmit=e=>{e.preventDefault();try{const next={...input,referenceFilter:$('referenceFilter').value};recordReferenceView(next);input=next;$('referenceError').textContent='';render()}catch(err){$('referenceFilter').value=input.referenceFilter;$('referenceError').textContent=err.message}};
+$('historyMode').onchange=()=>{try{const next={...input,historyMode:$('historyMode').value};recordReferenceView(next);input=next;$('historyError').textContent='';render()}catch(err){$('historyMode').value=input.historyMode;$('historyError').textContent=err.message}};
+$('compareForm').onsubmit=e=>{e.preventDefault();try{const next={...input,compareA:$('compareA').value,compareB:$('compareB').value};recordReferenceView(next);input=next;$('compareError').textContent='';render()}catch(err){$('compareA').value=input.compareA;$('compareB').value=input.compareB;$('compareError').textContent=err.message}};
+$('comparisonFilterForm').onsubmit=e=>{e.preventDefault();try{const next={...input,comparisonFilter:$('comparisonFilter').value,comparisonQuery:$('comparisonQuery').value};recordReferenceView(next);input=next;$('comparisonFilterError').textContent='';render()}catch(err){$('comparisonFilter').value=input.comparisonFilter;$('comparisonQuery').value=input.comparisonQuery;$('comparisonFilterError').textContent=err.message}};
+$('recordQueryForm').onsubmit=e=>{e.preventDefault();try{const next={...input,recordQuery:$('recordQuery').value};recordReferenceView(next);input=next;$('recordQueryError').textContent='';render()}catch(err){$('recordQuery').value=input.recordQuery;$('recordQueryError').textContent=err.message}};
+$('recordReferenceForm').onsubmit=e=>{e.preventDefault();try{const next={...input,recordReferenceMode:$('recordReferenceMode').value,recordReferenceQuery:$('recordReferenceQuery').value};recordReferenceView(next);input=next;$('recordReferenceError').textContent='';render()}catch(err){$('recordReferenceMode').value=input.recordReferenceMode;$('recordReferenceQuery').value=input.recordReferenceQuery;$('recordReferenceError').textContent=err.message}};
+function clearRecord(){$('revision').value='';$('reference').value=''}
+$('slot').addEventListener('change',()=>{$('eid').value='';clearRecord()});$('eid').addEventListener('input',clearRecord);$('revision').addEventListener('input',()=>{$('reference').value=''});
+$('form').onsubmit=e=>{e.preventDefault();try{const d=input.documents.find(d=>docKey(d)===$('slot').value);if(!d)throw Error('Documento inexistente');let r={id:$('eid').value,documentId:d.id,version:d.version,revision:Number($('revision').value),reference:$('reference').value},next={...input,records:[...input.records,r]};recordReferenceView(next);input=next;$('form').reset();$('error').textContent='';render()}catch(err){$('error').textContent=err.message}};
+$('reset').onclick=()=>{input=recordReferenceDemo();$('recordReferenceError').textContent='';$('recordQueryError').textContent='';$('comparisonFilterError').textContent='';$('compareError').textContent='';$('historyError').textContent='';$('referenceFilter').value='';$('referenceError').textContent='';$('revisionFilter').value='';$('revisionError').textContent='';$('query').value=input.query;$('queryError').textContent='';$('form').reset();$('docForm').reset();$('docError').textContent='';$('error').textContent='';$('filterError').textContent='';render();tab(true)};
+function exportEnvelope(){return{schema:'vertice-studio-export/v1',demandId:12988,order:135,synthetic:true,physical:false,solvesBrief:false,decisionAuthorized:false,inputs:input,result:last}}
+$('export').onclick=()=>{let url=URL.createObjectURL(new Blob([JSON.stringify(exportEnvelope(),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='trilha-ficticia-135.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};render();
+</script></body></html>
