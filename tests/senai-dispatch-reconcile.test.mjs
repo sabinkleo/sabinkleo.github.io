@@ -15,6 +15,7 @@ test('same grand totals do not hide shortage, excess or unknown identities', () 
     status: 'DISCREPANCY',
     plannedUnits: 6,
     checkedUnits: 6,
+    receiptCount: 3,
     shortages: [{ componentId: 'A', quantity: 1 }, { componentId: 'C', quantity: 1 }],
     surpluses: [{ componentId: 'B', quantity: 1 }],
     unknown: [{ componentId: 'X', quantity: 1 }],
@@ -28,7 +29,14 @@ test('partial counts aggregate across distinct receipts and replay is idempotent
   assert.deepEqual(report, compare([p('A', 5)], [second, first]));
   assert.equal(report.status, 'COUNTS_MATCH');
   assert.equal(report.checkedUnits, 5);
+  assert.equal(report.receiptCount, 2);
   assert.ok(!Object.hasOwn(report, 'dispatched'));
+});
+
+test('empty receipts report zero documentary coverage and preserve discrepancy', () => {
+  const report = compare([p('A', 1)], []);
+  assert.equal(report.receiptCount, 0);
+  assert.equal(report.status, 'DISCREPANCY');
 });
 
 test('a conflict under the same receipt ID fails closed rather than selecting newest', () => {
@@ -46,6 +54,7 @@ test('all categories and totals are deterministic under reordering', () => {
   const records = [r('R1', 'X', 1), r('R2', 'A', 1), r('R3', 'C', 2)];
   const result = compare(plan, records);
   assert.deepEqual(result, compare([...plan].reverse(), [...records].reverse()));
+  assert.equal(result.receiptCount, 3);
   assert.deepEqual(result.unknown.map((x) => x.componentId), ['C', 'X']);
   assert.deepEqual(result.shortages.map((x) => x.componentId), ['A', 'Z']);
 });
