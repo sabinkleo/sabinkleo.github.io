@@ -135,3 +135,59 @@ export function compareResourceIntervals(baselineInput, candidateInput) {
     candidate,
   };
 }
+
+function outputEvidence(input) {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    throw new TypeError('output evidence must be an object');
+  }
+  const { scope, unit, window, quantity } = input;
+  tag(scope, 'output.scope');
+  tag(unit, 'output.unit');
+  const start = msOf(window?.start, 'output.window.start');
+  const end = msOf(window?.end, 'output.window.end');
+  if (end <= start) throw new RangeError('output.window.end must be after window.start');
+  if (quantity !== null && (!Number.isSafeInteger(quantity) || quantity < 0)) {
+    throw new RangeError('output.quantity must be a nonnegative safe integer or null');
+  }
+  return { scope, unit, window: { start: window.start, end: window.end }, quantity: quantity === 0 ? 0 : quantity };
+}
+
+/**
+ * Observed resource intensity per caller-supplied output unit; each output
+ * record explicitly identifies its scope and window. Null counts are unknown,
+ * zero is a measured count with no valid intensity denominator.
+ * Output counts are input evidence, not inferred from meter readings.
+ * Absolute resource and intensity differences are not savings or causal proof.
+ */
+export function compareResourceIntensity(baselineInput, candidateInput, baselineOutput, candidateOutput) {
+  const resourceComparison = compareResourceIntervals(baselineInput, candidateInput);
+  const baseline = outputEvidence(baselineOutput);
+  const candidate = outputEvidence(candidateOutput);
+  const outputUnit = baseline.unit === candidate.unit ? baseline.unit : null;
+  const { baseline: meterBaseline, candidate: meterCandidate } = resourceComparison;
+  const sameWindow = (output, meter) =>
+    output.window.start === meter.window.start && output.window.end === meter.window.end;
+  let reason = resourceComparison.reason;
+  if (reason === null) {
+    if (baseline.scope !== meterBaseline.scope || candidate.scope !== meterCandidate.scope) {
+      reason = 'output_scope_mismatch';
+    } else if (!sameWindow(baseline, meterBaseline) || !sameWindow(candidate, meterCandidate)) {
+      reason = 'output_window_mismatch';
+    } else if (outputUnit === null) {
+      reason = 'output_unit_mismatch';
+    } else if (baseline.quantity === null || candidate.quantity === null) {
+      reason = 'unknown_output';
+    } else if (baseline.quantity === 0 || candidate.quantity === 0) {
+      reason = 'zero_output';
+    }
+  }
+  const comparable = reason === null;
+  const baselineIntensity = comparable ? meterBaseline.observedDelta / baseline.quantity : null;
+  const candidateIntensity = comparable ? meterCandidate.observedDelta / candidate.quantity : null;
+  return {
+    comparable, reason, resourceComparison, outputUnit,
+    baselineQuantity: baseline.quantity, candidateQuantity: candidate.quantity,
+    baselineIntensity, candidateIntensity,
+    observedIntensityDifference: comparable ? candidateIntensity - baselineIntensity : null,
+  };
+}
