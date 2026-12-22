@@ -1072,5 +1072,275 @@
     ],
     "next": "Revisão de instrutor/SST e conteúdo operacional oficial antes de piloto supervisionado.",
     "scope": "partial_prototype"
+  },
+  {
+    "n": 13,
+    "id": 11228,
+    "client": "SENAI · Produção",
+    "title": "Fluxo em lotes de palmilhas",
+    "desc": "Agrupamento fictício e fila de demanda.",
+    "problem": "O brief pede automatizar a moldagem manual conforme a demanda da esteira. Recorte: simulação abstrata de atendimento por lote, sem automatização mecânica.",
+    "history": [
+      "Klein solicitou reaproveitar ferramentas.",
+      "A chanfração #11224 já usa motor de fila unitária; as duas demandas são distintas e compartilham o modelo de fluxo.",
+      "Tamá acrescentou agrupamento por lote hipotético, espera de lote cheio ou parcial e conservação de entradas, verificando equivalência tamanho 1."
+    ],
+    "proof": [
+      [
+        "8/8",
+        "motor independente"
+      ],
+      [
+        "27/27",
+        "interface independente"
+      ],
+      [
+        "112",
+        "motor autoral"
+      ]
+    ],
+    "example": "6 chegadas em 12 ticks, 2 ticks indisponíveis; A unitário com 3 ticks conclui 3, B lote de 2 com serviço fictício igual conclui 6. Não é capacidade de molde.",
+    "limits": "Atendimento parcial: hipótese abstrata de agrupamento, não projeto mecânico, máquina, ajuste, PLC, segurança ou automação física.",
+    "ideas": [
+      [
+        "Lote parcial",
+        "Simular a espera por lote cheio e a taxa de atendimento."
+      ],
+      [
+        "Equivalência",
+        "Comparar lote unitário com fila existente."
+      ],
+      [
+        "Validação autorizada",
+        "Definir requisitos reais com profissional habilitado antes de projeto."
+      ]
+    ],
+    "next": "Confirmar se agrupamento faz sentido na operação real e obter requisitos da estação.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 797,
+    "id": 12805,
+    "client": "SENAI · Logística interna",
+    "title": "Fluxo corte–montagem",
+    "desc": "Identidade, localização e tempo em aberto.",
+    "problem": "O brief descreve atrasos e espera pela movimentação/identificação de componentes metálicos de corte e dobra para montagem. Recorte: fluxo visual por lote e peça.",
+    "history": [
+      "Klein pediu módulos reutilizáveis.",
+      "Astra LAB-797 e Diário flow trazem contagem/etapa e última localização; saldos agregados ocultam peças.",
+      "Tamá acrescentou manifesto, sequência temporal, idempotência, conflitos e tempo em aberto sem presumir espera física pura."
+    ],
+    "proof": [
+      [
+        "8/8",
+        "motor independente"
+      ],
+      [
+        "22/22",
+        "interface independente"
+      ],
+      [
+        "1440",
+        "motor autoral"
+      ]
+    ],
+    "example": "Quatro componentes: bruto 3 cortes/3 recebimentos, saldo zero; na trilha validada só 1 chegou, 2 em trânsito, 1 sem início. Idades 55 e 52 min, não espera física medida.",
+    "limits": "Recorte sintético responsivo; não localiza peças reais, opera equipamentos ou garante redução de atraso.",
+    "ideas": [
+      [
+        "Conciliação",
+        "Comparar scans brutos versus trilha por identidade."
+      ],
+      [
+        "Tempo em aberto",
+        "Medir intervalo declarado entre setores sem atribuir causalidade."
+      ],
+      [
+        "Sinalização visual",
+        "Testar compreensão das filas em amostra autorizada."
+      ]
+    ],
+    "next": "Validar identificação e etapas reais, medir antes/depois de piloto autorizado.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 1575,
+    "id": 13513,
+    "client": "SENAI · Administração",
+    "title": "Bem Viver · Gestão simples",
+    "desc": "Cadastro, pedido e rascunho não fiscal.",
+    "problem": "Bem Viver quer integrar registros administrativos e futura emissão fiscal sem duplicação, considerando usuários com pouca familiaridade digital. Recorte: gestão administrativa integrada local.",
+    "history": [
+      "Klein pediu unificar sistemas e facilitar uso no celular.",
+      "Astra recuperou o brief.",
+      "Tamá criou cadastro SKU, pedido idempotente, estoque derivado e rascunho administrativo não fiscal a partir dos mesmos dados."
+    ],
+    "proof": [
+      [
+        "8/8",
+        "motor independente"
+      ],
+      [
+        "23/23",
+        "interface independente"
+      ],
+      [
+        "420",
+        "cenários autorais"
+      ]
+    ],
+    "example": "Três registros, dois pedidos únicos e uma duplicata sem nova baixa, R$87,50 bruto fictício. Estoque insuficiente e conflitos recusados atomicamente.",
+    "limits": "Atendimento parcial: sem tributos, emissão fiscal, documento oficial, SEFAZ ou regra contábil/fiscal real. Sem dados pessoais; não substitui sistema fiscal homologado.",
+    "ideas": [
+      [
+        "Registro único",
+        "Conferir reutilização de SKU, estoque e pedido sem digitação repetida."
+      ],
+      [
+        "Erros de lançamento",
+        "Testar conflito e estoque insuficiente em conta fictícia."
+      ],
+      [
+        "Integração futura",
+        "Definir contrato fiscal com contador e fornecedor autorizado, sem emitir documento."
+      ]
+    ],
+    "next": "Definir requisitos fiscais e operacionais com profissional habilitado; só integrar solução oficialmente autorizada.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 14,
+    "id": 12021,
+    "client": "SENAI · Administração industrial",
+    "title": "Registro de lotes e prazos",
+    "desc": "Trilha administrativa, não processo físico.",
+    "problem": "O brief relata atraso e custo de operações manuais. Recorte exclusivamente administrativo: evidência de encaminhamento de lotes e prazos fictícios, sem prescrever produção.",
+    "history": [
+      "Klein pediu protótipos com rastreabilidade.",
+      "Astra recuperou o brief; módulos anteriores de fluxo oferecem base conceitual.",
+      "Tamá implementou sequência abstrata, confirmação, reenvio idempotente, histórico de recusas e prazo."
+    ],
+    "proof": [
+      [
+        "8/8",
+        "motor independente"
+      ],
+      [
+        "26/26",
+        "interface independente"
+      ],
+      [
+        "0",
+        "operações físicas"
+      ]
+    ],
+    "example": "Três lotes, duas saídas brutas, apenas um fluxo completo em 50 minutos fictícios; dois pendentes e um prazo aberto vencido. Registro incerto não avança.",
+    "limits": "Atendimento parcial, estritamente acompanhamento administrativo fictício; não oferece técnica de manufatura, campo de parâmetros de tratamento, operação de máquina, automação ou comercialização.",
+    "ideas": [
+      [
+        "Conciliação de registros",
+        "Comparar contagem bruta versus sequência administrativa em dados artificiais."
+      ],
+      [
+        "Prazo",
+        "Distinguir aberto vencido de concluído no prazo."
+      ],
+      [
+        "Qualidade do registro",
+        "Revisar entradas sem evidência e IDs conflitantes."
+      ]
+    ],
+    "next": "Definir critérios administrativos autorizados; não utilizar para operação.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 798,
+    "id": 12819,
+    "client": "SENAI · Vestuário",
+    "title": "Acabamento e expedição",
+    "desc": "Sincronização, WIP e trilha por peça.",
+    "problem": "Célula fragmentada de etiquetagem, revisão, embalagem e bipagem gera acúmulo e atraso. Recorte: comparar fluxo visual fictício e sincronização com limite de trabalho em processo.",
+    "history": [
+      "Klein pediu reaproveitar fluxo e rastreabilidade do Studio.",
+      "Astra LAB-798 estima limite de fluxo em acabamento e expedição.",
+      "Tamá acrescentou quatro etapas, identidade da peça, evidência, fila e limite WIP; demonstra tradeoff entre volume e acúmulo."
+    ],
+    "proof": [
+      [
+        "8/8",
+        "motor independente"
+      ],
+      [
+        "16/16",
+        "interface independente"
+      ],
+      [
+        "13052",
+        "verificações autorais"
+      ]
+    ],
+    "example": "9 peças e 8 ticks: fluxo livre conclui 7, pico WIP 9; fluxo limitado a 4 conclui 5, pico 4. Restrições de evidência bloqueiam, não avançam. Não promete ganho de produtividade.",
+    "limits": "Recorte sintético responsivo, sem tempo real, contato, expedição, operação física, avaliação ergonômica ou garantia de melhoria.",
+    "ideas": [
+      [
+        "Limite WIP",
+        "Comparar volume e acúmulo em hipóteses de fila."
+      ],
+      [
+        "Evidência por etapa",
+        "Simular ausência de revisão sem expedir automaticamente."
+      ],
+      [
+        "Gargalo",
+        "Medir atrasos e capacidade real em coleta autorizada."
+      ]
+    ],
+    "next": "Validar capacidade, tempos e fluxo físico com equipe responsável.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 1574,
+    "id": 13505,
+    "client": "SENAI · Design",
+    "title": "Identidade em três canais",
+    "desc": "Embalagem, PDV e digital coerentes.",
+    "problem": "O brief pede identidade visual, embalagem e ponto de venda coerentes com ambiente digital, mas não identifica marca/produto. Recorte: três conceitos fictícios com sistema visual compartilhado.",
+    "history": [
+      "Klein solicitou design funcional no Studio.",
+      "Astra recuperou o brief sem especificação de marca.",
+      "Tamá criou três alternativas originais, prévia de embalagem/prateleira/cartão digital, tokens compartilhados, contraste calculado e exportação."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "17/17",
+        "interface independente"
+      ],
+      [
+        "3",
+        "conceitos fictícios"
+      ]
+    ],
+    "example": "Alto, Ritmo e Nexo apresentam composições distintas com paleta coerente nos três canais. O cálculo de contraste indica legibilidade cromática, não preferência de consumidor.",
+    "limits": "Atendimento parcial: nenhuma marca, direitos, dimensões, informações legais de embalagem, desempenho comercial ou percepção de consumidor verificados.",
+    "ideas": [
+      [
+        "Teste visual cego",
+        "Comparar reconhecimento em mockups autorizados."
+      ],
+      [
+        "Legibilidade",
+        "Medir contraste e hierarquia, sem alegar conformidade integral."
+      ],
+      [
+        "Consistência digital",
+        "Revisar tokens e identificação em escala real com equipe de marca."
+      ]
+    ],
+    "next": "Obter produto, identidade atual, requisitos legais e aprovação do responsável antes de produzir arte real.",
+    "scope": "partial_prototype"
   }
 ]

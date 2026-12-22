@@ -1001,7 +1001,7 @@ test('The catalog audit remains reachable and corrects its sample records', asyn
 
 test('Vértice Studio: mobile app routes, short cases and tabs', async ({page}) => {
   await page.setViewportSize({width:360,height:800});
-  for (const route of ['/studio/','/studio/casos/001/','/studio/casos/002/','/studio/casos/003/','/studio/casos/004/','/studio/casos/005/','/studio/casos/006/','/studio/apps/001/','/studio/apps/002/','/studio/apps/003/','/studio/apps/004/','/studio/apps/005/','/studio/apps/006/','/studio/apps/007/','/studio/casos/007/','/studio/apps/791/','/studio/casos/791/','/studio/apps/1581/','/studio/casos/1581/','/studio/apps/008/','/studio/casos/008/','/studio/apps/792/','/studio/casos/792/','/studio/apps/1580/','/studio/casos/1580/','/studio/apps/009/','/studio/casos/009/','/studio/apps/793/','/studio/casos/793/','/studio/apps/1579/','/studio/casos/1579/','/studio/apps/010/','/studio/casos/010/','/studio/apps/794/','/studio/casos/794/','/studio/apps/1578/','/studio/casos/1578/','/studio/apps/011/','/studio/casos/011/','/studio/apps/795/','/studio/casos/795/','/studio/apps/1577/','/studio/casos/1577/','/studio/apps/012/','/studio/casos/012/','/studio/apps/796/','/studio/casos/796/','/studio/apps/1576/','/studio/casos/1576/']) {
+  for (const route of ['/studio/','/studio/casos/001/','/studio/casos/002/','/studio/casos/003/','/studio/casos/004/','/studio/casos/005/','/studio/casos/006/','/studio/apps/001/','/studio/apps/002/','/studio/apps/003/','/studio/apps/004/','/studio/apps/005/','/studio/apps/006/','/studio/apps/007/','/studio/casos/007/','/studio/apps/791/','/studio/casos/791/','/studio/apps/1581/','/studio/casos/1581/','/studio/apps/008/','/studio/casos/008/','/studio/apps/792/','/studio/casos/792/','/studio/apps/1580/','/studio/casos/1580/','/studio/apps/009/','/studio/casos/009/','/studio/apps/793/','/studio/casos/793/','/studio/apps/1579/','/studio/casos/1579/','/studio/apps/010/','/studio/casos/010/','/studio/apps/794/','/studio/casos/794/','/studio/apps/1578/','/studio/casos/1578/','/studio/apps/011/','/studio/casos/011/','/studio/apps/795/','/studio/casos/795/','/studio/apps/1577/','/studio/casos/1577/','/studio/apps/012/','/studio/casos/012/','/studio/apps/796/','/studio/casos/796/','/studio/apps/1576/','/studio/casos/1576/','/studio/apps/013/','/studio/casos/013/','/studio/apps/797/','/studio/casos/797/','/studio/apps/1575/','/studio/casos/1575/','/studio/apps/014/','/studio/casos/014/','/studio/apps/798/','/studio/casos/798/','/studio/apps/1574/','/studio/casos/1574/']) {
     const errors=[];const listener=e=>errors.push(e.message);page.on('pageerror',listener);
     const response=await page.goto(origin+route,{waitUntil:'domcontentloaded'});
     expect(response?.status(),route).toBe(200);
@@ -1224,4 +1224,18 @@ test('Studio W7: fila, kit e checagem sem aptidão', async ({page}) => {
  await page.goto(origin+'/studio/apps/796/');
  await expect(page.locator('#baseline')).toHaveText('5'); await expect(page.locator('#accepted')).toHaveText('3'); await page.locator('button[data-tab="setup"]').click(); await expect(page.locator('#recordForm')).toBeVisible();
  await page.goto(origin+'/studio/apps/1576/'); await page.locator('#start').click(); await expect(page.locator('#questions')).toBeVisible(); await page.locator('button[data-tab="progress"]').click(); await expect(page.locator('#answered')).toHaveText('0');
+});
+
+test('Studio W8: lote, rastreamento e rascunho não fiscal', async ({page}) => {
+ await page.setViewportSize({width:360,height:800});
+ await page.goto(origin+'/studio/apps/013/'); await expect(page.locator('#timeline .row')).toHaveCount(6); await page.getByRole('button',{name:'Cenário',exact:true}).click(); await expect(page.locator('#batchSize')).toHaveValue('2');
+ await page.goto(origin+'/studio/apps/797/'); await expect(page.locator('#received')).toHaveText('1'); await expect(page.locator('#missing')).toHaveText('3'); await page.locator('button[data-tab="setup"]').click(); await expect(page.locator('#eventForm')).toBeVisible();
+ await page.goto(origin+'/studio/apps/1575/'); await expect(page.locator('#unique')).toHaveText('2'); await expect(page.locator('#duplicates')).toHaveText('1'); await page.locator('button[data-tab="drafts"]').click(); await expect(page.locator('#list')).toContainText(/não fiscal/i);
+});
+
+test('Studio W9: registros, acabamento e conceitos visuais', async ({page}) => {
+ await page.setViewportSize({width:360,height:800});
+ await page.goto(origin+'/studio/apps/014/'); await expect(page.locator('#flow .row')).toHaveCount(3); await page.getByRole('button',{name:'Prova',exact:true}).click(); await expect(page.locator('#logs')).toContainText('Fora de sequência');
+ await page.goto(origin+'/studio/apps/798/'); await expect(page.locator('#doneA')).toHaveText('7'); await expect(page.locator('#doneB')).toHaveText('5'); await page.locator('button[data-tab="setup"]').click(); await expect(page.locator('#itemForm')).toBeVisible();
+ await page.goto(origin+'/studio/apps/1574/'); await expect(page.locator('#name')).toHaveText('Alto'); await page.getByRole('button',{name:'Nexo',exact:true}).click(); await expect(page.locator('#name')).toHaveText('Nexo'); await page.locator('button[data-tab="analysis"]').click(); await expect(page.locator('#metrics')).toBeVisible();
 });
