@@ -2422,5 +2422,410 @@
     ],
     "next": "Obter requisitos de integração e validação metrológica/legal por profissionais competentes.",
     "scope": "partial_prototype"
+  },
+  {
+    "n": 23,
+    "id": 13095,
+    "client": "SENAI · Construção",
+    "title": "Requisições por centro",
+    "desc": "Reserva, baixa e devolução por ID.",
+    "problem": "O brief descreve requisições de materiais em fichas de papel sem consumo real ou auditoria. Recorte administrativo fictício por SKU, centro e requisição.",
+    "history": [
+      "Klein pediu consolidar estoque e rastreabilidade.",
+      "Astra recuperou o brief; 001 e 018 já oferecem movimentos por ID.",
+      "Tamá separou reserva, baixa, devolução e cancelamento, conserva saldo, rejeita insuficiência e evita reenvio duplicado."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "21/21",
+        "interface independente"
+      ],
+      [
+        "108",
+        "motor autoral"
+      ]
+    ],
+    "example": "Baixas brutas 15, únicas 9, consumo líquido 8 unidades abstratas; reserva e saldo disponível separados.",
+    "limits": "Recorte sintético administrativo, sem material real, dimensionamento de obra, compra, ERP ou autorização de retirada.",
+    "ideas": [
+      [
+        "Conciliação",
+        "Comparar baixa bruta e consumo líquido sem reenvios."
+      ],
+      [
+        "Reserva",
+        "Simular pedidos concorrentes e insuficiência."
+      ],
+      [
+        "Auditoria",
+        "Conferir requisição e centro autorizado antes de piloto."
+      ]
+    ],
+    "next": "Validar unidades, catálogo e fluxo real com responsável.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 807,
+    "id": 12625,
+    "client": "SENAI · Inventário energético",
+    "title": "Energia e carbono hipotético",
+    "desc": "Medições declaradas, fator fictício e cobertura.",
+    "problem": "O brief busca catalogar máquinas de diferentes épocas e estimar carbono/eficiência em PMEs. Recorte: cadastro fictício e cálculo aritmético com fator informado, sem recomendação de retrofit.",
+    "history": [
+      "Klein pediu módulos compartilhados.",
+      "Astra recuperou o brief; W16 energia declarada trata comparabilidade.",
+      "Tamá inclui classe e método declarado, energia e lacunas, fator hipotético e bloqueia comparação global sem cobertura."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "22/22",
+        "interface independente"
+      ],
+      [
+        "4529",
+        "motor autoral"
+      ]
+    ],
+    "example": "Fator fictício 100 g CO₂e/kWh; subtotais 3000→2700 Wh, mas cobertura 2/3 em ambos impede inferir redução global.",
+    "limits": "Atendimento parcial: sem inventário ambiental oficial, IA treinada, classificação automática real, sensor/retrofit, fator real ou redução comprovada.",
+    "ideas": [
+      [
+        "Cobertura",
+        "Separar medição conhecida de ausência."
+      ],
+      [
+        "Comparabilidade",
+        "Testar mesmo conjunto de IDs/classes/métodos."
+      ],
+      [
+        "Validação",
+        "Obter dados e fatores oficiais com profissional competente."
+      ]
+    ],
+    "next": "Validar inventário e metodologia autorizados antes de cálculo ambiental real.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1565,
+    "id": 13235,
+    "client": "SENAI · Produto digital",
+    "title": "Pet Pass hipotético",
+    "desc": "Catálogo fictício, recorrência e uso.",
+    "problem": "O brief pede ecossistema digital pet com busca, descontos e assinaturas recorrentes. Recorte: catálogo simulado e comparação de uso avulso/assinatura fictícia.",
+    "history": [
+      "Klein pediu aplicativos de celular com interação.",
+      "Astra recuperou o brief.",
+      "Tamá criou filtros e cálculo de mensalidade, uso/cancelamento hipotéticos, sem oferta ou inscrição."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "19/19",
+        "interface independente"
+      ],
+      [
+        "2916",
+        "cenários autorais"
+      ]
+    ],
+    "example": "Seis meses e um uso/mês de cada item: avulso R$1.080 versus hipótese R$1.002, diferença aritmética R$78, não economia garantida.",
+    "limits": "Atendimento parcial: não é rede credenciada, serviço, preço, oferta, assinatura, pagamento, aconselhamento veterinário ou cadastro real.",
+    "ideas": [
+      [
+        "Frequência",
+        "Comparar custo conforme uso e cancelamento de cenário."
+      ],
+      [
+        "Transparência",
+        "Testar custos conhecidos/ausentes."
+      ],
+      [
+        "Validação comercial",
+        "Obter parceiros e condições autorizadas antes de oferta."
+      ]
+    ],
+    "next": "Validar conceito e regras comerciais antes de qualquer integração ou anúncio.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 24,
+    "id": 13165,
+    "client": "SENAI · Ferramentas compartilhadas",
+    "title": "Ferramentas e prazos",
+    "desc": "Retirada, retorno e atraso declarados.",
+    "problem": "O brief busca rastrear ferramentas compartilhadas em serviços externos, responsáveis fictícios, retirada, retorno e prazos.",
+    "history": [
+      "Klein pediu reaproveitar rastreabilidade.",
+      "020 já registra custódia e movimentação declaradas; conceito preservado.",
+      "Tamá acrescentou prazo original, confirmação tardia sem retrodatação, devolução, atraso e pendência."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "26/26",
+        "interface independente"
+      ],
+      [
+        "92",
+        "motor autoral"
+      ]
+    ],
+    "example": "Três ferramentas fictícias: uma retirada vencida, uma devolvida após prazo, uma pendente de confirmação. Confirmação tardia preserva prazo original.",
+    "limits": "Recorte sintético administrativo, sem identidade autenticada, rastreamento real, autorização de uso, cobrança ou contrato de locação.",
+    "ideas": [
+      [
+        "Prazos",
+        "Comparar vencido aberto e devolvido atrasado."
+      ],
+      [
+        "Confirmação",
+        "Preservar prazo anterior sem retrodatação."
+      ],
+      [
+        "Validação",
+        "Conferir cadastro e trilha autorizada antes de uso."
+      ]
+    ],
+    "next": "Definir identificadores, regras documentais e responsáveis reais autorizados.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 808,
+    "id": 12948,
+    "client": "SENAI · Qualidade documental",
+    "title": "Amostras e revisão de evidência",
+    "desc": "Conformidade declarada não substitui referência.",
+    "problem": "O brief relata inconsistências de qualidade e risco em etapa de acabamento. Recorte estritamente auditoria documental por lote/revisão/amostra, sem orientar processo.",
+    "history": [
+      "Klein pediu evidência em vez de promessas.",
+      "Astra recuperou o brief.",
+      "Tamá separa contagem bruta, amostra atual, referência e revisão, preservando recusas e recontagens."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "22/22",
+        "interface independente"
+      ],
+      [
+        "4352",
+        "motor autoral"
+      ]
+    ],
+    "example": "Cinco previstas, dez eventos brutos declarados conformes, só duas amostras documentadas do grupo previsto; três lacunas. Emenda invalida revisão anterior.",
+    "limits": "Atendimento parcial: sem técnica de superfície, UV, calor, químicos, insumo, equipamento, EPI, aderência real, segurança ou liberação.",
+    "ideas": [
+      [
+        "Evidência",
+        "Separar conformidade declarada e registro revisado."
+      ],
+      [
+        "Amostra",
+        "Detectar grupo inesperado e falta sem compensação."
+      ],
+      [
+        "Validação",
+        "Revisão por profissionais habilitados antes de qualquer avaliação física."
+      ]
+    ],
+    "next": "Obter critérios documentais reais e avaliação profissional autorizada, sem operar.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1564,
+    "id": 13233,
+    "client": "SENAI · Produto digital",
+    "title": "Serv+ composição de funções",
+    "desc": "Skill Pods hipotéticos por cobertura.",
+    "problem": "O brief propõe conectar clientes e talentos em equipes colaborativas. Recorte: composição de funções abstratas selecionadas manualmente e cobertura declarada de habilidades.",
+    "history": [
+      "Klein pediu app com interação e prova.",
+      "Astra recuperou o brief.",
+      "Tamá criou dois projetos, quatro habilidades, seis funções abstratas, demanda/capacidade e lacunas sem compensação, sem ranking de pessoas."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "17/17",
+        "interface independente"
+      ],
+      [
+        "1024",
+        "combinações autorais"
+      ]
+    ],
+    "example": "Demanda 14 e capacidade 13 unidades fictícias: planejamento tem excedente 1, implementação e revisão têm lacuna 1 cada; soma não compensa habilidade.",
+    "limits": "Atendimento parcial: não plataforma real, pessoas, perfis, competência autenticada, decisão de emprego, contratação, contato, pagamento ou projeto entregue.",
+    "ideas": [
+      [
+        "Cobertura de função",
+        "Testar lacuna mesmo com excedente em outra habilidade."
+      ],
+      [
+        "Transparência",
+        "Comparar seleção manual de funções."
+      ],
+      [
+        "Validação",
+        "Definir critérios e governança antes de uso com pessoas reais."
+      ]
+    ],
+    "next": "Validar necessidade do projeto e governança de dados/contratação antes de marketplace.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 25,
+    "id": 11206,
+    "client": "SENAI · Produção",
+    "title": "Registro de pausas",
+    "desc": "Tempo único, motivo e conflito.",
+    "problem": "O brief relata pausas e perda de tempo ligadas à troca/preenchimento de bobinas. Recorte de registros retrospectivos fictícios, não intervenção na máquina.",
+    "history": [
+      "Klein pediu reaproveitar análise de paradas.",
+      "Astra recuperou o brief; W2 inclui união de durações e lacunas.",
+      "Tamá separa pausas declaradas por bobina, outro motivo, incerteza e sobreposição conflitante sem dupla contagem."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "21/21",
+        "interface independente"
+      ],
+      [
+        "87",
+        "motor autoral"
+      ]
+    ],
+    "example": "Janela 100 min, operação 50; parada única 35, bobina exclusiva 25, outro motivo 5, conflito 5, lacuna 15. Soma ingênua de bobina 40.",
+    "limits": "Atendimento parcial: sem técnica de troca/preenchimento, regulagem, máquina, recomendação de operação, ganho medido ou intervenção real.",
+    "ideas": [
+      [
+        "Sobreposição",
+        "Comparar soma ingênua e união em registros fictícios."
+      ],
+      [
+        "Motivos conflitantes",
+        "Preservar divergência sem definir causa."
+      ],
+      [
+        "Validação",
+        "Obter registros retrospectivos autorizados com responsável."
+      ]
+    ],
+    "next": "Validar fluxo documental antes de qualquer projeto de melhoria física.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 809,
+    "id": 13540,
+    "client": "SENAI · Expedição",
+    "title": "Separação por pedido e SKU",
+    "desc": "Saldo aparente versus vínculo do pedido.",
+    "problem": "O brief descreve erros e demora na separação manual de itens para expedição. Recorte de contagem fictícia por pedido, SKU e caixa vinculada.",
+    "history": [
+      "Klein pediu reutilizar módulos de rastreabilidade.",
+      "801/797/1572 lidam com contagem, último evento e volume.",
+      "Tamá acrescenta relação caixa/pedido, recontagem explícita, excesso, lacuna e ausência de vínculo sem compensação."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "23/23",
+        "interface independente"
+      ],
+      [
+        "4345",
+        "motor autoral"
+      ]
+    ],
+    "example": "Sete unidades previstas e sete confirmadas por SKU agregado, mas só cinco casam pedido, faltam duas, sobra uma e uma sem vínculo. Correção documental pode completar 7/7 sem liberar envio.",
+    "limits": "Recorte sintético responsivo; sem scanner, ERP, separação real, frete ou autorização de expedição.",
+    "ideas": [
+      [
+        "Isolamento",
+        "Testar pedidos misturados e recontagem por identidade."
+      ],
+      [
+        "Vínculo",
+        "Medir ausência de caixa e divergência de SKU."
+      ],
+      [
+        "Validação",
+        "Conferir amostra autorizada antes de piloto."
+      ]
+    ],
+    "next": "Definir manifesto e leitura real com responsável.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 1563,
+    "id": 13232,
+    "client": "SENAI · Bem-estar",
+    "title": "MindU · informações de apoio",
+    "desc": "Navegação informativa e privacidade.",
+    "problem": "O brief pede facilitar acesso à saúde mental no ambiente corporativo. Recorte público de informação e navegação, sem dados individuais ou conexão real.",
+    "history": [
+      "Klein pediu integração de módulos.",
+      "A ordem 1578 já oferece guia de acolhimento não clínico e recursos oficiais.",
+      "Tamá reaproveitou recursos e acrescentou contexto corporativo, informação geral para colaboradores, empresa e papel profissional, sem cadastro ou decisão."
+    ],
+    "proof": [
+      [
+        "4/4",
+        "motor independente"
+      ],
+      [
+        "19/19",
+        "interface e privacidade"
+      ],
+      [
+        "0",
+        "dados pessoais coletados"
+      ]
+    ],
+    "example": "Cinco telas informativas, orientação urgente sempre visível; CVV 188 é escuta, SAMU 192 é urgência. Empresa não vê uso, saúde ou desempenho individual.",
+    "limits": "Atendimento parcial: informação pública não é terapia, triagem, diagnóstico, agendamento, avaliação de desempenho, decisão de emprego ou serviço de crise.",
+    "ideas": [
+      [
+        "Clareza",
+        "Revisar conteúdo com profissionais de saúde qualificados."
+      ],
+      [
+        "Privacidade",
+        "Testar ausência de coleta e compartilhamento."
+      ],
+      [
+        "Manutenção",
+        "Rever recursos oficiais e acessibilidade sem coletar informações pessoais."
+      ]
+    ],
+    "next": "Revisão profissional e de proteção de dados antes de qualquer piloto.",
+    "scope": "partial_prototype"
   }
 ]
