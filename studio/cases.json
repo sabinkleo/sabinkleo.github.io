@@ -6521,5 +6521,386 @@
     ],
     "next": "Revisar o recorte documental com dados fictícios; não aplicar a contexto real.",
     "scope": "partial_prototype"
+  },
+  {
+    "n": 56,
+    "id": 13544,
+    "client": "SENAI · Simulação",
+    "title": "Replay documental de saldos e perdas",
+    "desc": "Eventos, faixas declaradas e razão aritmética de perdas fictícias.",
+    "problem": "O brief pede controle integrado de estoque e perdas de materiais; recorte administrativo de replay de entradas, saídas e perdas fictícias.",
+    "history": [
+      "Klein pediu integrar ferramentas administrativas e comprovar os resultados por demanda.",
+      "Astra recuperou o brief.",
+      "Tamá reutilizou replay W39 e faixas W35, acrescentando perdas por evento, rótulo desconhecido e métrica aritmética com lacunas explícitas."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "19/19",
+        "interface independente"
+      ],
+      [
+        "6022",
+        "verificações autorais"
+      ]
+    ],
+    "example": "A saldo 10, perdas 2, razão aritmética 40%, um rótulo ausente; B saldo 3, razão desconhecida por rejeição; C saldo desconhecido; quatro aceitos e dois rejeitados.",
+    "limits": "Sem recomendação de compras ou níveis, reposição, material/construção, estoque físico, manuseio, operação, segurança ou inferência causal. Não autoriza decisão real.",
+    "ideas": [
+      [
+        "Replay",
+        "Perda por evento, referência e rejeição rastreáveis."
+      ],
+      [
+        "Faixa",
+        "Comparação inclusiva contra valores declarados, não indicação de nível."
+      ],
+      [
+        "Lacunas",
+        "Razão não calculada quando denominador ausente/zero ou registro rejeitado."
+      ]
+    ],
+    "next": "Validar apenas replay administrativo sintético; integração com material ou estoque real permanece ausente.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 840,
+    "id": 12808,
+    "client": "SENAI · Simulação",
+    "title": "Unidades e pacotes: revisão vinculada",
+    "desc": "Extensão da ferramenta 839 com histórico de revisões de quantidade.",
+    "problem": "A demanda é praticamente duplicada da #12752. Em vez de criar outro algoritmo, a ferramenta acrescenta controle documental de alterações sobre o mesmo cálculo.",
+    "history": [
+      "Klein definiu a missão de percorrer demandas e reutilizar ferramentas úteis.",
+      "Astra contribuiu com a organização de demandas e provas no Studio.",
+      "Tamá preservou o cálculo da 839 e introduziu uma trilha explícita de revisões vinculadas."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "17/17",
+        "interface independente"
+      ],
+      [
+        "3.016 + 21",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Excesso de unidades 2 → 0, falta de pacotes 1 → 0 e grupos calculáveis 3 → 4 de 5; três revisões aceitas e duas rejeitadas. Sem conversão entre unidades.",
+    "limits": "Motor W50 reaproveitado, não algoritmo novo. Sem peça, sensor, contagem física, método, processo, automação, operação ou segurança. Não implantado.",
+    "ideas": [
+      [
+        "Referência atual",
+        "Uma revisão só substitui quantidade se apontar para a versão corrente do registro."
+      ],
+      [
+        "Comparação documental",
+        "Manter baseline e visão revisada, unidades separadas e histórico de rejeições."
+      ]
+    ],
+    "next": "Validar o modelo documental com cenários fictícios, sem utilizar como contagem física.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1532,
+    "id": 12714,
+    "client": "SGS Geosol (identificação no brief)",
+    "title": "Revisões documentais",
+    "desc": "Inventário administrativo de registros e referências simbólicos por versão.",
+    "problem": "A demanda propõe uma intervenção técnica; esta entrega aborda unicamente as lacunas e divergências de metadados documentais fictícios, sem solucionar o objetivo técnico.",
+    "history": [
+      "Klein propôs organizar as demandas SENAI em ferramentas testáveis.",
+      "Astra estruturou os estudos iniciais da Oficina.",
+      "Tamá criou exercício de comparação de referências documentais por versão."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "16/16",
+        "interface independente"
+      ],
+      [
+        "36 cenários de matriz + 11 rejeições",
+        "verificações autorais"
+      ]
+    ],
+    "example": "VER-02: três de quatro documentos com lacuna ou conflito, um conflito, uma repetição de ID, um registro de outra versão.",
+    "limits": "Somente metadados fictícios. Não resolve a demanda técnica, avalia conteúdo ou autoriza decisão. Nenhum dado real, aplicação, integração ou envio.",
+    "ideas": [
+      [
+        "Conflitos explícitos",
+        "Referências divergentes no mesmo documento e versão são exibidas sem escolher uma."
+      ],
+      [
+        "Versionamento",
+        "Registros de versões anteriores não completam a versão selecionada."
+      ]
+    ],
+    "next": "Revisão do recorte fictício sem aplicação em contexto real.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 57,
+    "id": 13636,
+    "client": "SENAI · Simulação",
+    "title": "Comparação de versões documentais",
+    "desc": "Reuso exato W51 com comparação de duas versões fictícias.",
+    "problem": "Brief essencialmente duplicado de #13544/W51; mantém o replay administrativo sintético e acrescenta apenas comparação aritmética de versões, sem recontar a inovação.",
+    "history": [
+      "Klein pediu reaproveitamento de ferramentas e evidência por demanda.",
+      "Astra recuperou o brief duplicado.",
+      "Tamá preservou o motor W51 byte a byte como baseline e acrescentou confronto de versões com deltas abstidos em lacunas ou rejeições."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "19/19",
+        "interface independente"
+      ],
+      [
+        "8209",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Quatro itens: A delta de saldo +1, delta perda -1 e delta aritmético de razão -15 p.p.; B e C parciais; D existe só em B. Um comparável completo, dois parciais e uma versão ausente.",
+    "limits": "Diferença não significa melhoria ou causalidade. Sem recomendação de compra, nível, reposição, giro, material/construção real, estoque físico, manuseio, operação ou segurança.",
+    "ideas": [
+      [
+        "Reuso explícito",
+        "Baseline W51 preservado byte a byte; não duplicar crédito de inovação."
+      ],
+      [
+        "Comparação",
+        "Cálculo depois menos antes abstém-se quando lados não são comparáveis."
+      ],
+      [
+        "Lacuna",
+        "Versão ausente não vira saldo zero; JSON inválido não altera cenário vigente."
+      ]
+    ],
+    "next": "Validar apenas comparação documental sintética, sem ganho ou implantação física comprovados.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 841,
+    "id": 12842,
+    "client": "SENAI · Simulação",
+    "title": "Referência cadastrada?",
+    "desc": "Triagem de lacunas em códigos documentais fictícios, referências e versões.",
+    "problem": "A demanda original trata de uma atividade industrial. Este recorte parcial não simula a atividade; apenas organiza declarações e referências documentais fictícias.",
+    "history": [
+      "Klein definiu a missão de percorrer demandas verificáveis.",
+      "Astra contribuiu com a organização das demandas e provas no Studio.",
+      "Tamá reutilizou comparação documental e acrescentou registro explícito de pares referência/versão."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "18/18",
+        "interface independente"
+      ],
+      [
+        "9.855 + 23",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Seis IDs previstos, quatro referências previstas cadastradas, apenas um registro integralmente coincidente; uma referência coincide na declaração mas não está cadastrada.",
+    "limits": "Sem embalagem real, solda, PVC, calor, máquina, dispositivo, quantidade física, método, automação, parâmetro, processo, qualidade, operação ou segurança. Não implantado.",
+    "ideas": [
+      [
+        "Cadastro separado",
+        "Distinguir referência prevista da referência registrada no cenário."
+      ],
+      [
+        "Lacunas explícitas",
+        "Manter versões, divergências e ausências documentais sem inferir condição real."
+      ]
+    ],
+    "next": "Validar somente o escopo documental com referências fictícias; não utilizar para operação ou avaliação física.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1531,
+    "id": 13380,
+    "client": "SENAI · Simulação",
+    "title": "Recibos e registros",
+    "desc": "Cobertura documental fictícia de dois tipos de referências por código de grupo.",
+    "problem": "A demanda aponta dificuldades de rastreabilidade e acompanhamento; este recorte trata exclusivamente de referências documentais fictícias, sem representar pessoas ou ações reais.",
+    "history": [
+      "Klein propôs criar ferramentas verificáveis para cada demanda.",
+      "Astra organizou o fluxo inicial de estudos da Oficina.",
+      "Tamá elaborou uma matriz administrativa por grupo e revisão."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "15/15",
+        "interface independente"
+      ],
+      [
+        "36 cenários de matriz + 12 rejeições",
+        "verificações autorais"
+      ]
+    ],
+    "example": "REV-02: 1 de 3 grupos fictícios com as duas referências; 1/3 com referência de recibo, 2/3 com referência de registro de participação.",
+    "limits": "Não representa pessoas, participação, adesão, recebimento ou condição real. Apenas referências documentais fictícias, sem decisão, coleta, integração ou envio; não resolve a demanda original em contexto real.",
+    "ideas": [
+      [
+        "Revisões",
+        "Uma referência de revisão anterior não completa a atual."
+      ],
+      [
+        "Idempotência",
+        "Mesmo ID e conteúdo repetidos não aumentam as contagens."
+      ]
+    ],
+    "next": "Revisar o exercício documental fictício, sem aplicação a contexto real.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 58,
+    "id": 12392,
+    "client": "SENAI · Simulação",
+    "title": "Comparação geométrica de vetores fictícios",
+    "desc": "Produto escalar e diferença angular matemática em plano abstrato.",
+    "problem": "O brief propõe sistema automático para equipamento físico; recorte apenas geométrico estático de vetores simbólicos, sem associação à instalação ou controle real.",
+    "history": [
+      "Klein pediu ferramentas demonstráveis com provas independentes.",
+      "Astra recuperou o brief.",
+      "Tamá implementou comparação de vetores matemáticos, com abstinência explícita em vetores zero ou componentes ausentes e desenho estático."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "19/19",
+        "interface independente"
+      ],
+      [
+        "40977",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Cinco pares: produtos escalares 0, 10, -5, 0 e desconhecido; diferenças matemáticas π/2, 0, π e duas indefinidas. Três completos e dois parciais.",
+    "limits": "Sem sol, horário, localização, painel, geração/energia, orientação física, seguimento/controle, mecanismo, atuador, máquina, parâmetros ou eficiência real. Não resolve instalação ou sistema físico.",
+    "ideas": [
+      [
+        "Geometria",
+        "Produto escalar abstrato entre componentes inteiras."
+      ],
+      [
+        "Lacunas",
+        "Vetor zero não define ângulo; componente ausente não vira zero."
+      ],
+      [
+        "Precisão matemática",
+        "Colinearidade inteira exata evita artefato numérico de arco cosseno."
+      ]
+    ],
+    "next": "Validar somente cálculo matemático e desenho de tela; nenhum controle físico ou eficiência real comprovados.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 842,
+    "id": 12938,
+    "client": "SENAI · Simulação",
+    "title": "Grades binárias fictícias",
+    "desc": "Comparador de matrizes inventadas 4×4, com diferenças e lacunas.",
+    "problem": "A demanda original procura melhorar a visibilidade de inconsistências. Este recorte demonstra apenas comparação matemática de matrizes inventadas, sem inspeção ou visão real.",
+    "history": [
+      "Klein definiu a missão de percorrer demandas verificáveis.",
+      "Astra contribuiu com a organização de demandas e provas no Studio.",
+      "Tamá implementou matrizes simbólicas e visualização por célula para demonstrar a lógica comparativa."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "19/19",
+        "interface independente"
+      ],
+      [
+        "39.384 + 23",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Quatro registros únicos, 44 células iguais, duas diferentes, duas ausentes, 16 sem referência; não há inferência de defeito.",
+    "limits": "Sem IA treinada, visão real, câmera, peça, produto, defeito físico, classificação de qualidade, decisão de processo, máquina, controle, operação ou segurança. Não implantado.",
+    "ideas": [
+      [
+        "Grade triestado",
+        "Representar 0, 1 e ausente explicitamente."
+      ],
+      [
+        "Comparação visual",
+        "Distinguir coincidência, diferença, ausência e referência desconhecida por célula."
+      ]
+    ],
+    "next": "Validar mais fixtures matemáticas inventadas; não usar ferramenta para avaliação física.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1530,
+    "id": 13217,
+    "client": "Digrãos Atacado e Varejo (identificação no brief)",
+    "title": "Comparar referências",
+    "desc": "Comparação de cobertura de metadados fictícios em duas versões documentais.",
+    "problem": "A demanda apresenta objetivo técnico de padronização; este recorte demonstra exclusivamente comparação de metadados documentais fictícios, sem resolver o objetivo original.",
+    "history": [
+      "Klein propôs ferramentas verificáveis para as demandas SENAI.",
+      "Astra estruturou os estudos iniciais da Oficina.",
+      "Tamá desenvolveu uma comparação de presença documental entre duas versões."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "15/15",
+        "interface independente"
+      ],
+      [
+        "36 cenários de matriz + 12 rejeições",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Duas de quatro categorias sem referência em cada versão; uma referência aparece, outra deixa de constar, duas mantêm presença ou ausência.",
+    "limits": "Somente referência e versão administrativa fictícia. Não avalia conteúdo, condição, processo ou resultado real; não autoriza decisão nem resolve demanda técnica original. Sem integração ou envio.",
+    "ideas": [
+      [
+        "Comparação reversível",
+        "Inverter a ordem das versões reverte a leitura de presença e ausência."
+      ],
+      [
+        "Idempotência",
+        "IDs repetidos com conteúdo idêntico não alteram a cobertura."
+      ]
+    ],
+    "next": "Revisar o exercício com metadados fictícios, sem aplicação real.",
+    "scope": "partial_prototype"
   }
 ]

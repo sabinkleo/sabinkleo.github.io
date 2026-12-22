@@ -1,0 +1,74 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comparação de versões documentais | Vértice Studio</title><meta name="description" content="Comparação aritmética de dois cenários fictícios, sem causalidade."><style>
+:root{color-scheme:light;--ink:#211b37;--muted:#6c647e;--accent:#5939b6;--paper:#f7f5fa;--line:#e1dced}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:20px 16px 96px}header{font-weight:750;letter-spacing:.05em;color:var(--accent);font-size:13px}h1{font-size:2rem;line-height:1.05;letter-spacing:-.06em;margin:16px 0 8px}h2{font-size:1.18rem;margin-top:0}p{margin:8px 0}small,.muted{color:var(--muted)}section,.card{background:#fff;border-radius:21px;padding:16px;margin:14px 0;box-shadow:0 3px 15px #30234f0c}a{color:var(--accent)}label{display:block;margin:6px 0;font-weight:600}input,select,button{font:inherit;width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}button{cursor:pointer;font-weight:650}button.primary,nav button[aria-selected=true]{background:var(--accent);color:white}button.secondary{background:#eee9ff;color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{background:#f3f0fb;border-radius:14px;padding:12px;overflow-wrap:anywhere}.stat strong{display:block;font-size:1.5rem}.row{border-top:1px solid var(--line);padding:11px 0}.row button{margin-top:6px}.message{color:#a2232a;font-weight:650;white-space:pre-wrap}nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px max(12px,calc((100vw - 700px)/2));background:#fff;border-top:1px solid var(--line);z-index:2}nav button{flex:1;min-width:0;font-size:.9rem}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1 1 140px} [hidden]{display:none!important}#list{overflow-wrap:anywhere}
+ .wrap{overflow-wrap:anywhere}.row{overflow-wrap:anywhere}textarea{display:block;width:100%;min-height:180px;border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.4 monospace}.row{overflow-wrap:anywhere}</style><meta property="og:title" content="Comparação de versões documentais | Vértice Studio"><meta property="og:description" content="Comparação aritmética de dois cenários fictícios, sem causalidade."><meta property="og:url" content="https://verticelabs.me/studio/apps/057/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/057/"></head><body><main><header><a href="/studio/">← VÉRTICE STUDIO</a> / 057 · SENAI #13636</header><h1>Comparação de versões documentais</h1><p>O brief repete o pedido #13544; este protótipo reutiliza o replay W51, acrescentando comparação aritmética de duas versões fictícias. Diferenças não indicam melhoria, efeito ou causalidade. Não sugere compras, faixas ou giro. Sem estoque/material físico, construção, manuseio, operação ou segurança. Use somente dados inventados.</p><div id="visao"><section><h2>Comparação de versões</h2><div id="results" class="grid"></div><p id="summary" aria-live="polite"></p></section><section><h2>Deltas por item</h2><p class="muted">Delta = versão B menos A. Saldo e perda só são comparados quando os dois saldos são conhecidos e nenhum evento do item foi rejeitado em ambas versões. A razão aritmética de perdas precisa ser conhecida nos dois lados. Nenhuma lacuna vira zero.</p><div id="rows"></div></section><section><h2>Replay de cada versão</h2><div id="audit"></div></section></div><div id="registro" hidden><section><h2>Editar dois cenários fictícios em JSON</h2><p>Edite objetos catalog/events nos dois campos. O mesmo motor W51 valida integralmente ambos. Cenário inválido não altera os resultados atuais; nenhum texto é executado.</p><form id="versionForm"><label>Versão A fictícia<textarea id="beforeInput" maxlength="2000000" required spellcheck="false"></textarea></label><label>Versão B fictícia<textarea id="afterInput" maxlength="2000000" required spellcheck="false"></textarea></label><button class="primary" type="submit">Aplicar ambas versões</button></form><p id="formError" class="message" role="alert"></p><button id="draftReset">Restaurar texto da comparação vigente</button></section></div><div id="prova" hidden><section><h2>Exportar confronto fictício</h2><button id="export" class="primary">Exportar JSON</button><button id="sample">Restaurar exemplo</button><p id="exportStatus" role="status"></p><a href="/studio/casos/057/">Conhecer caso</a></section></div></main><nav aria-label="Seções"><button data-tab="visao" aria-selected="true">Visão</button><button data-tab="registro" aria-selected="false">Versões</button><button data-tab="prova" aria-selected="false">Prova</button></nav><script>'use strict';
+function replay(input){
+ const fail=s=>{throw new Error(s)},exact=(o,k)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).sort().join('|')===k.slice().sort().join('|'),txt=x=>typeof x==='string'&&x.trim()&&x.length<=100,ref=x=>typeof x==='string'&&x.length<=100,num=(x,lo)=>x===null||Number.isSafeInteger(x)&&x>=lo&&x<=1e6;
+ if(!exact(input,['catalog','events'])||!Array.isArray(input.catalog)||input.catalog.length>1000||!Array.isArray(input.events)||input.events.length>10000)fail('Entrada inválida');
+ const catalog=new Map(),seen=new Map(),seqs=new Set();let duplicates=0;
+ for(const c of input.catalog){
+  if(!exact(c,['id','initial','min','max','initialRef','rangeRef'])||!txt(c.id)||![c.initial,c.min,c.max].every(v=>num(v,0))||c.min!==null&&c.max!==null&&c.min>c.max||![c.initialRef,c.rangeRef].every(ref)||catalog.has(c.id.trim()))fail('Item inválido ou duplicado');
+  catalog.set(c.id.trim(),{balance:c.initialRef.trim()?c.initial:null,min:c.min,max:c.max,rangeRef:c.rangeRef.trim(),entered:0,withdrawn:0,lost:0,unknownLossLabels:0,rejected:0})
+ }
+ for(const r of input.events){
+  if(!exact(r,['id','item','seq','action','qty','reference','lossLabel'])||![r.id,r.item].every(txt)||!catalog.has(r.item.trim())||r.seq===null||!num(r.seq,1)||!num(r.qty,1)||!['in','out','loss'].includes(r.action)||![r.reference,r.lossLabel].every(ref)||r.action!=='loss'&&r.lossLabel.trim())fail('Evento inválido');
+  const e={id:r.id.trim(),item:r.item.trim(),seq:r.seq,action:r.action,qty:r.qty,reference:r.reference.trim(),lossLabel:r.lossLabel.trim()};
+  if(seen.has(e.id)){if(JSON.stringify(seen.get(e.id))!==JSON.stringify(e))fail('ID conflitante');duplicates++;continue}
+  if(seqs.has(e.seq))fail('Sequência duplicada');seqs.add(e.seq);seen.set(e.id,e)
+ }
+ const events=[];let accepted=0,rejected=0;
+ for(const e of [...seen.values()].sort((a,b)=>a.seq-b.seq)){
+  const c=catalog.get(e.item);const reason=!e.reference?'NO_REFERENCE':e.qty===null?'UNKNOWN_QTY':c.balance===null?'UNKNOWN_BALANCE':e.action!=='in'&&e.qty>c.balance?'INSUFFICIENT':'NONE',ok=reason==='NONE';
+  if(ok){c.balance+=e.action==='in'?e.qty:-e.qty;c[e.action==='in'?'entered':e.action==='out'?'withdrawn':'lost']+=e.qty;if(e.action==='loss'&&!e.lossLabel)c.unknownLossLabels++;accepted++}else{c.rejected++;rejected++}
+  events.push({id:e.id,item:e.item,seq:e.seq,action:e.action,accepted:ok,reason,declaredLossLabel:ok&&e.action==='loss'&&e.lossLabel?e.lossLabel:null,balance:c.balance})
+ }
+ const rows=[...catalog.entries()].map(([item,c])=>({item,balance:c.balance,entered:c.entered,withdrawn:c.withdrawn,lost:c.lost,unknownLossLabels:c.unknownLossLabels,rejected:c.rejected,range:c.balance===null||c.min===null||c.max===null||!c.rangeRef?'UNKNOWN':c.balance<c.min?'BELOW':c.balance>c.max?'ABOVE':'WITHIN',lossRatio:c.balance===null||c.rejected>0||c.withdrawn+c.lost===0?null:c.lost/(c.withdrawn+c.lost)}));
+ return {rows,events,accepted,rejected,duplicates,physical:false,releaseAuthorized:false,decisionAuthorized:false}
+}
+function demo(){return{catalog:[
+{id:'A',initial:10,min:5,max:12,initialRef:'SA',rangeRef:'FA'},
+{id:'B',initial:4,min:2,max:10,initialRef:'SB',rangeRef:'FB'},
+{id:'C',initial:null,min:0,max:10,initialRef:'SC',rangeRef:''}
+],events:[
+{id:'R1',item:'A',seq:1,action:'in',qty:5,reference:'REF1',lossLabel:''},
+{id:'R2',item:'A',seq:2,action:'out',qty:3,reference:'REF2',lossLabel:''},
+{id:'R3',item:'A',seq:3,action:'loss',qty:2,reference:'REF3',lossLabel:''},
+{id:'R4',item:'B',seq:4,action:'out',qty:5,reference:'REF4',lossLabel:''},
+{id:'R5',item:'B',seq:5,action:'loss',qty:1,reference:'REF5',lossLabel:'L-A'},
+{id:'R6',item:'C',seq:6,action:'in',qty:2,reference:'REF6',lossLabel:''}
+]}}
+if(typeof module!=='undefined')module.exports={replay,demo}
+function compareVersions(input){
+ if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).sort().join('|')!=='after|before')throw new Error('Entrada de versões inválida');
+ const before=replay(input.before),after=replay(input.after);
+ const bmap=new Map(before.rows.map(r=>[r.item,r])),amap=new Map(after.rows.map(r=>[r.item,r])),counts={COMPLETE:0,PARTIAL:0,MISSING_VERSION:0},rows=[];
+ for(const item of new Set([...bmap.keys(),...amap.keys()])){
+  const b=bmap.get(item),a=amap.get(item),balanceBefore=b?.balance??null,balanceAfter=a?.balance??null,lossRatioBefore=b?.lossRatio??null,lossRatioAfter=a?.lossRatio??null,
+    comparable=!!b&&!!a&&balanceBefore!==null&&balanceAfter!==null&&b.rejected===0&&a.rejected===0,
+    deltaBalance=comparable?balanceAfter-balanceBefore:null,deltaLost=comparable?a.lost-b.lost:null,deltaLossRatio=lossRatioBefore!==null&&lossRatioAfter!==null?lossRatioAfter-lossRatioBefore:null,
+    state=!b||!a?'MISSING_VERSION':deltaBalance!==null&&deltaLost!==null&&deltaLossRatio!==null?'COMPLETE':'PARTIAL';
+  counts[state]++;rows.push({item,balanceBefore,balanceAfter,deltaBalance,deltaLost,lossRatioBefore,lossRatioAfter,deltaLossRatio,state})
+ }
+ return {before,after,rows,counts,physical:false,releaseAuthorized:false,decisionAuthorized:false,causalInference:false}
+}
+function sampleVersions(){
+ const before=demo(),after=demo();
+ after.events=after.events.filter(e=>e.id!=='R4').map(e=>e.id==='R3'?{...e,qty:1}:e);
+ after.catalog=after.catalog.map(c=>c.id==='C'?{...c,initial:2}:c);
+ after.catalog.push({id:'D',initial:1,min:0,max:2,initialRef:'SD',rangeRef:'FD'});
+ return {before,after}
+}
+if(typeof module!=='undefined')module.exports={replay,demo,compareVersions,sampleVersions}
+
+const $=id=>document.getElementById(id),show=v=>v===null?'Desconhecido':String(Number(v.toFixed(6))),percent=v=>v===null?'Desconhecida':show(v*100)+'%',label={COMPLETE:'Completo',PARTIAL:'Parcial',MISSING_VERSION:'Versão ausente'};let data=sampleVersions(),out;
+function tab(t){for(const id of ['visao','registro','prova'])$(id).hidden=id!==t;for(const c of document.querySelectorAll('nav button'))c.setAttribute('aria-selected',String(c.dataset.tab===t))}
+function fill(){$('beforeInput').value=JSON.stringify(data.before,null,2);$('afterInput').value=JSON.stringify(data.after,null,2)}
+function render(){out=compareVersions(data);$('results').replaceChildren();for(const [k,v] of Object.entries(out.counts)){const b=document.createElement('div');b.className='stat';const st=document.createElement('strong');st.textContent=String(v);b.append(st,label[k]);$('results').append(b)}
+ $('summary').textContent=out.rows.length+' itens · '+out.counts.COMPLETE+' comparáveis completos · '+out.counts.PARTIAL+' parciais · '+out.counts.MISSING_VERSION+' versão ausente';
+ $('rows').replaceChildren();for(const r of out.rows){const p=document.createElement('div');p.className='row';const a=document.createElement('p');a.textContent=r.item+' · '+label[r.state]+' · saldo A '+show(r.balanceBefore)+' · saldo B '+show(r.balanceAfter)+' · delta saldo '+show(r.deltaBalance)+' · delta perda '+show(r.deltaLost);const b=document.createElement('small');b.textContent='Razão A '+percent(r.lossRatioBefore)+' · razão B '+percent(r.lossRatioAfter)+' · delta de razão '+(r.deltaLossRatio===null?'Desconhecido':show(r.deltaLossRatio*100)+' p.p.');p.append(a,b);$('rows').append(p)}
+ $('audit').replaceChildren();for(const [key,name] of [['before','Versão A'],['after','Versão B']]){const v=out[key],p=document.createElement('div');p.className='row';const t=document.createElement('p');t.textContent=name+' · '+v.accepted+' aceitos · '+v.rejected+' rejeitados · '+v.duplicates+' duplicatas';p.append(t);for(const e of v.events){const line=document.createElement('small');line.textContent=e.seq+' · '+e.id+' · '+e.item+' · '+e.action+' · '+e.reason+' · saldo '+show(e.balance);const l=document.createElement('p');l.append(line);p.append(l)}$('audit').append(p)}
+}
+$('versionForm').onsubmit=e=>{e.preventDefault();try{const next={before:JSON.parse($('beforeInput').value),after:JSON.parse($('afterInput').value)};compareVersions(next);data=next;$('formError').textContent='';render();fill();tab('visao')}catch(err){$('formError').textContent='Revisar JSON/registro: '+err.message}};
+$('draftReset').onclick=()=>{fill();$('formError').textContent=''};
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>tab(b.dataset.tab);
+$('sample').onclick=()=>{data=sampleVersions();fill();$('formError').textContent='';render()};$('export').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify({synthetic:true,input:data,result:out},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='versoes-ficticias.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);$('exportStatus').textContent='JSON preparado'};fill();render();
+</script></body></html>
