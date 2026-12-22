@@ -12,6 +12,13 @@ try {
     console.log(route,res.status());assert.equal(res.status(),200,route);
     await page.locator(type==='apps'?'#summary':'h1').waitFor();
   }
+  for(const n of ['047','056','057','078']){
+    const route='/studio/apps/'+n+'/';
+    const response=await page.goto(site+route,{waitUntil:'domcontentloaded'});
+    assert.equal(response.status(),200,route);
+    await page.locator('a[href="/studio/oficina/diario/#stock"]').first().waitFor();
+    console.log(route,200);
+  }
   const obsoleteRequests = [];
   page.on('request', req => { if(new URL(req.url()).pathname === '/api/ai') obsoleteRequests.push(req.url()); });
   for (const route of ['/', '/pt/', '/pt/catalogo/', '/en/', '/en/lab', '/en/teardown', '/crm/']) {
@@ -89,6 +96,7 @@ try {
     const response=await page.goto(site+route,{waitUntil:'domcontentloaded'});
     assert.equal(response.status(),200,route);
     console.log('Studio production',route,response.status());
+    if(route.endsWith('/diario/'))await page.locator('#inventory').waitFor();
     if(route.endsWith('/diario/'))await page.locator('#summary').filter({hasText:'Saldo'}).waitFor();
     if(route.endsWith('/oficina/'))assert.ok(await page.locator('#picker option').count()>=13);
   }

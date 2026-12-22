@@ -13,7 +13,7 @@
 </form>
 <p id="feedback" role="status"></p>
 </section>
-<section><h2>Histórico do código</h2>
+<section id="inventory" hidden><h2>Estoque por código</h2><p>Use um código por item e unidade. Informe a ordem, nota ou lote na referência. A contagem compara o físico disponível com o saldo local e preserva o histórico.</p><small>Sem giro indica saldo positivo, entrada há pelo menos 30 dias e nenhuma saída de consumo nos últimos 30 dias. Perdas e envios para reparo ficam separados. Não há integração com ERP.</small><label><input type="checkbox" id="attention"> Apenas reposição, reparo, divergência ou falta de giro</label><small id="itemCount"></small><div id="items"></div></section><section><h2>Histórico do código</h2>
 <button id="export">Exportar histórico JSON</button>
 <div id="historyList"></div></section>
 <small>Simulação local de um operador. Sem sincronização, sensores ou comando de máquinas. A limpeza dos dados do navegador remove os registros. Exporte para preservar o histórico.</small></main>
@@ -40,12 +40,49 @@ const fields={
  minimum:[['threshold','Saldo mínimo em unidades','number']],
  stop:[['cause','Falha observada','text'],['job','Intervenção','text'],['duration','Minutos parados','number'],['cost','Custo em R$','number']],
 
- stock:[['action','Movimento',['Entrada','Saída']],['qty','Quantidade inteira','number']],
+ stock:[['action','Movimento',['Entrada','Saída','Perda','Enviar para reparo','Retorno de reparo','Contagem física']],['qty','Quantidade inteira','number']],
  service:[['action','Evento',['Abrir ordem','Concluir ordem']],['due','Data prevista','date'],['job','Serviço fictício','text']],
  read:[['unit','Unidade',['°C','mm','kg','bar','mm/s','%']],['low','Limite inferior','number'],['high','Limite superior','number'],['value','Leitura','number'],['margin','Incerteza absoluta','number']]
 }
 function check(ok,message){if(!ok)throw new Error(message)}
-function balance(rows){return rows.reduce((sum,r)=>sum+(r.action==='Entrada'?r.qty:-r.qty),0)}
+function external(rows){return rows.reduce((a,r)=>a+(r.action==='Enviar para reparo'?r.qty:r.action==='Retorno de reparo'?-r.qty:0),0)}
+function balance(rows){return rows.reduce((a,r)=>a+(r.action==='Entrada'?r.qty:r.action==='Saída'||r.action==='Perda'?-r.qty:0),0)-external(rows)}
+function inventory(rows,now=Date.now()){
+ const groups=new Map()
+ for(const r of rows){
+  if(!['stock','minimum'].includes(r.mode))continue
+  if(!groups.has(r.code))groups.set(r.code,{code:r.code,stock:[],minimum:null})
+  const g=groups.get(r.code)
+  if(r.mode==='minimum')g.minimum=r.threshold
+  else g.stock.push(r)
+ }
+ return [...groups.values()].map(({code,stock,minimum})=>{
+  const available=balance(stock),repair=external(stock)
+  const losses=stock.reduce((a,r)=>a+(r.action==='Perda'?r.qty:0),0)
+  const last=stock.findLast(r=>r.action==='Contagem física')
+  const start=now-30*86400000
+  const issued=stock.filter(r=>r.action==='Saída'&&Date.parse(r.at)>=start&&Date.parse(r.at)<=now).reduce((a,r)=>a+r.qty,0)
+  const idle=available>0&&!issued&&stock.some(r=>r.action==='Entrada'&&Date.parse(r.at)<=start)
+  return {code,available,repair,losses,minimum,reorder:minimum!==null&&available<=minimum,issued30d:issued,idle30d:idle,lastCount:last?{at:last.at,ref:last.ref,variance:last.variance}:null}
+ })
+}
+function showInventory(){
+ const area=$('inventory')
+ area.hidden=$('mode').value!=='stock'
+ $('items').replaceChildren()
+ if(area.hidden)return
+ const items=inventory(loadRows()).filter(x=>!$('attention').checked||x.reorder||x.repair||x.idle30d||x.lastCount?.variance)
+ $('itemCount').textContent=items.length+' códigos exibidos'
+ for(const x of items){
+  const b=document.createElement('button')
+  b.type='button';b.style.overflowWrap='anywhere'
+  b.textContent=x.code+' · disponível '+x.available+' · em reparo '+x.repair+' · perdas '+x.losses+' · saídas em 30 dias '+x.issued30d+(x.minimum===null?' · sem mínimo':' · mínimo '+x.minimum)+(x.reorder?' · repor':'')+(x.idle30d?' · sem giro':'')+(x.lastCount?' · última diferença '+x.lastCount.variance:'')
+  b.onclick=()=>{$('code').value=x.code;render();$('code').focus()}
+  $('items').append(b)
+ }
+}
+$('attention').onchange=showInventory
+
 function pending(rows){return rows.filter(r=>r.action==='Abrir ordem'&&!rows.some(x=>x.ref===r.ref&&x.action==='Concluir ordem'))}
 function evaluateEvent(rows,r){
  check(r.code&&r.ref,'Informe o código e a referência.')
@@ -81,6 +118,13 @@ function evaluateEvent(rows,r){
   return r.ref+' · '+r.stage+' · '+r.place+' · '+r.qty+' un.'
  }
  if(r.mode==='stock'){
+  if(r.action==='Contagem física'){
+   check(Number.isSafeInteger(r.qty)&&r.qty>=0&&r.qty<=1e9,'Informe a contagem inteira, incluindo zero.')
+   r.variance=r.qty-balance(rows)
+   return 'Contagem '+r.qty+' · diferença '+r.variance+' · saldo preservado'
+  }
+  check(['Entrada','Saída','Perda','Enviar para reparo','Retorno de reparo'].includes(r.action),'Movimento inválido.')
+  if(r.action==='Retorno de reparo')check(r.qty<=external(rows),'Retorno superior ao total em reparo.')
   check(Number.isSafeInteger(r.qty)&&r.qty>0&&r.qty<=1e9,'Use uma quantidade inteira entre 1 e 1 bilhão.')
   const next=balance([...rows,r])
   check(next>=0,'Saldo insuficiente. Movimento não registrado.')
@@ -115,7 +159,7 @@ function render(){
  $('feedback').textContent=''
  $('export').disabled=true
  try{
-  const rows=filterRows(loadRows()),{mode}=scope(),open=pending(rows)
+  showInventory();const rows=filterRows(loadRows()),{mode}=scope(),open=pending(rows)
   $('summary').textContent=mode==='stock'?'Saldo · '+fmt(balance(rows))+' un.':mode==='service'?open.length+' abertas · '+open.filter(x=>x.due<nowDay()).length+' atrasadas':rows.length?'Última · '+rows.at(-1).result:'Sem leituras'
   if(mode==='stock'){
    const min=loadRows().filter(x=>x.code===scope().code&&x.mode==='minimum').at(-1)
@@ -172,7 +216,7 @@ $('event').onsubmit=e=>{
 }
 $('export').onclick=()=>{
  const a=document.createElement('a')
- a.href=URL.createObjectURL(new Blob([JSON.stringify({simulation:true,...scope(),events:filterRows(loadRows())},null,2)],{type:'application/json'}))
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({simulation:true,...scope(),inventory:scope().mode==='stock'?inventory(loadRows()).find(x=>x.code===scope().code):undefined,events:filterRows(loadRows())},null,2)],{type:'application/json'}))
  a.download='diario-'+scope().mode+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 $('mode').onchange=configure;$('code').oninput=render
