@@ -1,0 +1,88 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2fc"><title>Grades binárias fictícias · Vértice Studio 842</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f5f2fc;color:#2b2140}main{max-width:640px;margin:auto;padding:18px 16px 100px}h1{font-size:2.1rem;line-height:1.06;letter-spacing:-.055em;margin:10px 0}h2{font-size:1.25rem;margin:0 0 10px}h3{font-size:1rem;margin:14px 0 4px}.tag{font-size:.75rem;color:#6845aa;text-transform:uppercase;letter-spacing:.1em;font-weight:750}.badge{display:inline-block;background:#e9dcfa;color:#51318a;border-radius:100px;padding:6px 10px;font-size:.8rem;font-weight:750}.muted,small{color:#665875}.card{border-radius:22px;background:white;border:1px solid #ebe3f5;padding:18px;margin:14px 0;box-shadow:0 5px 20px #4828790a;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px;border-radius:14px;background:#f5f2fc;overflow-wrap:anywhere}.stat strong{font-size:1.65rem;display:block}.stat span{font-size:.8rem}.note,.error{padding:12px;border-radius:14px;font-size:.87rem;background:#eee6fa;border:1px solid #e3d6f7}.error{color:#812b43;background:#fce8ef}button,input,select{font:inherit;border-radius:12px;min-height:48px;width:100%;min-width:0;padding:10px 12px;border:1px solid #d3c4e7;color:inherit;background:white}button{background:#6241a6;color:white;border:0;font-weight:700;cursor:pointer;margin:10px 0 0}button.secondary{background:#eee7f8;color:#432974}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9674c8;outline-offset:2px}label{font-size:.87rem;font-weight:650;display:block;margin:12px 0 5px}.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:10px 0;border-bottom:1px solid #eee8f5;overflow-wrap:anywhere;align-items:center}.row:last-child{border:0}.row strong{max-width:100%}.row span{font-size:.83rem}.scroll{max-height:440px;overflow:auto}nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,640px);padding:8px 10px max(8px,env(safe-area-inset-bottom));border:1px solid #e6dfef;border-radius:20px 20px 0 0;background:white;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}nav button{margin:0;background:transparent;color:#5d526e;font-size:.85rem}nav button[aria-current=page]{background:#eee5fb;color:#4e2b8a}[hidden]{display:none!important}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:240px;margin:8px 0}.tile{display:grid;place-items:center;aspect-ratio:1;border:1px solid #cdbbdf;border-radius:9px;font-weight:750;background:#eee5fb;color:#422866}.difference{background:#ffe2ec;color:#862040}.missing{background:#f5ead8;color:#68480c}.unknown{background:#eee;color:#555}.binary-one{background:#6241a6;color:white}.tilebutton{margin:0;min-height:48px;padding:2px}.tilebutton:focus-visible{outline:3px solid #9271d0}</style><meta name="description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:title" content="Grades binárias fictícias · Vértice Studio 842"><meta property="og:description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:url" content="https://verticelabs.me/studio/apps/842/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/842/"></head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body><div style="max-width:720px;margin:8px auto;padding:0 16px;font:14px system-ui"><a href="/studio/casos/842/">← Conhecer o caso</a></div><main><header><span class="tag">Vértice Studio · SENAI #12938</span><h1>Grades binárias fictícias</h1><p class="muted">Comparador matemático de matrizes inventadas 4×4.</p><span class="badge">842 · PARCIAL · SEM VISÃO REAL</span></header><p class="note" id="message" role="status">Apenas células simbólicas, sem imagem real.</p>
+<section id="view" class="card"><h2>Diferenças por célula</h2><div class="grid"><div class="stat"><strong id="equal">—</strong><span>Células iguais</span></div><div class="stat"><strong id="different">—</strong><span>Células diferentes</span></div><div class="stat"><strong id="missing">—</strong><span>Células ausentes</span></div><div class="stat"><strong id="unknown">—</strong><span>Referências desconhecidas</span></div></div><p class="note" id="contrast"></p><label for="visual">Registro para visualizar</label><select id="visual"></select><h3>Referência inventada</h3><div id="refGrid" class="tiles"></div><h3>Observação inventada</h3><div id="obsGrid" class="tiles"></div><h3>Comparação</h3><div id="compareGrid" class="tiles"></div><p class="muted">= igual, ≠ diferente, ? ausente, — sem referência. Nenhuma célula é pixel de imagem real ou defeito físico.</p><h3>Registros</h3><div id="results"></div></section>
+<section id="setup" class="card" hidden><h2>Montar grade fictícia</h2><form id="recordForm"><label for="recordNo">Número sintético</label><input id="recordNo" inputmode="numeric" required><label for="reference">Referência inventada</label><select id="reference"></select><p class="muted">Toque em uma célula para alternar ausente → 0 → 1 → ausente.</p><div id="draftGrid" class="tiles"></div><button>Adicionar matriz fictícia</button></form><p class="muted">Reenvio idêntico deduplica. Conflito não sobrescreve.</p></section>
+<section id="data" class="card" hidden><h2>Resultados de matrizes</h2><button id="json" class="secondary">Exportar JSON completo</button><button id="csv" class="secondary">Exportar CSV por registro</button><button id="reset" class="secondary">Restaurar exemplo</button><p class="muted">Dados só nesta aba; exporte antes de fechar.</p></section><aside class="note"><strong>Escopo parcial</strong><br>Exercício de comparação de matrizes binárias inventadas. Sem IA treinada, visão real, câmera, peça, produto, defeito físico, classificação de qualidade, decisão de processo, máquina, controle, operação ou segurança.</aside></main>
+<nav aria-label="Seções"><button aria-current="page" data-tab="view">Visão</button><button data-tab="setup">Registrar</button><button data-tab="data">Dados</button></nav><script>
+'use strict';
+const integer=(v,a,b)=>Number.isSafeInteger(v)&&v>=a&&v<=b;
+const nullable=(v,a,b)=>v===null||integer(v,a,b);
+const code=v=>typeof v==='string'&&v.length>=1&&v.length<=40&&!/[^A-Za-z0-9_-]/.test(v);
+const check=(v,m)=>{if(!v)throw new TypeError(m)};
+function exact(obj,keys){return obj&&typeof obj==='object'&&!Array.isArray(obj)&&Reflect.ownKeys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k)&&Object.hasOwn(Object.getOwnPropertyDescriptor(obj,k),'value'))}
+const dense=a=>Array.isArray(a)&&a.length===4&&Reflect.ownKeys(a).length===5&&[0,1,2,3].every(i=>Object.hasOwn(a,i)&&Object.hasOwn(Object.getOwnPropertyDescriptor(a,i),'value'));
+const indices=[0,1,2,3];
+const validGrid=(g,allowNull)=>dense(g)&&indices.every(i=>dense(g[i])&&indices.every(j=>{const x=g[i][j];return x===0||x===1||allowNull&&x===null}));
+const cloneGrid=g=>indices.map(i=>indices.map(j=>g[i][j]));
+function summarize(references,observations){
+ check(Array.isArray(references)&&references.length>=1&&references.length<=100,'Referências inválidas');check(Array.isArray(observations)&&observations.length<=1000,'Observações inválidas');
+ const refs=new Map(),seen=new Map(),used=new Set(),records=[],statusCounts={'unknown-reference':0,incomplete:0,different:0,equal:0};let duplicates=0,unknownReferences=0,knownCells=0,missingCells=0,equalCells=0,differentCells=0;
+ for(const r of references){check(exact(r,['id','grid'])&&code(r.id)&&validGrid(r.grid,false)&&!refs.has(r.id),'Grade de referência inválida ou repetida');refs.set(r.id,cloneGrid(r.grid))}
+ for(const o of observations){
+  check(exact(o,['id','referenceId','grid'])&&code(o.id)&&code(o.referenceId)&&validGrid(o.grid,true),'Grade observada inválida');
+  if(seen.has(o.id)){const p=seen.get(o.id);check(p.referenceId===o.referenceId&&p.grid.every((row,i)=>row.every((v,j)=>v===o.grid[i][j])),'ID em conflito');duplicates++;continue}seen.set(o.id,{referenceId:o.referenceId,grid:cloneGrid(o.grid)});
+  const ref=refs.get(o.referenceId),knownReference=!!ref;if(ref)used.add(o.referenceId);else unknownReferences++;
+  let known=0,missing=0,equal=0,different=0;
+  const comparisonGrid=cloneGrid(o.grid).map((row,i)=>row.map((v,j)=>{
+    if(v===null)missing++;else known++;
+    if(!ref)return 'unknown-reference';
+    if(v===null)return 'missing';
+    if(v===ref[i][j]){equal++;return 'equal'}different++;return 'different';
+  }));
+  const status=!ref?'unknown-reference':missing?'incomplete':different?'different':'equal';statusCounts[status]++;
+  knownCells+=known;missingCells+=missing;equalCells+=equal;differentCells+=different;
+  records.push({id:o.id,referenceId:o.referenceId,knownReference,knownCells:known,missingCells:missing,equalCells:equal,differentCells:different,comparisonGrid,status});
+ }
+ const unreadReferences=refs.size-used.size;
+ return {total:records.length,duplicates,unknownReferences,unreadReferences,statusCounts,knownCells,missingCells,equalCells,differentCells,records,completeCoverage:unknownReferences===0&&unreadReferences===0&&missingCells===0,assessment:'not-assessed'};
+}
+function demo(){
+ const grid=[[0,1,0,1],[1,0,1,0],[0,1,0,1],[1,0,1,0]],blank=Array.from({length:4},()=>[0,0,0,0]),copy=g=>g.map(r=>r.slice());
+ const a=copy(grid);a[0][0]=1;a[3][3]=1;const b=copy(grid);b[1][1]=null;b[2][2]=null;
+ return {references:[{id:'REF-1',grid:copy(grid)},{id:'REF-2',grid:copy(blank)}],observations:[{id:'R1',referenceId:'REF-1',grid:copy(grid)},{id:'R2',referenceId:'REF-1',grid:a},{id:'R3',referenceId:'REF-1',grid:b},{id:'R4',referenceId:'REF-99',grid:blank},{id:'R1',referenceId:'REF-1',grid:copy(grid)}]}
+}
+if(typeof module==='object'&&module.exports)module.exports={summarize,demo};
+
+const $=id=>document.getElementById(id);let state=demo(),draft=blankDraft();
+function blankDraft(){return Array.from({length:4},()=>Array(4).fill(null))}
+const names={'unknown-reference':'Referência desconhecida',incomplete:'Incompleto',different:'Diferente',equal:'Igual'};
+function msg(t,error=false){$('message').textContent=t;$('message').className=error?'error':'note'}
+function report(){return summarize(state.references,state.observations)}
+function row(parent,label,value){const d=document.createElement('div'),a=document.createElement('strong'),b=document.createElement('span');d.className='row';a.textContent=label;b.textContent=value;d.append(a,b);parent.append(d)}
+function select(id,options){const prev=$(id).value;$(id).replaceChildren();for(const [value,label] of options){const o=document.createElement('option');o.value=value;o.textContent=label;$(id).append(o)}$(id).value=options.some(x=>x[0]===prev)?prev:options[0][0]}
+function tiles(id,grid,comparison=false){const parent=$(id);parent.replaceChildren();for(let i=0;i<4;i++)for(let j=0;j<4;j++){const v=grid?.[i]?.[j]??null,d=document.createElement('div');d.className='tile '+(comparison?(v==='different'?'difference':v==='missing'?'missing':v==='unknown-reference'?'unknown':''):v===1?'binary-one':v===null?'missing':'');d.textContent=comparison?({'equal':'=','different':'≠','missing':'?','unknown-reference':'—'}[v]||'—'):v===null?'?':String(v);d.setAttribute('aria-label','Linha '+(i+1)+', coluna '+(j+1)+': '+d.textContent);parent.append(d)}}
+function visual(){const r=report(),x=r.records.find(o=>o.id===$('visual').value);if(!x)return;const ref=state.references.find(o=>o.id===x.referenceId),obs=state.observations.find(o=>o.id===x.id);tiles('refGrid',ref?.grid);tiles('obsGrid',obs.grid);tiles('compareGrid',x.comparisonGrid,true)}
+function renderDraft(){const p=$('draftGrid');p.replaceChildren();for(let i=0;i<4;i++)for(let j=0;j<4;j++){const v=draft[i][j],b=document.createElement('button');b.type='button';b.className='tile tilebutton '+(v===1?'binary-one':v===null?'missing':'');b.textContent=v===null?'?':String(v);b.setAttribute('aria-label','Linha '+(i+1)+', coluna '+(j+1)+': '+b.textContent+'. Alternar');b.onclick=()=>{draft[i][j]=v===null?0:v===0?1:null;renderDraft();p.children[i*4+j].focus?.()};p.append(b)}}
+function resetDraft(){draft=blankDraft();renderDraft()}
+function render(){const r=report();
+$('equal').textContent=r.equalCells;$('different').textContent=r.differentCells;$('missing').textContent=r.missingCells;$('unknown').textContent=r.unknownReferences;
+$('contrast').textContent=(r.completeCoverage?'Cobertura completa da grade fictícia.':'Cobertura incompleta; não extrapolar.')+' '+r.unreadReferences+' referências sem observação; '+r.duplicates+' reenvios; '+r.total+' registros únicos.';
+$('results').replaceChildren();for(const x of r.records)row($('results'),x.id+' · '+names[x.status],x.equalCells+' iguais · '+x.differentCells+' diferentes · '+x.missingCells+' ausentes');
+select('visual',r.records.map(x=>[x.id,x.id]));visual();select('reference',[['','Selecione'],...state.references.map(x=>[x.id,x.id]),['UNKNOWN','Referência desconhecida fictícia']]);renderDraft();
+}
+function set(next){summarize(next.references,next.observations);state=next;render()}
+$('recordNo').oninput=resetDraft;$('reference').onchange=resetDraft;$('visual').onchange=visual;
+function number(){const s=String($('recordNo').value).trim();if(!/^\d+$/.test(s))throw Error('Use número inteiro.');return Number(s)}
+$('recordForm').onsubmit=e=>{e.preventDefault();try{const n=number();if(!Number.isSafeInteger(n)||n<1||n>1000000)throw Error('Número sintético de 1 a 1000000');if(!$('reference').value)throw Error('Selecione referência.');const x={id:'R'+n,referenceId:$('reference').value,grid:cloneGrid(draft)},old=report();set({...state,observations:[...state.observations,x]});resetDraft();$('reference').value='';$('recordNo').value='';$('visual').value=x.id;visual();msg(report().duplicates>old.duplicates?'Reenvio idêntico; não contado novamente.':'Matriz fictícia registrada.')}catch(error){msg(error.message,true)}};
+function save(format){const r=report(),safe=v=>v.startsWith('-')?"'"+v:v;const content=format==='json'?JSON.stringify({synthetic:true,demand:12938,partial:true,inputs:state,result:r},null,2):['synthetic,id,reference_id,known_cells,missing_cells,equal_cells,different_cells,status',...r.records.map(x=>[true,safe(x.id),safe(x.referenceId),x.knownCells,x.missingCells,x.equalCells,x.differentCells,x.status].join(','))].join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:format==='json'?'application/json':'text/csv;charset=utf-8'}));a.href=url;a.download='vertice-12938-grades-ficticias.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Arquivo preparado.')}
+$('json').onclick=()=>save('json');$('csv').onclick=()=>save('csv');$('reset').onclick=()=>{if(confirm('Descartar cenário e restaurar exemplo?')){set(demo());resetDraft();$('reference').value='';$('recordNo').value='';$('visual').value='R1';visual();msg('Exemplo restaurado.')}};
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{for(const x of document.querySelectorAll('nav button')){const yes=x===b;if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');$(x.dataset.tab).hidden=!yes}window.scrollTo(0,0)};
+render();
+</script></body></html>
