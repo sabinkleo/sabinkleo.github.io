@@ -1058,3 +1058,23 @@ test('Vértice Studio: três frentes aceitas em app móvel', async ({page}) => {
   await page.locator('button[data-tab="visao"]').click();
   await expect(page.locator('#decision')).toHaveText('Estoque insuficiente');
 });
+
+test('Studio oficina: cenários, limites e exportação em tela estreita', async ({page})=>{
+  await page.setViewportSize({width:320,height:760});
+  await page.goto(origin+'/studio/oficina/');
+  for(const [n,expected] of [[8,'40 h'],[792,'faltam 1'],[1580,'Benefício'],[9,'140'],[10,'fora'],[11,'Pendentes 3'],[793,'600'],[1579,'36'],[794,'20%'],[796,'12 caixas'],[797,'24 peças'],[798,'déficit 10'],[1577,'5.000']]){
+    await page.selectOption('#picker',String(n));
+    await expect(page.locator('#key')).toHaveText('ESTUDO '+n);
+    await expect(page.locator('output')).toContainText(expected);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    if(n===8){
+      const pending=page.waitForEvent('download');
+      await page.click('#save');
+      const download=await pending;
+      expect(JSON.parse(readFileSync(await download.path(),'utf8')).estudo.order).toBe(8);
+    }
+    await page.locator('form input').first().fill(n===1580?'':'-1');
+    if(n===1580)await expect(page.locator('output')).toContainText('Público');
+    else await expect(page.locator('#save')).toBeDisabled();
+  }
+});
