@@ -1,0 +1,182 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>006 · I9TMG | Vértice Industrial</title><style>
+:root{color-scheme:light;--bg:#f8f6fa;--ink:#28193b;--muted:#645777;--accent:#6534a8;--line:#e4dcec;--soft:#f1ebfa;--ok:#21714e;--red:#a32e49}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}main{max-width:740px;margin:auto;padding:16px 16px 100px}h1{font-size:clamp(27px,7vw,42px);letter-spacing:-.04em;line-height:1.1;margin:12px 0}h2{font-size:21px;margin:8px 0}p{margin:8px 0}.sub,small{color:var(--muted);font-size:13px}.badge{background:var(--soft);color:var(--accent);padding:4px 8px;border-radius:8px;font-weight:700}.panel,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:13px;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{margin:0;overflow-wrap:anywhere}.card strong{display:block;font-size:clamp(19px,5vw,28px);color:var(--accent)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}label{min-width:0;flex:1 1 140px;display:grid;gap:4px;font-size:14px;font-weight:650}input,select,button{min-width:0;width:100%;min-height:44px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font:inherit;padding:9px}button{width:auto;border:0;background:var(--accent);color:white;font-weight:700;cursor:pointer}button:disabled{opacity:.4}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ba9fe2;outline-offset:2px}.table{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:630px;font-size:13px}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere;max-width:180px}th{color:var(--muted)}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:740px;width:100%;display:flex;gap:5px;padding:8px 9px calc(8px + env(safe-area-inset-bottom));background:white;border-top:1px solid var(--line);z-index:5}nav button{flex:1;background:var(--soft);color:var(--muted);font-size:12px;padding:6px 3px}nav button[aria-current=true]{background:var(--accent);color:white}.error{color:var(--red)}.ok{color:var(--ok)}#msg{overflow-wrap:anywhere;min-height:24px}[hidden]{display:none!important}@media(min-width:640px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style><meta name="description" content="Demonstração industrial independente Vértice Labs, com dados sintéticos e interface móvel."><meta property="og:title" content="006 · I9TMG | Vértice Industrial"><meta property="og:description" content="Demonstração industrial independente Vértice Labs, com dados sintéticos e interface móvel."><meta property="og:url" content="https://verticelabs.me/studio/apps/006/"><meta property="og:type" content="website"><link rel="canonical" href="https://verticelabs.me/studio/apps/006/"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"></head><body><main><p class="sub"><a href="/studio/casos/006/">← Conhecer o caso</a></p><span class="badge">006 · SENAI #13801</span><h1>Balanço de área · I9TMG</h1><p class="sub">Contabilidade sintética de lotes de chapa. Unidade: mm² inteiros. Não calcula parâmetros de corte, controla máquinas ou comprova desempenho real.</p><label>Ambiente <select id="mode"><option value="demo">Demonstração fictícia</option><option value="sandbox">Sandbox fictício</option></select></label><p id="storage" class="sub"></p><p id="msg" role="status"></p>
+<section id="pane-overview"><h2>Onde está a área?</h2><div class="grid">
+<div class="card"><small>Entrada (mm²)</small><strong id="total-input">—</strong></div>
+<div class="card"><small>Útil (mm²)</small><strong id="total-useful">—</strong></div>
+<div class="card"><small>Reutilizável (mm²)</small><strong id="total-reusable">—</strong></div>
+<div class="card"><small>Perda medida (mm²)</small><strong id="total-loss">—</strong></div>
+<div class="card"><small>Não medida (mm²)</small><strong id="total-unmeasured">—</strong></div>
+<div class="card"><small>Classificada (mm²)</small><strong id="total-classified">—</strong></div>
+<div class="card"><small>Reservada (mm²)</small><strong id="total-reserved">—</strong></div>
+<div class="card"><small>Reutilizável disponível (mm²)</small><strong id="total-available">—</strong></div>
+</div><p class="sub" id="status"></p><div class="panel"><b>Não medida ≠ perda.</b><p>Entrada = útil + reutilizável + perda medida + não medida. Reserva não soma área: é parte do reutilizável. Todos os valores são demonstrativos. Use uma única aba ativa; não há garantia transacional entre abas.</p></div><h2>Lotes sintéticos</h2><div class="table"><table><thead><tr><th>Lote</th><th>Entrada</th><th>Útil</th><th>Reutil.</th><th>Perda</th><th>Não medida</th><th>Reserva</th><th>Disponível</th></tr></thead><tbody id="lots"></tbody></table></div></section>
+<section id="pane-measure" hidden><div class="panel"><h2>Registrar medição fictícia</h2><p class="sub">Use um lote ainda não medido. Preencha todos os campos; zero é explícito. Não medida será calculada por diferença e mantida separada.</p><form id="measure-form" class="row"><label>ID de lote<input id="lot" maxlength="64" placeholder="SIM-LOTE-C"></label><label>Entrada (mm²)<input id="input" inputmode="numeric" type="text"></label><label>Útil (mm²)<input id="useful" inputmode="numeric" type="text"></label><label>Reutilizável (mm²)<input id="reusable" inputmode="numeric" type="text"></label><label>Perda medida (mm²)<input id="loss" inputmode="numeric" type="text"></label><button id="measure-submit">Registrar e salvar</button></form></div></section>
+<section id="pane-reserve" hidden><div class="panel"><h2>Reservar área reutilizável</h2><p>A reserva demonstrativa abrange todo o saldo do lote, uma vez. Não implica movimentação ou uso físico. Confira o lote antes de confirmar.</p><form id="reserve-form" class="row"><label>Lote<select id="reserve-lot"></select></label><button id="reserve-submit">Reservar saldo integral</button></form></div></section>
+<section id="pane-data" hidden><div class="panel"><h2>Histórico e exportação</h2><div class="table"><table><thead><tr><th>ID</th><th>Lote</th><th>Evento</th></tr></thead><tbody id="history"></tbody></table></div><div class="row"><button id="csv">CSV dos lotes</button><button id="json">Relatório JSON</button><button id="backup">Backup JSON</button><label>Restaurar backup validado<input type="file" id="restore" accept=".json,application/json"></label><button id="reset">Reiniciar demo</button></div><p class="sub">Arquivos locais. Sem dados reais, parâmetros industriais ou envio automático.</p></div></section></main><nav aria-label="Navegação"><button id="tab-overview">Visão</button><button id="tab-measure">Medir</button><button id="tab-reserve">Reservar</button><button id="tab-data">Dados</button></nav><script>const names = Object.freeze(['input', 'useful', 'reusable', 'loss']);
+
+function fail(index, reason) {
+  throw new TypeError(`events[${index}]: ${reason}`);
+}
+
+function normalize(raw, index) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) fail(index, 'expected an event record');
+  const prototype = Object.getPrototypeOf(raw);
+  if (prototype !== Object.prototype && prototype !== null) fail(index, 'expected an event record');
+
+  const typeDescriptor = Object.getOwnPropertyDescriptor(raw, 'type');
+  if (!typeDescriptor || !Object.hasOwn(typeDescriptor, 'value')) fail(index, 'unknown event type');
+  const type = typeDescriptor.value;
+  if (type !== 'measure' && type !== 'reserve') fail(index, 'unknown event type');
+
+  const required = type === 'measure'
+    ? ['eventId', 'lotId', 'type', ...names]
+    : ['eventId', 'lotId', 'type'];
+  const ownKeys = Reflect.ownKeys(raw);
+  for (const key of ownKeys) {
+    if (typeof key !== 'string' || !required.includes(key)) fail(index, 'unexpected field');
+  }
+  for (const key of required) {
+    if (!Object.hasOwn(raw, key)) {
+      if (key === 'eventId' || key === 'lotId') fail(index, `invalid ${key}`);
+      fail(index, `${key} must be a non-negative safe integer`);
+    }
+  }
+
+  const values = Object.create(null);
+  for (const key of required) {
+    const descriptor = Object.getOwnPropertyDescriptor(raw, key);
+    if (!descriptor || !Object.hasOwn(descriptor, 'value')) fail(index, `invalid ${key}`);
+    values[key] = descriptor.value;
+  }
+
+  const { eventId, lotId } = values;
+  for (const [key, value] of Object.entries({ eventId, lotId })) {
+    if (typeof value !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(value)) fail(index, `invalid ${key}`);
+  }
+  const measure = [];
+  if (type === 'measure') {
+    for (const name of names) {
+      const value = values[name];
+      if (!Number.isSafeInteger(value) || value < 0) {
+        fail(index, `${name} must be a non-negative safe integer`);
+      }
+      measure.push(value);
+    }
+    if (measure[0] === 0) fail(index, 'input must be positive');
+  }
+  return { eventId, lotId, type, measure };
+}
+
+/** Replay synthetic JSON records into an independent, in-memory lot ledger. */
+function accountMaterial(events) {
+  if (!Array.isArray(events)) throw new TypeError('expected an event array');
+  const received = new Map();
+  const lots = new Map();
+  for (const [i, raw] of events.entries()) {
+    const { eventId, lotId, type, measure } = normalize(raw, i);
+    const signature = JSON.stringify([lotId, type, ...measure]);
+    if (received.has(eventId)) {
+      if (received.get(eventId) !== signature) fail(i, 'event ID collision');
+      continue;
+    }
+    if (type === 'measure') {
+      if (lots.has(lotId)) fail(i, 'lot already measured');
+      const [input, useful, reusable, loss] = measure;
+      // Subtract in stages so invalid sums cannot overflow integer precision.
+      if (useful > input || reusable > input - useful || loss > input - useful - reusable) {
+        fail(i, 'classified area exceeds input');
+      }
+      const unmeasured = input - useful - reusable - loss;
+      lots.set(lotId, {
+        lotId, input, useful, reusable, loss, unmeasured,
+        classified: input - unmeasured, reserved: 0, available: reusable,
+      });
+    } else {
+      const lot = lots.get(lotId);
+      if (!lot) fail(i, 'measure before reserving');
+      if (lot.reserved) fail(i, 'reusable area already reserved');
+      if (!lot.reusable) fail(i, 'no reusable area');
+      lot.reserved = lot.reusable;
+      lot.available = 0;
+    }
+    received.set(eventId, signature);
+  }
+  return [...lots.values()];
+}
+
+if(typeof module==="object"&&module.exports)module.exports={accountMaterial};else window.I9Reference={accountMaterial};
+</script><script>/* 006 #13801: synthetic area accounting, not machine control or cutting parameters. */
+(function(root){'use strict';
+const ref=typeof module==='object'&&module.exports?require('./reference.cjs'):root.I9Reference;
+const SCHEMA='VERTICE-I9TMG/1',MAX=10000,keys=['input','useful','reusable','loss','unmeasured','classified','reserved','available'];
+const canonical=e=>JSON.stringify(Object.keys(e).sort().map(k=>[k,e[k]]));
+function empty(){return{schema:SCHEMA,events:[]}}
+function validate(d){
+ if(!d||typeof d!=='object'||Array.isArray(d)||Object.keys(d).length!==2||d.schema!==SCHEMA||!Array.isArray(d.events)||d.events.length>MAX)throw Error('Backup incompatível.');
+ const rows=ref.accountMaterial(d.events),seen=new Set();
+ for(const e of d.events){if(seen.has(e.eventId))throw Error('Backup contém evento duplicado.');seen.add(e.eventId)}
+ return{data:{schema:SCHEMA,events:d.events.map(e=>({...e}))},rows};
+}
+function perform(d,e){
+ const v=validate(d).data;
+ // Ask the pinned implementation to validate both new and repeated events.
+ ref.accountMaterial([...v.events,e]);
+ const prev=v.events.find(x=>x.eventId===e.eventId);
+ if(prev){if(canonical(prev)!==canonical(e))throw Error('ID de evento conflitante.');return{duplicate:true,data:v}}
+ if(v.events.length>=MAX)throw Error('Limite de eventos.');
+ return{duplicate:false,data:validate({schema:SCHEMA,events:[...v.events,e]}).data};
+}
+function report(d){
+ const v=validate(d),total=Object.fromEntries(keys.map(k=>[k,v.rows.reduce((s,r)=>s+BigInt(r[k]),0n).toString()]));
+ return{schema:'VERTICE-I9TMG-REPORT/1',unit:'mm²',synthetic:true,physical:false,totals:total,lots:v.rows,events:v.data.events,
+ note:'Área não medida não é perda; reserva é subconjunto da área reutilizável, não outra classificação. Não prescreve processo de corte.'};
+}
+const cell=x=>'"'+String(x??'').replace(/^(?=\s*[=+@\-＝＋＠－])/,"'").replace(/"/g,'""')+'"';
+function csv(d){const r=report(d);return '\ufeff'+[['lote fictício','unidade',...keys],...r.lots.map(x=>[x.lotId,'mm²',...keys.map(k=>x[k])])].map(x=>x.map(cell).join(';')).join('\r\n')}
+function demo(){let d=empty();for(const e of [
+ {type:'measure',eventId:'D1',lotId:'SIM-LOTE-A',input:1000000,useful:550000,reusable:300000,loss:50000},
+ {type:'measure',eventId:'D2',lotId:'SIM-LOTE-B',input:600000,useful:420000,reusable:100000,loss:80000},
+ {type:'reserve',eventId:'D3',lotId:'SIM-LOTE-B'}
+])d=perform(d,e).data;return d}
+const api={SCHEMA,empty,validate,perform,report,csv,demo};if(typeof module==='object'&&module.exports)module.exports=api;else root.I9=api
+})(typeof window!=='undefined'?window:globalThis);
+</script><script>(function(){'use strict';
+const P=window.I9,$=id=>document.getElementById(id);
+let mode='demo',data=P.empty(),observed=null,blocked=false;const key=()=>('vertice_public_demo_13801_v1_'+mode);
+const fields=['input','useful','reusable','loss'];
+function message(s,bad=false){$('msg').textContent=s;$('msg').className=bad?'error':'ok'}
+function clearDraft(){for(const k of ['lot','reserve-lot',...fields])$(k).value=''}
+function uid(){if(!window.crypto?.randomUUID)throw Error('Gerador de ID indisponível.');return window.crypto.randomUUID()}
+function load(){blocked=false;clearDraft();try{observed=localStorage.getItem(key());data=observed===null?(mode==='demo'?P.demo():P.empty()):P.validate(JSON.parse(observed)).data;$('storage').textContent='Base fictícia neste navegador, sem sincronização.'}catch{blocked=true;data=P.empty();$('storage').textContent='Base indisponível ou inválida. Operações e relatórios bloqueados.'}render()}
+function current(){if(localStorage.getItem(key())!==observed){load();throw Error('Outra aba alterou a base. Revise a entrada novamente.')}}
+function save(candidate,replace=false){try{if(blocked&&!replace)throw Error('Restaure backup válido.');current();let v=P.validate(candidate).data,raw=JSON.stringify(v);localStorage.setItem(key(),raw);if(localStorage.getItem(key())!==raw)throw Error('Gravação não confirmada.');data=v;observed=raw;blocked=false;clearDraft();$('storage').textContent='Gravação confirmada neste navegador.';render();return true}catch(e){message('Não salvo. '+e.message,true);return false}}
+function action(e){try{if(blocked)throw Error('Base não carregada.');current();const r=P.perform(data,e);if(r.duplicate){message('Evento idempotente; nada alterado.');return}if(save(r.data))message('Evento registrado e persistência verificada.')}catch(e){message('Operação rejeitada. '+e.message,true)}}
+function getReport(){if(blocked)throw Error('Base indisponível; relatório bloqueado.');return P.report(data)}
+function td(tr,v){const t=document.createElement('td');t.textContent=String(v);tr.append(t)}
+function pretty(x){return BigInt(x).toLocaleString('pt-BR')}
+function render(){for(const id of ['lots','history','reserve-lot'])$(id).replaceChildren();
+ for(const id of ['measure-submit','reserve-submit','csv','json','backup'])$(id).disabled=blocked;
+ try{const r=getReport();for(const k of Object.keys(r.totals))$('total-'+k).textContent=pretty(r.totals[k]);
+ const opt=document.createElement('option');opt.value='';opt.textContent='Selecione lote com saldo';$('reserve-lot').append(opt);
+ for(const x of r.lots){const row=document.createElement('tr');for(const k of ['lotId','input','useful','reusable','loss','unmeasured','reserved','available'])td(row,k==='lotId'?x[k]:pretty(x[k]));$('lots').append(row);if(x.available){const o=document.createElement('option');o.value=x.lotId;o.textContent=x.lotId+' · '+pretty(x.available)+' mm²';$('reserve-lot').append(o)}}
+ for(const e of [...r.events].reverse()){const row=document.createElement('tr');for(const v of [e.eventId,e.lotId,e.type==='measure'?'Medição':'Reserva total'])td(row,v);$('history').append(row)}
+ $('status').textContent=r.lots.length+' lotes fictícios. A reserva já está dentro da área reutilizável.';
+ }catch(e){for(const k of [...fields,'unmeasured','classified','reserved','available'])$('total-'+k).textContent='—';$('status').textContent=e.message}
+}
+function integer(k){const v=$(k).value.trim();if(!/^\d+$/.test(v)||!Number.isSafeInteger(Number(v)))throw Error('Informe '+k+' em mm² inteiros, inclusive zero.');return Number(v)}
+$('measure-form').onsubmit=e=>{e.preventDefault();try{action({eventId:uid(),lotId:$('lot').value.trim(),type:'measure',...Object.fromEntries(fields.map(k=>[k,integer(k)]))})}catch(e){message(e.message,true)}};
+$('reserve-form').onsubmit=e=>{e.preventDefault();try{if(!$('reserve-lot').value)throw Error('Selecione lote após conferir a área.');action({eventId:uid(),lotId:$('reserve-lot').value,type:'reserve'})}catch(e){message(e.message,true)}};
+$('mode').onchange=()=>{mode=$('mode').value;load()};
+function show(tab){for(const k of ['overview','measure','reserve','data']){$('pane-'+k).hidden=k!==tab;$('tab-'+k).setAttribute('aria-current',String(k===tab))}}
+for(const k of ['overview','measure','reserve','data'])$('tab-'+k).onclick=()=>show(k);
+function dl(name,text,mime){const u=URL.createObjectURL(new Blob([text],{type:mime})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('csv').onclick=()=>{try{getReport();dl('i9tmg-lotes-sinteticos.csv',P.csv(data),'text/csv;charset=utf-8')}catch(e){message(e.message,true)}};
+$('json').onclick=()=>{try{dl('i9tmg-relatorio-sintetico.json',JSON.stringify({...getReport(),mode},null,2),'application/json')}catch(e){message(e.message,true)}};
+$('backup').onclick=()=>{try{getReport();dl('i9tmg-backup.json',JSON.stringify(data),'application/json')}catch(e){message(e.message,true)}};
+$('restore').onchange=async e=>{const f=e.target.files[0],selected=mode,version=observed;e.target.value='';if(!f)return;try{if(f.size>8*1024*1024)throw Error('Backup acima de 8 MiB.');const data=P.validate(JSON.parse(await f.text())).data;if(mode!==selected||observed!==version)throw Error('Base mudou. Selecione o arquivo novamente.');if(confirm('Substituir a base fictícia '+mode+' por '+data.events.length+' eventos?')&&save(data,true))message('Backup restaurado e revalidado.')}catch(e){message('Restauração rejeitada. '+e.message,true)}};
+$('reset').onclick=()=>{if(mode!=='demo'){message('Reinício apenas da demonstração.',true);return}if(confirm('Reiniciar somente demonstração fictícia?')&&save(P.demo(),true))message('Demonstração reiniciada.')};
+window.addEventListener('storage',e=>{if(e.key===key()){load();message('Outra aba atualizou a base. Formulários descartados; confira novamente.')}});
+show('overview');load();
+})();
+</script></body></html>

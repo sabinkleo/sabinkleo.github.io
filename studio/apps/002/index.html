@@ -1,0 +1,150 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>002 · Plastbel | Vértice Industrial</title><style>
+:root{color-scheme:dark;--bg:#0d151a;--panel:#15242c;--border:#38505a;--fg:#e8f2f0;--muted:#a7bbb9;--accent:#83e3b5;--warn:#eac178;--red:#ff9c9c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:16px 16px 55px}h1{font-size:clamp(28px,6vw,46px);line-height:1.05;margin:18px 0}h2{font-size:20px;margin:0 0 10px}.sub,small{color:var(--muted)}a{color:var(--accent);font-weight:700}section,.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:15px;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}.card{margin:0}.num{font-size:26px;font-weight:800;display:block;color:var(--accent);line-height:1.2}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>label{flex:1 1 190px;display:grid;gap:4px;min-width:0}input,select,button{font:inherit;color:inherit;border:1px solid var(--border);border-radius:7px;background:#10212b;padding:10px;min-height:44px;min-width:0;width:100%}button{background:#234d47;font-weight:700;cursor:pointer;width:auto}button:disabled{opacity:.5;cursor:not-allowed}input:focus,select:focus,button:focus{outline:2px solid var(--accent)}.table{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:510px}th,td{padding:8px;text-align:left;border-bottom:1px solid var(--border)}th{color:var(--muted)}.alert{color:var(--red)}.success{color:var(--accent)}.warn{color:var(--warn)}.badge{display:inline-block;padding:4px 8px;color:var(--warn);border:1px solid var(--warn);border-radius:5px}.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.bar a{font-weight:600}@media(max-width:500px){main{padding:12px}.row>label{flex-basis:100%}.row button{min-width:130px}}
+</style>
+<style id="studio-mobile-app">
+:root{color-scheme:light!important;--bg:#f7f5fa!important;--sf:#fff!important;--panel:#fff!important;--fg:#241637!important;--mu:#5b496f!important;--muted:#5b496f!important;--bd:#e5deec!important;--border:#e5deec!important;--line:#e5deec!important;--ac:#622eb0!important;--accent:#622eb0!important;--ok:#207851!important;--wn:#92570e!important;--wnbg:#fff0d4!important;--er:#a62e49!important;--erbg:#fce9ef!important;--warn:#92570e!important;--red:#a62e49!important}
+body{background:var(--bg)!important;color:var(--fg)!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;padding-bottom:94px!important}
+main,header,aside{max-width:740px!important;margin:auto!important;padding-left:17px!important;padding-right:17px!important}
+main{padding-bottom:95px!important}
+h1{font-size:clamp(25px,6vw,36px)!important;letter-spacing:-.04em!important;line-height:1.12!important}h2{font-size:20px!important;letter-spacing:-.025em!important}
+section,.card,.tw,.panel{background:#fff!important;border:1px solid #e5deec!important;border-radius:18px!important;box-shadow:0 5px 16px #2b184007}
+section{padding:15px!important} .sub,small,.context-line{color:#5b496f!important;font-size:13px!important}
+input,select,textarea{background:white!important;color:#241637!important;border:1px solid #d8cce5!important;border-radius:10px!important;min-height:44px!important}
+button{background:#622eb0!important;color:#fff!important;border:0!important;border-radius:12px!important;min-height:44px!important;font-weight:680!important}
+button.g{background:#f2ebfa!important;color:#622eb0!important}button:disabled{opacity:.5!important}
+.sitebar{background:#fff!important;border:0!important;color:#241637!important}.sitebar a,.sitebar .brand,.brand span{color:#622eb0!important}.sitebar .links{gap:10px!important}
+a{color:#622eb0!important}.grid{gap:8px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.num{font-size:clamp(19px,5.5vw,31px)!important;color:#622eb0!important}.card{padding:12px!important}
+.row>label{flex:1 1 145px!important;min-width:0!important} .row input{min-width:0!important} .table,.tw{overflow-x:auto!important;max-width:100%!important}
+.tabs-bottom-app{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:740px;width:100%;z-index:50;background:#fff!important;border-top:1px solid #e5deec!important;padding:8px 9px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;gap:5px}
+.tabs-bottom-app button{flex:1;background:#f4eef9!important;color:#5b496f!important;font-size:12px!important;padding:8px 4px!important;border-radius:11px!important}.tabs-bottom-app button[aria-current="true"]{background:#622eb0!important;color:#fff!important}
+.app-pane-off{display:none!important}.public-demo-banner{max-width:740px;margin:0 auto;background:#f0e6fb;color:#49316f;font-size:12px;padding:9px 17px}.public-demo-banner a{font-weight:750}
+@media(max-width:500px){.row>label{flex-basis:100%!important}.context{display:flex!important}.context label{width:100%!important}.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important} .map,.tv-mode .map{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<meta name="description" content="Demonstração industrial independente Vértice Labs, com dados sintéticos e interface móvel."><meta property="og:title" content="002 · Plastbel | Vértice Industrial"><meta property="og:description" content="Demonstração industrial independente Vértice Labs, com dados sintéticos e interface móvel."><meta property="og:url" content="https://verticelabs.me/studio/apps/002/"><meta property="og:type" content="website"><link rel="canonical" href="https://verticelabs.me/studio/apps/002/"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"></head><body><div class="public-demo-banner"><a href="/studio/casos/002/">← Caso 002</a> · Demonstração pública independente · Somente dados fictícios</div><main><div class="bar"><a href="/studio/">← Central Industrial</a><span class="badge">002 · SENAI #13761</span></div><h1>Plastbel · disponibilidade e paradas</h1><p class="sub">Registre intervalos observados, descubra onde se perde tempo e priorize causas. Não infere eventos ausentes nem controla máquinas. Protótipo local, sem validação industrial.</p>
+<section><h2>1 · Ambiente e janela de análise</h2><div class="row"><label>Ambiente<select id="mode"><option value="demo">Demonstração fictícia</option></select></label><label>Máquina / linha<input id="asset" value="INJETORA-01" list="machine-list" maxlength="80"><datalist id="machine-list"></datalist></label><label>Início BRT (UTC−03)<input type="datetime-local" id="window-start" value="2026-12-22T08:00"></label><label>Fim BRT (UTC−03)<input type="datetime-local" id="window-end" value="2026-12-22T16:00"></label></div><p class="sub" id="storage"></p><p class="warn" id="report-status"></p></section>
+<div class="grid"><div class="card"><small>Disponibilidade observada (tempo classificado)</small><strong class="num" id="availability">—</strong></div><div class="card"><small>Limites incluindo tempo desconhecido</small><strong class="num" id="bounds">—</strong></div><div class="card"><small>Cobertura da janela programada</small><strong class="num" id="coverage">—</strong></div><div class="card"><small>Operação</small><strong class="num" id="running">—</strong></div><div class="card"><small>Parada não prevista</small><strong class="num" id="stopped">—</strong></div><div class="card"><small>Parada prevista (excluída)</small><strong class="num" id="planned">—</strong></div><div class="card"><small>Tempo não observado</small><strong class="num" id="missing">—</strong></div><div class="card"><small>Parada sem causa cadastrada</small><strong class="num" id="unclassified">—</strong></div></div><p id="denom" class="sub"></p>
+<section><h2>2 · Registrar intervalo</h2><p class="sub">Selecione a máquina acima. Registre apenas o intervalo efetivamente observado; lacunas ficam desconhecidas. Só marque parada prevista quando já excluída da programação de produção.</p><form id="record-form"><div class="row"><label>Início BRT<input required type="datetime-local" id="start" value="2026-12-22T14:15"></label><label>Fim BRT<input required type="datetime-local" id="end" value="2026-12-22T14:45"></label><label>Estado<select id="state"><option value="STOP">Parada não prevista</option><option value="PLANNED">Parada prevista</option><option value="RUN">Em operação</option></select></label><label>Causa observada (opcional)<input id="cause" maxlength="80" placeholder="Não invente a causa"></label><label>Observação<input id="note" maxlength="240" placeholder="Ex.: intervenção"></label><button type="submit">Registrar e salvar</button></div></form><p id="msg" role="status"></p></section>
+<section><h2>3 · Pareto das paradas não previstas</h2><p class="sub" id="priority"></p><div class="table"><table><thead><tr><th>Causa registrada</th><th>Duração</th><th>Registros</th><th>% do tempo parado</th><th>% acumulada</th></tr></thead><tbody id="pareto"></tbody></table></div><form id="classify"><div class="row"><label>Reclassificar causa<select id="stop-id"></select></label><label>Nova causa observada<input id="new-cause" maxlength="80" placeholder="Vazio → sem causa"></label><button type="submit">Salvar revisão</button></div></form><p class="sub">Ranqueamento por duração registrada, não prova de causa-raiz. Toda revisão preserva o histórico.</p></section>
+<section><h2>4 · Registros e relatórios</h2><div class="table"><table><thead><tr><th>Início BRT</th><th>Fim BRT</th><th>Estado</th><th>Causa atual</th><th>Na janela</th><th>Revisões</th></tr></thead><tbody id="records"></tbody></table></div><div class="row"><button id="csv">Exportar CSV</button><button id="json">Exportar relatório JSON</button><button id="backup">Baixar backup</button><label>Restaurar backup JSON<input type="file" accept=".json,application/json" id="restore"></label><button id="reset-demo">Reiniciar demonstração</button></div><p class="sub">Dados permanecem neste navegador. A exportação leva observações e revisões; não é telemetria de sensor. Modo demonstração e base local ficam separados.</p></section></main>
+<script>/* Vértice #13761. Manual, explicit machine intervals; no telemetry claim.
+   Core 8fb716d supplies the independent run/stop/unknown comparison. */
+(function(root){'use strict';
+const STATUS=['RUN','PLANNED','STOP'],SCHEMA='VERTICE-PLASTBEL/1',MAX=10000;
+const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
+function text(x,max,empty=false){if(typeof x!=='string'||x!==x.trim()||x.length>max||(!empty&&!x)||/[\x00-\x1f\x7f]/.test(x))throw Error('Texto inválido.');return x}
+function instant(x){if(typeof x!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(x))throw Error('Instante UTC inválido.');const n=Date.parse(x);if(!Number.isFinite(n)||new Date(n).toISOString()!==x.replace('Z','.000Z'))throw Error('Data inválida.');return n/1000}
+const escCSV=x=>'"'+String(x??'').replace(/^(?=[\s]*[=+@\-＝＋＠－])/,"'").replace(/"/g,'""')+'"';
+function validate(d){
+ if(!plain(d)||d.schema!==SCHEMA||!Array.isArray(d.records)||d.records.length>MAX)throw Error('Backup incompatível.');
+ let ids=new Set(),groups=new Map(),records=d.records.map(r=>{
+  if(!plain(r))throw Error('Registro inválido.');
+  const id=text(r.id,80),asset=text(r.asset,80),start=text(r.start,20),end=text(r.end,20),a=instant(start),b=instant(end);
+  if(b<=a||b-a>31*86400)throw Error('Intervalo deve ser positivo e até 31 dias.');
+  if(ids.has(id))throw Error('ID duplicado.');ids.add(id);
+  if(!STATUS.includes(r.status))throw Error('Estado inválido.');
+  const cause=text(r.cause??'',80,true),note=text(r.note??'',240,true);
+  if(r.status==='RUN'&&cause)throw Error('Operação não é uma causa de parada.');
+  if(!Array.isArray(r.history)||r.history.length>100||r.status!=='STOP'&&r.history.length)throw Error('Revisão inválida.');
+  let current=cause;
+  const history=r.history.map(h=>{if(!plain(h))throw Error('Revisão inválida.');const from=text(h.from,80,true),to=text(h.to,80,true),at=h.at;instant(at);if(from!==current||from===to)throw Error('Histórico de causa inconsistente.');current=to;return{from,to,at}});
+  if(!groups.has(asset))groups.set(asset,[]);groups.get(asset).push({a,b});
+  return{id,asset,start,end,status:r.status,cause,note,history};
+ });
+ for(const intervals of groups.values()){intervals.sort((x,y)=>x.a-y.a||x.b-y.b);for(let i=1;i<intervals.length;i++)if(intervals[i].a<intervals[i-1].b)throw Error('Intervalos se sobrepõem para a mesma máquina.');}
+ return {schema:SCHEMA,records};
+}
+const empty=()=>({schema:SCHEMA,records:[]});
+const effective=r=>r.history.length?r.history.at(-1).to:r.cause;
+function add(d,r){return validate({schema:SCHEMA,records:[...validate(d).records,{...r,history:[]}]})}
+function classify(d,id,cause,at){const v=validate(d),r=v.records.find(x=>x.id===id);if(!r||r.status!=='STOP')throw Error('Selecione uma parada não prevista.');text(cause,80,true);instant(at);const previous=effective(r);if(previous===cause)throw Error('Causa não mudou.');r.history.push({from:previous,to:cause,at});return validate(v)}
+function report(d,asset,start,end){
+ const v=validate(d);text(asset,80);let a=instant(start),b=instant(end);if(b<=a||b-a>31*86400)throw Error('Janela inválida (até 31 dias).');
+ let buckets={RUN:0,PLANNED:0,STOP:0},causeMap=new Map(),rows=[];
+ for(const r of v.records){
+   if(r.asset!==asset)continue;const begin=Math.max(a,instant(r.start)),finish=Math.min(b,instant(r.end));if(finish<=begin)continue;
+   const seconds=finish-begin,cause=effective(r);buckets[r.status]+=seconds;rows.push({...r,effectiveCause:cause,clippedSeconds:seconds});
+   if(r.status==='STOP'){let key=cause||null;if(!causeMap.has(key))causeMap.set(key,{cause:key,seconds:0,count:0});let x=causeMap.get(key);x.seconds+=seconds;x.count++;}
+ }
+ const window=b-a,known=buckets.RUN+buckets.STOP,scheduled=window-buckets.PLANNED,unknown=scheduled-known;
+ if(unknown<0)throw Error('Conservação da janela violada.');
+ const pareto=[...causeMap.values()].sort((x,y)=>y.seconds-x.seconds||String(x.cause).localeCompare(String(y.cause),'pt-BR'));
+ let cumulative=0;for(const r of pareto){cumulative+=r.seconds;r.percent=buckets.STOP?r.seconds/buckets.STOP*100:null;r.cumulative=buckets.STOP?cumulative/buckets.STOP*100:null}
+ return {schema:'VERTICE-PLASTBEL-REPORT/1',asset,start,end,windowSeconds:window,scheduledSeconds:scheduled,runSeconds:buckets.RUN,plannedSeconds:buckets.PLANNED,stopSeconds:buckets.STOP,unknownSeconds:unknown,unclassifiedSeconds:causeMap.get(null)?.seconds??0,
+  knownAvailability:known?100*buckets.RUN/known:null,availabilityLower:scheduled?100*buckets.RUN/scheduled:null,availabilityUpper:scheduled?100*(buckets.RUN+unknown)/scheduled:null,coverage:scheduled?100*known/scheduled:null,pareto,records:rows.sort((x,y)=>instant(x.start)-instant(y.start)),physical:false};
+}
+function csv(rep){
+ const rows=[['máquina','id','início UTC','fim UTC','estado','causa inicial','causa atual','segundos na janela','nota','revisões']];
+ for(const r of rep.records)rows.push([r.asset,r.id,r.start,r.end,r.status,r.cause,r.effectiveCause,r.clippedSeconds,r.note,r.history.length]);
+ return '\ufeff'+rows.map(row=>row.map(escCSV).join(';')).join('\r\n');
+}
+function demo(){
+ const pairs=[['11:00','12:30','RUN',''],['12:30','13:00','STOP','Setup'],['13:00','14:30','RUN',''],['14:30','15:30','PLANNED','Intervalo previsto'],['15:30','16:30','RUN',''],['16:30','17:15','STOP','Falha mecânica'],['17:45','18:45','RUN',''],['18:45','19:00','STOP','']];
+ return validate({schema:SCHEMA,records:pairs.map(([a,b,status,cause],i)=>({id:'DEMO-'+(i+1),asset:'INJETORA-01',start:'2026-12-22T'+a+':00Z',end:'2026-12-22T'+b+':00Z',status,cause,note:'Dado fictício',history:[]}))});
+}
+// Adapter models exact Core observation meaning only for synthetic proof.
+// Planned periods deliberately stay absent, not stops, in generated minute observations.
+function syntheticCoreCSV(d,asset,start,end){
+ const rep=report(d,asset,start,end),a=instant(start),b=instant(end);
+ if(b-a>24*3600||rep.records.some(r=>instant(r.start)%60||instant(r.end)%60)||a%60||b%60)throw Error('Fixture de prova requer minutos inteiros, até 24h.');
+ let rows=['time,state'];for(const r of rep.records){if(r.status==='PLANNED')continue;for(let t=Math.max(a,instant(r.start));t<Math.min(b,instant(r.end));t+=60)rows.push(new Date(t*1000).toISOString().replace('.000Z','Z')+','+(r.status==='RUN'?'run':'stop'))}
+ return rows.join('\n')+'\n';
+}
+const api={SCHEMA,STATUS,instant,validate,empty,add,classify,report,csv,demo,syntheticCoreCSV,effective};
+if(typeof module==='object'&&module.exports)module.exports=api;else root.Plastbel=api
+})(typeof window!=='undefined'?window:globalThis);
+</script><script>(function(){'use strict';
+const P=window.Plastbel,$=id=>document.getElementById(id);
+let mode='demo',data=P.empty(),observed=null,blocked=false;
+const labels={RUN:'Em operação',PLANNED:'Parada prevista',STOP:'Parada não prevista'};
+const key=()=>('vertice_public_demo_13761_v1_'+mode);
+const nowUTC=()=>new Date().toISOString().replace(/\.\d{3}Z$/,'Z');
+function brt(s){if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(s))throw Error('Informe data e hora BRT.');let date=new Date(s+':00-03:00');if(!Number.isFinite(date.getTime()))throw Error('Data inválida.');let result=date.toISOString().replace('.000Z','Z');if(new Date(date.getTime()-3*3600000).toISOString().slice(0,16)!==s)throw Error('Data inválida.');return result}
+function fmt(t){return new Date(Date.parse(t)-3*3600000).toISOString().slice(0,16).replace('T',' ')}
+const dur=s=>Math.floor(s/60)+' min'+(s%60?' '+(s%60)+' s':''),pct=x=>x===null?'—':x.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:2})+'%';
+function status(s,error=false){$('msg').textContent=s;$('msg').className=error?'alert':'success'}
+function load(){
+ blocked=false;
+ try{observed=localStorage.getItem(key());data=observed===null?(mode==='demo'?P.demo():P.empty()):P.validate(JSON.parse(observed));$('storage').textContent=mode==='demo'?'Base fictícia de demonstração, separada dos dados locais.':'Dados locais deste navegador; sem sincronização.'}
+ catch{blocked=true;data=P.empty();$('storage').textContent='Armazenamento indisponível ou backup inválido. Nenhuma alteração é permitida até reparar/restaurar.'}
+ render();
+}
+function save(candidate,allowInvalid=false){
+ try{
+  if(blocked&&!allowInvalid)throw Error('Armazenamento bloqueado; restaure um backup válido.');
+  const current=localStorage.getItem(key());if(current!==observed){load();throw Error('Outra aba alterou os dados. Confira e repita.');}
+  const validated=P.validate(candidate),raw=JSON.stringify(validated);
+  localStorage.setItem(key(),raw);
+  if(localStorage.getItem(key())!==raw)throw Error('Não foi possível verificar o armazenamento.');
+  data=validated;observed=raw;blocked=false;$('storage').textContent='Salvo localmente; não sincronizado.';render();return true
+ }catch(e){status('Não foi possível confirmar a gravação. Confira antes de repetir. '+e.message,true);return false}
+}
+function cell(tr,x){const td=document.createElement('td');td.textContent=String(x??'—');tr.append(td)}
+function getReport(){if(blocked)throw Error('Dados não carregados; relatório indisponível. Restaure um backup válido.');return P.report(data,$('asset').value.trim(),brt($('window-start').value),brt($('window-end').value))}
+function render(){
+ $('backup').disabled=blocked; $('machine-list').replaceChildren();for(const name of [...new Set(data.records.map(r=>r.asset))].sort()){const o=document.createElement('option');o.value=name;$('machine-list').append(o)}
+ const rev=$('stop-id');let old=rev.value;rev.replaceChildren();const opt=document.createElement('option');opt.value='';opt.textContent='Selecione parada';rev.append(opt);
+ for(const x of data.records.filter(x=>x.status==='STOP')){let o=document.createElement('option');o.value=x.id;o.textContent=x.asset+' · '+fmt(x.start)+' · '+(P.effective(x)||'Sem causa cadastrada');rev.append(o)}rev.value=old;
+ try{const r=getReport();$('availability').textContent=pct(r.knownAvailability);$('bounds').textContent=pct(r.availabilityLower)+' a '+pct(r.availabilityUpper);$('coverage').textContent=pct(r.coverage);$('planned').textContent=dur(r.plannedSeconds);$('running').textContent=dur(r.runSeconds);$('stopped').textContent=dur(r.stopSeconds);$('missing').textContent=dur(r.unknownSeconds);$('unclassified').textContent=dur(r.unclassifiedSeconds);$('denom').textContent='Janela '+dur(r.windowSeconds)+' · Tempo programado '+dur(r.scheduledSeconds)+' · Sem considerar parada prevista no denominador.';
+ $('pareto').replaceChildren();for(const p of r.pareto){const tr=document.createElement('tr');for(const v of [p.cause??'Sem causa cadastrada',dur(p.seconds),p.count,pct(p.percent),pct(p.cumulative)])cell(tr,v);$('pareto').append(tr)}
+ if(r.pareto.length){const priority=r.pareto.find(x=>x.cause!==null);$('priority').textContent=(priority?'Maior causa registrada: '+priority.cause+' ('+dur(priority.seconds)+'). Investigar ocorrência e evidência antes de afirmar causa-raiz. ':'Nenhuma causa cadastrada. ')+(r.unclassifiedSeconds?'Classificar '+dur(r.unclassifiedSeconds)+' ainda sem causa. ':'')+(r.unknownSeconds?'Há '+dur(r.unknownSeconds)+' sem observação; não classificar como parada.':'')}
+ else $('priority').textContent='Nenhuma parada não prevista registrada nesta janela.';
+ $('records').replaceChildren();for(const x of r.records){const tr=document.createElement('tr');for(const v of [fmt(x.start),fmt(x.end),labels[x.status],x.effectiveCause||'—',dur(x.clippedSeconds),x.history.length])cell(tr,v);$('records').append(tr)}
+ $('report-status').textContent='Relatório local, sem confirmação física.';$('csv').disabled=false;$('json').disabled=false;
+ }catch(e){$('report-status').textContent=e.message;$('csv').disabled=true;$('json').disabled=true;for(const x of ['availability','bounds','coverage','planned','running','stopped','missing','unclassified','denom','priority'])$(x).textContent='—';$('pareto').replaceChildren();$('records').replaceChildren()}
+}
+function download(filename,content,mime){const url=URL.createObjectURL(new Blob([content],{type:mime}));const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('mode').onchange=()=>{mode=$('mode').value;$('asset').value=mode==='demo'?'INJETORA-01':'';load()};
+for(const id of ['asset','window-start','window-end'])$(id).onchange=render;
+$('record-form').onsubmit=e=>{e.preventDefault();try{const r={id:crypto.randomUUID(),asset:$('asset').value.trim(),start:brt($('start').value),end:brt($('end').value),status:$('state').value,cause:$('cause').value.trim(),note:$('note').value.trim()};if(save(P.add(data,r)))status('Intervalo registrado e persistência verificada.')}catch(e){status('Não salvo. '+e.message,true)}};
+$('state').onchange=()=>{$('cause').disabled=$('state').value==='RUN';if($('state').value==='RUN')$('cause').value=''};
+$('classify').onsubmit=e=>{e.preventDefault();try{if(save(P.classify(data,$('stop-id').value,$('new-cause').value.trim(),nowUTC())))status('Causa revisada. Histórico anterior preservado.')}catch(e){status('Não salvo. '+e.message,true)}};
+$('csv').onclick=()=>{try{download('plastbel-paradas.csv',P.csv(getReport()),'text/csv;charset=utf-8')}catch(e){status(e.message,true)}};
+$('json').onclick=()=>{try{download('plastbel-relatorio.json',JSON.stringify({...getReport(),mode},null,2),'application/json')}catch(e){status(e.message,true)}};
+$('backup').onclick=()=>{if(blocked){status('A base não foi carregada; não exportar uma base vazia como backup.',true);return}download('plastbel-backup.json',JSON.stringify(data,null,2),'application/json')};
+$('restore').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>5e6)throw Error('Backup muito grande.');const v=P.validate(JSON.parse(await f.text()));if(!confirm('Substituir a base '+mode+' por '+v.records.length+' registros?'))return;if(save(v,true))status('Backup restaurado.')}catch(err){status('Restauração rejeitada. '+err.message,true)}};
+$('reset-demo').onclick=()=>{if(mode!=='demo'){status('Reinício permitido somente na demonstração.',true);return}if(confirm('Reiniciar somente a base fictícia?')&&save(P.demo(),true))status('Demonstração reiniciada.')};
+window.addEventListener('storage',e=>{if(e.key===key()){load();status('Dados atualizados em outra aba.')}});
+load();
+})();
+</script><script>(()=>{const main=document.querySelector("main"),sections=[...main.querySelectorAll(":scope > section")],groups=sections.map((s,i)=>({s,i:Math.min(i,3)}));const labels=["Visão", "Registrar", "Pareto", "Dados"],nav=document.createElement("nav");nav.className="tabs-bottom-app";nav.setAttribute("aria-label","Abas da ferramenta");const summaries=[...main.querySelectorAll(":scope > .grid, :scope > #denom")];const buttons=labels.map((label,i)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>show(i);nav.append(b);return b});document.body.append(nav);function show(i){groups.forEach(x=>x.s.classList.toggle("app-pane-off",x.i!==i));summaries.forEach(x=>x.classList.toggle("app-pane-off",i!==0));buttons.forEach((b,n)=>b.setAttribute("aria-current",String(n===i)));window.scrollTo({top:0,behavior:"auto"})}show(0);})();</script></body></html>

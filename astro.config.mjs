@@ -10,7 +10,7 @@ const legacyPaths = [
   'bot/results', 'bot/state', 'crm/config.json', 'crm/crm.mjs', 'crm/index.html',
   'crm/style.css', 'crm/transfer.mjs', 'drops', 'games', 'duelo-bot', 'estudos', 'horoscopo', 'klein',
   'bot/perps/engine.mjs',
-  'n1', 'observatorio', 'perps', 'politica-de-privacidade', 'privacy',
+  'n1', 'studio', 'observatorio', 'perps', 'politica-de-privacidade', 'privacy',
   'radar-ia-cripto', 'raio-x-vendas', 'signal-lab', 'solucoes', 'tuning', 'tunning',
 ];
 
@@ -75,6 +75,7 @@ async function attachPublicHud(dir, prefix = '') {
       continue;
     }
     if (!entry.name.endsWith('.html')) continue;
+    if (prefix.startsWith('studio/')) continue; // isolated mobile-first public demonstrations, own navigation
     if (['games/market-mayhem/', 'pt/games/market-mayhem/', 'games/rug-pull/', 'pt/games/rug-pull/'].includes(prefix)) continue; // self-contained Arcade games
     let html = await readFile(url, 'utf8');
     const en = /^en\//.test(prefix) || /<html\b[^>]*\blang=["']en(?:-[^"']+)?["']/i.test(html);

@@ -997,3 +997,38 @@ test('The catalog audit remains reachable and corrects its sample records', asyn
     await expect(audit.locator('[data-state=pending]')).toHaveCount(3);
   }
 });
+
+
+test('Vértice Studio: mobile app routes, short cases and tabs', async ({page}) => {
+  await page.setViewportSize({width:360,height:800});
+  for (const route of ['/studio/','/studio/casos/001/','/studio/casos/002/','/studio/casos/003/','/studio/casos/004/','/studio/casos/005/','/studio/casos/006/','/studio/apps/001/','/studio/apps/002/','/studio/apps/003/','/studio/apps/004/','/studio/apps/005/','/studio/apps/006/']) {
+    const errors=[];const listener=e=>errors.push(e.message);page.on('pageerror',listener);
+    const response=await page.goto(origin+route,{waitUntil:'domcontentloaded'});
+    expect(response?.status(),route).toBe(200);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth),route).toBeLessThanOrEqual(360);
+    await expect(page.locator('h1')).toBeVisible();
+    expect(errors,route).toEqual([]);page.off('pageerror',listener);
+  }
+  await page.goto(origin+'/studio/apps/002/');
+  await page.getByRole('button',{name:'Registrar',exact:true}).click();
+  await expect(page.locator('#record-form')).toBeVisible();
+  await page.getByRole('button',{name:'Pareto',exact:true}).click();
+  await expect(page.locator('#pareto')).toBeVisible();
+  await page.goto(origin+'/studio/casos/002/');
+  await expect(page.locator('details').first()).toBeVisible();
+  await expect(page.getByRole('link',{name:'Abrir demonstração'})).toHaveAttribute('href','/studio/apps/002/');
+});
+
+test('Vértice Studio JTEKT and I9TMG interact on mobile', async ({page}) => {
+  await page.setViewportSize({width:360,height:800});
+  await page.goto(origin+'/studio/apps/005/');
+  await expect(page.locator('#free')).toHaveText('5');
+  await page.locator('#tab-move').click();
+  await expect(page.locator('#pane-move')).toBeVisible();
+  await page.goto(origin+'/studio/apps/006/');
+  await expect(page.locator('#total-unmeasured')).toHaveText('100.000');
+  await page.locator('#tab-reserve').click();
+  await expect(page.locator('#pane-reserve')).toBeVisible();
+  await page.locator('#tab-data').click();
+  await expect(page.locator('#pane-data')).toBeVisible();
+});
