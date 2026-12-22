@@ -43,6 +43,21 @@ def check(base, review):
     reviewed = any(p.startswith("observatorio/") and not p.startswith("observatorio/assets/") for p in delta)
     if reviewed:
         local = generated_paths(ROOT / "observatorio")
+        # The live feed has its own deterministic renderer and release validation.
+        live = ROOT / "observatorio/radar-ao-vivo"
+        if live.exists():
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("render_live", ROOT / "tools/hyper_radar/render_live.py")
+            import sys
+            sys.path.insert(0, str(ROOT / "tools/hyper_radar"))
+            try:
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
+                module.validate_directory(live)
+            finally:
+                sys.path.pop(0)
+        for name in ("index.html", "RADAR_HOJE.md", "data.json"):
+            local.pop("radar-ao-vivo/" + name, None)
         expected = generated_paths(review / "site/observatorio")
         mismatch = sorted(p for p in local.keys() | expected.keys() if local.get(p) != expected.get(p))
         if mismatch:
