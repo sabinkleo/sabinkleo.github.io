@@ -1,0 +1,220 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>005 · JTEKT | Vértice Studio</title><style>
+:root{color-scheme:light;--bg:#f7f5fa;--ink:#241637;--muted:#5b496f;--accent:#622eb0;--line:#e6dfee;--soft:#f2ebfa;--ok:#1d7651;--red:#a62e49}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:740px;margin:auto;padding:0 16px 100px}header{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;gap:12px;background:#f7f5faee;backdrop-filter:blur(12px);padding:14px 0}a{color:var(--accent);font-weight:700;text-decoration:none}small,.muted{color:var(--muted);font-size:12px}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,7vw,41px);letter-spacing:-.05em;line-height:1.12}h2{font-size:21px;letter-spacing:-.03em;margin:8px 0}.sub{font-size:13px;color:var(--muted);margin:8px 0}.panel{border:1px solid var(--line);border-radius:18px;background:#fff;padding:13px;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.card{background:#fff;border:1px solid var(--line);padding:13px;border-radius:16px}.card strong{font-size:27px;color:var(--accent);display:block;letter-spacing:-.05em}.card small{display:block}.row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.row label{flex:1 1 140px;min-width:0;display:grid;gap:4px;font-size:13px;font-weight:650}input,select,button{font:inherit;min-height:44px;border:1px solid #dacfe5;border-radius:10px;background:white;color:var(--ink);padding:9px;width:100%;min-width:0}button{background:var(--accent);color:white;font-weight:700;width:auto;border:0;cursor:pointer}button:disabled{opacity:.45}.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.slot{border:1px solid var(--line);border-radius:12px;padding:9px;background:#f7f5fa;display:grid;gap:3px;overflow-wrap:anywhere}.slot.allocatable{background:#e4f4eb}.slot.unknown{background:#fff0d2}.slot.ineligible,.slot.blocked{background:#fae5eb}.slot span{font-size:12px}.slot small{line-height:1.2}.zone,.suggest{overflow-wrap:anywhere;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.suggest{display:flex;gap:6px;justify-content:space-between;align-items:center;overflow-wrap:anywhere}.suggest button{min-height:38px;font-size:12px}.table{overflow-x:auto}table{width:100%;min-width:600px;border-collapse:collapse;font-size:12px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:8px;white-space:nowrap}nav.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:740px;width:100%;display:flex;gap:5px;background:#fff;border-top:1px solid var(--line);padding:8px 9px calc(8px + env(safe-area-inset-bottom));z-index:10}nav.tabs button{flex:1;background:var(--soft);color:var(--muted);font-size:12px;padding:7px 3px}nav.tabs button[aria-current=true]{background:var(--accent);color:white}.ok{color:var(--ok)}.error{color:var(--red)}#msg{font-size:13px;min-height:20px;padding:5px 0;overflow-wrap:anywhere}[hidden]{display:none!important}button:focus,input:focus,select:focus,a:focus{outline:3px solid #9d74d5;outline-offset:2px}@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}.map{grid-template-columns:repeat(4,1fr)}}
+</style></head><body><main id="conteudo"><header><a href="/studio/casos/005/">← Caso 005</a><small>SENAI #13038 · SIMULAÇÃO</small></header><h1>Capacidade JTEKT</h1><p class="sub">Posições físicas, não peças. Layout e valores fictícios. Não confirma viabilidade de movimentação real.</p>
+<div class="row"><label>Ambiente<select id="mode"><option value="demo">Demonstração fictícia</option><option value="sandbox">Sandbox fictício vazio</option></select></label></div><p id="storage" class="sub"></p><p id="msg" role="status"></p>
+<section id="pane-overview"><div class="grid"><div class="card"><small>Posições cadastradas</small><strong id="total">—</strong></div><div class="card"><small>Livres confirmadas no armazém</small><strong id="free">—</strong></div><div class="card"><small>Ocupação observada em produção</small><strong id="overflow">—</strong></div><div class="card"><small>Produção com ocupação desconhecida</small><strong id="unknown">—</strong></div><div class="card"><small>Déficit mínimo projetado</small><strong id="deficit">—</strong></div><div class="card"><small>Transbordo não resolvido na proposta</small><strong id="remaining">—</strong></div></div>
+<div class="panel"><label for="growth"><b>Cenário: novas posições necessárias</b></label><input type="number" min="0" max="1000000" id="growth" value="4"><p id="assumption" class="sub"></p></div><h2>Mapa de posições</h2><div id="map" class="map"></div><div class="panel"><h2>Zonas</h2><div id="zones"></div><p class="sub" id="note"></p></div></section>
+<section id="pane-position" hidden><div class="panel"><h2>Cadastrar posição</h2><form id="register-form" class="row"><label>Posição<input id="slot-id" placeholder="A13"></label><label>Zona<input id="zone" placeholder="A"></label><label>Área<select id="area"><option>ARMAZEM</option><option>PRODUCAO</option></select></label><button id="register-submit">Cadastrar</button></form><p class="sub">Cadastro novo sem evidência de livre. Área produtiva não é elegível para estoque neste modelo.</p></div>
+<div class="panel"><h2>Registrar observação</h2><form id="observe-form" class="row"><label>Posição<select id="observe-id"></select></label><label>Elegível<select id="eligible"><option value="?">Desconhecido</option><option value="true">Sim</option><option value="false">Não</option></select></label><label>Bloqueada<select id="blocked"><option value="?">Desconhecido</option><option value="true">Sim</option><option value="false">Não</option></select></label><label>Ocupante<select id="occupant-mode"><option value="?">Desconhecido</option><option value="false">Ausente confirmado</option><option value="id">Identificado</option></select></label><label>ID do ocupante<input id="occupant-id"></label><label>Reserva<select id="reserve-mode"><option value="?">Desconhecido</option><option value="false">Ausente confirmada</option><option value="id">Identificada</option></select></label><label>ID da reserva<input id="reserve-id"></label><button id="observe-submit">Salvar observação</button></form></div></section>
+<section id="pane-move" hidden><div class="panel"><h2>Proposta de realocação</h2><p class="sub">Origem com ocupante conhecido, destino livre e elegível no armazém. Nenhum movimento automático.</p><div id="suggestions"></div></div><div class="panel"><h2>Simular movimentação</h2><form id="move-form" class="row"><label>Origem<select id="from"></select></label><label>Destino<select id="to"></select></label><button id="move-submit">Confirmar simulação</button></form></div></section>
+<section id="pane-reports" hidden><div class="panel"><h2>Posições e evidência</h2><div class="table"><table><thead><tr><th>Posição</th><th>Zona</th><th>Área</th><th>Estado</th><th>Ocupante</th><th>Reserva</th><th>Uso restrito</th></tr></thead><tbody id="positions"></tbody></table></div></div><div class="panel"><h2>Histórico</h2><div class="table"><table><thead><tr><th>UTC</th><th>ID</th><th>Operação</th><th>Posição</th><th>Destino</th></tr></thead><tbody id="history"></tbody></table></div><div class="row"><button id="csv">CSV</button><button id="json">Relatório JSON</button><button id="backup">Backup</button><label>Restaurar JSON<input type="file" id="restore" accept=".json,application/json"></label><button id="reset">Reiniciar demo</button></div></div></section>
+</main><nav class="tabs" aria-label="Abas de capacidade"><button id="tab-overview" type="button">Visão</button><button id="tab-position" type="button">Posições</button><button id="tab-move" type="button">Mover</button><button id="tab-reports" type="button">Dados</button></nav>
+<script>const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
+const FIELDS = ['slotId', 'eligible', 'blocked', 'occupant', 'reservation'];
+
+function isId(value) {
+  return typeof value === 'string' && IDENTIFIER.test(value);
+}
+
+function readSlot(record) {
+  if (!record || typeof record !== 'object' ||
+      ![Object.prototype, null].includes(Object.getPrototypeOf(record)) ||
+      Reflect.ownKeys(record).length !== FIELDS.length) {
+    throw new TypeError('Expected a closed slot record');
+  }
+  const slot = {};
+  for (const key of FIELDS) {
+    const field = Object.getOwnPropertyDescriptor(record, key);
+    if (!field || !Object.hasOwn(field, 'value')) throw new TypeError('Invalid slot field');
+    slot[key] = field.value;
+  }
+  if (!isId(slot.slotId)) throw new TypeError('Invalid slot ID');
+  for (const key of ['eligible', 'blocked']) {
+    if (slot[key] !== null && typeof slot[key] !== 'boolean') throw new TypeError('Expected boolean or unknown evidence');
+  }
+  for (const key of ['occupant', 'reservation']) {
+    if (slot[key] !== false && slot[key] !== null && !isId(slot[key])) {
+      throw new TypeError('Expected an individual claim ID, known clear, or unknown evidence');
+    }
+  }
+  if (isId(slot.occupant) && isId(slot.reservation)) {
+    throw new RangeError('Occupied and reserved claims conflict in one planning snapshot');
+  }
+  return slot;
+}
+
+function bucketFor(slot) {
+  if (slot.eligible === false) return 'ineligible';
+  if (slot.eligible === null) return 'unknown';
+  if (slot.blocked === true) return 'blocked';
+  if (slot.blocked === null || slot.occupant === null || slot.reservation === null) return 'unknown';
+  if (isId(slot.occupant)) return 'occupied';
+  if (isId(slot.reservation)) return 'reserved';
+  return 'allocatable';
+}
+
+/**
+ * Classify one simultaneous planning snapshot, one row per physical position.
+ * eligible/blocked: boolean or null (unobserved).
+ * occupant/reservation: individual claim ID, false (known absent), or null (unobserved).
+ * A future reservation for the same position belongs in a separate snapshot.
+ * Never predicts volume, schedules claims, or allocates incoming stock.
+ */
+function classifyStorageCapacity(records) {
+  if (!Array.isArray(records)) throw new TypeError('Expected a slot array');
+  const slots = new Set();
+  const occupants = new Set();
+  const reservations = new Set();
+  const buckets = { ineligible: 0, blocked: 0, occupied: 0, reserved: 0, allocatable: 0, unknown: 0 };
+  const positions = [];
+  let eligible = 0;
+  let eligibilityUnknown = 0;
+  let eligibleUnknown = 0;
+  let restrictedUseCount = 0;
+  for (const record of records) {
+    const slot = readSlot(record);
+    if (slots.has(slot.slotId)) throw new RangeError('Duplicate physical slot ID');
+    slots.add(slot.slotId);
+    for (const [claim, seen] of [[slot.occupant, occupants], [slot.reservation, reservations]]) {
+      if (!isId(claim)) continue;
+      if (seen.has(claim)) throw new RangeError('Same claim recorded in multiple slots');
+      seen.add(claim);
+    }
+    const bucket = bucketFor(slot);
+    buckets[bucket] += 1;
+    if (slot.eligible === null) eligibilityUnknown += 1;
+    if (slot.eligible === true) {
+      eligible += 1;
+      if (bucket === 'unknown') eligibleUnknown += 1;
+    }
+    // A known restriction with observed use is an audit flag, not another physical slot.
+    const restrictedUse = (slot.eligible === false || slot.blocked === true) &&
+      (isId(slot.occupant) || isId(slot.reservation));
+    if (restrictedUse) restrictedUseCount += 1;
+    positions.push({
+      slotId: slot.slotId, bucket, restrictedUse,
+      missingEvidence: FIELDS.filter((key) => slot[key] === null),
+    });
+  }
+  positions.sort((a, b) => a.slotId < b.slotId ? -1 : a.slotId > b.slotId ? 1 : 0);
+  return {
+    physical: positions.length, eligible, eligibilityUnknown, eligibleUnknown,
+    buckets, restrictedUseCount, positions,
+  };
+}
+
+if(typeof module==="object"&&module.exports)module.exports={classifyStorageCapacity};else window.JtektReference={classifyStorageCapacity};
+</script><script>/* JTEKT #13038. Synthetic planning positions, not quantity of pieces. Reuse exact storage-capacity classifier. */
+(function(root){'use strict';
+const R=typeof module==='object'&&module.exports?require('./reference.cjs'):root.JtektReference,S='VERTICE-JTEKT/1',MAX=10000,AREAS=['ARMAZEM','PRODUCAO'];
+const F={register:['op','id','at','slotId','zone','area'],observe:['op','id','at','slotId','eligible','blocked','occupant','reservation'],move:['op','id','at','from','to']};
+const ident=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(x);
+function fail(x){throw Error(x)}
+function normalize(e){if(!e||typeof e!=='object'||Array.isArray(e)||typeof e.op!=='string'||!Object.hasOwn(F,e.op))fail('INVALID');
+ if(Object.keys(e).length!==F[e.op].length||F[e.op].some(k=>!Object.hasOwn(e,k)))fail('INVALID');
+ if(!ident(e.id)||!Number.isSafeInteger(e.at)||e.at<0||e.at>Date.parse('9999-12-31T23:59:00Z'))fail('INVALID');
+ for(const k of ['slotId','zone','from','to'])if(Object.hasOwn(e,k)&&!ident(e[k]))fail('INVALID_ID');
+ if(e.op==='register'&&!AREAS.includes(e.area))fail('INVALID_AREA');
+ if(e.op==='observe'){if([e.eligible,e.blocked].some(x=>x!==null&&typeof x!=='boolean'))fail('INVALID_FLAG');if([e.occupant,e.reservation].some(x=>x!==null&&x!==false&&!ident(x)))fail('INVALID_CLAIM')}
+ return Object.fromEntries(F[e.op].map(k=>[k,e[k]]))}
+const toRef=s=>({slotId:s.slotId,eligible:s.eligible,blocked:s.blocked,occupant:s.occupant,reservation:s.reservation});
+const claims=s=>[s.occupant,s.reservation].filter(ident);
+function machine(){return {slots:new Map(),claims:new Map(),ids:new Map(),events:[],last:-1}}
+function commitSlots(m,next){
+ let replacing=new Set(next.map(x=>x.slotId)),newClaims=new Map();
+ for(const s of next){
+  if(s.area==='PRODUCAO'&&s.eligible!==false)fail('PRODUCTION_NOT_STORAGE');
+  try{R.classifyStorageCapacity([toRef(s)])}catch{fail('CONFLICT_EVIDENCE')}
+  for(const c of claims(s)){if(newClaims.has(c)||(m.claims.has(c)&&!replacing.has(m.claims.get(c))))fail('DUPLICATE_CLAIM');newClaims.set(c,s.slotId)}
+ }
+ for(const id of replacing){let old=m.slots.get(id);if(old)for(const c of claims(old))m.claims.delete(c)}
+ for(const s of next){m.slots.set(s.slotId,s);for(const c of claims(s))m.claims.set(c,s.slotId)}
+}
+function apply(m,event){
+ const e=normalize(event),sig=JSON.stringify(e),old=m.ids.get(e.id);if(old){if(old!==sig)fail('CONFLICT_ID');return {ok:true,duplicate:true}}
+ if(e.at<m.last)fail('OUT_OF_ORDER');
+ if(e.op==='register'){
+  if(m.slots.has(e.slotId))fail('SLOT_EXISTS');if(m.slots.size>=5000)fail('SLOT_LIMIT');
+  commitSlots(m,[{slotId:e.slotId,zone:e.zone,area:e.area,eligible:e.area==='PRODUCAO'?false:null,blocked:null,occupant:null,reservation:null}])
+ }else if(e.op==='observe'){
+  const s=m.slots.get(e.slotId);if(!s)fail('SLOT_NOT_FOUND');
+  commitSlots(m,[{...s,eligible:e.eligible,blocked:e.blocked,occupant:e.occupant,reservation:e.reservation}])
+ }else{
+  if(e.from===e.to)fail('SAME_SLOT');const a=m.slots.get(e.from),b=m.slots.get(e.to);if(!a||!b)fail('SLOT_NOT_FOUND');
+  if(!ident(a.occupant)||a.blocked!==false||a.reservation!==false)fail('SOURCE_UNCONFIRMED');
+  if(b.area!=='ARMAZEM'||R.classifyStorageCapacity([toRef(b)]).buckets.allocatable!==1)fail('DESTINATION_NOT_FREE');
+  commitSlots(m,[{...a,occupant:false},{...b,occupant:a.occupant}])
+ }
+ m.events.push(e);m.ids.set(e.id,sig);m.last=e.at;return{ok:true,duplicate:false}
+}
+function empty(){return{schema:S,events:[]}}
+function replay(d){if(!d||d.schema!==S||!Array.isArray(d.events)||d.events.length>MAX||Object.keys(d).length!==2)fail('INVALID_BACKUP');let m=machine();for(const e of d.events)if(apply(m,e).duplicate)fail('DUPLICATE_BACKUP_EVENT');return m}
+function validate(d){let m=replay(d);return{schema:S,events:m.events}}
+function perform(d,e){let m=replay(d),result=apply(m,e);if(m.events.length>MAX)fail('EVENT_LIMIT');return {result,data:{schema:S,events:m.events}}}
+function report(d,growth=0){
+ if(!Number.isSafeInteger(growth)||growth<0||growth>1000000)fail('INVALID_GROWTH');
+ let m=replay(d),all=[...m.slots.values()].sort((a,b)=>a.slotId.localeCompare(b.slotId)),ref=R.classifyStorageCapacity(all.map(toRef)),lookup=new Map(ref.positions.map(x=>[x.slotId,x]));
+ let rows=all.map(x=>({...x,...lookup.get(x.slotId)})),ware=rows.filter(x=>x.area==='ARMAZEM'),prod=rows.filter(x=>x.area==='PRODUCAO');
+ let free=ware.filter(x=>x.bucket==='allocatable'),overflow=prod.filter(x=>ident(x.occupant)),unknownProd=prod.filter(x=>x.occupant===null),movable=overflow.filter(x=>x.blocked===false&&x.reservation===false);
+ let recommendations=movable.slice(0,free.length).map((s,i)=>({claim:s.occupant,from:s.slotId,to:free[i].slotId}));
+ const zone=new Map();for(const r of rows){const id=r.area+' / '+r.zone;let z=zone.get(id)||{zone:r.zone,area:r.area,total:0,allocatable:0,occupiedObserved:0,unknown:0};z.total++;if(r.bucket==='allocatable')z.allocatable++;if(ident(r.occupant))z.occupiedObserved++;if(r.bucket==='unknown')z.unknown++;zone.set(id,z)}
+ return {schema:'VERTICE-JTEKT-REPORT/1',physical:false,totalPositions:ref.physical,buckets:ref.buckets,restrictedUseCount:ref.restrictedUseCount,warehousePositions:ware.length,productionPositions:prod.length,confirmedWarehouseFree:free.length,observedProductionOccupancy:overflow.length,unknownProductionOccupancy:unknownProd.length,unconfirmedProductionMoves:overflow.length-movable.length,requestedGrowthPositions:growth,positionsRequired:overflow.length+growth,minimumDeficit:Math.max(0,overflow.length+growth-free.length),unresolvedOverflowAfterProposedMoves:overflow.length-recommendations.length,recommendations,zones:[...zone.values()],rows,events:m.events,assumption:'One individual claim per position. No piece quantity, weight, volume or physical feasibility inferred. Deficit excludes unknown productive occupancy and is a lower bound under these assumptions.'};
+}
+const cell=x=>'"'+String(x??'').replace(/^(?=\s*[=+@\-＝＋＠－])/,"'").replace(/"/g,'""')+'"';
+function csv(r){let rows=[['posição','zona','área','estado','elegível','bloqueado','ocupante','reserva','uso restrito','evidência ausente']];for(const s of r.rows)rows.push([s.slotId,s.zone,s.area,s.bucket,s.eligible===null?'desconhecido':s.eligible,s.blocked===null?'desconhecido':s.blocked,s.occupant===null?'desconhecido':s.occupant,s.reservation===null?'desconhecido':s.reservation,s.restrictedUse,s.missingEvidence.join('|')]);return '\ufeff'+rows.map(x=>x.map(cell).join(';')).join('\r\n')}
+const T=Date.parse('2026-12-22T11:00:00Z');
+function demo(){let d=empty(),seq=0;const add=e=>{d=perform(d,{...e,id:'D'+(++seq),at:T}).data};for(let i=1;i<=12;i++){let slotId='A'+String(i).padStart(2,'0');add({op:'register',slotId,zone:i<=6?'A':'B',area:'ARMAZEM'});let state=i<=4?[true,false,'PAL-'+i,false]:i===5?[true,false,false,'RES-1']:i===6?[true,true,false,false]:i===7?[null,null,null,null]:[true,false,false,false];add({op:'observe',slotId,eligible:state[0],blocked:state[1],occupant:state[2],reservation:state[3]})}
+ for(let i=1;i<=4;i++){let slotId='P0'+i;add({op:'register',slotId,zone:'LINHA',area:'PRODUCAO'});add({op:'observe',slotId,eligible:false,blocked:i===3?null:false,occupant:i===4?null:'TRANSB-'+i,reservation:i===3?null:false})}return d}
+const api={SCHEMA:S,T,empty,validate,perform,report,csv,demo};if(typeof module==='object'&&module.exports)module.exports=api;else root.Jtekt=api
+})(typeof window!=='undefined'?window:globalThis);
+</script><script>(function(){'use strict';
+const P=window.Jtekt,$=id=>document.getElementById(id);
+const labels={ineligible:'Inapta p/ estoque',blocked:'Bloqueada',occupied:'Ocupada',reserved:'Reservada',allocatable:'Livre confirmada',unknown:'Sem confirmação'};
+const err={INVALID:'Dados inválidos.',INVALID_ID:'ID deve conter letras, números, ponto, traço ou _.',INVALID_AREA:'Área inválida.',INVALID_FLAG:'Evidência inválida.',INVALID_CLAIM:'ID do ocupante/reserva inválido.',CONFLICT_ID:'ID de evento com conteúdo diferente.',CONFLICT_EVIDENCE:'Posição não pode ter ocupante e reserva simultâneos.',DUPLICATE_CLAIM:'Uma reivindicação não pode ocupar ou reservar duas posições.',PRODUCTION_NOT_STORAGE:'Área produtiva não é armazenagem elegível neste modelo.',OUT_OF_ORDER:'Evento anterior ao último registro.',SLOT_EXISTS:'Posição já cadastrada.',SLOT_NOT_FOUND:'Posição inexistente.',SOURCE_UNCONFIRMED:'Origem não tem ocupante confirmado ou está bloqueada/sem evidência de segurança.',DESTINATION_NOT_FREE:'Destino não é armazenagem livre confirmada.',SAME_SLOT:'Escolha posições distintas.',INVALID_BACKUP:'Backup inválido.',DUPLICATE_BACKUP_EVENT:'Backup contém evento repetido.',INVALID_GROWTH:'Crescimento deve ser inteiro de 0 a 1.000.000.'};
+let mode='demo',data=P.empty(),observed=null,blocked=false,screen='overview',lastReport=null;const key=()=>('vertice_public_demo_13038_v1_'+mode);
+function msg(s,bad=false){$('msg').textContent=s;$('msg').className=bad?'error':'ok'}
+function show(s){screen=s;for(const k of ['overview','position','move','reports']){$('pane-'+k).hidden=k!==s;$('tab-'+k).setAttribute('aria-current',String(k===s))}}
+for(const k of ['overview','position','move','reports'])$('tab-'+k).onclick=()=>show(k);
+function clearDrafts(){for(const k of ['observe-id','from','to','occupant-id','reserve-id'])$(k).value='';for(const k of ['eligible','blocked','occupant-mode','reserve-mode'])$(k).value='?'}
+function load(){clearDrafts();blocked=false;try{observed=localStorage.getItem(key());data=observed===null?(mode==='demo'?P.demo():P.empty()):P.validate(JSON.parse(observed));$('storage').textContent='Simulação local, não sincronizada.'}catch{blocked=true;data=P.empty();$('storage').textContent='Base não carregada. Operações e relatórios bloqueados.'}render()}
+function current(){if(localStorage.getItem(key())!==observed){load();throw Error('Outra aba alterou dados. Confira antes de repetir.')}}
+function save(candidate,replace=false){try{if(blocked&&!replace)throw Error('Restaure um backup válido.');current();let v=P.validate(candidate),raw=JSON.stringify(v);localStorage.setItem(key(),raw);if(localStorage.getItem(key())!==raw)throw Error('Gravação não confirmada.');data=v;observed=raw;blocked=false;clearDrafts();$('storage').textContent='Gravado localmente; dados sintéticos.';render();return true}catch(e){msg('Não foi possível confirmar a gravação. '+(err[e.message]||e.message),true);return false}}
+const id=()=>window.crypto.randomUUID();
+const at=()=>Math.max(Date.now(),(data.events.at(-1)?.at??0)+1);
+function action(e){try{if(blocked)throw Error('Base não carregada.');current();let r=P.perform(data,e);if(r.result.duplicate){msg('Evento repetido; nenhuma nova alteração.');return}if(save(r.data))msg('Evento gravado e verificado.')}catch(x){msg('Operação rejeitada. '+(err[x.message]||x.message),true)}}
+function getReport(){if(blocked)throw Error('Base não carregada; relatório indisponível.');let n=Number($('growth').value);if($('growth').value.trim()===''||!Number.isSafeInteger(n))throw Error('Crescimento inválido.');return P.report(data,n)}
+function td(tr,x){let n=document.createElement('td');n.textContent=String(x??'—');tr.append(n)}
+function selectValues(){
+ const names=lastReport?.rows.map(x=>x.slotId)||[];
+ for(const id of ['observe-id','from','to']){let node=$(id),old=node.value;node.replaceChildren();let o=document.createElement('option');o.value='';o.textContent='Selecione';node.append(o);for(const name of names){o=document.createElement('option');o.value=name;o.textContent=name;node.append(o)}if(names.includes(old))node.value=old}
+}
+function render(){
+ $('map').replaceChildren();$('positions').replaceChildren();$('history').replaceChildren();$('suggestions').replaceChildren();$('zones').replaceChildren();$('backup').disabled=blocked;for(const k of ['register-submit','observe-submit','move-submit'])$(k).disabled=blocked;
+ try{const r=getReport();lastReport=r;const nums={total:r.totalPositions,free:r.confirmedWarehouseFree,overflow:r.observedProductionOccupancy,unknown:r.unknownProductionOccupancy,deficit:r.minimumDeficit,remaining:r.unresolvedOverflowAfterProposedMoves};for(const [k,v] of Object.entries(nums))$(k).textContent=String(v);
+ $('assumption').textContent='Déficit mínimo sob hipótese: '+r.positionsRequired+' necessárias, '+r.confirmedWarehouseFree+' livres confirmadas; ainda '+r.unknownProductionOccupancy+' posições produtivas sem observação. Não são peças.';
+ for(const z of r.zones){let row=document.createElement('div');row.className='zone';row.textContent=z.area+' / '+z.zone+' · '+z.total+' posições · '+z.allocatable+' livres · '+z.occupiedObserved+' ocupantes observados';$('zones').append(row)}
+ for(const s of r.rows){let card=document.createElement('div');card.className='slot '+s.bucket;let a=document.createElement('strong');a.textContent=s.slotId+' · '+s.zone;card.append(a);let b=document.createElement('span');b.textContent=labels[s.bucket];card.append(b);let c=document.createElement('small');c.textContent=s.area+(s.restrictedUse?' · uso restrito observado':'');card.append(c);$('map').append(card);
+  let tr=document.createElement('tr');for(const x of [s.slotId,s.zone,s.area,labels[s.bucket],s.occupant===null?'?':s.occupant===false?'—':s.occupant,s.reservation===null?'?':s.reservation===false?'—':s.reservation,s.restrictedUse?'Sim':'Não'])td(tr,x);$('positions').append(tr)}
+ for(const x of r.recommendations){let line=document.createElement('div');line.className='suggest';let text=document.createElement('span');text.textContent=x.claim+' · '+x.from+' → '+x.to;line.append(text);let b=document.createElement('button');b.type='button';b.textContent='Preparar';b.onclick=()=>{$('from').value=x.from;$('to').value=x.to;show('move');msg('Proposta preparada. Confirme a simulação.')};line.append(b);$('suggestions').append(line)}
+ if(!r.recommendations.length)$('suggestions').textContent='Nenhuma proposta com evidência suficiente.';
+ for(const x of [...r.events].reverse()){let tr=document.createElement('tr');for(const v of [new Date(x.at).toISOString(),x.id,x.op,x.slotId??x.from,x.to??'—'])td(tr,v);$('history').append(tr)}
+ $('note').textContent='Contagem de posições, não peças. Relocação proposta é hipótese, não movimentação automática.';$('csv').disabled=false;$('json').disabled=false;
+ }catch(e){lastReport=null;for(const k of ['total','free','overflow','unknown','deficit','remaining'])$(k).textContent='—';$('note').textContent=err[e.message]||e.message;$('assumption').textContent='—';$('csv').disabled=true;$('json').disabled=true}
+ selectValues()
+}
+const flag=v=>v==='?'?null:v==='true'?true:false;
+const claim=(mode,id)=>mode==='?'?null:mode==='false'?false:id.trim();
+$('register-form').onsubmit=e=>{e.preventDefault();try{action({op:'register',id:id(),at:at(),slotId:$('slot-id').value.trim(),zone:$('zone').value.trim(),area:$('area').value})}catch(e){msg(e.message,true)}};
+$('observe-form').onsubmit=e=>{e.preventDefault();try{action({op:'observe',id:id(),at:at(),slotId:$('observe-id').value,eligible:flag($('eligible').value),blocked:flag($('blocked').value),occupant:claim($('occupant-mode').value,$('occupant-id').value),reservation:claim($('reserve-mode').value,$('reserve-id').value)})}catch(e){msg(e.message,true)}};
+$('move-form').onsubmit=e=>{e.preventDefault();try{action({op:'move',id:id(),at:at(),from:$('from').value,to:$('to').value})}catch(e){msg(e.message,true)}};
+$('observe-id').onchange=()=>{let x=lastReport?.rows.find(s=>s.slotId===$('observe-id').value);if(!x)return;const f=v=>v===null?'?':String(v);$('eligible').value=f(x.eligible);$('blocked').value=f(x.blocked);$('occupant-mode').value=x.occupant===null?'?':x.occupant===false?'false':'id';$('occupant-id').value=typeof x.occupant==='string'?x.occupant:'';$('reserve-mode').value=x.reservation===null?'?':x.reservation===false?'false':'id';$('reserve-id').value=typeof x.reservation==='string'?x.reservation:'';};
+$('growth').onchange=render;$('mode').onchange=()=>{mode=$('mode').value;load()};
+function dl(name,text,mime){let u=URL.createObjectURL(new Blob([text],{type:mime})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('csv').onclick=()=>{try{dl('jtekt-posicoes.csv',P.csv(getReport()),'text/csv;charset=utf-8')}catch(e){msg(e.message,true)}};
+$('json').onclick=()=>{try{dl('jtekt-relatorio.json',JSON.stringify(getReport(),null,2),'application/json')}catch(e){msg(e.message,true)}};
+$('backup').onclick=()=>{if(blocked){msg('Base não carregada; exportação bloqueada.',true);return}dl('jtekt-backup.json',JSON.stringify(data),'application/json')};
+$('restore').onchange=async e=>{let f=e.target.files[0];e.target.value='';if(!f)return;let sourceMode=mode,sourceObserved=observed;try{if(f.size>32*1024*1024)throw Error('Backup acima de 32 MiB.');let v=P.validate(JSON.parse(await f.text()));if(mode!==sourceMode||observed!==sourceObserved||localStorage.getItem(key())!==sourceObserved)throw Error('Base alterada durante a leitura. Selecione o backup novamente.');if(!confirm('Substituir a base sintética por '+v.events.length+' eventos?'))return;if(save(v,true))msg('Backup restaurado e revalidado.')}catch(e){msg('Restauração rejeitada. '+(err[e.message]||e.message),true)}};
+$('reset').onclick=()=>{if(mode!=='demo'){msg('Reinício somente na demonstração.',true);return}if(confirm('Reiniciar demonstração fictícia?')&&save(P.demo(),true))msg('Demonstração reiniciada.')};
+window.addEventListener('storage',e=>{if(e.key===key()){load();msg('Dados atualizados em outra aba. Selecione novamente a posição ou o movimento.')}});show(screen);load();
+})();
+</script></body></html>

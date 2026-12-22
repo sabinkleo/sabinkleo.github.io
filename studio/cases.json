@@ -1,0 +1,266 @@
+[
+  {
+    "n": 1,
+    "id": 13740,
+    "client": "Tecnotooling",
+    "title": "Estoque QR",
+    "desc": "Localize, movimente e confira.",
+    "problem": "Localizar ferramentas e bens sem depender de memória ou conferência dispersa. Recorte: um almoxarifado e identificação por etiqueta.",
+    "history": [
+      "Klein definiu o foco em um fluxo de estoque mensurável e solicitou integrar os sistemas existentes.",
+      "Reaproveitamos o N1 e a bancada; testes mostraram que totais iguais podem esconder divergências.",
+      "Revisão independente motivou correções de sinais, backup, persistência e etiquetas. Publicamos o protótipo sintético."
+    ],
+    "proof": [
+      [
+        "16/16",
+        "regressões"
+      ],
+      [
+        "36/36",
+        "fluxo"
+      ],
+      [
+        "9/9",
+        "revisão"
+      ]
+    ],
+    "example": "SKU fictício: 19 → entrada 3 → transferência de local → saída 2 → saldo 20 após recarga.",
+    "limits": "Sem câmera ou ERP, dados locais; nenhuma implantação ou economia comprovada.",
+    "ideas": [
+      [
+        "Inventário por percurso",
+        "Comparar tempo e erros de conferência pela ordem física versus lista atual."
+      ],
+      [
+        "QR + NFC de contingência",
+        "Testar etiquetas danificadas e duplicações em bancada autorizada."
+      ],
+      [
+        "Integração gradual com ERP",
+        "Conciliar eventos em CSV antes de integração, medir divergências."
+      ]
+    ],
+    "next": "Piloto autorizado em uma prateleira, cronometrando antes/depois com o mesmo conjunto."
+  },
+  {
+    "n": 2,
+    "id": 13761,
+    "client": "Plastbel",
+    "title": "Disponibilidade",
+    "desc": "Tempo observado, causas, Pareto.",
+    "problem": "Descobrir as principais causas de perda de disponibilidade sem classificar falta de informação como parada.",
+    "history": [
+      "Klein priorizou a demanda 002 depois do estoque e definiu uma construção por vez.",
+      "Reutilizamos o Core de paradas e separamos parada prevista, não prevista e desconhecida.",
+      "O juiz encontrou relato vazio em base corrompida; bloqueamos indicadores e exportação até restaurar."
+    ],
+    "proof": [
+      [
+        "20/20",
+        "motor"
+      ],
+      [
+        "34/34",
+        "fluxo"
+      ],
+      [
+        "100/100",
+        "cenários"
+      ]
+    ],
+    "example": "Turno fictício: 300 min operação, 90 parada, 60 prevista e 30 sem dado. Disponibilidade observada 76,92%, com limites.",
+    "limits": "Registro manual, não OEE completo, causa-raiz comprovada ou sensor instalado.",
+    "ideas": [
+      [
+        "Leitura de estado read-only",
+        "Replay sintético do Core; medir cobertura e perda de sinal."
+      ],
+      [
+        "Pareto → hipótese → ação",
+        "Comparar períodos de produção equivalentes antes/depois de uma melhoria."
+      ],
+      [
+        "Mostrar a incerteza",
+        "Medir interpretações corretas dos limites e lacunas, sem estimativa falsa."
+      ]
+    ],
+    "next": "Pilotar uma máquina com registro paralelo manual e telemetria autorizada."
+  },
+  {
+    "n": 3,
+    "id": 13755,
+    "client": "Guindastes Ribas",
+    "title": "Ciclo de EPI",
+    "desc": "Entrega, devolução, descarte.",
+    "problem": "Rastrear as entregas, devoluções e descarte informado de cada unidade de EPI.",
+    "history": [
+      "Klein propôs comparar métodos de execução por prova independente, antes de integrar as soluções.",
+      "O contrato EPI da Arena passou 113 verificações em três implementações; reutilizamos a lógica em uma interface.",
+      "O juiz encontrou incompatibilidade do limite de backup; corrigimos e restauramos seis mil cadastros sintéticos."
+    ],
+    "proof": [
+      [
+        "24/24",
+        "motor"
+      ],
+      [
+        "42/42",
+        "fluxo"
+      ],
+      [
+        "16/16",
+        "referência"
+      ]
+    ],
+    "example": "Um ativo fictício é entregue, devolvido pelo titular e descartado com referência. Retorno por titular errado é rejeitado.",
+    "limits": "CA, validade e descarte declarados não são certificação de conformidade. Sem gestão real de colaboradores.",
+    "ideas": [
+      [
+        "Rastrear evidência de descarte",
+        "Simular referência/hash de recibo; medir completude dos registros."
+      ],
+      [
+        "Dupla etiqueta",
+        "EPI + código fictício do titular; medir erros e duplicação."
+      ],
+      [
+        "Alerta por lote",
+        "Comparar tempo de revisão e falsos alertas em datas sintéticas."
+      ]
+    ],
+    "next": "Validar procedimento com responsável autorizado e amostra pequena, antes de qualquer piloto."
+  },
+  {
+    "n": 4,
+    "id": 13040,
+    "client": "Bosch",
+    "title": "Estacionamento B",
+    "desc": "Mapa e localização com incerteza.",
+    "problem": "Consultar posição de veículo no estacionamento B sem confirmar evidência antiga ou contraditória.",
+    "history": [
+      "Klein escolheu localização de veículos como vitrine de mecatrônica e software.",
+      "Aproveitamos o reconciliador de observações do GitHub e construímos mapa e busca por IDs sintéticos.",
+      "O juiz encontrou relógio regressivo e falsa confirmação ao perder evidência concorrente; ambas corrigidas."
+    ],
+    "proof": [
+      [
+        "27/27",
+        "motor"
+      ],
+      [
+        "48/48",
+        "fluxo"
+      ],
+      [
+        "8/8",
+        "referência"
+      ]
+    ],
+    "example": "SIM-002 confirmado em B03; SIM-001 com observação vencida, SIM-003 conflitante, B12 desconhecida.",
+    "limits": "Mapa fictício; nenhuma câmera, OCR, placa real ou instalação. Tema GP 2026, protótipo independente.",
+    "ideas": [
+      [
+        "OCR com abstinência",
+        "Imagens fictícias, luz e oclusão; medir precisão e falsos positivos."
+      ],
+      [
+        "Duas fontes independentes",
+        "Simular discordância e perda de sinal; medir confirmação falsa."
+      ],
+      [
+        "TV com minimização de dados",
+        "IDs sintéticos e instruções de zona; medir tempo de busca e interpretação."
+      ]
+    ],
+    "next": "Apresentar hipótese técnica e testar bancada OCR somente com autorização."
+  },
+  {
+    "n": 5,
+    "id": 13038,
+    "client": "JTEKT",
+    "title": "Capacidade de armazenagem",
+    "desc": "Mapa de vagas, transbordo e crescimento.",
+    "problem": "Otimizar capacidade de armazenagem e eliminar estoque em áreas produtivas sem assumir que uma posição sem informação está livre.",
+    "history": [
+      "Klein determinou um aplicativo por demanda, começando por ferramentas já existentes.",
+      "Reutilizamos o classificador do GitHub, distinguindo ocupação, reserva, bloqueio e dados desconhecidos. Movimentos exigem origem e destino confirmados.",
+      "A revisão independente encontrou uma observação antiga que apagava uma movimentação em outra aba. Invalidamos formulários obsoletos e confirmamos a regressão."
+    ],
+    "proof": [
+      [
+        "21/21",
+        "motor"
+      ],
+      [
+        "38/38",
+        "fluxo simulado"
+      ],
+      [
+        "8/8",
+        "referência"
+      ]
+    ],
+    "example": "16 posições fictícias: cinco livres confirmadas, três ocupações produtivas observadas, uma desconhecida; crescimento de quatro posições gera déficit mínimo de duas. Mover P01 → A08 reduz o transbordo observado para dois e o espaço livre para quatro.",
+    "limits": "Simulação local, contagem de posições, não peças ou capacidade volumétrica; sem sensores, operação física, WMS ou benchmark no celular real.",
+    "ideas": [
+      [
+        "Alocação por rota",
+        "Comparar distância e tempo com restrições de capacidade em mapa hipotético."
+      ],
+      [
+        "QR e confirmação independente",
+        "Simular leitura duplicada, zonas e divergência entre operador e sensor."
+      ],
+      [
+        "Planejamento de expansão",
+        "Variar crescimento e ocupação desconhecida; medir déficit e sensibilidade."
+      ]
+    ],
+    "next": "Validar mapa, restrições e registros com responsável autorizado; medir ocupação real e tempo de percurso."
+  },
+  {
+    "n": 6,
+    "id": 13801,
+    "client": "I9TMG",
+    "title": "Balanço de chapas",
+    "desc": "Meça perdas, aproveitamento e sobras.",
+    "problem": "Otimizar o processo de corte de chapas em plasma começando pela medição de área do lote, sem presumir que área não medida é perda.",
+    "history": [
+      "Klein definiu a fila sequencial e reaproveitamento dos sistemas existentes.",
+      "Reutilizamos o ledger de material GitHub para separar área útil, reutilizável, perda medida e não medida. A reserva é um subconjunto das sobras.",
+      "O motor usa inteiros e totais exatos; replay independente confrontou conservação e rejeição de sobrecontagem em 100 lotes fictícios."
+    ],
+    "proof": [
+      [
+        "67/67",
+        "motor, UI e referência"
+      ],
+      [
+        "1104/1104",
+        "assertivas independentes"
+      ],
+      [
+        "0",
+        "pilotos físicos"
+      ]
+    ],
+    "example": "Demonstração: 1.600.000 mm² de entrada, 970.000 úteis, 400.000 reutilizáveis, 130.000 perdas medidas, 100.000 não medidos. Dos reutilizáveis, 100.000 reservados e 300.000 disponíveis.",
+    "limits": "Contabilidade sintética de área. Reserva integral por lote; uma aba ativa. Não configura corte, não comanda máquina, não garante economia ou validação física. Interface DOM simulada.",
+    "ideas": [
+      [
+        "Balanço com evidência",
+        "Comparar área indicada pelo desenho e área medida, registrar lacunas."
+      ],
+      [
+        "Banco de sobras",
+        "Classificar tamanho e material por etiqueta antes de sugerir reutilização."
+      ],
+      [
+        "Comparação de cenários",
+        "Confrontar alocação de sobras por regra simples e otimização em geometria sintética, com perda realmente medida."
+      ]
+    ],
+    "next": "Validar um lote autorizado, conferindo unidades e área útil, reutilizável, perdida e desconhecida independentemente."
+  }
+]

@@ -1,0 +1,265 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>004 · Bosch | Vértice Industrial</title>
+<style>
+:root{color-scheme:dark;--bg:#0d151a;--panel:#15242c;--line:#38505a;--fg:#e8f2f0;--muted:#a7bbb9;--accent:#83e3b5;--warn:#f9cc79;--red:#ff9c9c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:16px 16px 55px}h1{font-size:clamp(27px,6vw,46px);line-height:1.05;margin:18px 0}h2{font-size:20px;margin:0 0 10px}.sub,small{color:var(--muted)}a{color:var(--accent);font-weight:700}section,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}.card{margin:0}.num{font-size:30px;font-weight:800;color:var(--accent);display:block;line-height:1.25}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>label{flex:1 1 160px;display:grid;gap:4px;min-width:0}input,select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:7px;background:#10212b;padding:10px;min-height:44px;min-width:0;width:100%}button{background:#234d47;font-weight:700;cursor:pointer;width:auto}button:disabled{opacity:.5;cursor:not-allowed}input:focus,select:focus,button:focus{outline:2px solid var(--accent)}.table{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}th,td{padding:8px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--muted)}.warn{color:var(--red)}.ok{color:var(--accent)}.badge{padding:4px 8px;color:var(--warn);border:1px solid var(--warn);border-radius:5px}.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}[hidden]{display:none!important}.map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.slot{border:1px solid var(--line);border-radius:8px;padding:10px;min-height:105px;display:grid;align-content:start;gap:4px;overflow-wrap:anywhere}.slot strong{font-size:20px}.slot span{font-size:12px}.slot.CONFIRMED{background:#16452d;border-color:#83e3b5}.slot.CONFLICT{background:#4a2728;border-color:var(--red)}.slot.UNKNOWN,.slot.ASSIGNED_UNCONFIRMED{background:#483a23;border-color:var(--warn)}.slot.FREE_IN_SIMULATED_LEDGER{background:#192a32}.search-result{font-size:clamp(16px,4vw,24px);font-weight:750;overflow-wrap:anywhere;color:var(--accent)}.tv-mode .operator{display:none}.tv-mode .map{grid-template-columns:repeat(6,minmax(0,1fr))}.tv-mode .slot{min-height:125px}@media(max-width:800px){.map,.tv-mode .map{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:500px){main{padding:12px}.map,.tv-mode .map{grid-template-columns:repeat(2,minmax(0,1fr))}.row>label{flex-basis:100%}.row button{min-width:125px}}
+</style>
+<style id="studio-mobile-app">
+:root{color-scheme:light!important;--bg:#f7f5fa!important;--sf:#fff!important;--panel:#fff!important;--fg:#241637!important;--mu:#5b496f!important;--muted:#5b496f!important;--bd:#e5deec!important;--border:#e5deec!important;--line:#e5deec!important;--ac:#622eb0!important;--accent:#622eb0!important;--ok:#207851!important;--wn:#92570e!important;--wnbg:#fff0d4!important;--er:#a62e49!important;--erbg:#fce9ef!important;--warn:#92570e!important;--red:#a62e49!important}
+body{background:var(--bg)!important;color:var(--fg)!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;padding-bottom:94px!important}
+main,header,aside{max-width:740px!important;margin:auto!important;padding-left:17px!important;padding-right:17px!important}
+main{padding-bottom:95px!important}
+h1{font-size:clamp(25px,6vw,36px)!important;letter-spacing:-.04em!important;line-height:1.12!important}h2{font-size:20px!important;letter-spacing:-.025em!important}
+section,.card,.tw,.panel{background:#fff!important;border:1px solid #e5deec!important;border-radius:18px!important;box-shadow:0 5px 16px #2b184007}
+section{padding:15px!important} .sub,small,.context-line{color:#5b496f!important;font-size:13px!important}
+input,select,textarea{background:white!important;color:#241637!important;border:1px solid #d8cce5!important;border-radius:10px!important;min-height:44px!important}
+button{background:#622eb0!important;color:#fff!important;border:0!important;border-radius:12px!important;min-height:44px!important;font-weight:680!important}
+button.g{background:#f2ebfa!important;color:#622eb0!important}button:disabled{opacity:.5!important}
+.sitebar{background:#fff!important;border:0!important;color:#241637!important}.sitebar a,.sitebar .brand,.brand span{color:#622eb0!important}.sitebar .links{gap:10px!important}
+a{color:#622eb0!important}.grid{gap:8px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.num{font-size:clamp(19px,5.5vw,31px)!important;color:#622eb0!important}.card{padding:12px!important}
+.row>label{flex:1 1 145px!important;min-width:0!important} .row input{min-width:0!important} .table,.tw{overflow-x:auto!important;max-width:100%!important}
+.tabs-bottom-app{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:740px;width:100%;z-index:50;background:#fff!important;border-top:1px solid #e5deec!important;padding:8px 9px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;gap:5px}
+.tabs-bottom-app button{flex:1;background:#f4eef9!important;color:#5b496f!important;font-size:12px!important;padding:8px 4px!important;border-radius:11px!important}.tabs-bottom-app button[aria-current="true"]{background:#622eb0!important;color:#fff!important}
+.app-pane-off{display:none!important}.public-demo-banner{max-width:740px;margin:0 auto;background:#f0e6fb;color:#49316f;font-size:12px;padding:9px 17px}.public-demo-banner a{font-weight:750}
+@media(max-width:500px){.row>label{flex-basis:100%!important}.context{display:flex!important}.context label{width:100%!important}.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important} .map,.tv-mode .map{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head><body><div class="public-demo-banner"><a href="/studio/casos/004/">← Caso 004</a> · Demonstração pública independente · Somente dados fictícios</div><main><div class="bar"><a href="/studio/">← Central Industrial</a><span class="badge">004 · SENAI #13040</span><button id="tv" type="button">Modo painel TV</button></div><h1>Bosch · estacionamento B</h1><p class="sub">Mapa fictício de 24 vagas, não reproduz o estacionamento real. IDs <strong>SIM-</strong> apenas; não cadastrar placas reais. Observações manuais simulam evidência de localização, sem câmera/OCR ou rastreamento físico. Livre no registro não significa livre fisicamente.</p>
+<section><h2>1 · Relógio de referência e busca</h2><div class="row"><label>Ambiente<select id="mode"><option value="demo">Demonstração fictícia</option><option value="sandbox">Simulação editável</option></select></label><label>Relógio BRT<input id="clock" type="datetime-local" value="2026-12-22T08:05"></label><label>Expiração da evidência (min)<input id="max-age" type="number" min="1" max="1440" value="5"></label><label>Buscar ID exato<input id="search" placeholder="SIM-002" value="SIM-002"></label></div><p id="storage" class="sub"></p><p id="note" class="sub"></p><p id="search-result" class="search-result" role="status"></p></section>
+<div class="grid"><div class="card"><small>Confirmados na simulação</small><strong class="num" id="confirmed">—</strong></div><div class="card"><small>Dentro, sem confirmação</small><strong class="num" id="unconfirmed">—</strong></div><div class="card"><small>Saíram do registro</small><strong class="num" id="out">—</strong></div><div class="card"><small>Vagas desconhecidas</small><strong class="num" id="unknownSlots">—</strong></div><div class="card"><small>Vagas conflitantes</small><strong class="num" id="conflictSlots">—</strong></div><div class="card"><small>Livres só no registro</small><strong class="num" id="ledgerFree">—</strong></div></div>
+<section><h2>2 · Mapa simulado do estacionamento B</h2><p class="sub">Verde = evidência atual e consistente com atribuição; amarelo = desconhecida ou sem confirmação; vermelho = conflito. Alocação registrada não é posição confirmada.</p><div id="map" class="map"></div></section>
+<section class="operator"><h2>3 · Registrar evento / observação simulada</h2><form id="event-form"><div class="row"><label>Operação<select id="op"><option value="enter">Entrada e atribuição de vaga</option><option value="move">Transferência</option><option value="exit">Saída</option><option value="observe">Observação simulada de posição</option><option value="unobserved">Perda de observação de veículo</option><option value="unknown_slot">Vaga desconhecida, sem placa</option><option value="clear_slot">Resolver marca desconhecida</option></select></label><label id="vehicle-field">ID sintético<input id="vehicle" placeholder="SIM-005"></label><label id="slot-field">Vaga<select id="slot"></select></label><label>Hora BRT<input id="time" type="datetime-local" value="2026-12-22T08:05"></label><label>ID do evento<input id="event-id"></label><button id="new-id" type="button">Novo ID</button><button id="submit">Registrar</button></div></form><p id="msg" role="status"></p><p class="sub">Somente entrada/transferência reservam vaga. Observações não sobrescrevem a alocação, não criam veículos e conflitos impedem nova ocupação até resolver. Marca desconhecida não inventa placa.</p></section>
+<section><h2>4 · Evidência de veículos</h2><div class="table"><table><thead><tr><th>ID sintético</th><th>Estado</th><th>Vaga confirmada</th><th>Alocação (registro)</th><th>Última observação</th><th>Candidatas</th></tr></thead><tbody id="vehicle-table"></tbody></table></div></section>
+<section class="operator"><h2>5 · Histórico e exportação</h2><div class="table"><table><thead><tr><th>Hora BRT</th><th>ID evento</th><th>Operação</th><th>Veículo simulado</th><th>Vaga</th></tr></thead><tbody id="history"></tbody></table></div><div class="row"><button id="csv">Exportar mapa CSV</button><button id="json">Exportar relatório JSON</button><button id="backup">Baixar backup</button><label>Restaurar backup JSON<input type="file" id="restore" accept=".json,application/json"></label><button id="reset">Reiniciar demonstração</button></div><p class="sub">Somente navegador local; o painel não transmite dados a TVs ou sensores externos. Pode abrir duas abas no mesmo navegador para ver a atualização via evento de armazenamento.</p></section>
+</main><script>// Synthetic reconciliation for a single vehicle. This module does not acquire or persist data.
+const isTime = (value) => Number.isSafeInteger(value) && value >= 0;
+
+/**
+ * Observations: [{ slot: string, observedAtMs: integer }], all from the same vehicle.
+ * Policy: { asOfMs: integer, maxAgeMs: positive integer }, on the same clock.
+ * CURRENT only when a unique newest slot is younger than maxAgeMs.
+ * At ages >= maxAgeMs it is STALE; equally recent opposing slots are always CONFLICT.
+ */
+function reconcileLocation(observations, { asOfMs, maxAgeMs } = {}) {
+  if (!Array.isArray(observations) || !isTime(asOfMs) || !isTime(maxAgeMs) || maxAgeMs === 0) {
+    throw new TypeError('Expected observations and a valid clock/expiry policy');
+  }
+  let newest = -1;
+  const slots = new Set();
+
+  for (const record of observations) {
+    const { slot, observedAtMs } = record ?? {};
+    if (typeof slot !== 'string' || !slot.trim() || !isTime(observedAtMs) || observedAtMs > asOfMs) {
+      throw new TypeError('Observation requires a non-empty slot and valid non-future timestamp');
+    }
+    if (observedAtMs > newest) {
+      slots.clear();
+      newest = observedAtMs;
+    }
+    if (observedAtMs === newest) slots.add(slot.trim());
+  }
+
+  const unconfirmed = { confirmedSlot: null, latestKnown: null };
+  if (newest < 0) return { state: 'UNOBSERVED', ...unconfirmed };
+
+  const ageMs = asOfMs - newest;
+  if (slots.size > 1) {
+    return { state: 'CONFLICT', ...unconfirmed,
+      conflict: { slots: [...slots].sort(), observedAtMs: newest, ageMs } };
+  }
+
+  const [slot] = slots;
+  const latestKnown = { slot, observedAtMs: newest, ageMs };
+  return ageMs < maxAgeMs
+    ? { state: 'CURRENT', confirmedSlot: slot, latestKnown }
+    : { state: 'STALE', confirmedSlot: null, latestKnown };
+}
+
+if(typeof module==="object"&&module.exports)module.exports={reconcileLocation};else window.BoschReference={reconcileLocation};
+</script><script>/* #13040 Bosch synthetic lot. Reuses pinned reconcileLocation; no real plates, OCR or sensor. */
+(function(root){'use strict';
+const ref=typeof module==='object'&&module.exports?require('./reference.cjs'):root.BoschReference;
+const SCHEMA='VERTICE-BOSCH/1',SLOTS=Object.freeze(Array.from({length:24},(_,i)=>'B'+String(i+1).padStart(2,'0'))),MAX=10000;
+const FIELDS={enter:['op','id','vehicle','slot','at'],move:['op','id','vehicle','slot','at'],exit:['op','id','vehicle','at'],observe:['op','id','vehicle','slot','at'],unobserved:['op','id','vehicle','at'],unknown_slot:['op','id','slot','at'],clear_slot:['op','id','slot','at']};
+const validTime=x=>Number.isSafeInteger(x)&&x>=0&&x<=Date.parse("9999-12-31T23:59:00Z");
+function fail(x){throw Error(x)}
+function vehicle(x){if(typeof x!=='string'||!/^SIM-[A-Z0-9]{1,16}$/.test(x))fail('VEHICLE_SYNTHETIC_ONLY');return x}
+function normalize(e){
+ if(!e||typeof e!=='object'||Array.isArray(e)||typeof e.op!=='string'||!Object.hasOwn(FIELDS,e.op))fail('INVALID');
+ const f=FIELDS[e.op];if(Object.keys(e).length!==f.length||f.some(k=>!Object.hasOwn(e,k)))fail('INVALID');
+ if(typeof e.id!=='string'||!e.id||e.id!==e.id.trim()||e.id.length>80||/[\x00-\x1f\x7f]/.test(e.id)||!validTime(e.at))fail('INVALID');
+ if(f.includes('vehicle'))vehicle(e.vehicle);if(f.includes('slot')&&!SLOTS.includes(e.slot))fail('INVALID_SLOT');
+ return Object.fromEntries(f.map(k=>[k,e[k]]));
+}
+function empty(){return {schema:SCHEMA,events:[]}}
+function machine(){return {events:[],ids:new Map(),cars:new Map(),occupied:new Map(),unknown:new Map(),last:-1}}
+function newestSlots(c){
+ if(!c.observations.length)return [];
+ const newest=c.observations.reduce((t,r)=>Math.max(t,r.observedAtMs),-1);
+ return [...new Set(c.observations.filter(r=>r.observedAtMs===newest).map(r=>r.slot))];
+}
+function evidenceBlocks(m,slot,vehicle){
+ for(const c of m.cars.values()){
+  if(c.state!=='IN'||c.vehicle===vehicle)continue;
+  if(c.unresolved.has(slot)||newestSlots(c).includes(slot))return true;
+ }
+ return false;
+}
+function invalidate(c,at){
+ const latest=newestSlots(c);
+ // A loss of one observation cannot erase an unrelated competing claim.
+ if(latest.length>1||latest.some(s=>s!==c.assigned))for(const slot of latest)c.unresolved.add(slot);
+ c.observations=[];c.invalidatedAt=at;
+}
+function invalidateSlotEvidence(m,slot,at,clear=false){
+ for(const c of m.cars.values()){
+  if(c.state!=='IN')continue;
+  if(newestSlots(c).includes(slot))invalidate(c,at);
+  // Explicit clear resolves only this slot, never other opposing claims.
+  if(clear)c.unresolved.delete(slot);
+ }
+}
+function apply(m,event){
+ const e=normalize(event),sig=JSON.stringify(e),old=m.ids.get(e.id);
+ if(old){if(old.sig!==sig)fail('CONFLICT_ID');return {ok:true,duplicate:true}}
+ if(e.at<m.last)fail('OUT_OF_ORDER');
+ let c=e.vehicle?m.cars.get(e.vehicle):null;
+ if(e.op==='enter'){
+  if(c?.state==='IN')fail('VEHICLE_ALREADY_IN');if(m.occupied.has(e.slot))fail('SLOT_OCCUPIED');if(m.unknown.has(e.slot))fail('SLOT_UNKNOWN');if(evidenceBlocks(m,e.slot,e.vehicle))fail('SLOT_EVIDENCE_CONFLICT');
+  c={vehicle:e.vehicle,state:'IN',assigned:e.slot,observations:[{slot:e.slot,observedAtMs:e.at}],unresolved:new Set(),invalidatedAt:-1,last:e.at};
+  m.cars.set(e.vehicle,c);m.occupied.set(e.slot,e.vehicle);
+ }else if(e.op==='move'){
+  if(c?.state!=='IN')fail('VEHICLE_NOT_IN');if(c.assigned===e.slot)fail('SAME_SLOT');
+  if(m.occupied.has(e.slot))fail('SLOT_OCCUPIED');if(m.unknown.has(e.slot))fail('SLOT_UNKNOWN');if(evidenceBlocks(m,e.slot,e.vehicle))fail('SLOT_EVIDENCE_CONFLICT');
+  m.occupied.delete(c.assigned);m.occupied.set(e.slot,e.vehicle);c.assigned=e.slot;c.observations=[{slot:e.slot,observedAtMs:e.at}];c.unresolved.clear();c.invalidatedAt=-1;c.last=e.at;
+ }else if(e.op==='exit'){
+  if(c?.state!=='IN')fail('VEHICLE_NOT_IN');m.occupied.delete(c.assigned);c.state='OUT';c.assigned=null;c.observations=[];c.unresolved.clear();c.invalidatedAt=-1;c.last=e.at;
+ }else if(e.op==='observe'){
+  if(c?.state!=='IN')fail('VEHICLE_NOT_IN');if(e.at<=c.invalidatedAt)fail('OBSERVATION_NOT_NEWER');if(c.invalidatedAt>=0){c.unresolved.clear();c.invalidatedAt=-1}c.observations.push({slot:e.slot,observedAtMs:e.at});c.last=e.at;
+ }else if(e.op==='unobserved'){
+  if(c?.state!=='IN')fail('VEHICLE_NOT_IN');invalidate(c,e.at);c.last=e.at;
+ }else if(e.op==='unknown_slot'){
+  m.unknown.set(e.slot,e.at);invalidateSlotEvidence(m,e.slot,e.at); 
+ }else if(e.op==='clear_slot'){
+  if(!m.unknown.has(e.slot))fail('SLOT_NOT_UNKNOWN');m.unknown.delete(e.slot);invalidateSlotEvidence(m,e.slot,e.at,true);
+ }
+ m.events.push(e);m.ids.set(e.id,{sig});m.last=e.at;return {ok:true,duplicate:false}
+}
+function replay(d){
+ if(!d||d.schema!==SCHEMA||!Array.isArray(d.events)||d.events.length>MAX||Object.keys(d).length!==2)fail('INVALID_BACKUP');
+ const m=machine();for(const e of d.events)if(apply(m,e).duplicate)fail('DUPLICATE_BACKUP_EVENT');return m
+}
+function validate(d){const m=replay(d);return{schema:SCHEMA,events:m.events}}
+function perform(d,e){const m=replay(d),result=apply(m,e);if(m.events.length>MAX)fail('CAPACITY');return {result,data:{schema:SCHEMA,events:m.events}}}
+function report(d,asOfMs,maxAgeMs){
+ const m=replay(d);if(!validTime(asOfMs)||asOfMs<m.last||!Number.isSafeInteger(maxAgeMs)||maxAgeMs<=0||maxAgeMs>86400000)fail('INVALID_CLOCK');
+ let cars=[],fresh=new Map(),suspectSlots=new Set();
+ for(const c of m.cars.values()){
+  if(c.state==='OUT'){cars.push({vehicle:c.vehicle,state:'OUT',assigned:null,confirmedSlot:null,latestKnown:null});continue}
+  const r=ref.reconcileLocation(c.observations,{asOfMs,maxAgeMs}),x={vehicle:c.vehicle,assigned:c.assigned,...r,unresolvedCandidates:[...c.unresolved].sort()};for(const slot of c.unresolved)suspectSlots.add(slot);
+  if(r.state==='CURRENT'){const slot=r.confirmedSlot;if(!fresh.has(slot))fresh.set(slot,[]);fresh.get(slot).push(c.vehicle);}
+  if(r.state==='CONFLICT'){for(const slot of r.conflict.slots)suspectSlots.add(slot)}
+  if(r.state==='STALE'&&r.latestKnown?.slot!==c.assigned)suspectSlots.add(r.latestKnown.slot)
+  cars.push(x)
+ }
+ for(const c of cars){
+  if(c.state==='CURRENT'){
+   if(fresh.get(c.confirmedSlot).length>1||suspectSlots.has(c.confirmedSlot)){c.state='CONFLICT_SHARED';suspectSlots.add(c.confirmedSlot);c.confirmedSlot=null}
+   else if(m.unknown.has(c.confirmedSlot)){c.state='UNKNOWN_SLOT';c.confirmedSlot=null}
+   else if(c.confirmedSlot!==c.assigned){c.state='MISMATCH';suspectSlots.add(c.confirmedSlot);c.confirmedSlot=null}
+  }
+ }
+ // Propagate fresh mismatch/contradiction to every affected slot before confirming another car.
+ for(const c of cars)if(c.state==='CURRENT'&&suspectSlots.has(c.confirmedSlot)){c.state='CONFLICT_SHARED';c.confirmedSlot=null}
+ const byVehicle=new Map(cars.map(c=>[c.vehicle,c]));
+ const slots=SLOTS.map(slot=>{const assigned=m.occupied.get(slot)??null;let state;
+   if(m.unknown.has(slot))state='UNKNOWN';
+   else if(suspectSlots.has(slot))state='CONFLICT';
+   else if(assigned){state=byVehicle.get(assigned)?.confirmedSlot===slot?'CONFIRMED':'ASSIGNED_UNCONFIRMED'}
+   else state='FREE_IN_SIMULATED_LEDGER';
+   return{slot,state,assigned,confirmedVehicle:state==='CONFIRMED'?assigned:null}
+ });
+ cars.sort((a,b)=>a.vehicle.localeCompare(b.vehicle));
+ const counts={confirmed:0,unconfirmed:0,out:0,unknownSlots:0,conflictSlots:0,ledgerFree:0};for(const c of cars){if(c.state==='OUT')counts.out++;else if(c.state==='CURRENT')counts.confirmed++;else counts.unconfirmed++}
+ for(const s of slots){if(s.state==='UNKNOWN')counts.unknownSlots++;if(s.state==='CONFLICT')counts.conflictSlots++;if(s.state==='FREE_IN_SIMULATED_LEDGER')counts.ledgerFree++}
+ return{schema:'VERTICE-BOSCH-REPORT/1',asOfMs,maxAgeMs,synthetic:true,physical:false,counts,cars,slots,events:m.events}
+}
+function search(report,v){vehicle(v);return report.cars.find(c=>c.vehicle===v)??{vehicle:v,state:'NOT_FOUND',confirmedSlot:null,assigned:null}}
+const csvCell=x=>'"'+String(x??'').replace(/^(?=\s*[=+@\-＝＋＠－])/,"'").replace(/"/g,'""')+'"';
+function csv(r){return '\ufeff'+[['vaga','estado simulado','alocação no registro','veículo confirmado'],...r.slots.map(s=>[s.slot,s.state,s.assigned,s.confirmedVehicle])].map(row=>row.map(csvCell).join(';')).join('\r\n')}
+const DEMO_CLOCK=Date.parse('2026-12-22T11:05:00Z');
+function demo(){let d=empty(),t=DEMO_CLOCK;for(const e of [
+ {op:'enter',id:'D1',vehicle:'SIM-001',slot:'B01',at:t-8*60000},
+ {op:'enter',id:'D2',vehicle:'SIM-002',slot:'B03',at:t-4*60000},
+ {op:'enter',id:'D3',vehicle:'SIM-003',slot:'B06',at:t-3*60000},
+ {op:'observe',id:'D4',vehicle:'SIM-003',slot:'B07',at:t-3*60000},
+ {op:'enter',id:'D5',vehicle:'SIM-004',slot:'B10',at:t-2*60000},
+ {op:'exit',id:'D6',vehicle:'SIM-004',at:t-60000},
+ {op:'unknown_slot',id:'D7',slot:'B12',at:t-60000}
+])d=perform(d,e).data;return d}
+const api={SCHEMA,SLOTS,DEMO_CLOCK,empty,validate,perform,report,search,csv,demo,vehicle};if(typeof module==='object'&&module.exports)module.exports=api;else root.Bosch=api
+})(typeof window!=='undefined'?window:globalThis);
+</script><script>(function(){'use strict';
+const P=window.Bosch,$=id=>document.getElementById(id),names={CURRENT:'Confirmado na simulação',STALE:'Sem confirmação — observação vencida',CONFLICT:'Sem confirmação — posições conflitantes',CONFLICT_SHARED:'Sem confirmação — evidência concorrente',MISMATCH:'Sem confirmação — alocação e observação divergem',UNOBSERVED:'Sem confirmação — sem observação',UNKNOWN_SLOT:'Sem confirmação — vaga desconhecida',OUT:'Fora do estacionamento simulado',NOT_FOUND:'ID não encontrado',CONFIRMED:'Confirmada na simulação',UNKNOWN:'Desconhecida',ASSIGNED_UNCONFIRMED:'Alocada, sem confirmação',FREE_IN_SIMULATED_LEDGER:'Livre apenas no registro simulado'};
+const err={INVALID:'Dados do evento inválidos.',VEHICLE_SYNTHETIC_ONLY:'Use somente IDs fictícios SIM-001, nunca placas reais.',INVALID_SLOT:'Vaga inválida.',CONFLICT_ID:'Mesmo ID de evento com conteúdo diferente.',OUT_OF_ORDER:'Evento anterior à última observação aceita.',VEHICLE_ALREADY_IN:'Veículo já está no estacionamento.',VEHICLE_NOT_IN:'Veículo não está no estacionamento.',SLOT_OCCUPIED:'Vaga alocada a outro veículo.',SLOT_UNKNOWN:'Vaga desconhecida; não alocar.',SLOT_EVIDENCE_CONFLICT:'Há evidência concorrente não resolvida para a vaga.',SAME_SLOT:'Veículo já está nesta vaga.',SLOT_NOT_UNKNOWN:'Vaga não está marcada desconhecida.',OBSERVATION_NOT_NEWER:'Após perda de evidência, registre observação com hora posterior.',INVALID_CLOCK:'Relógio anterior ao último evento ou prazo inválido.',INVALID_BACKUP:'Backup inválido.',DUPLICATE_BACKUP_EVENT:'Backup com evento repetido.',CAPACITY:'Limite de registros.'};
+let mode='demo',data=P.empty(),observed=null,blocked=false,viewTV=false,lastReport=null;const key=()=>('vertice_public_demo_13040_v1_'+mode);
+function status(s,bad=false){$('msg').textContent=s;$('msg').className=bad?'warn':'ok'}
+function brt(s){if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(s))throw Error('Data e horário BRT inválidos.');let d=new Date(s+':00-03:00');if(!Number.isFinite(d.getTime())||new Date(d.getTime()-10800000).toISOString().slice(0,16)!==s)throw Error('Data e horário BRT inválidos.');return d.getTime()}
+function toInput(ms){return new Date(ms-10800000).toISOString().slice(0,16)}
+function readable(ms){return toInput(ms).replace('T',' ')+' BRT'}
+function getReport(){if(blocked)throw Error('Base não carregada; relatório indisponível.');const min=Number($('max-age').value);if(!Number.isInteger(min)||min<1||min>1440)throw Error('Prazo deve ser 1 a 1440 minutos.');return P.report(data,brt($('clock').value),min*60000)}
+function rememberView(){try{sessionStorage.setItem(key()+'_view',JSON.stringify({clock:$('clock').value,age:$('max-age').value}))}catch{}}
+function alignClock(){
+ let savedClock=-1;
+ try{const view=JSON.parse(sessionStorage.getItem(key()+'_view')||'null');if(view){try{savedClock=brt(view.clock)}catch{}const n=Number(view.age);if(Number.isInteger(n)&&n>=1&&n<=1440)$('max-age').value=String(n)}}catch{}
+ const last=data.events.at(-1)?.at??0,aligned=Math.ceil(last/60000)*60000;
+ let current;try{current=brt($('clock').value)}catch{current=mode==='demo'?P.DEMO_CLOCK:Math.floor(Date.now()/60000)*60000}
+ $('clock').value=toInput(Math.max(aligned,current,savedClock));
+ let inputTime;try{inputTime=brt($('time').value)}catch{inputTime=current}
+ $('time').value=toInput(Math.max(aligned,inputTime));
+}
+function load(){blocked=false;try{observed=localStorage.getItem(key());data=observed===null?(mode==='demo'?P.demo():P.empty()):P.validate(JSON.parse(observed));alignClock();$('storage').textContent='Base '+(mode==='demo'?'fictícia predefinida':'de simulação editável')+' neste navegador, sem sincronização.'}catch{blocked=true;data=P.empty();$('storage').textContent='Base não carregada. Operações, mapa e relatórios bloqueados.'}render()}
+function current(){if(localStorage.getItem(key())!==observed){load();throw Error('Outra aba alterou os dados. Confira antes de repetir.')}}
+function save(candidate,replace=false){try{if(blocked&&!replace)throw Error('Restaure backup válido.');current();let v=P.validate(candidate),raw=JSON.stringify(v);localStorage.setItem(key(),raw);if(localStorage.getItem(key())!==raw)throw Error('Armazenamento não confirmado.');data=v;observed=raw;blocked=false;$('storage').textContent='Gravação local confirmada; sem sensor físico.';render();return true}catch(e){status('Não foi possível confirmar gravação. '+(err[e.message]||e.message),true);return false}}
+function createEvent(){try{$('event-id').value=window.crypto.randomUUID()}catch{status('Gerador de identidade indisponível; informe um ID único.',true)}}
+function renderSearch(r){
+ const input=$('search').value.trim().toUpperCase(),box=$('search-result');if(!input){box.textContent='Informe um ID fictício SIM-001.';return}
+ try{const c=P.search(r,input);let msg=input+' · '+(names[c.state]||c.state);
+  if(c.confirmedSlot)msg+=' · Vaga confirmada '+c.confirmedSlot;
+  else if(c.assigned)msg+=' · Alocação no registro: '+c.assigned+' (não é confirmação)';
+  if(c.latestKnown&&!c.confirmedSlot)msg+=' · Última observação '+c.latestKnown.slot+' há '+Math.floor(c.latestKnown.ageMs/60000)+' min';
+  if(c.conflict)msg+=' · Candidatas '+c.conflict.slots.join(', ');if(c.unresolvedCandidates?.length)msg+=' · Claims não resolvidos '+c.unresolvedCandidates.join(', ');
+  box.textContent=msg;
+ }catch(e){box.textContent=err[e.message]||e.message}
+}
+function td(row,v){let d=document.createElement('td');d.textContent=String(v??'—');row.append(d)}
+function render(){
+ $('map').replaceChildren();$('vehicle-table').replaceChildren();$('history').replaceChildren();
+ $('backup').disabled=blocked;$('submit').disabled=blocked;
+ try{const r=getReport();lastReport=r;rememberView();for(const k of ['confirmed','unconfirmed','out','unknownSlots','conflictSlots','ledgerFree'])$(k).textContent=String(r.counts[k]);
+  for(const s of r.slots){let card=document.createElement('div');card.className='slot '+s.state;const a=document.createElement('strong');a.textContent=s.slot;card.append(a);const label=document.createElement('span');label.textContent=names[s.state]||s.state;card.append(label);let v=document.createElement('small');v.textContent=s.confirmedVehicle|| (s.assigned?'Alocação: '+s.assigned:'—');card.append(v);$('map').append(card)}
+  for(const c of r.cars){let tr=document.createElement('tr');for(const x of [c.vehicle,names[c.state]||c.state,c.confirmedSlot,c.assigned,c.latestKnown?readable(c.latestKnown.observedAtMs):'—',(c.conflict?.slots??c.unresolvedCandidates)?.join(', ')])td(tr,x);$('vehicle-table').append(tr)}
+  for(const e of [...r.events].reverse()){let tr=document.createElement('tr');for(const x of [readable(e.at),e.id,e.op,e.vehicle,e.slot])td(tr,x);$('history').append(tr)}
+  renderSearch(r);$('note').textContent='Relógio de referência '+readable(r.asOfMs)+' · prazo '+r.maxAgeMs/60000+' min. Não há câmera nem OCR; estas são entradas manuais e observações simuladas.';$('json').disabled=false;$('csv').disabled=false;
+ }catch(e){lastReport=null;for(const k of ['confirmed','unconfirmed','out','unknownSlots','conflictSlots','ledgerFree'])$(k).textContent='—';$('note').textContent=err[e.message]||e.message;$('search-result').textContent='Relatório indisponível.';$('json').disabled=true;$('csv').disabled=true}
+}
+function showOperation(){let op=$('op').value;$('vehicle-field').hidden=['unknown_slot','clear_slot'].includes(op);$('slot-field').hidden=['exit','unobserved'].includes(op)}
+function dl(name,text,mime){const uri=URL.createObjectURL(new Blob([text],{type:mime})),a=document.createElement('a');a.href=uri;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(uri),1000)}
+for(const s of P.SLOTS){let o=document.createElement('option');o.value=s;o.textContent=s;$('slot').append(o)}
+$('mode').onchange=()=>{mode=$('mode').value;const at=mode==='demo'?P.DEMO_CLOCK:Math.floor(Date.now()/60000)*60000;$('clock').value=toInput(at);$('time').value=toInput(at);load();createEvent()};
+$('clock').onchange=render;$('max-age').onchange=render;$('search').oninput=()=>{if(lastReport)renderSearch(lastReport);else $('search-result').textContent='Relatório indisponível.';};$('op').onchange=showOperation;$('new-id').onclick=createEvent;
+$('tv').onclick=()=>{viewTV=!viewTV;document.body.classList.toggle('tv-mode',viewTV);$('tv').textContent=viewTV?'Sair do painel TV':'Modo painel TV'};
+$('event-form').onsubmit=e=>{e.preventDefault();try{
+ if(blocked)throw Error('Base não carregada.');current();const op=$('op').value,at=brt($('time').value),v={op,id:$('event-id').value.trim(),at};
+ if(!['unknown_slot','clear_slot'].includes(op))v.vehicle=$('vehicle').value.trim().toUpperCase();
+ if(!['exit','unobserved'].includes(op))v.slot=$('slot').value;
+ const r=P.perform(data,v);if(r.result.duplicate){status('Evento repetido; nenhum novo registro.');return}
+ if(at>brt($('clock').value))$('clock').value=toInput(at);if(save(r.data)){status('Evento registrado e persistência verificada.');createEvent()}
+ }catch(e){status('Operação rejeitada. '+(err[e.message]||e.message),true)}};
+$('csv').onclick=()=>{try{dl('bosch-mapa.csv',P.csv(getReport()),'text/csv;charset=utf-8')}catch(e){status(err[e.message]||e.message,true)}};
+$('json').onclick=()=>{try{dl('bosch-relatorio.json',JSON.stringify(getReport(),null,2),'application/json')}catch(e){status(err[e.message]||e.message,true)}};
+$('backup').onclick=()=>{if(blocked){status('Base não carregada; exportação bloqueada.',true);return}dl('bosch-backup.json',JSON.stringify(data),'application/json')};
+$('restore').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>32*1024*1024)throw Error('Backup acima de 32 MiB.');const v=P.validate(JSON.parse(await f.text()));if(!confirm('Substituir esta base sintética por '+v.events.length+' eventos?'))return;const last=v.events.at(-1)?.at??0;if(last>brt($('clock').value))$('clock').value=toInput(Math.ceil(last/60000)*60000);if(save(v,true))status('Backup restaurado e eventos revalidados.')}catch(errr){status('Restauração rejeitada. '+(err[errr.message]||errr.message),true)}};
+$('reset').onclick=()=>{if(mode!=='demo'){status('Reinício apenas da demonstração.',true);return}if(confirm('Reiniciar apenas os dados fictícios?')){ $('clock').value=toInput(P.DEMO_CLOCK);$('time').value=toInput(P.DEMO_CLOCK);if(save(P.demo(),true))status('Demonstração reiniciada.')}};
+window.addEventListener('storage',e=>{if(e.key===key()){load();status('Dados atualizados em outra aba.')}});
+createEvent();showOperation();load();
+})();
+</script><script>(()=>{const main=document.querySelector("main"),sections=[...main.querySelectorAll(":scope > section")],groups=sections.map((s,i)=>({s,i:Math.min(i,3)}));groups.forEach(x=>{x.i=x.i<=1?0:Math.min(x.i-1,3)});groups[4].i=3;const labels=["Visão", "Evento", "Veículos", "Dados"],nav=document.createElement("nav");nav.className="tabs-bottom-app";nav.setAttribute("aria-label","Abas da ferramenta");const summaries=[...main.querySelectorAll(":scope > .grid, :scope > #denom")];const buttons=labels.map((label,i)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>show(i);nav.append(b);return b});document.body.append(nav);function show(i){groups.forEach(x=>x.s.classList.toggle("app-pane-off",x.i!==i));summaries.forEach(x=>x.classList.toggle("app-pane-off",i!==0));buttons.forEach((b,n)=>b.setAttribute("aria-current",String(n===i)));window.scrollTo({top:0,behavior:"auto"})}show(0);})();</script></body></html>
