@@ -1101,3 +1101,27 @@ test('Oficina: estoque persistente, ordens e faixa de leitura',async({page})=>{
  const data=JSON.parse(readFileSync(await (await pending).path(),'utf8'));
  expect(data.events.map(x=>x.ref)).toEqual(['T1']);
 });
+
+test('Diário: perdas, peça padrão, inspeção, reposição e parada',async({page})=>{
+ await page.setViewportSize({width:320,height:760});
+ await page.goto(origin+'/studio/oficina/diario/#loss');
+ const save=async ref=>{await page.fill('#ref',ref);await page.click('#save')};
+ const area=async m=>page.selectOption('#mode',m);
+ const summary=page.locator('#summary');
+ await page.fill('#mass','2.5');await save('A');await page.selectOption('#stage','Corte');await save('B');
+ await expect(summary).toContainText('Perda total 5 kg');
+ await expect(summary).toContainText('Extrusão');
+ await area('piece');await page.fill('#color','R02');await page.fill('#width','40');await page.fill('#height','80');await save('P1');
+ await page.selectOption('#stage','Corte');await page.fill('#color','R20');await save('P1');
+ await expect(summary).toContainText('Divergência em cor');
+ await area('inspect');await page.fill('#revision','V1');await page.selectOption('#defect','Trinca');
+ await page.getByRole('button',{name:'C3',exact:true}).click();await save('Q1');
+ await expect(summary).toContainText('C3 · Trinca');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ await area('flow');await page.fill('#place','B-02');await page.fill('#qty','8');await save('L1');
+ await expect(summary).toContainText('B-02');
+ await area('minimum');await page.fill('#threshold','5');await save('S1');await area('stock');
+ await expect(summary).toContainText('repor');
+ await area('stop');await page.fill('#cause','Desgaste');await page.fill('#job','Troca');await page.fill('#duration','60');await page.fill('#cost','20');await save('OS2');
+ await expect(summary).toContainText('60 min · R$ 20');
+});
