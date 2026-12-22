@@ -15,6 +15,14 @@ function fields(value, required, optional = []) {
       Reflect.ownKeys(value).some(key => !required.includes(key) && !optional.includes(key))) {
     throw new TypeError('invalid inspection record fields');
   }
+  for (const key of [...required, ...optional]) {
+    if (Object.hasOwn(value, key)) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, key);
+      if (!descriptor || !Object.hasOwn(descriptor, 'value')) {
+        throw new TypeError('inspection record fields must be own data properties');
+      }
+    }
+  }
 }
 function token(value, label) {
   if (typeof value !== 'string' || !ID.test(value)) throw new TypeError('invalid ' + label);
