@@ -126,3 +126,38 @@ export function summarizeInspection(plan, observations) {
     items,
   };
 }
+
+/**
+ * Aggregate synthetic, planned check assessments by check type for triage.
+ * Each item/check counts once, regardless of how many observations it has.
+ * The failure rate is among determinate checks, not a population defect rate.
+ * Unknowns remain separate; ranking is not a cause, severity or disposition.
+ */
+export function summarizeInspectionByCheck(plan, observations) {
+  const { itemTotals, checkTotals, eventTotals, items } = summarizeInspection(plan, observations);
+  const groups = new Map();
+  for (const { checks } of items) {
+    for (const { checkId, status, reason } of checks) {
+      if (!groups.has(checkId)) {
+        groups.set(checkId, {
+          checkId, total: 0, pass: 0, fail: 0, unknown: 0,
+          unknownReasons: { NO_OBSERVATION: 0, INCOMPLETE_EVIDENCE: 0, CONFLICTING_OBSERVATIONS: 0 },
+        });
+      }
+      const group = groups.get(checkId);
+      group.total += 1;
+      group[status.toLowerCase()] += 1;
+      if (status === 'UNKNOWN') group.unknownReasons[reason] += 1;
+    }
+  }
+  const byCheck = [...groups.values()].sort((a, b) => b.fail - a.fail || compare(a.checkId, b.checkId))
+    .map(({ checkId, total, pass, fail, unknown, unknownReasons }) => {
+      const determinate = pass + fail;
+      return {
+        checkId, total, pass, fail, unknown, determinate,
+        determinateFailureRate: determinate ? fail / determinate : null,
+        unknownReasons,
+      };
+    });
+  return { evidence: 'synthetic-inspection', itemTotals, checkTotals, eventTotals, byCheck };
+}
