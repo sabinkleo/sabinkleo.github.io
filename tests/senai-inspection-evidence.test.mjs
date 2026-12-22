@@ -17,6 +17,31 @@ test('requires a plan and rejects events for checks outside it', () => {
   assert.throws(() => summarizeInspection([{ itemId: 'A', requiredChecks: ['X', 'X'] }], []), /duplicate.*check/i);
 });
 
+test('rejects getters on plan and observation records without executing them', () => {
+  let calls = 0;
+  const getter = () => { calls += 1; return 'ITEM-A'; };
+  const planWithGetter = { requiredChecks: ['MARK'] };
+  Object.defineProperty(planWithGetter, 'itemId', { get: getter, enumerable: true });
+  assert.throws(() => summarizeInspection([planWithGetter], []), /data properties/i);
+  const observationWithGetter = { itemId: 'ITEM-A', checkId: 'MARK', result: 'PASS' };
+  Object.defineProperty(observationWithGetter, 'eventId', { get: getter, enumerable: true });
+  assert.throws(() => summarizeInspection([plan[0]], [observationWithGetter]), /data properties/i);
+  const optionalGetter = { eventId: 'e1', itemId: 'ITEM-A', checkId: 'MARK', result: 'PASS' };
+  Object.defineProperty(optionalGetter, 'evidenceRef', { get: getter, enumerable: true });
+  assert.throws(() => summarizeInspection([plan[0]], [optionalGetter]), /data properties/i);
+  assert.equal(calls, 0);
+});
+
+test('accepts valid data records with null prototypes and preserves inspection output', () => {
+  const nullPlanRow = Object.assign(Object.create(null), { itemId: 'ITEM-A', requiredChecks: ['MARK'] });
+  const nullObservation = Object.assign(Object.create(null), {
+    eventId: 'e1', itemId: 'ITEM-A', checkId: 'MARK', result: 'PASS', evidenceRef: 'PHOTO-A',
+  });
+  const out = summarizeInspection([nullPlanRow], [nullObservation]);
+  assert.equal(out.items[0].status, 'PASS');
+  assert.equal(out.items[0].disposition, 'NOT_RECORDED');
+});
+
 test('missing check or missing evidence is UNKNOWN and does not pass the item', () => {
   const r = summarizeInspection(plan, [event('e1', 'ITEM-A', 'MARK', 'PASS')]);
   assert.deepEqual(r.itemTotals, { total: 2, pass: 0, fail: 0, unknown: 2 });
