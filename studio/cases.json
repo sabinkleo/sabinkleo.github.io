@@ -5406,5 +5406,374 @@
     ],
     "next": "Avaliação elétrica profissional não realizada.",
     "scope": "partial_prototype"
+  },
+  {
+    "n": 47,
+    "id": 12333,
+    "client": "SENAI · Simulação",
+    "title": "Painel de estados documentais",
+    "desc": "Indicadores de estoque e externo declarados.",
+    "problem": "O brief pede visualizar itens no estoque e reparo externo; recorte digital de estados documentais fictícios.",
+    "history": [
+      "Klein pediu integração de indicadores de estoque.",
+      "Astra recuperou o brief.",
+      "Tamá distinguiu estados declarados, lacunas e conflitos, cobertura não indica condição física."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "23/23",
+        "interface independente"
+      ],
+      [
+        "1800",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Cinco previstos: um estoque declarado, um externo, um desconhecido, um conflito, um ausente; cobertura 40%; um extra.",
+    "limits": "Sem item real, localização, condição, reparo, disponibilidade física, operação, segurança ou autorização.",
+    "ideas": [
+      [
+        "Cobertura",
+        "Somente estados com referência."
+      ],
+      [
+        "Lacuna",
+        "Revisão nova incompleta reduz cobertura."
+      ]
+    ],
+    "next": "Validar integração de registros administrativos autorizados.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 831,
+    "id": 12734,
+    "client": "SENAI · Simulação",
+    "title": "Referência × versão",
+    "desc": "Pares documentais fictícios e lacunas.",
+    "problem": "O brief pede detectar microvazamentos em recipientes químicos; recorte mínimo de metadados documentais.",
+    "history": [
+      "Klein pediu rastreabilidade de evidências.",
+      "Astra recuperou o brief.",
+      "Tamá comparou pares de referência e versão sem avaliar conteúdo."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "18/18",
+        "interface independente"
+      ],
+      [
+        "30305",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Cinco pares previstos; três registros coincidentes, mas apenas dois pares observados, três ausentes.",
+    "limits": "Sem integridade, teste, recipiente, líquido, química, detecção, vazamento, método, pressão, parâmetros, máquina, operação, reutilização, qualidade ou segurança.",
+    "ideas": [
+      [
+        "Par",
+        "Repetição de referência não compensa versão ausente."
+      ],
+      [
+        "Lacuna",
+        "Registro ausente mantém indisponibilidade de evidência."
+      ]
+    ],
+    "next": "Avaliação técnica real não implementada.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1541,
+    "id": 13045,
+    "client": "SENAI · Simulação",
+    "title": "Cobertura de referências fictícias",
+    "desc": "Inventário documental por versão e categoria.",
+    "problem": "O brief relata problema de segurança industrial; recorte mínimo de metadados fictícios.",
+    "history": [
+      "Klein pediu organização de evidências.",
+      "Astra recuperou o brief.",
+      "Tamá reaproveitou cobertura por categoria e versão, sem avaliação técnica."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "13/13",
+        "interface independente"
+      ],
+      [
+        "64",
+        "combinações autorais"
+      ]
+    ],
+    "example": "Quatro entradas: categorias A1/2, B0/1, C1/1, duas lacunas, uma versão antiga e uma repetição.",
+    "limits": "Sem legislação/NR, detalhe técnico, risco, segurança, proteção, condição, diagnóstico, operação, máquina, configuração, componente ou recomendação.",
+    "ideas": [
+      [
+        "Versão",
+        "Não reaproveitar referência antiga."
+      ],
+      [
+        "Cobertura",
+        "Referência fictícia não comprova conformidade."
+      ]
+    ],
+    "next": "Avaliação de segurança profissional não realizada.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 48,
+    "id": 12186,
+    "client": "SENAI · Simulação",
+    "title": "Ciclo documental de itens fictícios",
+    "desc": "Estados e transições declaradas.",
+    "problem": "O brief pede gerenciar ciclo de vida de produtos; recorte digital de fluxo documental.",
+    "history": [
+      "Klein pediu integração e histórico.",
+      "Astra recuperou o brief.",
+      "Tamá implementou máquina de estados documental, transições válidas e rejeições preservadas."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "17/17",
+        "interface independente"
+      ],
+      [
+        "5000",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Três itens: um arquivado, um rascunho, um revisão; quatro eventos aceitos e dois rejeitados.",
+    "limits": "Sem aprovação técnica, comercial, produto real, fabricação, operação, segurança ou liberação.",
+    "ideas": [
+      [
+        "Trilha",
+        "Transição inválida não altera estado."
+      ],
+      [
+        "Arquivo",
+        "Estado terminal preservado."
+      ]
+    ],
+    "next": "Validar fluxo de documentos reais autorizados.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 832,
+    "id": 12383,
+    "client": "SENAI · Simulação",
+    "title": "Laboratório de fixtures lógicas",
+    "desc": "Funções matemáticas fixas e resultado de teste.",
+    "problem": "O brief pede automação de recrutamento; recorte estritamente de testes de software fictícios.",
+    "history": [
+      "Klein pediu prova independente.",
+      "Astra recuperou o brief.",
+      "Tamá comparou saídas de funções matemáticas fixas sem executar código arbitrário ou avaliar pessoas."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "18/18",
+        "interface independente"
+      ],
+      [
+        "7695",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Seis fixtures únicas: três passam, uma falha por expectativa inventada, duas inconclusivas; um reenvio.",
+    "limits": "Sem pessoa, candidato, currículo, avaliação de competência, triagem, ranking, perfil, decisão de emprego, IA real ou código arbitrário.",
+    "ideas": [
+      [
+        "Prova",
+        "Distinguir falha e inconclusivo."
+      ],
+      [
+        "Privacidade",
+        "Não usar dados de candidatos."
+      ]
+    ],
+    "next": "Plataforma de recrutamento não implementada.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1540,
+    "id": 13044,
+    "client": "SENAI · Simulação",
+    "title": "Registros documentais por categoria",
+    "desc": "Versões, lacunas e declarações fictícias.",
+    "problem": "O brief pede melhorar processo produtivo de alimentação animal; recorte mínimo de documentação.",
+    "history": [
+      "Klein pediu evidência por versão.",
+      "Astra recuperou o brief.",
+      "Tamá reaproveitou registro simbólico e separou estados."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "14/14",
+        "interface independente"
+      ],
+      [
+        "343",
+        "combinações autorais"
+      ]
+    ],
+    "example": "Cinco itens, dois declarados, um pendente, um desconhecido, um ausente; uma versão antiga e uma repetição.",
+    "limits": "Sem alimento, preparo, cozimento, embalagem, identificação real, pesagem, parâmetro, produtividade, processo, saúde, qualidade ou segurança.",
+    "ideas": [
+      [
+        "Versão",
+        "Outra versão não satisfaz registro atual."
+      ],
+      [
+        "Lacuna",
+        "Não interpretar estado como condição física."
+      ]
+    ],
+    "next": "Processo físico não implementado.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 49,
+    "id": 12272,
+    "client": "SENAI · Simulação",
+    "title": "Progresso documental de OS fictícias",
+    "desc": "Completude e cobertura por ordem.",
+    "problem": "O brief pede acompanhar ordens de serviço; recorte digital de checklist documental fictício.",
+    "history": [
+      "Klein pediu integração de estados e indicadores.",
+      "Astra recuperou o brief.",
+      "Tamá calcula cobertura e completude distintas, preservando lacunas, conflito e revisão."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "20/20",
+        "interface independente"
+      ],
+      [
+        "1800",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Três OS: primeira 25% completude e 50% cobertura; segunda conflito e ausência; terceira vazia, percentual desconhecido.",
+    "limits": "Sem progresso produtivo, cronograma real, prioridade, operação, tempo real, segurança ou autorização.",
+    "ideas": [
+      [
+        "Cobertura",
+        "Pendente documentado conta para cobertura, não completude."
+      ],
+      [
+        "Denominador",
+        "Checklist vazio não equivale a 100%."
+      ]
+    ],
+    "next": "Validar checklist administrativo autorizado antes de uso.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 833,
+    "id": 12427,
+    "client": "SENAI · Simulação",
+    "title": "Relações de intervalos simbólicos",
+    "desc": "Comparação matemática sem unidade física.",
+    "problem": "O brief pede identificar dimensões e selecionar materiais; recorte matemático de relações abstratas.",
+    "history": [
+      "Klein pediu provas de comparação.",
+      "Astra recuperou o brief.",
+      "Tamá reutilizou intervalos e categorias, separando coincidência e relações distintas."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "20/20",
+        "interface independente"
+      ],
+      [
+        "30391",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Nove registros, seis categorias coincidem, uma difere, uma ausente e uma desconhecida; dois intervalos iguais, outros distintos.",
+    "limits": "Sem dimensão física, sensor, tamanho real, automação, entrega, velocidade, precisão física, equipamento, operação ou segurança.",
+    "ideas": [
+      [
+        "Relação",
+        "Toque pontual não equivale a intervalo igual."
+      ],
+      [
+        "Categoria",
+        "Não confundir rótulo com dimensão real."
+      ]
+    ],
+    "next": "Validação metrológica e processo não implementados.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1539,
+    "id": 13008,
+    "client": "SENAI · Simulação",
+    "title": "Inventário de rótulos documentais",
+    "desc": "Versão e cobertura de símbolos fictícios.",
+    "problem": "O brief pede detectar objetos fora da especificação em mineração; recorte mínimo de metadados documentais.",
+    "history": [
+      "Klein pediu rastreabilidade.",
+      "Astra recuperou o brief.",
+      "Tamá comparou categorias A/B/C inventadas, versões e lacunas."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "13/13",
+        "interface independente"
+      ],
+      [
+        "81",
+        "combinações autorais"
+      ]
+    ],
+    "example": "Quatro documentos fictícios, A1 B0 C1, duas lacunas, um registro antigo e uma repetição.",
+    "limits": "Sem dimensão, tamanho, rocha, material, máquina, detecção, carregamento, britador, mecanismo, método, parâmetro, automação, diagnóstico, operação ou segurança.",
+    "ideas": [
+      [
+        "Versão",
+        "Não contar referência antiga."
+      ],
+      [
+        "Lacuna",
+        "Rótulo não representa condição física."
+      ]
+    ],
+    "next": "Engenharia e avaliação real não realizadas.",
+    "scope": "partial_prototype"
   }
 ]
