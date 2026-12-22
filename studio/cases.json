@@ -2827,5 +2827,374 @@
     ],
     "next": "Revisão profissional e de proteção de dados antes de qualquer piloto.",
     "scope": "partial_prototype"
+  },
+  {
+    "n": 26,
+    "id": 13264,
+    "client": "SENAI · Documentação",
+    "title": "Cobertura de registros retrospectivos",
+    "desc": "Lacunas e revisão documental fictícia.",
+    "problem": "O brief relata risco veicular por perda de frenagem e necessidade de monitoramento. Este protótipo limita-se à cobertura de registros retrospectivos abstratos.",
+    "history": [
+      "Klein pediu simulação e evidência por ID.",
+      "Astra recuperou o brief.",
+      "Tamá definiu registros simbólicos por intervalo, referência, lacunas, conflito e revisão declarada, sem alerta ou inferência de segurança."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "25/25",
+        "interface independente"
+      ],
+      [
+        "66",
+        "motor autoral"
+      ]
+    ],
+    "example": "Dez intervalos fictícios, um registro declarado, um para revisão, dois sem evidência e seis ausentes; cobertura 20%. Sem interpretação de condição veicular.",
+    "limits": "Atendimento parcial estritamente documental. Não mede temperatura, propõe limiar, monitoramento ao vivo, diagnóstico, alerta real, orientação de condução ou segurança de freios.",
+    "ideas": [
+      [
+        "Cobertura",
+        "Separar ausência de registro de observação declarada."
+      ],
+      [
+        "Conflito",
+        "Testar referências diferentes no mesmo intervalo."
+      ],
+      [
+        "Revisão profissional",
+        "Qualquer solução veicular real requer validação competente e autorizada."
+      ]
+    ],
+    "next": "Encaminhar requisitos técnicos a profissional qualificado; não usar este app para dirigir.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 810,
+    "id": 12143,
+    "client": "SENAI · Metrologia",
+    "title": "Geometria e perímetro",
+    "desc": "Círculo ideal e leituras declaradas.",
+    "problem": "O brief pede medição eletrônica de perímetro de pneus. Recorte: comparação geométrica hipotética e leituras declaradas com incerteza, não medição real.",
+    "history": [
+      "Klein pediu simulação antes de bancada.",
+      "Astra recuperou o brief; W4 compara leituras e intervalos.",
+      "Tamá calcula círculo ideal, média, diferença, amplitude e margens, preservando lacuna de evidência."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "20/20",
+        "interface independente"
+      ],
+      [
+        "8028",
+        "motor autoral"
+      ]
+    ],
+    "example": "Círculo fictício de 100 mm, referência πd≈314,159 mm, média declarada 313,667 mm e diferença −0,493 mm; uma margem ausente bloqueia intervalo agregado.",
+    "limits": "Atendimento parcial: não mede pneu, sensor, calibração, pressão, rodagem, instalação, diagnóstico ou segurança de veículo.",
+    "ideas": [
+      [
+        "Repetibilidade",
+        "Comparar leituras artificiais e amplitude."
+      ],
+      [
+        "Incerteza",
+        "Testar margem ausente sem inferir precisão."
+      ],
+      [
+        "Validação metrológica",
+        "Obter instrumento e plano de teste autorizados."
+      ]
+    ],
+    "next": "Validar eletrônica e metrologia com responsável competente, sem uso veicular.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1562,
+    "id": 13231,
+    "client": "SENAI · Documentos",
+    "title": "DECODE local",
+    "desc": "Busca e extração por regras com evidência.",
+    "problem": "O brief pede tornar documentos não estruturados pesquisáveis e auditáveis, com IA/automação. Recorte local de três exemplos textuais fictícios.",
+    "history": [
+      "Klein pediu integração e evidência.",
+      "Astra recuperou o brief.",
+      "Tamá implementou busca AND normalizada e extração determinística de REF/DATA/CATEGORIA com offsets de evidência e ambiguidade, sem IA treinada."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "18/18",
+        "interface independente"
+      ],
+      [
+        "27",
+        "casos autorais"
+      ]
+    ],
+    "example": "Busca fictícia “produção inspeção” encontra dois exemplos: referência igual, data diferente, categoria ambígua. Evidências textual e offsets permitem revisão.",
+    "limits": "Atendimento parcial: sem OCR, importação de documentos reais, IA treinada, validação semântica ou dados pessoais; exportação de consulta apenas por ação explícita.",
+    "ideas": [
+      [
+        "Precisão de regra",
+        "Testar ambiguidades e palavras inteiras."
+      ],
+      [
+        "Evidência textual",
+        "Comparar offsets e campos ausentes."
+      ],
+      [
+        "Importação futura",
+        "Validar fluxo privado autorizado antes de processar documentos reais."
+      ]
+    ],
+    "next": "Definir formatos e requisitos de privacidade autorizados antes de integração.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 27,
+    "id": 13727,
+    "client": "SENAI · Organização",
+    "title": "Quadro de ferramentas",
+    "desc": "Conciliação de posições e IDs fictícios.",
+    "problem": "O brief solicita organizar ferramentas CNC. Recorte: controle simbólico de posições e conflitos, sem operação mecânica.",
+    "history": [
+      "Klein pediu aplicação móvel e evidência.",
+      "Astra recuperou o brief.",
+      "Tamá reutilizou conciliação de estoque com conflito persistente até recontagem declarada."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "21/21",
+        "interface independente"
+      ]
+    ],
+    "example": "Quatro posições S1–S4: conflito de T1 em S1/S2, S3 vazio e S4 sem informação.",
+    "limits": "Sem posicionamento real, seleção de ferramentas, CNC, operação, segurança ou instalação.",
+    "ideas": [
+      [
+        "Conflito",
+        "Manter divergência até nova evidência."
+      ],
+      [
+        "Inventário",
+        "Distinguir vazio de desconhecido."
+      ]
+    ],
+    "next": "Validar inventário administrativo com responsável autorizado.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 811,
+    "id": 12171,
+    "client": "SENAI · Inspeção documental",
+    "title": "Comparador geométrico simbólico",
+    "desc": "Intervalos declarados, sem medições físicas.",
+    "problem": "O brief pede verificação geométrica; este app é comparação abstrata bidimensional.",
+    "history": [
+      "Klein pediu simulação.",
+      "Astra recuperou o brief.",
+      "Tamá separou nominal e intervalo declarado, sem inferência física."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "21/21",
+        "interface independente"
+      ]
+    ],
+    "example": "Seis leituras: nominal 2 dentro/2 fora/2 desconhecidas; intervalos 1 dentro/2 fora/3 incertas.",
+    "limits": "Não mede dimensão, não indica solda, ferramenta, tolerância física, segurança ou aprovação.",
+    "ideas": [
+      [
+        "Incerteza",
+        "Testar leitura sem margem."
+      ],
+      [
+        "Rastreabilidade",
+        "Vincular leitura e referência fictícias."
+      ]
+    ],
+    "next": "Obter requisitos técnicos autorizados, sem uso físico.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1561,
+    "id": 13215,
+    "client": "SENAI · Inspeção documental",
+    "title": "Marcas documentais de peças",
+    "desc": "Conferência fictícia e lacunas.",
+    "problem": "O brief relata reprocessamento ou suporte de radiadores. Recorte exclusivamente documental.",
+    "history": [
+      "Klein pediu fluxo por ID.",
+      "Astra recuperou o brief.",
+      "Tamá agrupou registros e preservou lacunas e revisões."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "19/19",
+        "interface independente"
+      ]
+    ],
+    "example": "Quatro peças: três conhecidas, duas marcadas, duas lacunas, uma reobservação e uma duplicata; 9 minutos documentais.",
+    "limits": "Sem suporte físico, ergonomia, reparo, tempo produtivo, liberação ou segurança.",
+    "ideas": [
+      [
+        "Reobservação",
+        "Não contar repetição como nova peça."
+      ],
+      [
+        "Lacuna",
+        "Preservar ausência de evidência."
+      ]
+    ],
+    "next": "Encaminhar questão física para avaliação competente.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 28,
+    "id": 12627,
+    "client": "SENAI · Simulação documental",
+    "title": "Grafo fictício de caminhos",
+    "desc": "Comparação matemática sem despacho.",
+    "problem": "O brief solicita otimização de tráfego portuário. Recorte puramente matemático, sem dados de porto.",
+    "history": [
+      "Klein pediu simulação e prova.",
+      "Astra recuperou o brief.",
+      "Tamá criou grafo abstrato, exclusão por lacuna/idade e teste independente por oráculo."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "20/20",
+        "interface independente"
+      ],
+      [
+        "408",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Cinco letras, caminho A → B → D com custo 5 sem unidade; quatro arestas excluídas.",
+    "limits": "Sem geografia, layout real, despacho, tráfego, logística portuária, operação, orientação ou segurança real.",
+    "ideas": [
+      [
+        "Evidência",
+        "Caminho só com arestas declaradas."
+      ],
+      [
+        "Contraexemplo",
+        "Excluir registros futuros, antigos e desconhecidos."
+      ]
+    ],
+    "next": "Qualquer sistema real requer dados e validação de responsáveis autorizados.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 812,
+    "id": 12202,
+    "client": "SENAI · Simulação documental",
+    "title": "Quadro administrativo de fluxo",
+    "desc": "Fila fictícia com evidência e lacunas.",
+    "problem": "O brief pede analisar fluxo de bandejas. Recorte administrativo com quatro rótulos abstratos.",
+    "history": [
+      "Klein pediu comparação verificável.",
+      "Astra recuperou o brief.",
+      "Tamá simulou registros nominalmente completos versus documentados, preservando massa ausente."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "23/23",
+        "interface independente"
+      ],
+      [
+        "1940",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Seis itens nominalmente completos e dois conforme regra documental inventada; taxa integral desconhecida.",
+    "limits": "Sem processamento alimentar, velocidade, peso alvo, controle físico, segurança, expedição ou parâmetro real.",
+    "ideas": [
+      [
+        "Evidência",
+        "Bloquear comparação integral se faltar massa."
+      ],
+      [
+        "Fila",
+        "Separar retenção de registro completo."
+      ]
+    ],
+    "next": "Reconciliar requisitos administrativos com responsável autorizado.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1560,
+    "id": 13211,
+    "client": "SENAI · Simulação documental",
+    "title": "Revisão de rótulos simbólicos",
+    "desc": "Comparação documental retrospectiva.",
+    "problem": "O brief solicita monitoramento térmico em injeção. Recorte documental sem números físicos.",
+    "history": [
+      "Klein pediu evidência por ID.",
+      "Astra recuperou o brief.",
+      "Tamá comparou rótulos fictícios por referência e revisão sem inferir causa."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "17/17",
+        "interface independente"
+      ],
+      [
+        "169",
+        "combinações autorais"
+      ]
+    ],
+    "example": "Quatro janelas: igual, rótulos diversos, referência diferente, lacuna; um anterior e uma repetição.",
+    "limits": "Não mede temperatura, ajusta máquina, diagnostica, controla, indica parâmetros, libera produto ou infere causa.",
+    "ideas": [
+      [
+        "Referência",
+        "Distinguir nem comparável de diferente."
+      ],
+      [
+        "Revisão",
+        "Preservar registro anterior."
+      ]
+    ],
+    "next": "Requisitos técnicos reais precisam avaliação competente.",
+    "scope": "partial_prototype"
   }
 ]
