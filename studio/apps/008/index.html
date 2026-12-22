@@ -1,0 +1,72 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Confiabilidade de ferramentas | Vértice Studio</title><meta name="description" content="Simulação retrospectiva de disponibilidade de ferramentas, com lacunas e sobreposições."><style>
+:root{color-scheme:light;--ink:#211b37;--muted:#6c647e;--accent:#5939b6;--paper:#f7f5fa;--line:#e1dced}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:20px 16px 96px}header{font-weight:750;letter-spacing:.05em;color:var(--accent);font-size:13px}h1{font-size:2rem;line-height:1.05;letter-spacing:-.06em;margin:16px 0 8px}h2{font-size:1.18rem;margin-top:0}p{margin:8px 0}small,.muted{color:var(--muted)}section,.card{background:#fff;border-radius:21px;padding:16px;margin:14px 0;box-shadow:0 3px 15px #30234f0c}a{color:var(--accent)}label{display:block;margin:6px 0;font-weight:600}input,select,button{font:inherit;width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}button{cursor:pointer;font-weight:650}button.primary,nav button[aria-selected=true]{background:var(--accent);color:white}button.secondary{background:#eee9ff;color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{background:#f3f0fb;border-radius:14px;padding:12px;overflow-wrap:anywhere}.stat strong{display:block;font-size:1.5rem}.row{border-top:1px solid var(--line);padding:11px 0}.row button{margin-top:6px}.message{color:#a2232a;font-weight:650;white-space:pre-wrap}nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px max(12px,calc((100vw - 700px)/2));background:#fff;border-top:1px solid var(--line);z-index:2}nav button{flex:1;min-width:0;font-size:.9rem}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1 1 140px} [hidden]{display:none!important}#list{overflow-wrap:anywhere}
+</style><meta property="og:title" content="Confiabilidade de ferramentas | Vértice Studio"><meta property="og:description" content="Simulação retrospectiva de disponibilidade de ferramentas, com lacunas e sobreposições."><meta property="og:url" content="https://verticelabs.me/studio/apps/008/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/008/"></head><body><main><header><a href="/studio/">← VÉRTICE STUDIO</a> / 008 · SENAI #12139</header><h1>Confiabilidade de ferramentas</h1><p>Uma janela fictícia. O que sabemos, o que falta e o que não pode ser contado duas vezes.</p><small>Dados sintéticos. Não determina se uma esmerilhadeira está segura nem recomenda intervenção.</small>
+<div id="visao"><section><h2>Janela observada (minutos)</h2><div class="grid"><label>Janela total<input id="window" type="number" min="1" step="1" value="480"></label><label>Operação confirmada<input id="run" type="number" min="0" step="1" value="390"></label></div><p id="error" class="message" role="alert"></p><p id="persist" class="message" aria-live="polite"></p><div id="results" aria-live="polite" class="grid"></div><p class="muted" id="compare"></p><small>Disponibilidade = operação ÷ (operação + união das paradas confirmadas). Lacuna nunca vira parada automaticamente.</small></section><section><h2>Próximo experimento</h2><p>Compare a soma ingênua de paradas com os intervalos únicos registrados. Um equipamento, uma janela, uma unidade.</p><a href="/studio/oficina/">Estudo original da Oficina</a></section></div>
+<div id="ocorrencias" hidden><section><h2>Eventos de parada</h2><form id="form"><div class="grid"><label>ID do evento<input id="eid" maxlength="80" required></label><label>Causa observada<input id="cause" maxlength="120" required value="Em investigação"></label><label>Início (min)<input id="start" type="number" min="0" step="1" required></label><label>Fim (min)<input id="end" type="number" min="1" step="1" required></label></div><label>Evidência<select id="confirmed"><option value="true">Parada confirmada</option><option value="false">Incerta — não contabilizar</option></select></label><button class="primary" type="submit">Adicionar ocorrência</button></form><p id="formerr" class="message" role="alert"></p><div id="list"></div></section></div>
+<div id="provas" hidden><section><h2>Registro reproduzível</h2><p>Exporta entradas e resultado da janela, sem contatos ou dados reais.</p><div class="actions"><button class="primary" id="export">Exportar JSON</button><button class="secondary" id="sample">Restaurar cenário</button></div><p id="exportStatus" aria-live="polite"></p><p><a href="/studio/casos/008/">Como chegamos à solução</a></p><small>Não é MTBF/MTTR ou protocolo de manutenção. Não modifique proteções, não use com máquina em funcionamento.</small></section></div></main><nav aria-label="Navegação"><button data-tab="visao" aria-selected="true">Visão</button><button data-tab="ocorrencias" aria-selected="false">Eventos</button><button data-tab="provas" aria-selected="false">Prova</button></nav>
+<script>'use strict';
+// Synthetic retrospective accounting only, not a maintenance or safety authorization.
+function analyze(input){
+  const invalid=message=>{throw new Error(message)};
+  const exact=(o,keys)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).sort().join('|')===keys.slice().sort().join('|');
+  if(!exact(input,['runMinutes','windowMinutes','incidents'])) invalid('Entrada inválida');
+  const {runMinutes,windowMinutes,incidents}=input;
+  const minute=x=>Number.isSafeInteger(x)&&x>=0&&x<=10000000;
+  if(!minute(runMinutes)||!minute(windowMinutes)||windowMinutes===0||runMinutes>windowMinutes||!Array.isArray(incidents)||incidents.length>10000) invalid('Janela ou operação inválida');
+  const byId=new Map(), confirmed=[], unknown=[];
+  for(const i of incidents){
+    if(!exact(i,['id','start','end','cause','confirmed'])||typeof i.id!=='string'||!i.id.trim()||i.id.length>80||typeof i.cause!=='string'||!i.cause.trim()||i.cause.length>120||typeof i.confirmed!=='boolean'||!minute(i.start)||!minute(i.end)||i.start>=i.end||i.end>windowMinutes) invalid('Ocorrência inválida');
+    const row={id:i.id.trim(),start:i.start,end:i.end,cause:i.cause.trim(),confirmed:i.confirmed};
+    if(byId.has(row.id)){
+      if(JSON.stringify(byId.get(row.id))!==JSON.stringify(row)) invalid('ID em conflito: '+row.id);
+      continue;
+    }
+    byId.set(row.id,row);
+    (row.confirmed?confirmed:unknown).push(row);
+  }
+  function union(rows){
+    const groups=[];
+    for(const r of rows.slice().sort((a,b)=>a.start-b.start||a.end-b.end)){
+      const last=groups.at(-1);
+      if(last&&r.start<=last.end) {last.end=Math.max(last.end,r.end);last.ids.push(r.id);}
+      else groups.push({start:r.start,end:r.end,ids:[r.id]});
+    }
+    return groups;
+  }
+  const groups=union(confirmed), stopped=groups.reduce((s,g)=>s+g.end-g.start,0), observed=runMinutes+stopped;
+  if(observed>windowMinutes) invalid('Operação somada às paradas ultrapassa janela');
+  const unobserved=windowMinutes-observed;
+  // Unknown event intervals cannot be verified; they are never counted as confirmed stops.
+  const overlap=union([...confirmed,...unknown]).reduce((s,g)=>s+g.end-g.start,0)-stopped;
+  if(overlap>unobserved) invalid('Ocorrências incertas fora das paradas confirmadas excedem a lacuna não observada');
+  return {
+    windowMinutes,runMinutes,stoppedMinutes:stopped,observedMinutes:observed,unknownMinutes:unobserved,
+    availability:observed===0?null:runMinutes/observed,coverage:observed/windowMinutes,
+    confirmedEvents:confirmed.length,uncertainEvents:unknown.length,duplicateEvents:incidents.length-byId.size,
+    stopGroups:groups.length,groups,naiveStopMinutes:confirmed.reduce((s,i)=>s+i.end-i.start,0)
+  };
+}
+if(typeof module!=='undefined') module.exports={analyze};
+
+const $=id=>document.getElementById(id);
+const initial=()=>[{id:'P-01',start:90,end:120,cause:'Inspeção fictícia',confirmed:true},{id:'P-02',start:110,end:140,cause:'Parada fictícia',confirmed:true},{id:'P-03',start:200,end:215,cause:'Sem confirmação',confirmed:false}];
+let events=initial(),last=null,storageBlocked=false,observedRaw=null;const key='vertice.008.v1';
+try {let raw=localStorage.getItem(key);observedRaw=raw;if(raw!==null){let v=JSON.parse(raw);analyze(v);events=v.incidents; $('window').value=v.windowMinutes;$('run').value=v.runMinutes}}catch{storageBlocked=true;}
+function input(){return {windowMinutes:$('window').valueAsNumber,runMinutes:$('run').valueAsNumber,incidents:events}}
+function render(){
+  $('error').textContent='';$('results').replaceChildren();$('compare').textContent='';last=null;
+  try{if(storageBlocked)throw Error('Registro local não pôde ser lido. Restaure o cenário conscientemente na aba Prova.');let z=analyze(input());last=z;try{if(localStorage.getItem(key)!==observedRaw){storageBlocked=true;last=null;throw Error('OUTRA_ABA')}let raw=JSON.stringify(input());localStorage.setItem(key,raw);observedRaw=raw;$('persist').textContent=''}catch(e){if(storageBlocked)throw Error('Registro alterado em outra aba. Recarregue antes de editar.');$('persist').textContent='Não persistido: exporte antes de fechar.'}
+    let vals=[['Disponibilidade',z.availability===null?'—':(z.availability*100).toFixed(1)+'%'],['Cobertura',(z.coverage*100).toFixed(1)+'%'],['Paradas únicas',z.stoppedMinutes+' min'],['Sem observação',z.unknownMinutes+' min']];
+    for(let [name,v] of vals){let d=document.createElement('div'),s=document.createElement('strong'),l=document.createElement('small');d.className='stat';s.textContent=v;l.textContent=name;d.append(s,l);$('results').append(d)}
+    $('compare').textContent='Soma ingênua: '+z.naiveStopMinutes+' min. União: '+z.stoppedMinutes+' min. '+z.uncertainEvents+' incertas · '+z.duplicateEvents+' repetidas.';
+  }catch(e){$('error').textContent=e.message}
+  $('list').replaceChildren();(storageBlocked?[]:events).forEach((r,i)=>{let d=document.createElement('div'),b=document.createElement('button'),t=document.createElement('span');d.className='row';t.textContent=r.id+' · '+r.start+'–'+r.end+' min · '+r.cause+' · '+(r.confirmed?'Confirmada':'Incerta');b.type='button';b.textContent='Remover '+r.id;b.addEventListener('click',()=>{events.splice(i,1);render()});d.append(t,b);$('list').append(d)})
+}
+for(const el of [$('window'),$('run')]) el.addEventListener('input',render);
+$('form').addEventListener('submit',e=>{e.preventDefault();let row={id:$('eid').value,start:$('start').valueAsNumber,end:$('end').valueAsNumber,cause:$('cause').value,confirmed:$('confirmed').value==='true'};$('formerr').textContent='';try{if(storageBlocked)throw Error('Registro local indisponível.');analyze({...input(),incidents:[...events,row]});events.push(row);$('eid').value='';render()}catch(e){$('formerr').textContent=e.message}});
+for(const b of document.querySelectorAll('[data-tab]')) b.addEventListener('click',()=>{for(const x of document.querySelectorAll('[data-tab]')){x.setAttribute('aria-selected',String(x===b));$(x.dataset.tab).hidden=x!==b}});
+$('sample').addEventListener('click',()=>{if(!confirm('Substituir todos os registros locais pelo cenário fictício?'))return;try{observedRaw=localStorage.getItem(key)}catch{}storageBlocked=false;events=initial();$('window').value=480;$('run').value=390;render();$('exportStatus').textContent=last?($('persist').textContent?'Cenário restaurado apenas na memória.':'Cenário restaurado.'):'Restauração não concluída.'});
+$('export').addEventListener('click',()=>{if(!last){$('exportStatus').textContent='Corrija a janela antes de exportar.';return}let url=URL.createObjectURL(new Blob([JSON.stringify({synthetic:true,input:input(),result:last},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='vertice-008-janela.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('exportStatus').textContent='JSON gerado.'});
+if(typeof window!=='undefined')window.addEventListener('storage',e=>{if(e.key===key){storageBlocked=true;render()}});
+render();
+</script></body></html>

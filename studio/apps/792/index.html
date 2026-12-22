@@ -1,0 +1,86 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2fc"><title>Romaneio · Vértice Studio 792</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f5f2fc;color:#2b2140}main{max-width:640px;padding:18px 16px 100px;margin:auto}h1{font-size:2.05rem;line-height:1.07;letter-spacing:-.055em;margin:10px 0}h2{font-size:1.24rem;margin:0 0 10px}h3{font-size:1.05rem;margin:14px 0 2px}small,.muted{color:#665875}header b{font-size:.75rem;color:#6745a6;text-transform:uppercase;letter-spacing:.1em}.badge{display:inline-block;font-size:.75rem;font-weight:750;background:#e8ddfa;color:#50328c;border-radius:99px;padding:6px 10px}.card{margin:14px 0;padding:18px;background:white;border:1px solid #e8e0f1;border-radius:22px;box-shadow:0 5px 20px #4828790a}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{background:#f5f2fc;border-radius:14px;padding:12px;overflow-wrap:anywhere}.stat strong{display:block;font-size:1.8rem}.stat span{font-size:.8rem}label{display:block;font-size:.88rem;font-weight:650;margin:12px 0 5px}input,button,select{width:100%;font:inherit;border-radius:12px;min-height:48px;padding:10px 12px;color:inherit;border:1px solid #d4c6e7;background:#fff;min-width:0}button{cursor:pointer;border:0;background:#6241a6;color:white;font-weight:700;margin:10px 0 0}button.secondary{background:#eee7f8;color:#432974}button:disabled{opacity:.48;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9674c8;outline-offset:2px}.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;align-items:center;border-bottom:1px solid #eee8f5;padding:10px 0;overflow-wrap:anywhere}.row:last-child{border:0}.row strong{max-width:100%}.ok{color:#176350}.warn{color:#a14a20}.bad{color:#942943}.note,.error{border-radius:14px;padding:12px;font-size:.87rem;background:#eee6fa;border:1px solid #e3d6f7}.error{background:#fce8ef;color:#812b43}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,640px);border:1px solid #e6dfef;border-radius:20px 20px 0 0;background:white;padding:8px 10px max(8px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,1fr);gap:6px}nav button{margin:0;font-size:.85rem;background:transparent;color:#5d526e}nav button[aria-selected=true]{background:#eee5fb;color:#4e2b8a}[hidden]{display:none!important}.scroll{max-height:420px;overflow:auto}</style><meta name="description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:title" content="Romaneio · Vértice Studio 792"><meta property="og:description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:url" content="https://verticelabs.me/studio/apps/792/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/792/"></head>
+<body><div style="max-width:720px;margin:8px auto;padding:0 16px;font:14px system-ui"><a href="/studio/casos/792/">← Conhecer o caso</a></div><main><header><b>Vértice Studio · SENAI #12097</b><h1>Uma peça certa.<br>No pedido certo.</h1><p class="muted">Romaneio · produção personalizada de móveis</p><span class="badge">792 · SIMULAÇÃO LOCAL</span></header>
+<p id="msg" class="note" role="status"></p>
+<section class="card" id="view"><h2>Conferência do pedido fictício</h2><div class="metrics"><div class="stat"><strong id="ready">—</strong><span>Prontas conforme fluxo</span></div><div class="stat"><strong id="expected">—</strong><span>Peças previstas</span></div><div class="stat"><strong id="raw">—</strong><span>Registros de expedição</span></div><div class="stat"><strong id="missing">—</strong><span>Faltantes</span></div></div><p id="verdict" class="note"></p><h3>Por componente</h3><div id="components"></div><p class="muted">A contagem bruta pode coincidir com o pedido mesmo que uma peça esteja ausente. Este controle requer ID, cor, medidas e as quatro etapas, em ordem.</p></section>
+<section class="card" id="register" hidden><h2>Registrar leitura fictícia</h2><form id="eventForm"><label for="eventId">ID da leitura</label><input id="eventId" required maxlength="40" placeholder="EV-001"><label for="id">ID da peça</label><input id="id" required maxlength="40" placeholder="P4"><label for="stage">Setor</label><select id="stage"><option>Corte</option><option>Acabamento</option><option>Montagem</option><option>Expedição</option></select><label for="color">Cor cadastrada</label><input id="color" required maxlength="40" value="BRANCO"><div class="grid"><div><label for="width">Largura (mm)</label><input id="width" inputmode="numeric" required value="600"></div><div><label for="height">Comprimento (mm)</label><input id="height" inputmode="numeric" required value="1000"></div></div><button id="submit">Auditar e salvar</button></form><p class="muted">Divergências e fora de ordem permanecem no histórico, mas não avançam o fluxo. Corrija com novo ID de leitura.</p>
+<details><summary>Adicionar especificação fictícia</summary><form id="specForm"><label for="sid">ID exclusivo da peça</label><input id="sid" required maxlength="40"><label for="stype">Tipo</label><select id="stype"><option>Porta</option><option>Gaveta</option><option>Prateleira</option></select><label for="scolor">Cor</label><input id="scolor" required maxlength="40" value="BRANCO"><div class="grid"><div><label for="swidth">Largura (mm)</label><input id="swidth" required inputmode="numeric" value="600"></div><div><label for="sheight">Comprimento (mm)</label><input id="sheight" required inputmode="numeric" value="1000"></div></div><button class="secondary" id="add">Incluir peça</button></form></details></section>
+<section class="card" id="data" hidden><h2>Rastreabilidade</h2><p class="muted" id="counts"></p><h3>Peças previstas</h3><div class="scroll" id="pieces"></div><h3>Eventos auditados</h3><div class="scroll" id="audit"></div><button class="secondary" id="json">Exportar relatório JSON</button><button class="secondary" id="csv">Exportar auditoria CSV</button><button class="secondary" id="reset">Restaurar exemplo Astra</button></section>
+<aside class="note"><strong>Créditos e limites</strong><br>Sobre o LAB-792 da Astra e modo Romaneio do diário, que comparam componentes e medidas. Este incremento reconcilia pedido, IDs e etapas. Dados fictícios, medidas exatas sem tolerância, cor informada por código; sem scanner, visão, ERP ou liberação de produto real.</aside></main>
+<nav role="tablist"><button role="tab" aria-selected="true" data-tab="view">Visão</button><button role="tab" aria-selected="false" data-tab="register">Registrar</button><button role="tab" aria-selected="false" data-tab="data">Dados</button></nav>
+<script>
+'use strict';
+// Synthetic work-order reconciliation. Based on the Astra LAB-792 count-by-component
+// and diary piece specification; extends both with unique serialized IDs and stage gating.
+const STAGES=['Corte','Acabamento','Montagem','Expedição'];
+const TYPES=['Porta','Gaveta','Prateleira'];
+const code=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(x)&&!/[\r\n]/.test(x);
+const mm=x=>Number.isSafeInteger(x)&&x>=1&&x<=100000;
+const requireOk=(v,msg)=>{if(!v)throw Error(msg)};
+function exact(obj,keys){return obj&&typeof obj==='object'&&!Array.isArray(obj)&&Reflect.ownKeys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k)&&Object.hasOwn(Object.getOwnPropertyDescriptor(obj,k),'value'))}
+function validateSpec(s){requireOk(exact(s,['id','type','color','width','height'])&&code(s.id)&&TYPES.includes(s.type)&&code(s.color)&&mm(s.width)&&mm(s.height),'Especificação inválida');}
+function validateEvent(e){requireOk(exact(e,['eventId','id','stage','color','width','height'])&&code(e.eventId)&&code(e.id)&&STAGES.includes(e.stage)&&code(e.color)&&mm(e.width)&&mm(e.height),'Leitura inválida');}
+function equal(a,b,keys){return keys.every(k=>a[k]===b[k])}
+function summarize(specs,events){
+ requireOk(Array.isArray(specs)&&specs.length>0&&specs.length<=1000,'Romaneio inválido (1–1000 peças)');
+ requireOk(Array.isArray(events)&&events.length<=10000,'Diário inválido (até 10000 eventos)');
+ const map=new Map(),seen=new Map(),audit=[],scanned=new Set();
+ for(const s of specs){validateSpec(s);requireOk(!map.has(s.id),'Identificador de peça duplicado');map.set(s.id,{spec:s,progress:0,hold:false})}
+ let duplicates=0,unknown=0,mismatch=0,outOfOrder=0,rawExpeditions=0,accepted=0,rejected=0;
+ for(const e of events){
+  validateEvent(e);
+  if(seen.has(e.eventId)){requireOk(equal(e,seen.get(e.eventId),['eventId','id','stage','color','width','height']),'Identificador de evento em conflito');duplicates++;continue}
+  seen.set(e.eventId,e);
+  if(e.stage==='Expedição'){rawExpeditions++;scanned.add(e.id)}
+  const p=map.get(e.id);let reason='accepted';
+  if(!p){reason='unknown';unknown++}
+  else if(STAGES.indexOf(e.stage)!==p.progress){reason='out_of_order';outOfOrder++}
+  else if(!equal(e,p.spec,['color','width','height'])){reason='mismatch';mismatch++;p.hold=true}
+  else{p.progress++;p.hold=false}
+  if(reason==='accepted')accepted++;else rejected++;
+  audit.push({eventId:e.eventId,id:e.id,stage:e.stage,reason})
+ }
+ const pieces=Array.from(map.values(),p=>({id:p.spec.id,type:p.spec.type,progress:p.progress,hold:p.hold,nextStage:STAGES[p.progress]??null}));
+ const components=TYPES.map(type=>{const ps=pieces.filter(p=>p.type===type);const ready=ps.filter(p=>p.progress===4).length;return {type,expected:ps.length,ready,missing:ps.length-ready}});
+ const ready=pieces.filter(p=>p.progress===4).length;
+ return {expected:specs.length,ready,missing:specs.length-ready,rawExpeditions,distinctExpeditionIds:scanned.size,unknown,mismatch,outOfOrder,duplicates,accepted,rejected,components,pieces,audit}
+}
+function demo(){
+ const specs=[], events=[];
+ const make=(type,prefix,n,w,h)=>{for(let i=1;i<=n;i++)specs.push({id:prefix+i,type,color:'BRANCO',width:w,height:h})};
+ make('Porta','P',4,600,1000);make('Gaveta','G',6,450,160);make('Prateleira','R',8,500,350);
+ for(const spec of specs){if(spec.id==='P4')continue;for(let i=0;i<STAGES.length;i++)events.push({eventId:spec.id+'-'+i,id:spec.id,stage:STAGES[i],color:spec.color,width:spec.width,height:spec.height})}
+ events.push({eventId:'G7-X',id:'G7',stage:'Expedição',color:'BRANCO',width:450,height:160});
+ return {specs,events}
+}
+if(typeof module!=='undefined')module.exports={summarize,demo,STAGES,TYPES};
+
+const $=id=>document.getElementById(id), KEY='vertice.studio.synthetic.12097.v1';let state=null,raw=null,blocked=false;
+function msg(s,error=false){$('msg').textContent=s;$('msg').className=error?'error':'note'}
+function validate(s){if(!exact(s,['version','specs','events'])||s.version!==1)throw Error('Formato local inválido');summarize(s.specs,s.events);return s}
+function example(){return {version:1,...demo()}}
+function row(parent,left,right,good){const d=document.createElement('div');d.className='row';const a=document.createElement('strong'),b=document.createElement('span');a.textContent=left;b.textContent=right;b.className=good?'ok':'warn';d.append(a,b);parent.append(d)}
+function render(){for(const id of ['submit','add','json','csv'])$(id).disabled=blocked;
+for(const id of ['components','pieces','audit'])$(id).replaceChildren();
+if(blocked){for(const id of ['ready','expected','raw','missing'])$(id).textContent='—';$('verdict').textContent='Análise bloqueada';$('counts').textContent='';return}
+const s=summarize(state.specs,state.events);
+$('ready').textContent=s.ready;$('expected').textContent=s.expected;$('raw').textContent=s.rawExpeditions;$('missing').textContent=s.missing;
+$('verdict').textContent=s.missing===0?'Todas as peças previstas completaram o fluxo simulado.':s.rawExpeditions===s.expected?'Alerta: contagem bruta igual ao pedido, mas '+s.missing+' peça(s) não completaram o fluxo.':s.missing+' peça(s) ainda não completaram o fluxo simulado.';
+for(const c of s.components)row($('components'),c.type,c.ready+'/'+c.expected+' · '+c.missing+' faltam',c.missing===0);
+for(const p of s.pieces)row($('pieces'),p.id+' · '+p.type,p.hold?'Divergência · '+p.nextStage:p.nextStage?'Aguarda '+p.nextStage:'Completa (simulada)',p.nextStage===null);
+const names={accepted:'Conferido',unknown:'ID fora do pedido',mismatch:'Especificação divergente',out_of_order:'Etapa fora de ordem'};
+for(const a of s.audit.toReversed())row($('audit'),a.id+' · '+a.stage,a.eventId+' · '+names[a.reason],a.reason==='accepted');
+$('counts').textContent=s.accepted+' aceitos · '+s.rejected+' recusados · '+s.duplicates+' reenvios idênticos';
+}
+function load(){try{raw=localStorage.getItem(KEY);state=raw===null?example():validate(JSON.parse(raw));blocked=false;render();msg(raw===null?'Exemplo sintético da Astra carregado: 18 peças previstas.':'Diário local validado.')}catch(e){blocked=true;state=null;render();msg('Armazenamento bloqueado. '+e.message+'. Restaure o exemplo apenas se desejar descartar os dados locais.',true)}}
+function save(next,reset=false){if(blocked&&!reset)throw Error('Armazenamento bloqueado');validate(next);if(localStorage.getItem(KEY)!==raw){load();throw Error('Dados mudaram em outra aba; confira e repita.')}const value=JSON.stringify(next);localStorage.setItem(KEY,value);if(localStorage.getItem(KEY)!==value){load();throw Error('Gravação não confirmada.')}state=next;raw=value;blocked=false;render();}
+const number=id=>{if(!/^\d+$/.test($(id).value))throw Error('Use medidas inteiras em mm');return Number($(id).value)};
+$('eventForm').onsubmit=e=>{e.preventDefault();try{const entry={eventId:$('eventId').value,id:$('id').value,stage:$('stage').value,color:$('color').value,width:number('width'),height:number('height')};const next={...state,events:[...state.events,entry]},before=summarize(state.specs,state.events),after=summarize(next.specs,next.events);save(next);const a=after.audit.at(-1);msg(after.duplicates>before.duplicates?'Reenvio idêntico; nenhum avanço extra.':a.reason==='accepted'?'Leitura conferida; etapa avançada.':'Leitura registrada para auditoria, etapa recusada: '+a.reason,a.reason!=='accepted'&&after.duplicates===before.duplicates)}catch(err){msg(err.message,true)}};
+$('specForm').onsubmit=e=>{e.preventDefault();try{const spec={id:$('sid').value,type:$('stype').value,color:$('scolor').value,width:number('swidth'),height:number('sheight')};if(state.events.some(x=>x.id===spec.id))throw Error('ID já apareceu no histórico; use novo ID.');save({...state,specs:[...state.specs,spec]});msg('Especificação adicionada.')}catch(err){msg(err.message,true)}};
+function exportReport(format){try{if(blocked||localStorage.getItem(KEY)!==raw)throw Error('Dados indisponíveis ou alterados; recarregue.');const s=summarize(state.specs,state.events),safe=v=>String(v).startsWith('-')?"'"+v:v;
+const content=format==='json'?JSON.stringify({synthetic:true,demand:12097,...state,...s},null,2):['synthetic,event_id,piece_id,stage,result',...s.audit.map(a=>[true,safe(a.eventId),safe(a.id),a.stage,a.reason].join(','))].join('\r\n');
+const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:format==='json'?'application/json':'text/csv;charset=utf-8'}));a.href=url;a.download='vertice-12097-simulacao.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Exportação '+format.toUpperCase()+' preparada.')}catch(e){msg(e.message,true)}}
+$('json').onclick=()=>exportReport('json');$('csv').onclick=()=>exportReport('csv');$('reset').onclick=()=>{if(confirm('Descartar dados locais deste protótipo?'))try{save(example(),true);msg('Exemplo restaurado.')}catch(e){msg(e.message,true)}};
+for(const btn of document.querySelectorAll('nav button'))btn.onclick=()=>{for(const b of document.querySelectorAll('nav button')){b.setAttribute('aria-selected',String(b===btn));$(b.dataset.tab).hidden=b!==btn}window.scrollTo(0,0)};
+window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null)load()});load();
+</script></body></html>
