@@ -33,6 +33,8 @@ const results = [
             <dl class="tally">
               <div><dt>Planejado</dt><dd data-count="planned" data-value={check.planned}>{check.planned} peças</dd></div>
               <div><dt>Contado</dt><dd data-count="counted" data-value={check.counted}>{check.counted} peças</dd></div>
+              <div><dt>Recibos distintos</dt><dd data-count="receipt-count" data-value={check.receiptCount}>{check.receiptCount}</dd></div>
+              <div><dt>Recibos repetidos ignorados</dt><dd data-count="replayed-receipts" data-value={check.replayedReceipts}>{check.replayedReceipts}</dd></div>
             </dl>
             <p>{explanation}</p>
             <p class="limit"><strong>Faltas:</strong> {check.shortage} · <strong>Sobras:</strong> {check.surplus}</p>

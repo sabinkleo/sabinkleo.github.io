@@ -16,6 +16,9 @@ test('built route shows both decisions, the same totals, and no release claim or
     const expected = runLab(id).stages.dispatchCheck;
     const section = html.match(new RegExp('<article[^>]*data-scenario="?' + id + '"?[^>]*>[\\s\\S]*?<\\/article>'))?.[0];
     assert.ok(section?.includes(expected.status), id);
+    for (const [metric, number] of [['receipt-count', expected.receiptCount], ['replayed-receipts', expected.replayedReceipts]]) {
+      assert.match(section, new RegExp('data-count="?' + metric + '"?[^>]*data-value="?' + number + '"?'));
+    }
     for (const [metric, number] of [['planned', expected.planned], ['counted', expected.counted]]) {
       assert.match(section, new RegExp('data-count="?' + metric + '"?[^>]*data-value="?' + number + '"?'));
     }
@@ -69,6 +72,18 @@ test('Chromium sees both states at 320/360 without JavaScript, overflow or exter
       assert.ok(await page.getByRole('heading', { name: 'Total certo não basta' }).isVisible());
       assert.ok(await page.getByText('Conferência bloqueada', { exact: true }).isVisible());
       assert.ok(await page.getByText('Contagem confere', { exact: true }).isVisible());
+      for (const [scenario, expectedStatus, shortage, surplus] of [
+        ['divergent', 'BLOCKED_DIVERGENCE', 1, 1],
+        ['matched', 'COUNTS_MATCH_ONLY', 0, 0],
+      ]) {
+        const article = page.locator(`article[data-scenario="${scenario}"]`);
+        assert.equal(await article.getAttribute('data-status'), expectedStatus);
+        for (const [metric, value] of [['planned', 10], ['counted', 10], ['receipt-count', 2], ['replayed-receipts', 1]]) {
+          assert.equal(await article.locator(`[data-count="${metric}"]`).getAttribute('data-value'), String(value));
+        }
+        assert.ok(await article.getByText(`Faltas: ${shortage} · Sobras: ${surplus}`, { exact: true }).isVisible());
+      }
+      assert.ok(await page.getByText('não liberou pedidos nem confirmou saída física').isVisible());
       await page.getByRole('link', { name: 'Comparar os resultados' }).click();
       assert.match(page.url(), /#conferencia$/);
       assert.equal(await page.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth), true);
