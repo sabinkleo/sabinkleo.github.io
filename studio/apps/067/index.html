@@ -1,0 +1,71 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Busca documental | Vértice Studio</title><style>
+:root{color-scheme:light;--ink:#211b37;--muted:#6c647e;--accent:#5939b6;--paper:#f7f5fa;--line:#e1dced}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:20px 16px 96px}header{font-weight:750;letter-spacing:.05em;color:var(--accent);font-size:13px}h1{font-size:2rem;line-height:1.05;letter-spacing:-.06em;margin:16px 0 8px}h2{font-size:1.18rem;margin-top:0}p{margin:8px 0}small,.muted{color:var(--muted)}section,.card{background:#fff;border-radius:21px;padding:16px;margin:14px 0;box-shadow:0 3px 15px #30234f0c}a{color:var(--accent)}label{display:block;margin:6px 0;font-weight:600}input,select,button{font:inherit;width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}button{cursor:pointer;font-weight:650}button.primary,nav button[aria-selected=true]{background:var(--accent);color:white}button.secondary{background:#eee9ff;color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{background:#f3f0fb;border-radius:14px;padding:12px;overflow-wrap:anywhere}.stat strong{display:block;font-size:1.5rem}.row{border-top:1px solid var(--line);padding:11px 0}.row button{margin-top:6px}.message{color:#a2232a;font-weight:650;white-space:pre-wrap}nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px max(12px,calc((100vw - 700px)/2));background:#fff;border-top:1px solid var(--line);z-index:2}nav button{flex:1;min-width:0;font-size:.9rem}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1 1 140px} [hidden]{display:none!important}#list{overflow-wrap:anywhere}
+ .wrap{overflow-wrap:anywhere}.row{overflow-wrap:anywhere}</style><meta name="description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:title" content="Busca documental | Vértice Studio"><meta property="og:description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:url" content="https://verticelabs.me/studio/apps/067/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/067/"></head><body><main><header><a href="/studio/">← VÉRTICE STUDIO</a> / 067 · SENAI #12037</header><h1>Busca no catálogo</h1><p>Pesquisa exclusivamente documental em códigos, categorias e termos abstratos de registros inventados. Não localiza elementos físicos nem autoriza decisões. Não insira dados reais.</p>
+<div id="visao"><section><h2>Consultar revisão atual</h2><form id="queryForm"><label>Termos separados por espaço<input id="query" maxlength="120" placeholder="Ex.: ALFA B"></label><button class="primary">Pesquisar</button></form><p id="queryError" class="message"></p><p class="muted">Todos os termos devem ocorrer em código, categoria, termo ou número da revisão. Busca literal sem ranking, sem procurar texto em revisões antigas.</p></section><section><h2>Resultados documentais</h2><div id="results" class="grid"></div><p id="summary" aria-live="polite"></p><div id="rows"></div></section></div>
+<div id="registro" hidden><section><h2>Nova revisão fictícia</h2><form id="form"><label>Código<input id="eid" required pattern="[A-Za-z0-9_-]{1,40}" maxlength="40"></label><div class="grid"><label>Categoria<input id="category" required pattern="[A-Za-z0-9_-]{1,40}" maxlength="40"></label><label>Termo<input id="term" required pattern="[A-Za-z0-9_-]{1,40}" maxlength="40"></label></div><label>Revisão<input id="revision" type="number" min="1" max="1000000" step="1" required></label><label>Contagem declarada (vazio = desconhecido)<input id="qty" type="number" min="0" max="1000000" step="1"></label><label>Referência simbólica<input id="reference" pattern="[A-Za-z0-9_-]{1,40}" maxlength="40"></label><button class="primary">Acrescentar revisão</button></form><p id="error" class="message"></p></section><section><h2>Histórico de códigos fictícios</h2><div id="records"></div></section></div>
+<section><h2>Artefato local</h2><div class="actions"><button id="reset">Restaurar exemplo</button><button id="export" class="secondary">Exportar JSON</button></div><p><a href="/studio/casos/067/">Ver documentação</a></p></section></main><nav><button id="tab1" aria-selected="true">Busca</button><button id="tab2" aria-selected="false">Editar</button></nav><script>'use strict';
+// Reuso conceitual W34 catálogo, W31 conciliação; versões explícitas.
+function catalog(input){
+ const fail=s=>{throw Error(s)},id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(x),int=(x,min)=>Number.isInteger(x)&&x>=min&&x<=1e6,exact=(o,k)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===k.length&&k.every(x=>Object.prototype.hasOwnProperty.call(o,x));
+ if(!exact(input,['items'])||!Array.isArray(input.items)||input.items.length>1000)fail('Manifesto inválido');
+ let duplicates=0;const ids=new Map();
+ for(const r of input.items){if(!exact(r,['id','category','revision','qty','reference'])||!id(r.id)||!id(r.category)||!int(r.revision,1)||!(r.qty===null||int(r.qty,0))||!(r.reference===''||id(r.reference)))fail('Registro inválido');
+ const e={id:r.id,category:r.category,revision:r.revision,qty:r.qty===0?0:r.qty,reference:r.reference},versions=ids.get(e.id)||new Map();
+ if(versions.has(e.revision)){if(JSON.stringify(versions.get(e.revision))!==JSON.stringify(e))fail('Revisão em conflito');duplicates++;continue}versions.set(e.revision,e);ids.set(e.id,versions);
+ }
+ const accum=()=>({count:0,knownQty:0,totalQty:0,unknownCount:0});
+ function add(a,r){a.count++;if(r.qty===null)a.unknownCount++;else a.knownQty+=r.qty;a.totalQty=a.unknownCount?null:a.knownQty}
+ const groupsMap=new Map(),totals=accum(),rows=[];
+ for(const key of [...ids.keys()].sort()){const versions=ids.get(key),e=versions.get(Math.max(...versions.keys())),qty=e.reference?e.qty:null;
+ const r={id:e.id,category:e.category,revision:e.revision,qty,reference:e.reference||null,status:qty===null?'MISSING_DATA':'DECLARED',versionCount:versions.size};
+ rows.push(r);add(totals,r);let group=groupsMap.get(r.category)||accum();add(group,r);groupsMap.set(r.category,group);}
+ const groups=[...groupsMap.keys()].sort().map(category=>({category,...groupsMap.get(category)}));
+ return{rows,groups,totals:{...totals,duplicates},physical:false,decisionAuthorized:false}
+}
+function demo(){return{items:[
+{id:'C1',category:'A',revision:1,qty:5,reference:'R1'},
+{id:'C1',category:'B',revision:2,qty:8,reference:'R2'},
+{id:'C2',category:'A',revision:1,qty:3,reference:'R3'},
+{id:'C2',category:'A',revision:2,qty:null,reference:'R4'},
+{id:'C3',category:'B',revision:1,qty:0,reference:'R5'},
+{id:'C4',category:'A',revision:1,qty:9,reference:''},
+{id:'C3',category:'B',revision:1,qty:0,reference:'R5'}
+]}}
+if(typeof module!=='undefined')module.exports={catalog,demo}
+
+// Extensão W62: pesquisa literal sobre versão atual, sem ranking.
+function search(input){
+ const fail=s=>{throw Error(s)},id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(x),exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.prototype.hasOwnProperty.call(x,y));
+ if(!exact(input,['items','query'])||!Array.isArray(input.items)||input.items.length>1000||typeof input.query!=='string'||input.query.length>120||!(input.query===''||input.query.trim().split(/ +/).every(id)))fail('Pesquisa inválida');
+ const terms=new Map(),projected=[];
+ for(const r of input.items){if(!exact(r,['id','category','revision','qty','reference','term'])||!id(r.id)||!Number.isInteger(r.revision)||!id(r.term))fail('Registro inválido');const k=r.id+':'+r.revision;if(terms.has(k)&&terms.get(k)!==r.term)fail('Termo em conflito');terms.set(k,r.term);projected.push({id:r.id,category:r.category,revision:r.revision,qty:r.qty,reference:r.reference})}
+ const c=catalog({items:projected}),tokens=input.query.toLowerCase().trim().split(/ +/).filter(Boolean),rows=[];
+ let knownQty=0,unknownCount=0;
+ for(const r of c.rows){const term=terms.get(r.id+':'+r.revision),haystack=[r.id,r.category,term,String(r.revision)].map(x=>x.toLowerCase());if(!tokens.every(t=>haystack.some(h=>h.includes(t))))continue;rows.push({...r,term});if(r.qty===null)unknownCount++;else knownQty+=r.qty}
+ return{rows,totalCurrent:c.rows.length,matchedCount:rows.length,knownQty,totalQty:unknownCount?null:knownQty,unknownCount,duplicates:c.totals.duplicates,physical:false,decisionAuthorized:false}
+}
+function searchDemo(){return{query:'ALFA',items:[
+{id:'C1',category:'A',revision:1,qty:5,reference:'R1',term:'ANTIGO'},
+{id:'C1',category:'B',revision:2,qty:8,reference:'R2',term:'ALFA'},
+{id:'C2',category:'A',revision:1,qty:3,reference:'R3',term:'ALFA'},
+{id:'C2',category:'A',revision:2,qty:null,reference:'R4',term:'ALFA'},
+{id:'C3',category:'B',revision:1,qty:0,reference:'R5',term:'BETA'},
+{id:'C4',category:'A',revision:1,qty:9,reference:'',term:'GAMA'},
+{id:'C3',category:'B',revision:1,qty:0,reference:'R5',term:'BETA'}
+]}}
+if(typeof module!=='undefined')module.exports={catalog,search,demo:searchDemo}
+
+const $=id=>document.getElementById(id),fmt=x=>x===null?'Desconhecido':String(x),el=(tag,text,cls)=>{let x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x};
+let input=searchDemo(),last;
+function tab(show){$('visao').hidden=!show;$('registro').hidden=show;$('tab1').setAttribute('aria-selected',show);$('tab2').setAttribute('aria-selected',!show)}
+$('tab1').onclick=()=>tab(true);$('tab2').onclick=()=>tab(false);
+function render(){last=search(input);$('results').replaceChildren();for(let [title,value] of [['Correspondências',last.matchedCount],['Soma conhecida',last.knownQty],['Soma completa',fmt(last.totalQty)],['Lacunas',last.unknownCount]]){let x=el('div',title,'stat');x.append(el('strong',value));$('results').append(x)}
+$('summary').textContent=last.matchedCount+' de '+last.totalCurrent+' códigos · '+last.duplicates+' reenvio(s)';
+$('rows').replaceChildren();for(let r of last.rows){let x=el('div','','row');x.append(el('strong',r.id+' / '+r.category+' · '+r.term),el('p','Contagem: '+fmt(r.qty)+' · Referência: '+(r.reference??'Ausente')),el('small','Revisão '+r.revision+' · '+r.versionCount+' versão(ões) · '+(r.status==='DECLARED'?'Declarado':'Lacuna')));$('rows').append(x)}
+$('records').replaceChildren();input.items.forEach((r,i)=>{let x=el('div',r.id+' / '+r.category+' · '+r.term+' · revisão '+r.revision+' · declaração bruta '+fmt(r.qty)+' · '+(r.reference||'Sem referência'),'row'),copy=el('button','Preparar revisão'),remove=el('button','Remover registro');copy.onclick=()=>{let max=Math.max(...input.items.filter(e=>e.id===r.id).map(e=>e.revision));if(max===1e6){$('error').textContent='Limite de revisões atingido';return}$('eid').value=r.id;$('category').value=r.category;$('term').value=r.term;$('revision').value=max+1;$('qty').value='';$('reference').value='';$('error').textContent='';$('form').scrollIntoView()};remove.onclick=()=>{input.items.splice(i,1);render()};x.append(copy,remove);$('records').append(x)})}
+$('query').value=input.query;$('queryForm').onsubmit=e=>{e.preventDefault();try{let next={...input,query:$('query').value};search(next);input=next;$('queryError').textContent='';render()}catch(err){$('queryError').textContent=err.message}};
+$('eid').addEventListener('input',()=>{for(let k of ['category','term','revision','qty','reference'])$(k).value=''});for(let k of ['category','term','revision','qty'])$(k).addEventListener('input',()=>{$('reference').value=''});
+$('form').onsubmit=e=>{e.preventDefault();try{let r={id:$('eid').value,category:$('category').value,term:$('term').value,revision:Number($('revision').value),qty:$('qty').value===''?null:Number($('qty').value),reference:$('reference').value},next={...input,items:[...input.items,r]};search(next);input=next;$('form').reset();$('error').textContent='';render()}catch(err){$('error').textContent=err.message}};
+$('reset').onclick=()=>{input=searchDemo();$('query').value=input.query;$('form').reset();$('queryError').textContent='';$('error').textContent='';render();tab(true)};
+$('export').onclick=()=>{let url=URL.createObjectURL(new Blob([JSON.stringify({synthetic:true,physical:false,decisionAuthorized:false,input,result:last},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='busca-documental-ficticia.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};render();
+</script></body></html>
