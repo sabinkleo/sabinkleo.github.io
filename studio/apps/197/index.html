@@ -1,0 +1,101 @@
+<!doctype html><html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src 'none'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arquivo de cartões | Vértice Studio</title><meta name="description" content="Catálogo local fictício com revisões, busca e importação estrita."><style>
+:root{color-scheme:light;--ink:#211b37;--muted:#6c647e;--accent:#5939b6;--paper:#f7f5fa;--line:#e1dced}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:20px 16px 96px}header{font-weight:750;letter-spacing:.05em;color:var(--accent);font-size:13px}h1{font-size:2rem;line-height:1.05;letter-spacing:-.06em;margin:16px 0 8px}h2{font-size:1.18rem;margin-top:0}p{margin:8px 0}small,.muted{color:var(--muted)}section,.card{background:#fff;border-radius:21px;padding:16px;margin:14px 0;box-shadow:0 3px 15px #30234f0c}a{color:var(--accent)}label{display:block;margin:6px 0;font-weight:600}input,select,button{font:inherit;width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}button{cursor:pointer;font-weight:650}button.primary,nav button[aria-selected=true]{background:var(--accent);color:white}button.secondary{background:#eee9ff;color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{background:#f3f0fb;border-radius:14px;padding:12px;overflow-wrap:anywhere}.stat strong{display:block;font-size:1.5rem}.row{border-top:1px solid var(--line);padding:11px 0}.row button{margin-top:6px}.message{color:#a2232a;font-weight:650;white-space:pre-wrap}nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px max(12px,calc((100vw - 700px)/2));background:#fff;border-top:1px solid var(--line);z-index:2}nav button{flex:1;min-width:0;font-size:.9rem}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1 1 140px} [hidden]{display:none!important}#list{overflow-wrap:anywhere}
+ .wrap{overflow-wrap:anywhere}.row{overflow-wrap:anywhere}
+/* Mobile intrinsic sizing: preserve full text and controls; never clip horizontal overflow. */
+main,section,.card,form,fieldset,.grid,.stat,.row,.actions,label,nav{min-inline-size:0;max-inline-size:100%}
+main{inline-size:100%}
+.grid>* ,.actions>* ,nav>*{min-inline-size:0;max-inline-size:100%}
+input,select,button,textarea{min-inline-size:0;max-inline-size:100%;inline-size:100%}
+button,label,header,h1,h2,p,small,.stat,.row,.message{overflow-wrap:anywhere;word-break:normal}
+button{white-space:normal}
+.actions button{flex:1 1 min(140px,100%)}
+nav button{flex:1 1 0}
+@media(max-width:480px){main{padding-inline:12px}section,.card{padding-inline:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{padding-inline:12px}}
+</style><meta property="og:title" content="Arquivo de cartões | Vértice Studio"><meta property="og:description" content="Catálogo local fictício com revisões, busca e importação estrita."><meta property="og:url" content="https://verticelabs.me/studio/apps/197/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/197/"></head><body><div style="max-width:720px;margin:8px auto;padding:0 16px;font:14px system-ui"><a href="/studio/casos/197/">← Conhecer o caso</a></div><main><header><a href="/studio/">← VÉRTICE STUDIO</a> / 197 · SENAI #13286</header><h1>Arquivo de cartões</h1><p>Somente metadados fictícios de exemplo. Não digite dados ou documentos reais. Sem upload, rede, autenticação ou arquivo físico.</p><section><h2>Visão geral</h2><p id="summary" aria-live="polite"></p><p id="storageStatus"></p><div id="results" class="grid"></div></section><section><h2>Buscar cartões</h2><form id="queryForm"><label>Termos (todos devem aparecer)<input id="query" maxlength="60"></label><label>Estado<select id="stateFilter"><option value="">Todos</option><option value="ACTIVE">Ativo</option><option value="ARCHIVED">Arquivado</option></select></label><label>Etiqueta<select id="tagFilter"><option value="">Todas</option><option>A</option><option>B</option><option>C</option></select></label><button>Filtrar</button><p id="filterError" role="alert"></p></form><div id="rows"></div></section><section><h2>Cadastro e revisão</h2><p>Identificador D1…D9999. Use apenas títulos Alfa, Beta, Gama, Delta, Épsilon ou Zeta, opcionalmente seguidos por número. Etiquetas A/B/C separadas por vírgula. Referência R1…R9999 ou vazia.</p><form id="docForm"><label>Código<input id="id" required></label><label>Título fictício<input id="title" required></label><label>Etiquetas<input id="tags" placeholder="A,C"></label><label>Referência<input id="reference"></label><button>Salvar nova revisão</button><p id="error" role="alert"></p></form><h2>Arquivar / recuperar</h2><form id="cycleForm"><label>Código<input id="cycleId" required></label><label>Ação<select id="action"><option value="ARCHIVED">Arquivar</option><option value="ACTIVE">Recuperar</option></select></label><button>Registrar ação</button><p id="cycleError" role="alert"></p></form></section><section><h2>Histórico completo</h2><div id="history"></div></section><section><h2>Transferência local</h2><p>Exporte um JSON sintético ou cole aqui uma exportação deste app. Importar substitui o cenário após validação e confirmação; não mescla históricos. Guarde cópia antes.</p><button id="export">Baixar JSON</button><form id="importForm"><label>JSON sintético<textarea id="raw" rows="5" maxlength="1048576"></textarea></label><button>Validar e importar</button><p id="importError" role="alert"></p></form><button id="reset">Restaurar exemplo fictício</button></section></main><script>function assertUnambiguousJSON(raw) {
+  let i=0;
+  function ws(){while(/[\t\n\r ]/.test(raw[i]||'')&&i<raw.length)i++}
+  function string(){
+    const start=i++;
+    while(i<raw.length){
+      if(raw[i]==='\\'){i+=2;continue}
+      if(raw[i++]==='"')return JSON.parse(raw.slice(start,i));
+    }
+    throw Error('String JSON inválida.');
+  }
+  function value(depth){
+    if(depth>128)throw Error('JSON aninhado demais.');
+    ws();const c=raw[i];
+    if(c==='"'){string();return}
+    if(c==='{'){
+      i++;ws();const keys=new Set();if(raw[i]==='}'){i++;return}
+      while(i<raw.length){
+        ws();const key=string();if(keys.has(key))throw Error('Chave JSON duplicada.');
+        keys.add(key);ws();i++;value(depth+1);ws();
+        if(raw[i++]==='}')return;
+      }
+    }else if(c==='['){
+      i++;ws();if(raw[i]===']'){i++;return}
+      while(i<raw.length){value(depth+1);ws();if(raw[i++]===']')return}
+    }else{
+      while(i<raw.length&&!/[\t\n\r ,\]}]/.test(raw[i]))i++;
+      return;
+    }
+    throw Error('JSON inválido.');
+  }
+  value(0);ws();if(i!==raw.length)throw Error('JSON inválido.');
+}
+const titles=['Alfa','Beta','Gama','Delta','Épsilon','Zeta'], tags=['A','B','C'], states=['ACTIVE','ARCHIVED'];
+const exact=(o,k)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===k.length&&k.every(x=>Object.hasOwn(o,x));
+const norm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+function catalogHistory(input){
+ if(!exact(input,['events','query','stateFilter','tagFilter'])||!Array.isArray(input.events)||input.events.length>1000||typeof input.query!=='string'||!/^[\p{L}\p{M}0-9 -]{0,60}$/u.test(input.query)||!['',...states].includes(input.stateFilter)||!['',...tags].includes(input.tagFilter))throw Error('Cenário inválido');
+ const ids=new Map();let duplicates=0;
+ for(const e of input.events){
+  if(!exact(e,['id','revision','title','tags','state','reference'])||typeof e.id!=='string'||!/^D[1-9][0-9]{0,3}$/.test(e.id)||!Number.isInteger(e.revision)||e.revision<1||e.revision>1000||typeof e.title!=='string'||! /^(Alfa|Beta|Gama|Delta|Épsilon|Zeta)( [1-9][0-9]{0,3})?$/.test(e.title)||!Array.isArray(e.tags)||e.tags.length>3||!e.tags.every(t=>tags.includes(t))||new Set(e.tags).size!==e.tags.length||!states.includes(e.state)||typeof e.reference!=='string'||! /^(R[1-9][0-9]{0,3})?$/.test(e.reference))throw Error('Registro fictício inválido');
+  const r={id:e.id,revision:e.revision,title:e.title,tags:[...e.tags].sort(),state:e.state,reference:e.reference},m=ids.get(r.id)||new Map();
+  if(m.has(r.revision)){if(JSON.stringify(m.get(r.revision))!==JSON.stringify(r))throw Error('Revisão em conflito');duplicates++}else m.set(r.revision,r);ids.set(r.id,m);
+ }
+ const rows=[];
+ for(const id of [...ids.keys()].sort()){
+  const history=[...ids.get(id).values()].sort((a,b)=>a.revision-b.revision);let prev;
+  for(const [i,r] of history.entries()){
+   if(r.revision!==i+1)throw Error('Lacuna de revisão');
+   if(!prev&&r.state!=='ACTIVE'||prev?.state==='ARCHIVED'&&r.state==='ARCHIVED')throw Error('Transição inválida');
+   if(prev&&prev.state!==r.state&& (prev.title!==r.title||JSON.stringify(prev.tags)!==JSON.stringify(r.tags)||prev.reference!==r.reference))throw Error('Arquivar/restaurar preserva metadados');
+   prev=r;
+  }
+  rows.push({...prev,history});
+ }
+ const words=norm(input.query).trim().split(/ +/).filter(Boolean),visibleRows=rows.filter(r=>words.every(w=>norm([r.id,r.title,...r.tags,r.reference].join(' ')).includes(w))&&(!input.stateFilter||r.state===input.stateFilter)&&(!input.tagFilter||r.tags.includes(input.tagFilter)));
+ return {rows,visibleRows,totals:{active:rows.filter(r=>r.state==='ACTIVE').length,archived:rows.filter(r=>r.state==='ARCHIVED').length,missingReference:rows.filter(r=>!r.reference).length,revisions:input.events.length-duplicates,duplicates},synthetic:true,decisionAuthorized:false,shared:false};
+}
+function demo(){const e=(id,revision,title,tags,state,reference)=>({id,revision,title,tags,state,reference});return{events:[e('D1',1,'Alfa',['A'],'ACTIVE','R1'),e('D1',2,'Alfa 2',['A','C'],'ACTIVE','R2'),e('D2',1,'Beta',['B'],'ACTIVE','R3'),e('D2',2,'Beta',['B'],'ARCHIVED','R3'),e('D3',1,'Épsilon',['C'],'ACTIVE','')],query:'',stateFilter:'',tagFilter:''}}
+function envelope(input){return {schema:'vertice-studio-export/v1',demandId:13286,order:197,synthetic:true,decisionAuthorized:false,inputs:input,result:catalogHistory(input)}}
+function canonical(x){return Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x}
+function importEnvelope(raw){
+ if(typeof raw!=='string'||raw.length>1048576)throw Error('Texto acima de 1 Mi caracteres');
+ let v=JSON.parse(raw);assertUnambiguousJSON(raw);
+ if(!exact(v,['schema','demandId','order','synthetic','decisionAuthorized','inputs','result'])||v.schema!=='vertice-studio-export/v1'||v.demandId!==13286||v.order!==197||v.synthetic!==true||v.decisionAuthorized!==false)throw Error('Envelope desta demonstração esperado');
+ if(JSON.stringify(canonical(v.result))!==JSON.stringify(canonical(catalogHistory(v.inputs))))throw Error('Resultado diverge da recomputação');
+ return v.inputs;
+}
+if(typeof module!=='undefined')module.exports={catalogHistory,demo,envelope,importEnvelope};
+
+const $=id=>document.getElementById(id),el=(tag,text,cls)=>{let x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x},storageKey='vertice-w190-synthetic-v1';
+let input=demo(),last;
+function restore(){try{let s=localStorage.getItem(storageKey);if(s!==null){input=importEnvelope(s);$('storageStatus').textContent='Cenário fictício restaurado.'}}catch(e){$('storageStatus').textContent='Cópia local inválida; exemplo exibido. O próximo salvamento substitui a cópia.'}}
+function render(){last=catalogHistory(input);const t=last.totals;$('summary').textContent=t.active+' ativos · '+t.archived+' arquivados · '+t.revisions+' revisões';$('results').replaceChildren(el('p','Referências ausentes: '+t.missingReference,'stat'),el('p','Reenvios: '+t.duplicates,'stat'));$('rows').replaceChildren();$('history').replaceChildren();for(let r of last.visibleRows){let c=el('div',r.id+' · '+r.title+' · '+r.state,'row');c.append(el('p','Etiquetas: '+(r.tags.join(', ')||'—')+' · Ref: '+(r.reference||'Lacuna')+' · Rev '+r.revision));$('rows').append(c)}if(!last.visibleRows.length)$('rows').append(el('p','Nenhum cartão encontrado.'));for(let r of last.rows)for(let e of r.history)$('history').append(el('p',e.id+' · v'+e.revision+' · '+e.title+' · '+e.state+' · '+(e.tags.join(',')||'—')+' · '+(e.reference||'Lacuna'),'row'));for(let k of ['query','stateFilter','tagFilter'])$(k).value=input[k]}
+function commit(next){const e=envelope(next);input=next;try{localStorage.setItem(storageKey,JSON.stringify(e));$('storageStatus').textContent='Cenário fictício salvo localmente.'}catch(e){$('storageStatus').textContent='Sem persistência; alterações apenas nesta sessão.'}render()}
+function submit(id,error,action){$(id).onsubmit=e=>{e.preventDefault();try{const next=action();if(next===null)return;commit(next);if(id!=='queryForm')$(id).reset();$(error).textContent=''}catch(e){$(error).textContent=e.message;if(id==='queryForm')for(let k of ['query','stateFilter','tagFilter'])$(k).value=input[k]}}}
+const val=id=>$(id).value;
+submit('queryForm','filterError',()=>({...input,query:val('query'),stateFilter:val('stateFilter'),tagFilter:val('tagFilter')}));
+submit('docForm','error',()=>{let id=val('id'),r=last.rows.find(x=>x.id===id);if(r?.state==='ARCHIVED')throw Error('Recupere o cartão antes de revisar');let t=val('tags').trim();return {...input,events:[...input.events,{id,revision:(r?.revision||0)+1,title:val('title'),tags:t?t.split(',').map(x=>x.trim()):[],state:'ACTIVE',reference:val('reference')}]}});
+$('id').addEventListener('input',()=>{for(let k of ['title','tags','reference'])$(k).value=''});
+for(let k of ['title','tags'])$(k).addEventListener('input',()=>{$('reference').value=''});
+submit('cycleForm','cycleError',()=>{let r=last.rows.find(x=>x.id===val('cycleId')),state=val('action');if(!r||!states.includes(state)||r.state===state)throw Error('Ação não aplicável');let {history,...e}=r;return {...input,events:[...input.events,{...e,revision:e.revision+1,state}]}});
+submit('importForm','importError',()=>{let next=importEnvelope(val('raw'));return confirm('Substituir todo o cenário fictício atual?')?next:null});
+function exportEnvelope(){return envelope(input)}
+$('export').onclick=()=>{let url=URL.createObjectURL(new Blob([JSON.stringify(exportEnvelope(),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='arquivo-ficticio-197.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('reset').onclick=()=>{if(!confirm('Restaurar exemplo fictício?'))return;commit(demo());for(let k of ['docForm','cycleForm','importForm'])$(k).reset();for(let k of ['error','cycleError','importError','filterError'])$(k).textContent=''};
+restore();render();
+</script></body></html>
