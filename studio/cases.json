@@ -10993,5 +10993,225 @@
     ],
     "next": "Explorar apenas exemplos matemáticos fictícios, sem aplicação técnica real.",
     "scope": "partial_prototype"
+  },
+  {
+    "id": 12858,
+    "n": 113,
+    "order": 113,
+    "mode": "stock",
+    "synthetic": true,
+    "title": "Reposição de pastilhas de corte",
+    "problem": "Uma planilha mostra o último saldo digitado. Registre primeiro o mínimo por modelo, depois entradas e saídas. O aviso aparece no limite ou abaixo dele.",
+    "example": "Mínimo 5, entrada de 14 e saída de 9 deixam 5 pastilhas e ativam a reposição.",
+    "ideas": [
+      [
+        "Experimento 1",
+        "Contar divergências por modelo de pastilha"
+      ],
+      [
+        "Experimento 2",
+        "Simular consumo durante o prazo de compra"
+      ],
+      [
+        "Experimento 3",
+        "Medir alertas após um recebimento"
+      ]
+    ],
+    "limits": "Cenário sintético, armazenado em um navegador. Sem sincronização, comando de equipamento ou validação física.",
+    "history": [
+      "Klein definiu o desafio e pediu reaproveitamento no Studio.",
+      "Astra adaptou o Diário ao cenário e isolou os dados por estudo.",
+      "A fila coordenada com Tamá orientou a divisão dos IDs."
+    ],
+    "scope": "synthetic_prototype",
+    "client": "SENAI · Operações",
+    "desc": "Uma planilha mostra o último saldo digitado. Registre primeiro o mínimo por modelo, depois entradas e saídas. O aviso aparece no limite ou abaixo dele.",
+    "next": "Contar divergências por modelo de pastilha",
+    "proof": [
+      [
+        "5",
+        "cenários sintéticos"
+      ],
+      [
+        "0",
+        "pilotos físicos"
+      ]
+    ]
+  },
+  {
+    "id": 13006,
+    "n": 128,
+    "order": 128,
+    "mode": "stock",
+    "synthetic": true,
+    "title": "Almoxarifado de serigrafia",
+    "problem": "Separar cor, material e embalagem evita somar insumos incompatíveis. Cadastre um mínimo para cada código. Registre somente embalagens inteiras.",
+    "example": "Entrada de 12 latas e saída de 4 deixam 8. Uma segunda cor usa outro código e começa em zero.",
+    "ideas": [
+      [
+        "Experimento 1",
+        "Conferir saldo de latas por cor"
+      ],
+      [
+        "Experimento 2",
+        "Comparar rolos inteiros com frações físicas"
+      ],
+      [
+        "Experimento 3",
+        "Medir sobras por tamanho de embalagem"
+      ]
+    ],
+    "limits": "Cenário sintético, armazenado em um navegador. Sem sincronização, comando de equipamento ou validação física.",
+    "history": [
+      "Klein definiu o desafio e pediu reaproveitamento no Studio.",
+      "Astra adaptou o Diário ao cenário e isolou os dados por estudo.",
+      "A fila coordenada com Tamá orientou a divisão dos IDs."
+    ],
+    "scope": "synthetic_prototype",
+    "client": "SENAI · Operações",
+    "desc": "Separar cor, material e embalagem evita somar insumos incompatíveis. Cadastre um mínimo para cada código. Registre somente embalagens inteiras.",
+    "next": "Conferir saldo de latas por cor",
+    "proof": [
+      [
+        "5",
+        "cenários sintéticos"
+      ],
+      [
+        "0",
+        "pilotos físicos"
+      ]
+    ]
+  },
+  {
+    "id": 13675,
+    "n": 691,
+    "order": 691,
+    "mode": "stop",
+    "synthetic": true,
+    "title": "Histórico de um torno",
+    "problem": "Ordens soltas escondem o custo acumulado das falhas. Registre cada intervenção do torno e use a área de manutenção para programar retornos.",
+    "example": "Uma troca de rolamento de 30 min e R$ 120 seguida de um ajuste de 10 min sem custo resulta em 40 min e R$ 120.",
+    "ideas": [
+      [
+        "Experimento 1",
+        "Comparar duração por causa no torno"
+      ],
+      [
+        "Experimento 2",
+        "Conferir custos contra as ordens"
+      ],
+      [
+        "Experimento 3",
+        "Medir reincidência após revisão preventiva"
+      ]
+    ],
+    "limits": "Cenário sintético, armazenado em um navegador. Sem sincronização, comando de equipamento ou validação física.",
+    "history": [
+      "Klein definiu o desafio e pediu reaproveitamento no Studio.",
+      "Astra adaptou o Diário ao cenário e isolou os dados por estudo.",
+      "A fila coordenada com Tamá orientou a divisão dos IDs."
+    ],
+    "scope": "synthetic_prototype",
+    "client": "SENAI · Operações",
+    "desc": "Ordens soltas escondem o custo acumulado das falhas. Registre cada intervenção do torno e use a área de manutenção para programar retornos.",
+    "next": "Comparar duração por causa no torno",
+    "proof": [
+      [
+        "5",
+        "cenários sintéticos"
+      ],
+      [
+        "0",
+        "pilotos físicos"
+      ]
+    ]
+  },
+  {
+    "id": 13367,
+    "n": 737,
+    "order": 737,
+    "mode": "stop",
+    "synthetic": true,
+    "title": "Intervenções por ativo",
+    "problem": "Um relatório global mistura máquinas. Separe os códigos e repita a referência da ordem ao registrar a parada. Consulte pendências na área de manutenção.",
+    "example": "No ativo A, uma falha de alimentação com 18 min de parada custa R$ 45. Uma intervenção no ativo B não altera esse total.",
+    "ideas": [
+      [
+        "Experimento 1",
+        "Conferir ordens abertas por equipamento"
+      ],
+      [
+        "Experimento 2",
+        "Comparar tempos de intervenção por ativo"
+      ],
+      [
+        "Experimento 3",
+        "Medir proporção de eventos com ordem correspondente"
+      ]
+    ],
+    "limits": "Cenário sintético, armazenado em um navegador. Sem sincronização, comando de equipamento ou validação física.",
+    "history": [
+      "Klein definiu o desafio e pediu reaproveitamento no Studio.",
+      "Astra adaptou o Diário ao cenário e isolou os dados por estudo.",
+      "A fila coordenada com Tamá orientou a divisão dos IDs."
+    ],
+    "scope": "synthetic_prototype",
+    "client": "SENAI · Operações",
+    "desc": "Um relatório global mistura máquinas. Separe os códigos e repita a referência da ordem ao registrar a parada. Consulte pendências na área de manutenção.",
+    "next": "Conferir ordens abertas por equipamento",
+    "proof": [
+      [
+        "5",
+        "cenários sintéticos"
+      ],
+      [
+        "0",
+        "pilotos físicos"
+      ]
+    ]
+  },
+  {
+    "id": 12845,
+    "n": 879,
+    "order": 879,
+    "mode": "loss",
+    "synthetic": true,
+    "title": "Descarte por etapa",
+    "problem": "Pesar somente o descarte final oculta a origem. Use o mesmo código para somar perdas de uma janela e detalhe cada etapa.",
+    "example": "Corte com 4 kg e embalagem com 1 kg somam 5 kg. A primeira etapa responde por 80% da massa.",
+    "ideas": [
+      [
+        "Experimento 1",
+        "Comparar massa separada com o total coletado"
+      ],
+      [
+        "Experimento 2",
+        "Verificar a etapa líder em três janelas"
+      ],
+      [
+        "Experimento 3",
+        "Quantificar registros classificados como Outra"
+      ]
+    ],
+    "limits": "Cenário sintético, armazenado em um navegador. Sem sincronização, comando de equipamento ou validação física.",
+    "history": [
+      "Klein definiu o desafio e pediu reaproveitamento no Studio.",
+      "Astra adaptou o Diário ao cenário e isolou os dados por estudo.",
+      "A fila coordenada com Tamá orientou a divisão dos IDs."
+    ],
+    "scope": "synthetic_prototype",
+    "client": "SENAI · Operações",
+    "desc": "Pesar somente o descarte final oculta a origem. Use o mesmo código para somar perdas de uma janela e detalhe cada etapa.",
+    "next": "Comparar massa separada com o total coletado",
+    "proof": [
+      [
+        "5",
+        "cenários sintéticos"
+      ],
+      [
+        "0",
+        "pilotos físicos"
+      ]
+    ]
   }
 ]

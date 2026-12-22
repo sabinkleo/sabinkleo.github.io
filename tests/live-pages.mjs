@@ -6,10 +6,21 @@ const worker = 'https://vertice-technical-triage-pages.sabino-fabio.workers.dev'
 const browser = await chromium.launch({channel: 'chrome'});
 try {
   const page = await browser.newPage({viewport: {width: 360, height: 800}});
+  for(const n of [113,128,691,737,879])for(const type of ['apps','casos']){
+    const route='/studio/'+type+'/'+n+'/';
+    const res=await page.goto(site+route,{waitUntil:'domcontentloaded'});
+    console.log(route,res.status());assert.equal(res.status(),200,route);
+    await page.locator(type==='apps'?'#summary':'h1').waitFor();
+  }
   const obsoleteRequests = [];
   page.on('request', req => { if(new URL(req.url()).pathname === '/api/ai') obsoleteRequests.push(req.url()); });
   for (const route of ['/', '/pt/', '/pt/catalogo/', '/en/', '/en/lab', '/en/teardown', '/crm/']) {
-    const response = await page.goto(site + route, {waitUntil: 'domcontentloaded'});
+    let response;
+    for(let attempt=0;attempt<3;attempt++){
+      response=await page.goto(site+route,{waitUntil:'domcontentloaded'});
+      if(![502,503,504].includes(response.status()))break;
+      console.log(route,'transient',response.status());await new Promise(resolve=>setTimeout(resolve,1500));
+    }
     console.log(route, response?.status());
     assert.equal(response?.status(), 200, route);
     assert.equal(new URL(page.url()).origin, site);
