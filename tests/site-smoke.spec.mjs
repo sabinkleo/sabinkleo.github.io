@@ -1078,3 +1078,26 @@ test('Studio oficina: cenários, limites e exportação em tela estreita', async
     else await expect(page.locator('#save')).toBeDisabled();
   }
 });
+
+test('Oficina: estoque persistente, ordens e faixa de leitura',async({page})=>{
+ await page.setViewportSize({width:320,height:760});
+ await page.goto(origin+'/studio/oficina/');
+ await page.getByRole('link',{name:'Abrir diário local'}).click();
+ const save=async ref=>{await page.fill('#ref',ref);await page.click('#save')};
+ await page.fill('#qty','4');await save('E1');
+ await page.reload();await expect(page.locator('#summary')).toContainText('4 un.');
+ await page.selectOption('#action','Saída');await page.fill('#qty','5');await save('S1');
+ await expect(page.locator('#feedback')).toContainText('Saldo insuficiente');
+ await page.fill('#code','CX-02');await expect(page.locator('#summary')).toContainText('0 un.');
+ await page.selectOption('#mode','service');await page.fill('#job','Inspeção');await page.fill('#due','2025-01-01');await save('OS1');
+ await expect(page.locator('#summary')).toContainText('1 abertas');
+ await page.selectOption('#action','Concluir ordem');await save('OS1');
+ await expect(page.locator('#summary')).toContainText('0 abertas');
+ await page.selectOption('#mode','read');
+ for(const [k,v] of Object.entries({low:'-5',high:'10',value:'9',margin:'2'}))await page.fill('#'+k,v);
+ await save('T1');await expect(page.locator('#summary')).toContainText('Inconclusivo');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ const pending=page.waitForEvent('download');await page.click('#export');
+ const data=JSON.parse(readFileSync(await (await pending).path(),'utf8'));
+ expect(data.events.map(x=>x.ref)).toEqual(['T1']);
+});
