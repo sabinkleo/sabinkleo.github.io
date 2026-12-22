@@ -2017,5 +2017,410 @@
     ],
     "next": "Revisão por profissionais habilitados para qualquer atividade industrial real.",
     "scope": "partial_prototype"
+  },
+  {
+    "n": 20,
+    "id": 12712,
+    "client": "SENAI · Ferramentas",
+    "title": "Trilha de ferramentas",
+    "desc": "Entradas, saídas e janela declarada.",
+    "problem": "A demanda busca melhorar controle de ferramentas de alto valor, reduzir perdas e evitar registros imprecisos especialmente fora do horário comercial.",
+    "history": [
+      "Klein pediu unificação de inventário e rastreabilidade.",
+      "Astra recuperou o brief; módulos QR 001 e cilindros 016 fornecem conceitos.",
+      "Tamá acrescentou custódia fictícia, transições administrativas, janela declarada, pendência e confirmação explícita sem autenticar pessoa."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "24/24",
+        "interface independente"
+      ],
+      [
+        "108",
+        "motor autoral"
+      ]
+    ],
+    "example": "Três IDs: um disponível, um retirado, um pendente. Um uso fora da janela declarado e uma retirada incerta fora da janela; pendência bloqueia indicação de disponibilidade.",
+    "limits": "Recorte sintético responsivo; códigos não identificam pessoas reais, sem integração, autenticação, autorização de uso ou segurança.",
+    "ideas": [
+      [
+        "Conciliação",
+        "Simular retirada, uso e retorno sem compensar pendências."
+      ],
+      [
+        "Janela",
+        "Separar eventos fora do horário declarado em dados sintéticos."
+      ],
+      [
+        "Validação",
+        "Auditar identificação e registros autorizados sem rastrear pessoas desnecessariamente."
+      ]
+    ],
+    "next": "Definir sistema autorizado de identificação e integração antes de piloto.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 804,
+    "id": 12295,
+    "client": "SENAI · Produção",
+    "title": "Fluxo fictício de calçados",
+    "desc": "Cinco etapas e efeitos da qualidade.",
+    "problem": "O brief pede otimizar etapas manuais de separação, corte, pesponto, montagem e acabamento. Recorte abstrato de fluxo com retrabalho e evidência declarada.",
+    "history": [
+      "Klein pediu combinar módulos de fluxo.",
+      "Astra recuperou o brief; W9 oferece WIP, W8 rastreamento e W3 retrabalho.",
+      "Tamá comparou cenário nominal e retenções/retrabalho em cinco etapas com mesma capacidade."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "22/22",
+        "interface independente"
+      ],
+      [
+        "9494",
+        "motor autoral"
+      ]
+    ],
+    "example": "Oito itens em dez intervalos: fluxo nominal sete completos, declarado três, dois retrabalhos, duas retenções. Pesponto e montagem empatam menor capacidade nominal.",
+    "limits": "Atendimento parcial: cenário abstrato, sem máquina, operação física, parâmetros ou ergonomia, não demonstra produtividade real.",
+    "ideas": [
+      [
+        "Carga por etapa",
+        "Comparar fila e completude por registro fictício."
+      ],
+      [
+        "Retrabalho",
+        "Inserir evidência ausente e medir pendência."
+      ],
+      [
+        "Validação industrial",
+        "Revisar processos reais com profissionais antes de piloto."
+      ]
+    ],
+    "next": "Obter parâmetros administrativos, capacidade e avaliação técnica autorizada.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1568,
+    "id": 13289,
+    "client": "SENAI · Expedição",
+    "title": "Checklist de informações da carga",
+    "desc": "Presença, legibilidade e responsabilidade.",
+    "problem": "O brief relata dificuldade na compreensão e processamento das informações durante carregamento. Recorte de checklist administrativo por volume.",
+    "history": [
+      "Klein pediu reutilizar soluções.",
+      "O motor 1572 de rastreamento de volumes foi preservado.",
+      "Tamá acrescentou presença, legibilidade declarada, responsabilidade abstrata, espera e retrabalho documental; nunca libera expedição."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "22/22",
+        "interface independente"
+      ],
+      [
+        "2197",
+        "cenários autorais"
+      ]
+    ],
+    "example": "Baseline mostra um volume, mas checklist nenhum completo: quatro campos pendentes, um retrabalho e uma duplicata. Rótulo pronto para revisão não autoriza ação.",
+    "limits": "Recorte sintético responsivo, sem dados reais, ERP, documento fiscal, veículo, operação ou autorização de carregamento.",
+    "ideas": [
+      [
+        "Clareza",
+        "Comparar registros de informação incompleta."
+      ],
+      [
+        "Retrabalho",
+        "Medir reenvios e correções fictícias."
+      ],
+      [
+        "Responsabilidade",
+        "Validar campos e responsáveis autorizados antes de piloto."
+      ]
+    ],
+    "next": "Validar formulário e fluxo documental com equipe responsável.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 21,
+    "id": 12758,
+    "client": "SENAI · Inspeção documental",
+    "title": "Inspeção documental por revisão",
+    "desc": "Equipamento, campo, referência e lacunas.",
+    "problem": "O brief busca padronizar registros, rastrear status e disponibilizar informações de máquinas agrícolas. Recorte: evidências documentais por revisão e equipamento abstrato.",
+    "history": [
+      "Klein pediu unificar registros.",
+      "Astra recuperou o brief; W12 e W13 lidam com revisão e cobertura documental.",
+      "Tamá implementou matriz de campos abstratos, última referência, ausência, divergência e conflito, sem inferir condição mecânica."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "28/28",
+        "interface independente"
+      ],
+      [
+        "110",
+        "motor autoral"
+      ]
+    ],
+    "example": "Duas máquinas fictícias e três campos cada: um declarado, um divergente, um pendente, três sem registro atual; uma referência anterior excluída.",
+    "limits": "Atendimento parcial, sem inspeção física, condição, segurança, aptidão, operação, procedimento ou disponibilidade real de máquina.",
+    "ideas": [
+      [
+        "Cobertura",
+        "Comparar revisão anterior e atual sem converter ausência em conformidade."
+      ],
+      [
+        "Conflitos",
+        "Testar referências duplicadas/divergentes."
+      ],
+      [
+        "Revisão profissional",
+        "Validar matriz autorizada antes de piloto."
+      ]
+    ],
+    "next": "Obter requisitos e revisar com profissional competente; não operar por este protótipo.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 805,
+    "id": 12502,
+    "client": "SENAI · Dados energéticos",
+    "title": "Retrospectiva de energia declarada",
+    "desc": "Comparabilidade, diferença e incerteza.",
+    "problem": "O brief relata dificuldade para quantificar perda de produção associada a observações térmicas em fotovoltaicos. Recorte de diferença retrospectiva entre energia esperada/medida fictícias e observações simbólicas.",
+    "history": [
+      "Klein pediu ferramentas verificáveis sem bancada.",
+      "Astra recuperou o brief; W4 mostra incerteza e W6 separa sinais declarados.",
+      "Tamá calcula diferença entre pares comparáveis, exclui lacunas e não atribui causalidade a observação térmica."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "21/21",
+        "interface independente"
+      ],
+      [
+        "10828",
+        "motor autoral"
+      ]
+    ],
+    "example": "Cinco observações: diferença bruta 700 Wh em quatro pares; diferença 200 Wh em três pares comparáveis. Margem conhecida em dois, intervalo agregado desconhecido.",
+    "limits": "Atendimento parcial: energia fictícia e rótulos simbólicos, sem diagnóstico, níveis térmicos, dados elétricos, manutenção, causa de perda, instalação ou segurança.",
+    "ideas": [
+      [
+        "Comparabilidade",
+        "Testar exclusão de pares não comparáveis."
+      ],
+      [
+        "Incerteza",
+        "Preservar margem ausente sem inventar intervalo."
+      ],
+      [
+        "Revisão técnica",
+        "Avaliar requisitos com profissionais habilitados sem recomendar intervenção."
+      ]
+    ],
+    "next": "Obter dados autorizados e análise especializada antes de interpretação real.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1567,
+    "id": 13270,
+    "client": "SENAI · Documentação",
+    "title": "Inventário de revisões",
+    "desc": "Comparar versões de fichas abstratas.",
+    "problem": "O brief descreve divergências entre documentação técnica de painéis elétricos e alterações. Recorte de comparação administrativa de versões de fichas.",
+    "history": [
+      "Klein pediu compartilhar componentes.",
+      "W12/W13 já comparam registros por revisão; motor preservado.",
+      "Tamá criou inventário abstrato de quatro fichas e diff de referências, lacunas e registros de revisão diversa, sem dados elétricos."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "17/17",
+        "interface independente"
+      ],
+      [
+        "100",
+        "pares autorais"
+      ]
+    ],
+    "example": "DOC-01 igual, DOC-02 diferença, DOC-03 lacuna atual, DOC-04 lacuna anterior e um registro de outra revisão. Tudo fictício.",
+    "limits": "Atendimento parcial: não traz documentação elétrica real, circuito, proteção, instalação, painel técnico, instrução, diagnóstico, projeto ou conformidade.",
+    "ideas": [
+      [
+        "Diff de revisão",
+        "Separar mudança declarada de lacuna."
+      ],
+      [
+        "Cobertura",
+        "Detectar referências de outra versão."
+      ],
+      [
+        "Revisão profissional",
+        "Conferir documentação autorizada com responsáveis."
+      ]
+    ],
+    "next": "Obter inventário técnico real e revisão competente antes de atualização operacional.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 22,
+    "id": 13023,
+    "client": "SENAI · Documentação SST",
+    "title": "Três trilhas documentais",
+    "desc": "EPI, capacitação crítica e participação mensal.",
+    "problem": "O brief relata falta de integração entre registros de EPI, treinamentos críticos e participação mensal. Recorte de rastreabilidade documental por frente e período fictício.",
+    "history": [
+      "Klein pediu reaproveitamento de matriz documental.",
+      "Astra recuperou o brief; 017 já trata requisitos declarados por perfil.",
+      "Tamá separou três frentes e cruzou a participação mensal por período, referência, lacuna, conflito e pendência."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "27/27",
+        "interface independente"
+      ],
+      [
+        "111",
+        "motor autoral"
+      ]
+    ],
+    "example": "Dois perfis fictícios × quatro registros esperados: três declarados, um pendente, quatro ausentes. Período M-A não compensa M-B.",
+    "limits": "Atendimento parcial: sem avaliação normativa, seleção de EPI, treinamento real, aptidão, comprovação de participação ou autorização de segurança.",
+    "ideas": [
+      [
+        "Cobertura mensal",
+        "Separar períodos sem referência."
+      ],
+      [
+        "Rastreabilidade",
+        "Testar conflitos e registros futuros sem inferir presença."
+      ],
+      [
+        "Validação profissional",
+        "Revisar requisitos oficiais com responsável competente."
+      ]
+    ],
+    "next": "Obter obrigações reais de fonte oficial e validação de SST antes de piloto.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 806,
+    "id": 12621,
+    "client": "SENAI · Acessibilidade",
+    "title": "Barreiras declaradas",
+    "desc": "Solicitações fictícias e revisão humana.",
+    "problem": "O brief busca gestão integrada de demandas de acessibilidade e inclusão. Recorte: registro anônimo de barreiras declaradas e acompanhamento agregado, sem classificação de pessoas.",
+    "history": [
+      "Klein pediu aplicativo funcional e verificável.",
+      "Astra recuperou o brief.",
+      "Tamá implementou categorias explícitas de barreira, ID fictício, revisão humana, status e métricas agregadas, sem decisão automatizada ou dados de saúde."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "23/23",
+        "interface independente"
+      ],
+      [
+        "4780",
+        "motor autoral"
+      ]
+    ],
+    "example": "Cinco solicitações fictícias, três revisadas, duas esperando e uma sem categoria informada. Tempo agregado da revisão, não eficiência ou inclusão comprovada.",
+    "limits": "Atendimento parcial: IA/implantação, auditoria WCAG, validação organizacional e inclusão efetiva não demonstradas. Sem nomes, inferência de deficiência, ranking pessoal ou decisão de emprego.",
+    "ideas": [
+      [
+        "Lacunas de processo",
+        "Contar status e categorias sem dados pessoais."
+      ],
+      [
+        "Acessibilidade",
+        "Testar navegação com revisão de especialistas."
+      ],
+      [
+        "Revisão humana",
+        "Definir privacidade e governança antes de uso real."
+      ]
+    ],
+    "next": "Revisão com responsáveis por inclusão e privacidade, sem automatizar decisões pessoais.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1566,
+    "id": 13255,
+    "client": "SENAI · Pesagem administrativa",
+    "title": "Tickets de pesagem",
+    "desc": "Bruto, tara e líquido declarados.",
+    "problem": "O brief aponta demora e erros nas etapas manuais da pesagem rodoviária. Recorte administrativo de ticket e revisão fictícios.",
+    "history": [
+      "Klein pediu ferramentas reutilizáveis.",
+      "W14 pesagem e W11 trilhas oferecem base de agrupamento e idempotência.",
+      "Tamá adicionou bruto/tara/líquido abstratos, confirmação, revisão, lacunas e tempos declarados."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "19/19",
+        "interface independente"
+      ],
+      [
+        "837",
+        "cenários autorais"
+      ]
+    ],
+    "example": "Ticket T01: 120−60=60 versus líquido declarado61; tempo declarado 10→20. T02 incompleto. Uma repetição e um registro antigo.",
+    "limits": "Atendimento parcial: não é balança ou integração real, peso legal, capacidade, placa, autorização de passagem ou segurança do veículo.",
+    "ideas": [
+      [
+        "Conciliação",
+        "Comparar cálculo abstrato com registro declarado."
+      ],
+      [
+        "Cobertura",
+        "Separar ticket incompleto de validado documentalmente."
+      ],
+      [
+        "Fluxo",
+        "Medir tempo administrativo em dados autorizados, sem orientar operação."
+      ]
+    ],
+    "next": "Obter requisitos de integração e validação metrológica/legal por profissionais competentes.",
+    "scope": "partial_prototype"
   }
 ]
