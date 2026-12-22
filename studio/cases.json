@@ -529,5 +529,140 @@
     ],
     "next": "Obter brief do L4OS, materiais autorizados e revisão responsável antes de qualquer comunicação.",
     "scope": "partial_prototype"
+  },
+  {
+    "n": 9,
+    "id": 13069,
+    "client": "SENAI · Produção",
+    "title": "Desperdício por etapa",
+    "desc": "Onde, quanto e por quê se perde massa.",
+    "problem": "O brief pede identificar etapa, quantidade e causa das perdas de extrusão e fabricação de sacos e sacolas. Recorte: um lote sintético reconciliado.",
+    "history": [
+      "Klein pediu integrar os módulos, com prova por ID.",
+      "Astra LAB-9 estima perdas e economia e o Diário registra massa por etapa. A soma simples não controla eventos repetidos nem balanço de entrada.",
+      "Tamá acrescentou massa confirmada/incerta, IDs idempotentes, balanço e Pareto por etapa e causa."
+    ],
+    "proof": [
+      [
+        "10/10",
+        "motor independente"
+      ],
+      [
+        "21/21",
+        "interface independente"
+      ],
+      [
+        "227/227",
+        "motor autoral"
+      ]
+    ],
+    "example": "Entrada 1.000 kg, produto 900 kg, perdas confirmadas 85 kg, incertas 5 kg e lacuna total 15 kg; taxa 8,5%, meta hipotética 5% e potencial bruto R$140.",
+    "limits": "Recorte sintético responsivo ao brief; sem pesagem física, sensores ou diagnóstico causal, custos hipotéticos.",
+    "ideas": [
+      [
+        "Pesagem por lote",
+        "Confrontar massa inicial, final e perdas com registros autorizados."
+      ],
+      [
+        "Pareto por causa",
+        "Comparar classificação cega de perdas entre turnos fictícios."
+      ],
+      [
+        "Duplicidades",
+        "Simular IDs repetidos e medir erros da soma direta."
+      ]
+    ],
+    "next": "Validar a classificação e medir lotes autorizados sem afirmar economia antecipada.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 793,
+    "id": 12108,
+    "client": "SENAI · Montagem",
+    "title": "Ciclo e qualidade",
+    "desc": "Velocidade nominal versus peças conformes.",
+    "problem": "Solufer procura melhorar montagem manual de dobradiças de pino, produtividade, qualidade e ergonomia. Recorte: comparação em amostras fictícias.",
+    "history": [
+      "Klein abriu frente central.",
+      "Astra LAB-793 calcula capacidade teórica por tempo nominal, sem representar retrabalho nem qualidade.",
+      "Tamá acrescentou resultados por peça, segundos de montagem/retrabalho e projeção repetida, evitando declarar melhoria só pela velocidade."
+    ],
+    "proof": [
+      [
+        "8/8",
+        "motor independente"
+      ],
+      [
+        "14/14",
+        "interface independente"
+      ],
+      [
+        "925",
+        "verificações autorais"
+      ]
+    ],
+    "example": "420 min: nominal 525→600, mas conformes projetadas 500→315 devido a retrabalho, refugo e pendência fictícios.",
+    "limits": "Atendimento parcial: simulação de produtividade/qualidade; não projeta equipamento, não avalia ergonomia física, exposição ou segurança, nem prescreve operação.",
+    "ideas": [
+      [
+        "Amostras representativas",
+        "Medir ciclos e retrabalho com parâmetros autorizados."
+      ],
+      [
+        "Aprovação inicial",
+        "Comparar velocidade nominal e qualidade efetiva."
+      ],
+      [
+        "Ergonomia autorizada",
+        "Obter avaliação por profissional qualificado antes de qualquer alteração física."
+      ]
+    ],
+    "next": "Solicitar a avaliação de ergonomia e os requisitos da estação; usar o simulador apenas como hipótese.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1579,
+    "id": 13715,
+    "client": "SENAI · Comercial B2B",
+    "title": "Expansão regional CTI",
+    "desc": "Segmentos, capacidade e evidência de confiança.",
+    "problem": "CTI procura ampliar presença B2B na Grande São Paulo em conectividade, segurança e cloud. Recorte: priorização de regiões e serviços em cenário fictício.",
+    "history": [
+      "Klein abriu frente inversa.",
+      "Astra LAB-1579 compara custo agregado por contato qualificado entre ABC e capital.",
+      "Tamá preservou a comparação e acrescentou seis células, amostra, período, teto, capacidade e sinal de confiança declarado."
+    ],
+    "proof": [
+      [
+        "9/9",
+        "motor independente"
+      ],
+      [
+        "9/9",
+        "interface independente"
+      ],
+      [
+        "4096",
+        "combinações autorais"
+      ]
+    ],
+    "example": "CPL agregado ABC R$30 e capital R$36. ABC/Internet R$25 é bloqueado por confiança não declarada; Capital/Cyber R$30 é primeira revisão.",
+    "limits": "Atendimento parcial: priorização sintética não é campanha, validação de ICP, verba, capacidade, canal, confiança, resultado comercial ou ROI. Nenhum contato enviado.",
+    "ideas": [
+      [
+        "Validação de segmento",
+        "Definir ICP com CTI e comparar amostra mínima por serviço."
+      ],
+      [
+        "Qualidade do contato",
+        "Medir conversão por célula sem prometer resultado."
+      ],
+      [
+        "Provas de confiança",
+        "Revisar materiais e evidências reais autorizadas com responsável."
+      ]
+    ],
+    "next": "Obter ICP, capacidade e restrições de orçamento antes de campanha autorizada.",
+    "scope": "partial_prototype"
   }
 ]
