@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { summarizeInspection } from '../../../tools/senai/inspection-evidence.mjs';
+import { summarizeInspection, summarizeInspectionByCheck } from '../../../tools/senai/inspection-evidence.mjs';
 import { summarizeMaintenanceIndicators } from '../../../tools/senai/maintenance-indicators.mjs';
 
 const interval = (startMinute, endMinute) => ({ startMinute, endMinute });
@@ -17,12 +17,18 @@ const measuredPass = {
 const measuredFail = {
   itemId: 'FICT-ITEM', checkId: 'etiqueta', eventId: 'FICT-EVENT-B', result: 'FAIL', evidenceRef: 'FICT-PROOF-B',
 };
+const inspectionCase = (observations) => ({
+  inspection: summarizeInspection(plan, observations),
+  triage: summarizeInspectionByCheck(plan, observations),
+});
+const checkLabels = { dimensao: 'Dimensão', etiqueta: 'Etiqueta' };
+const percent = new Intl.NumberFormat('pt-BR', { style: 'percent' });
 const cases = [
   {
     id: 'complete',
     title: 'Há medição da parada',
     maintenance: summarizeMaintenanceIndicators({ ...window, planned, observation: [window], failures: [incident] }),
-    inspection: summarizeInspection(plan, [measuredPass, measuredFail]),
+    ...inspectionCase([measuredPass, measuredFail]),
     description: 'O início da parada e o fim do reparo foram registrados no mesmo trecho observado.',
   },
   {
@@ -32,7 +38,7 @@ const cases = [
       ...window, planned, observation: [interval(0, 15), interval(30, 60)],
       failures: [{ ...incident, endMinute: 15, repairObserved: false }],
     }),
-    inspection: summarizeInspection(plan, [measuredPass]),
+    ...inspectionCase([measuredPass]),
     description: 'Só o início e uma parte da parada foram registrados. A lacuna não é tratada como parada nem como tempo disponível.',
   },
 ];
@@ -55,7 +61,7 @@ const inspectionLabel = {
       <h2 id="titulo-cenarios">Duas janelas de 60 minutos</h2>
       <p>Os indicadores abaixo usam apenas o tempo observado fora da parada programada. Não compare como ganho de disponibilidade: as janelas têm coberturas diferentes.</p>
       <div class="scenarios">
-        {cases.map(({ id, title, maintenance, inspection, description }) => (
+        {cases.map(({ id, title, maintenance, inspection, triage, description }) => (
           <article class="case" data-case={id} data-coverage={maintenance.coverage} aria-labelledby={'title-' + id}>
             <p class="stamp">CENÁRIO {id === 'complete' ? '01 / MEDIÇÃO COMPLETA' : '02 / MEDIÇÃO PARCIAL'}</p>
             <h3 id={'title-' + id}>{title}</h3>
@@ -70,6 +76,24 @@ const inspectionLabel = {
             <div class="inspection">
               <h4 data-inspection={inspection.items[0].status}>{inspectionLabel[inspection.items[0].status]}</h4>
               <p>{inspection.checkTotals.pass} conferiu · {inspection.checkTotals.fail} reprovou · {inspection.checkTotals.unknown} sem evidência.</p>
+              <h5>Verificações por tipo</h5>
+              <ul class="check-list">
+                {triage.byCheck.map(check => (
+                  <li data-check={check.checkId} data-pass={check.pass} data-fail={check.fail}
+                    data-unknown={check.unknown} data-determinate={check.determinate}
+                    data-rate={check.determinateFailureRate ?? 'unknown'}
+                    data-no-observation={check.unknownReasons.NO_OBSERVATION}
+                    data-incomplete={check.unknownReasons.INCOMPLETE_EVIDENCE}
+                    data-conflicting={check.unknownReasons.CONFLICTING_OBSERVATIONS}>
+                    <strong>{checkLabels[check.checkId]}</strong>
+                    <p>Conferiram: {check.pass} · Reprovaram: {check.fail} · Sem evidência: {check.unknown}</p>
+                    <p>Falhas entre verificações determinadas: {check.fail} de {check.determinate}</p>
+                    <p data-rate-label>{check.determinateFailureRate === null
+                      ? 'Sem base para taxa' : percent.format(check.determinateFailureRate)}</p>
+                    {check.unknown > 0 && <p data-unknown-breakdown>Sem observação: {check.unknownReasons.NO_OBSERVATION} · Evidência incompleta: {check.unknownReasons.INCOMPLETE_EVIDENCE} · Observações conflitantes: {check.unknownReasons.CONFLICTING_OBSERVATIONS}</p>}
+                  </li>
+                ))}
+              </ul>
             </div>
           </article>
         ))}
@@ -79,6 +103,7 @@ const inspectionLabel = {
       <h2 id="titulo-leitura">Como ler o resultado</h2>
       <p><strong>Reparos censurados não entram no MTTR.</strong> Quando o registro não mostra o início ou o fim do reparo dentro do período observado, não há duração completa para a média.</p>
       <p>Uma inspeção sem evidência não é aprovação nem reprovação. Ver uma parada e uma inspeção reprovada na mesma ficha não demonstra causa.</p>
+      <p>A taxa de falhas considera apenas verificações determinadas (conferiram ou reprovaram). Sem evidência fica fora da taxa; sem verificações determinadas, a taxa não pode ser calculada. A contagem por tipo não mede a taxa de defeitos da produção.</p>
       <p>Dados fictícios. A bancada não autoriza ação física nem libera item. Não representa medição em fábrica.</p>
     </section>
   </main>
@@ -109,5 +134,9 @@ const inspectionLabel = {
   dd { margin: 0; font-size: 1.15rem; font-variant-numeric: tabular-nums; font-weight: 650; }
   .note { color: var(--vl-color-muted); font-size: .92rem; }
   .inspection { border-block-start: 1px solid var(--vl-color-line); padding-block-start: .6rem; margin-block-start: .8rem; }
+  h5 { margin-block: .8rem .35rem; font-size: .95rem; font-weight: 650; }
+  .check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+  .check-list li { border-block-start: 1px solid var(--vl-color-line); padding-block-start: .4rem; min-inline-size: 0; }
+  .check-list p { margin-block: .2rem; }
   @media (min-width: 42rem) { .scenarios { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
