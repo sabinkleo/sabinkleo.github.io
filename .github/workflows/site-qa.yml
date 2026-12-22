@@ -53,6 +53,8 @@ jobs:
         run: node --test --test-timeout=45000 tests/n1-reliability-route.test.mjs
       - name: Validate N1 resource coverage at 320 and 360 pixels
         run: node --test --test-timeout=45000 tests/n1-resource-route.test.mjs
+      - name: Validate the N1 demo index keyboard and mobile navigation
+        run: node --test --test-timeout=45000 tests/n1-demo-index.test.mjs
       - name: Validate offline N1 training and CSV download in Chromium
         run: node --test --test-timeout=45000 tests/n1-offline-receipt.test.mjs
       - name: Start local static server and run Chromium smoke checks
