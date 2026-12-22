@@ -75,6 +75,7 @@ export function runLab(variant = 'divergent') {
         unit: 'pieces', status: dispatchDecision, planned: check.plannedUnits, counted: check.checkedUnits,
         shortage: sumDiscrepancies(check.shortages), surplus: sumDiscrepancies(check.surpluses),
         unknown: sumDiscrepancies(check.unknown),
+        receiptCount: check.receiptCount,
         replayedReceipts: input.dispatch.receipts.length - new Set(input.dispatch.receipts.map(row => row.receiptId)).size,
         acceptance: { plannedEqualsPicked: pickToDispatchConserved, countsMatchBySku: check.status === 'COUNTS_MATCH' },
         releasePerformed: false,
