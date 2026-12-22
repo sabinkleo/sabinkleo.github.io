@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { compareResourceIntervals, summarizeResourceIntervals } from '../tools/senai/resource-intervals.mjs';
+import { compareResourceIntensity, compareResourceIntervals, summarizeResourceIntervals } from '../tools/senai/resource-intervals.mjs';
 
 const at = seconds => new Date(Date.UTC(2026, 0, 1, 0, 0, seconds)).toISOString();
 const r = (seconds, value, extra = {}) => ({ at: at(seconds), value, ...extra });
@@ -131,4 +131,104 @@ test('comparison refuses incomplete coverage even when both duration totals matc
   assert.equal(result.comparable, false);
   assert.equal(result.reason, 'unknown_coverage');
   assert.equal(result.observedDifference, null);
+});
+
+const output = (meter, quantity, options = {}) => ({
+  scope: meter.scope, unit: 'piece', window: { ...meter.window }, quantity, ...options,
+});
+
+test('resource intensity can rise despite a lower absolute observed total', () => {
+  const baseline = input([r(0, 100), r(600, 103), r(1200, 106), r(1800, 109), r(2400, 112)],
+    { window: { start: at(0), end: at(2400) }, maxGapMs: 600_000 });
+  const candidate = input([r(0, 40), r(600, 42), r(1200, 45), r(1800, 47), r(2400, 50)],
+    { window: baseline.window, maxGapMs: 600_000 });
+  const baseOutput = output(baseline, 12);
+  const nextOutput = output(candidate, 5);
+  const original = structuredClone([baseline, candidate, baseOutput, nextOutput]);
+  const result = compareResourceIntensity(baseline, candidate, baseOutput, nextOutput);
+  assert.deepEqual([baseline, candidate, baseOutput, nextOutput], original);
+  assert.deepEqual(result, {
+    comparable: true,
+    reason: null,
+    resourceComparison: compareResourceIntervals(baseline, candidate),
+    outputUnit: 'piece',
+    baselineQuantity: 12,
+    candidateQuantity: 5,
+    baselineIntensity: 1,
+    candidateIntensity: 2,
+    observedIntensityDifference: 1,
+  });
+  assert.equal(result.resourceComparison.observedDifference, -2);
+  assert.equal(Object.hasOwn(result, 'savings'), false);
+  const equalOutput = compareResourceIntensity(baseline, candidate, baseOutput, output(candidate, 12));
+  assert.equal(equalOutput.observedIntensityDifference, 10 / 12 - 1);
+});
+
+test('resource intensity separates measured zero consumption from zero or unknown output', () => {
+  const baseline = input(full);
+  const zeroUse = input(full.map(point => ({ ...point, value: 24 })));
+  const result = compareResourceIntensity(baseline, zeroUse, output(baseline, 3), output(zeroUse, 3));
+  assert.equal(result.comparable, true);
+  assert.equal(result.baselineIntensity, 2);
+  assert.equal(result.candidateIntensity, 0);
+  assert.equal(result.observedIntensityDifference, -2);
+  for (const [a, b, reason] of [
+    [null, 3, 'unknown_output'], [3, null, 'unknown_output'], [null, null, 'unknown_output'],
+    [0, 3, 'zero_output'], [3, 0, 'zero_output'], [0, 0, 'zero_output'], [0, null, 'unknown_output'],
+  ]) {
+    const blocked = compareResourceIntensity(baseline, zeroUse, output(baseline, a), output(zeroUse, b));
+    assert.equal(blocked.comparable, false);
+    assert.equal(blocked.reason, reason);
+    assert.equal(blocked.resourceComparison.comparable, true);
+    assert.deepEqual([blocked.baselineIntensity, blocked.candidateIntensity, blocked.observedIntensityDifference], [null, null, null]);
+  }
+});
+
+test('resource intensity requires compatible output scope, window and unit and keeps meter reason precedence', () => {
+  const baseline = input(full);
+  for (const [options, reason] of [
+    [{ scope: 'other' }, 'output_scope_mismatch'],
+    [{ window: { start: at(0), end: at(20) } }, 'output_window_mismatch'],
+    [{ unit: 'kg' }, 'output_unit_mismatch'],
+  ]) {
+    for (const side of ['baseline', 'candidate']) {
+      const a = output(baseline, 3, side === 'baseline' ? options : {});
+      const b = output(baseline, 3, side === 'candidate' ? options : {});
+      const result = compareResourceIntensity(baseline, baseline, a, b);
+      assert.equal(result.comparable, false);
+      assert.equal(result.reason, reason);
+      assert.equal(result.outputUnit, reason === 'output_unit_mismatch' ? null : 'piece');
+      assert.deepEqual([result.baselineIntensity, result.candidateIntensity, result.observedIntensityDifference], [null, null, null]);
+    }
+  }
+  const mismatches = [
+    [input(full, { scope: 'other' }), 'scope_mismatch'],
+    [input(full, { unit: 'L' }), 'unit_mismatch'],
+    [input(full, { window: { start: at(0), end: at(20) } }), 'window_mismatch'],
+    [input(full, { maxGapMs: 20_000 }), 'coverage_policy_mismatch'],
+    [input([r(0, 24), r(10, null), r(30, 30)]), 'unknown_coverage'],
+    [input([r(0, 24), r(10, 25, { reset: true }), r(20, 27), r(30, 30)]), 'unknown_coverage'],
+    [input([]), 'unknown_coverage'],
+  ];
+  for (const [candidate, reason] of mismatches) {
+    const result = compareResourceIntensity(baseline, candidate, output(baseline, null), output(candidate, 0, { unit: 'kg' }));
+    assert.equal(result.comparable, false);
+    assert.equal(result.reason, reason);
+    assert.deepEqual(result.resourceComparison, compareResourceIntervals(baseline, candidate));
+    assert.deepEqual([result.baselineIntensity, result.candidateIntensity, result.observedIntensityDifference], [null, null, null]);
+  }
+});
+
+test('resource intensity rejects malformed counts and output evidence explicitly', () => {
+  const baseline = input(full);
+  const valid = output(baseline, 3);
+  const compare = invalid => compareResourceIntensity(baseline, baseline, valid, invalid);
+  for (const q of [-1, 1.5, Number.MAX_SAFE_INTEGER + 1, Infinity, NaN, '3', undefined]) {
+    assert.throws(() => compare(output(baseline, q)), /output.quantity/);
+  }
+  for (const invalid of [
+    null, [], { ...valid, scope: '' }, { ...valid, unit: ' piece ' },
+    { ...valid, window: undefined }, { ...valid, window: { start: 'bad', end: at(30) } },
+    { ...valid, window: { start: at(30), end: at(0) } },
+  ]) assert.throws(() => compare(invalid), /output/);
 });
