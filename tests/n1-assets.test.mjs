@@ -98,3 +98,49 @@ test('recusa o lote com cabeçalho fora de ordem em vez de deslocar o saldo',()=
   assert.deepEqual(estados('Código;Nome;Local;Extra;Saldo\nX;Sensor;A;Equipe;1'),['novo']);
   assert.deepEqual(estados('"X";"Sensor";"A";"Equipe";"1"'),['inválido']);
 });
+
+test('N1.3 distingue importação temporária, exporta backup e recupera após recarga',async t=>{
+  const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:360,height:800}});
+  page.setDefaultTimeout(4000);
+  await page.addInitScript(()=>{
+    const setItem=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(key,value){
+      if(this===localStorage&&!sessionStorage.getItem('teste_restaurar'))throw new DOMException('Quota de teste','QuotaExceededError');
+      return setItem.call(this,key,value);
+    };
+  });
+  await page.route('**/*',route=>new URL(route.request().url()).pathname==='/n1/'
+    ?route.fulfill({contentType:'text/html; charset=utf-8',body:html})
+    :route.abort());
+  await page.goto('http://localhost/n1/');
+  await page.selectOption('#pf','ativo');
+  await page.selectOption('#amb','meu');
+  await page.locator('summary').click();
+  await page.fill('#imp','P-901;Ativo temporário;Setor A;Equipe X;1');
+  await page.getByText('Revisar linhas',{exact:true}).click();
+  await page.click('#aplicar');
+  assert.equal(await page.getByText('Ativo temporário',{exact:true}).count(),1);
+  const [receipt]=await Promise.all([page.waitForEvent('download'),page.getByText('Baixar recibo em CSV').click()]);
+  const csv=await readFile(await receipt.path(),'utf8');
+  assert.match(csv,/"P-901";"temporário";"Não gravado no navegador/);
+  assert.doesNotMatch(csv,/"importado"/);
+  assert.match(await page.locator('#msg').innerText(),/1 ativo em sessão temporária/);
+  assert.match(await page.locator('#store-note').innerText(),/Recarregar ou fechar.*perder/);
+  const [backup]=await Promise.all([page.waitForEvent('download'),page.locator('#msg').getByText('Baixar backup',{exact:true}).click()]);
+  const path=await backup.path();
+  const contents=JSON.parse(await readFile(path,'utf8'));
+  assert.deepEqual(contents.itens.map(i=>i.id),['P-901']);
+  assert.equal(contents.mov[0].q,1);
+  await page.evaluate(()=>sessionStorage.setItem('teste_restaurar','1'));
+  await page.reload();
+  assert.equal(await page.getByText('Ativo temporário',{exact:true}).count(),0);
+  await page.click('[data-t="dados"]');
+  page.on('dialog',dialog=>dialog.accept());
+  await page.locator('input[type=file]').setInputFiles(path);
+  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('nucleo_estoque_v2_local_meu_ativo'))?.itens[0]?.id==='P-901');
+  await page.reload();
+  assert.equal(await page.getByText('Ativo temporário',{exact:true}).count(),1);
+});

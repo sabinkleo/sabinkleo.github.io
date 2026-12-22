@@ -42,7 +42,13 @@ jobs:
       - run: node tests/v2-build-smoke.mjs
       - run: node tests/catalog-route.mjs
       - run: python tools/build_links.py
+      - name: Validate synthetic SENAI modules and camera loading
+        run: node --test --test-timeout=30000 tests/senai-*.test.mjs tests/n1-camera-loading.test.mjs
       - run: npx playwright install --with-deps chromium
+      - name: Validate N1 asset imports in Chromium
+        run: node --test --test-timeout=45000 tests/n1-assets.test.mjs
+      - name: Validate offline N1 training and CSV download in Chromium
+        run: node --test --test-timeout=45000 tests/n1-offline-receipt.test.mjs
       - name: Start local static server and run Chromium smoke checks
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory dist > /tmp/vertice-http.log 2>&1 &

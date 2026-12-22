@@ -116,6 +116,7 @@ let db, tab='cont', mode='demo', round='A', currentProfile='almox', currentKey='
 const cache=new Map();
 let lotOrder='fifo';
 let memoryOnly=false,storageMessage='';
+const memoryWarning='Armazenamento indisponível. Recarregar ou fechar pode fazer você perder as alterações. Baixe o backup.';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const knownProfile=p=>Object.hasOwn(PERF,p);
@@ -126,7 +127,8 @@ function readKey(key){
 }
 function writeKey(key,raw){
   cache.set(key,raw);
-  if(!memoryOnly)try{localStorage.setItem(key,raw)}catch{memoryOnly=true}
+  if(!memoryOnly)try{localStorage.setItem(key,raw);return true}catch{memoryOnly=true}
+  return false;
 }
 function validate(d){
   if(!d||!Array.isArray(d.itens)||!Array.isArray(d.mov)||!knownProfile(d.perfil))throw Error('Perfil ou listas inválidos.');
@@ -156,8 +158,9 @@ function ld(){
 }
 function sv(){
   if(readKey(currentKey)!==observed){ld();render();$('#store-note').textContent='Outra aba atualizou este perfil. Confira o saldo e repita a operação.';throw Error('Conflito de edição entre abas.')}
-  const raw=JSON.stringify(db);writeKey(currentKey,raw);observed=raw;storageMessage='';
-  if(memoryOnly)$('#store-note').textContent='Armazenamento indisponível. Baixe o backup antes de fechar.';
+  const raw=JSON.stringify(db),persistido=writeKey(currentKey,raw);observed=raw;storageMessage='';
+  $('#store-note').textContent=persistido?'':memoryWarning;
+  return persistido;
 }
 function trocar(nextMode,nextProfile,nextRound='A'){
   if(!knownProfile(nextProfile)||!['demo','meu'].includes(nextMode)||!['A','B'].includes(nextRound))return;
@@ -221,7 +224,7 @@ function render(){
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===tab));
   $('#pf').value=db.perfil;$('#amb').value=mode;
   $('#scope').textContent=mode==='demo'?'Dados fictícios de demonstração'+(currentProfile==='almox'?' · Rodada '+round:'')+'.':'Meu estoque · Dados locais deste perfil.';
-  $('#store-note').textContent=[storageMessage,memoryOnly?'Armazenamento indisponível. Baixe o backup antes de fechar.':''].filter(Boolean).join(' ');
+  $('#store-note').textContent=[storageMessage,memoryOnly?memoryWarning:''].filter(Boolean).join(' ');
 ({itens:rItens,mov:rMov,cont:rCont,dados:rDados})[tab]();$('#h').innerHTML='';
 }
 function msg(t){const m=$('#msg');if(m)m.textContent=t}
@@ -314,12 +317,16 @@ function previaAtivos(){
     <tbody>${linhas.map(r=>`<tr class="${r.motivo&&r.estado!=='repetido'?'alerta':''}"><td>${r.linha}<td>${r.estado}<td>${esc(r.id)}<td>${esc(r.motivo)}<td>${esc(r.item.nome)}<td>${esc(r.item.local)}<td>${esc(r.item.extra)}<td>${r.estado==='inválido'?'—':r.item.q}</tr>`).join('')}</tbody></table></div>
     <div class="row">${novos.length?'<button id="aplicar">Importar só os novos ('+novos.length+')</button>':''}
     <button class="g" id="recibo">Baixar revisão em CSV</button></div>`;
-  const baixar=aplicado=>{
+  const baixar=(resultado=null)=>{
     const celula=v=>'"'+String(v).replace(/^(?=\s*[=+@＝＋＠－-])/,"'").replace(/"/g,'""')+'"';
-    const csv=linhas.map(r=>[r.linha,r.id,aplicado&&r.estado==='novo'?'importado':r.estado,r.motivo].map(celula).join(';'));
+    const csv=linhas.map(r=>{
+      const novoAplicado=resultado!==null&&r.estado==='novo';
+      const detalhe=novoAplicado&&resultado==='temporário'?'Não gravado no navegador. Baixe o backup JSON.':r.motivo;
+      return [r.linha,r.id,novoAplicado?resultado:r.estado,detalhe].map(celula).join(';');
+    });
     dl('revisao-ativos.csv','\ufefflinha;patrimonio;resultado;detalhe\r\n'+csv.join('\r\n'),'text/csv;charset=utf-8');
   };
-  $('#recibo').onclick=()=>baixar(false);
+  $('#recibo').onclick=()=>baixar();
   if(!novos.length)return;
   $('#aplicar').onclick=()=>{
     if(entrada.value!==texto){previaAtivos();return}
@@ -329,18 +336,25 @@ function previaAtivos(){
       const {id,nome,local,extra,q}=item;
       novo(id,nome,local,extra,q);
     }
-    sv();rItens();
-    msg(quantidadeAtivos(novos.length,'importado')+'. '+quantidadeAtivos(repetidos,'repetido')+'. '+pendentes+' para revisar. ');
+    const persistido=sv();rItens();
+    const resumo=persistido?quantidadeAtivos(novos.length,'importado'):quantidadeAtivos(novos.length,'ativo')+' em sessão temporária. Não foi salvo no navegador';
+    msg(resumo+'. '+quantidadeAtivos(repetidos,'repetido')+'. '+pendentes+' para revisar. ');
     const recibo=document.createElement('button');
-    recibo.className='g';recibo.textContent='Baixar recibo em CSV';recibo.onclick=()=>baixar(true);
+    recibo.className='g';recibo.textContent='Baixar recibo em CSV';recibo.onclick=()=>baixar(persistido?'importado':'temporário');
     $('#msg').append(recibo);
+    if(!persistido){
+      const backup=document.createElement('button');
+      backup.className='g';backup.textContent='Baixar backup';
+      backup.onclick=()=>dl('backup-nucleo-n1.json',JSON.stringify(db),'application/json');
+      $('#msg').append(backup);
+    }
     $('#imp').value=texto;
     $('#imp').closest('details').open=pendentes>0;
   };
 }
 function importar(){let n=0,er=[];$('#imp').value.split('\n').forEach((l,k)=>{if(!l.trim())return;const f=l.split(/[;\t]/);
   if(k===0&&/^(id|sku|c[oó]digo|patrim[oô]nio|lote|ca)$/i.test(f[0].trim())&&/^(nome|item|descri[cç][aã]o)$/i.test((f[1]||'').trim()))return;const e=novo(cl(f[0]),(f[1]||'').trim(),(f[2]||'').trim(),(f[3]||'').trim(),Number((f[4]||'0').trim().replace(',','.')));e?er.push('linha '+(k+1)+': '+e):n++});
-  sv();rItens();msg(n+' importados.'+(er.length?' Problemas: '+er.join(' | '):''))}
+  const persistido=sv();rItens();msg(n+(persistido?' importados.':' em sessão temporária. Não foram salvos no navegador.')+(er.length?' Problemas: '+er.join(' | '):''))}
 function rMov(){
   $('#v').innerHTML=`<h2>Registrar movimentação</h2>
   <div class="row"><select id="mi" aria-label="Item">${db.itens.map(i=>`<option value="${esc(i.id)}">${esc(i.id)} — ${esc(i.nome)}</option>`).join('')}</select>
@@ -376,7 +390,7 @@ function rDados(){$('#v').innerHTML=`<h2>Dados e testes</h2>
   <button onclick="dl('backup-nucleo-n1.json',JSON.stringify(db),'application/json')">Baixar backup</button>
   <label class="g" style="padding:6px 10px">Restaurar backup <input type="file" accept=".json" onchange="restaurar(this.files[0])"></label>
   <button class="d" onclick="if(confirm('Apagar os dados deste perfil no ambiente selecionado?')){db=empty(db.perfil);sv();go('itens')}">Limpar perfil</button></div>
-  <div id="res" role="status">Os dados ficam salvos localmente neste navegador (offline-first).</div>`}
+  <div id="res" role="status">${memoryOnly?'Sessão temporária: baixe um backup JSON para recuperar os dados após fechar ou recarregar.':'Os dados ficam salvos localmente neste navegador (offline-first).'}</div>`}
 function abrirDemo(){if(mode!=='demo')return trocar('demo',currentProfile,round);if(confirm('Reiniciar os dados fictícios desta demonstração?')){db=demo(currentProfile,round);sv();go('cont')}}
 function exportar(arquivo='conciliacao_n1.csv'){const q=s=>{let text=String(s);if(/^(?:[\t\r\n]|\s*[=+@\-＝＋＠－])/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"'};
   dl(arquivo,'\ufeff'+['codigo;nome;local;extra;sistema;contado;diferenca;situacao'].concat(concilia(db).map(x=>[q(x.id),q(x.nome),q(x.local||''),q(x.extra||''),x.s,x.c??'',x.df??'',x.st].join(';'))).join('\r\n'),'text/csv')}
