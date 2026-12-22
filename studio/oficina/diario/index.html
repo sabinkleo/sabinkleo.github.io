@@ -1,9 +1,9 @@
 <!doctype html><html lang="pt-BR"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Diário de operação | Vértice Studio</title><meta name="description" content="Controle estoque, ordens de manutenção e medições fictícias com histórico local por código."><meta property="og:title" content="Diário de operação | Vértice Studio"><meta property="og:description" content="Registre movimentações, manutenção e medições simuladas."><meta property="og:url" content="https://verticelabs.me/studio/oficina/diario/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/oficina/diario/">
 <style>p{overflow-wrap:anywhere}button:disabled{opacity:.55}output,h2{overflow-wrap:anywhere}*{box-sizing:border-box}body{margin:auto;max-width:690px;background:#f5f4fb;color:#221d39;font:16px/1.45 system-ui;padding:20px}header,b{color:#5432ad}header{font-weight:750;letter-spacing:.11em;font-size:12px}h1{letter-spacing:-1px;margin:12px 0;font-size:30px;line-height:1.15}h2{font-size:20px}button,input,select{font:inherit;border-radius:13px;border:1px solid #d6cfea;padding:12px;background:white;color:inherit;width:100%;margin:4px 0;min-width:0}button{cursor:pointer;text-align:left}nav{display:flex;gap:6px;overflow:auto}nav button{width:auto}button:hover,.on,#save{background:#5730ad;color:white}section{padding:18px;border-radius:22px;background:white;margin:14px 0}output{display:block;background:#eee9ff;color:#401f8a;padding:16px;border-radius:14px;font-weight:650;margin:14px 0;white-space:pre-line}small{display:block;color:#605974}label{display:block;margin:9px 0}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}#list{max-height:320px;overflow:auto}summary{cursor:pointer}#save{text-align:center}p{margin:10px 0}</style>
 </head><body><header><a href="/studio/oficina/">← OFICINA</a>　 /　 DIÁRIO LOCAL</header>
-<main><h1>Diário de operação</h1><small>Demonstração com dados fictícios. Os registros ficam neste navegador. Use um código por material, equipamento ou ponto de leitura. Não inclua dados pessoais.</small>
+<main id="custody"><h1>Diário de operação</h1><small>Demonstração com dados fictícios. Os registros ficam neste navegador. Use um código por material, equipamento ou ponto de leitura. Não inclua dados pessoais.</small>
 <section>
-<label>Área<select id="mode"><option value="stock">Estoque</option><option value="service">Manutenção</option><option value="read">Medição</option><option value="loss">Perdas por etapa</option><option value="piece">Romaneio de móveis</option><option value="inspect">Inspeção visual</option><option value="flow">Rastrear componente</option><option value="minimum">Limite de estoque</option><option value="stop">Falha e intervenção</option></select></label>
+<label>Área<select id="mode"><option value="stock">Estoque</option><option value="service">Manutenção</option><option value="read">Medição</option><option value="loss">Perdas por etapa</option><option value="piece">Romaneio de móveis</option><option value="inspect">Inspeção visual</option><option value="flow">Rastrear componente</option><option value="minimum">Limite de estoque</option><option value="stop">Falha e intervenção</option><option value="custody">Ferramentas por turno</option></select></label>
 <label>Código do item ou equipamento<input id="code" maxlength="36" value="CX-01" autocomplete="off"></label>
 <p id="advice"></p><output id="summary" aria-live="polite"></output>
 <form id="event">
@@ -13,7 +13,7 @@
 </form>
 <p id="feedback" role="status"></p>
 </section>
-<section id="inventory" hidden><h2>Estoque por código</h2><p>Use um código por item e unidade. Informe a ordem, nota ou lote na referência. A contagem compara o físico disponível com o saldo local e preserva o histórico.</p><small>Sem giro indica saldo positivo, entrada há pelo menos 30 dias e nenhuma saída de consumo nos últimos 30 dias. Perdas e envios para reparo ficam separados. Não há integração com ERP.</small><label><input type="checkbox" id="attention"> Apenas reposição, reparo, divergência ou falta de giro</label><small id="itemCount"></small><div id="items"></div></section><section><h2>Histórico do código</h2>
+<section id="toolBoard" hidden><h2>Localizar ferramenta</h2><label>Buscar código, responsável, local ou situação<input id="searchTool" type="search"></label><small id="found"></small><div id="tools"></div></section><section id="inventory" hidden><h2>Estoque por código</h2><p>Use um código por item e unidade. Informe a ordem, nota ou lote na referência. A contagem compara o físico disponível com o saldo local e preserva o histórico.</p><small>Sem giro indica saldo positivo, entrada há pelo menos 30 dias e nenhuma saída de consumo nos últimos 30 dias. Perdas e envios para reparo ficam separados. Não há integração com ERP.</small><label><input type="checkbox" id="attention"> Apenas reposição, reparo, divergência ou falta de giro</label><small id="itemCount"></small><div id="items"></div></section><section><h2>Histórico do código</h2>
 <button id="export">Exportar histórico JSON</button>
 <div id="historyList"></div></section>
 <small>Simulação local de um operador. Sem sincronização, sensores ou comando de máquinas. A limpeza dos dados do navegador remove os registros. Exporte para preservar o histórico.</small></main>
@@ -22,6 +22,7 @@ const $=id=>document.getElementById(id)
 const fmt=value=>value.toLocaleString('pt-BR',{maximumFractionDigits:6})
 const storageKey='vertice.oficina.diario.v1'
 const guidance={
+ custody:'Cadastre cada ferramenta com um código único. Na retirada, indique prazo e referência. Repita ambos ao trocar de turno. Para devolver, informe o último responsável e o endereço de guarda. Os códigos são fictícios e não autenticam pessoas.',
  loss:'Registre a massa descartada uma vez por ocorrência. Selecione onde ocorreu a perda e sua causa observada. Use a referência do lote.',
  piece:'Use um código único para cada peça. No primeiro registro, copie a especificação da ordem. Depois, confira as mesmas medidas e o código de cor em cada setor. Uma divergência fica registrada e não altera o padrão.',
  inspect:'Compare com a peça-padrão e a ficha vigente. Selecione a área na grade, registre a anomalia e apresente o relatório ao líder e à qualidade. O sistema não envia mensagens nem autoriza liberação.',
@@ -33,6 +34,7 @@ const guidance={
  service:'Para encerrar, informe a referência da ordem aberta neste equipamento.'
 }
 const fields={
+ custody:[['action','Operação',['Cadastrar','Retirar','Transferir','Devolver']],['holder','Código fictício do responsável','text'],['place','Local da ferramenta','text'],['due','Prazo de devolução','date']],
  loss:[['stage','Etapa',['Extrusão','Impressão','Corte','Solda','Embalagem','Outra']],['cause','Causa',['Ajuste inicial','Apara','Dimensão','Matéria-prima','Falha de processo','Em investigação']],['mass','Perda em kg','number']],
  piece:[['stage','Setor',['Especificação','Corte','Acabamento','Montagem','Expedição']],['color','Código de cor','text'],['width','Largura em mm','number'],['height','Comprimento em mm','number']],
  inspect:[['revision','Ficha e revisão','text'],['zone','Área da peça vista de frente',['A1','A2','A3','B1','B2','B3','C1','C2','C3']],['defect','Observação',['Sem anomalia visível','Rebarba','Mancha','Trinca','Deformação','Outro desvio']]],
@@ -84,8 +86,43 @@ function showInventory(){
 $('attention').onchange=showInventory
 
 function pending(rows){return rows.filter(r=>r.action==='Abrir ordem'&&!rows.some(x=>x.ref===r.ref&&x.action==='Concluir ordem'))}
+function custodyEvent(rows,r){
+ const prev=rows.at(-1)
+ const active=prev&&prev.action!=='Devolver'&&prev.action!=='Cadastrar'
+ check(r.place&&r.holder,'Indique o endereço e o código fictício do responsável.')
+ r.holder=r.holder.toUpperCase()
+ if(r.action==='Cadastrar')check(!prev,'Código já cadastrado.')
+ else if(r.action==='Retirar')check(prev&&!active,'Cadastre a ferramenta e confira a disponibilidade.')
+ else {
+  check(active&&prev.ref===r.ref,'Confira a retirada ativa e sua referência.')
+  r.previous=prev.holder
+  if(r.action==='Transferir')check(r.holder!==prev.holder,'Informe outro responsável.')
+  else check(r.action==='Devolver'&&r.holder===prev.holder,'Somente o código responsável pode registrar a devolução.')
+ }
+ if(r.action==='Retirar'||r.action==='Transferir'){
+  check(/^\d{4}-\d\d-\d\d$/.test(r.due)&&r.due>=nowDay(),'Prazo inválido ou vencido.')
+  if(r.action==='Transferir')check(r.due===prev.due,'Preserve o prazo da retirada.')
+ }
+ return r.action+' · '+r.place+' · '+(r.previous&&r.previous!==r.holder?r.previous+' → ':'')+r.holder+(r.due?' · até '+r.due:'')
+}
+function custodyPanel(rows){
+ $('toolBoard').hidden=$('mode').value!=='custody'
+ $('tools').replaceChildren()
+ if($('toolBoard').hidden)return
+ const last=new Map(rows.filter(x=>x.mode==='custody').map(x=>[x.code,x]))
+ for(const item of last.values()){
+  const label=[item.code,item.place,item.holder,item.ref,item.due?(item.due<nowDay()?'Atrasada':'Em uso')+' · '+item.due:'Disponível'].join(' · ')
+  if(!label.toLowerCase().includes($('searchTool').value.trim().toLowerCase()))continue
+  const b=document.createElement('button');b.type='button';b.style.overflowWrap='anywhere';b.textContent=label
+  b.onclick=()=>{$('code').value=item.code;render();$('code').focus()}
+  $('tools').append(b)
+ }
+ $('found').textContent=$('tools').children.length+' de '+last.size+' ferramentas'
+}
+$('searchTool').oninput=render
 function evaluateEvent(rows,r){
  check(r.code&&r.ref,'Informe o código e a referência.')
+ if(r.mode==='custody')return custodyEvent(rows,r)
  const positive=x=>Number.isFinite(x)&&x>=0.000001&&x<=1e9
  if(r.mode==='minimum'){
   check(Number.isSafeInteger(r.threshold)&&r.threshold>=0&&r.threshold<=1e9,'Informe um limite inteiro não negativo.')
@@ -159,7 +196,7 @@ function render(){
  $('feedback').textContent=''
  $('export').disabled=true
  try{
-  showInventory();const rows=filterRows(loadRows()),{mode}=scope(),open=pending(rows)
+  showInventory();custodyPanel(loadRows());const rows=filterRows(loadRows()),{mode}=scope(),open=pending(rows)
   $('summary').textContent=mode==='stock'?'Saldo · '+fmt(balance(rows))+' un.':mode==='service'?open.length+' abertas · '+open.filter(x=>x.due<nowDay()).length+' atrasadas':rows.length?'Última · '+rows.at(-1).result:'Sem leituras'
   if(mode==='stock'){
    const min=loadRows().filter(x=>x.code===scope().code&&x.mode==='minimum').at(-1)
@@ -200,6 +237,10 @@ function configure(){
    el.onchange=()=>{for(const btn of grid.children){const chosen=btn.textContent===el.value;btn.className=chosen?'on':'';btn.setAttribute('aria-pressed',String(chosen))}}
    $('controls').append(grid);el.onchange()
   }
+ }
+ if(mode==='custody'){
+  $('action').onchange=()=>{const hide=['Cadastrar','Devolver'].includes($('action').value);$('due').disabled=hide;$('due').parentElement.hidden=hide}
+  $('action').onchange()
  }
  if(mode==='service')$('action').onchange=()=>{for(const id of ['due','job']){$(id).disabled=$('action').value==='Concluir ordem';$(id).parentElement.hidden=$(id).disabled}}
  render()
