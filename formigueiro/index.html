@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Entrada para o painel de operações do Formigueiro.">
+  <meta name="theme-color" content="#f5eeff">
+  <title>Formigueiro | Vértice Labs</title>
+  <style>
+    :root{color-scheme:light;--ink:#241637;--muted:#5b496f;--accent:#622eb0;--line:#8c78a0;--surface:#f5eeff}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#fffcf8;color:var(--ink);font:17px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .shell{max-width:1120px;margin:auto;padding:0 32px}
+    header{border-bottom:1px solid var(--line);padding:22px 0}
+    .brand{font-weight:750;letter-spacing:-.055em;font-size:25px}
+    .brand span{color:var(--accent)}
+    main{min-height:calc(100vh - 155px);display:grid;align-items:center;padding-top:48px;padding-bottom:48px}
+    .card{display:grid;grid-template-columns:1.15fr .85fr;overflow:hidden;border:1px solid var(--line);background:white}
+    .copy{padding:clamp(28px,5vw,70px)}
+    .eyebrow{font:600 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+    h1{font:400 clamp(44px,7vw,82px)/1.02 Georgia,serif;letter-spacing:-.055em;margin:16px 0 20px}
+    p{color:var(--muted);max-width:42ch;margin:0 0 28px}
+    .action{display:inline-flex;align-items:center;gap:20px;background:var(--accent);color:white;text-decoration:none;padding:14px 20px;font-weight:650;border:1px solid var(--accent);border-radius:4px}
+    .action:hover{background:#492086}
+    .action:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+    .note{margin:18px 0 0;font-size:14px}
+    .art{display:grid;place-items:center;min-height:260px;background-color:var(--surface);background-image:linear-gradient(#8c78a026 1px,transparent 1px),linear-gradient(90deg,#8c78a026 1px,transparent 1px);background-size:24px 24px;border-left:1px solid var(--line)}
+    .art svg{width:min(76%,320px);height:auto;color:var(--accent)}
+    footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:13px}
+    @media(max-width:700px){.shell{padding-left:20px;padding-right:20px}.card{grid-template-columns:1fr}.art{border-left:0;border-top:1px solid var(--line);min-height:170px}.art svg{width:155px}main{min-height:auto;padding-top:32px;padding-bottom:32px}}
+  </style>
+</head>
+<body>
+  <header><div class="shell brand">Vértice<span>Labs</span></div></header>
+  <main class="shell">
+    <section class="card" aria-labelledby="titulo">
+      <div class="copy">
+        <div class="eyebrow">Área de operações</div>
+        <h1 id="titulo">Formigueiro</h1>
+        <p>Acesse o painel de operações para acompanhar sua colônia.</p>
+        <a class="action" href="https://vertice-formigueiro-operacoes.dilvani.chatgpt.site/colonia.html">Abrir painel <span aria-hidden="true">→</span></a>
+        <p class="note">O painel exige autenticação.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 240 220" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M120 28l34 19v39l-34 20-34-20V47z M86 47l34 20 34-20 M120 67v39 M68 88l34 20v39l-34 20-34-20v-39z M34 108l34 20 34-20 M68 128v39 M172 88l34 20v39l-34 20-34-20v-39z M138 108l34 20 34-20 M172 128v39 M120 138l34 20v39l-34 20-34-20v-39z M86 158l34 20 34-20 M120 178v39"/>
+        </svg>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell">Vértice Labs · Formigueiro</div></footer>
+</body>
+</html>
