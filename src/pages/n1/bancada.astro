@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { runLab } from '../../../tools/senai/lab-runner.mjs';
+
+const demo = runLab('divergent');
+const { reception, storageCapacity: storage, picking } = demo.stages;
+const results = [
+  { id: 'divergent', label: 'Conferência bloqueada', title: 'Mesmo total, peças diferentes',
+    explanation: 'Faltou uma peça de um tipo e sobrou uma de outro. O total certo não corrige a divergência.',
+    check: demo.stages.dispatchCheck },
+  { id: 'matched', label: 'Contagem confere', title: 'Mesmo total, peças certas',
+    explanation: 'Os tipos e as quantidades conferem. Isso não comprova que a carga saiu.',
+    check: runLab('matched').stages.dispatchCheck },
+];
+---
+<BaseLayout lang="pt" canonical="/n1/bancada/" title="Bancada N1 | Conferência de expedição"
+  description="Demonstração sintética: por que totais iguais podem esconder divergências na conferência.">
+  <main id="conteudo" class="bench">
+    <header class="bench-head">
+      <p class="stamp">BANCADA N1 / DEMONSTRAÇÃO SINTÉTICA</p>
+      <h1>Total certo não basta</h1>
+      <p class="lead">Duas conferências têm o mesmo total. Só uma confere peça por peça.</p>
+      <a class="jump" href="#conferencia">Comparar os resultados <span aria-hidden="true">↓</span></a>
+    </header>
+    <section class="sheet" id="conferencia" aria-labelledby="titulo-conferencia">
+      <h2 id="titulo-conferencia">Conferência de expedição</h2>
+      <p class="limit">A bancada não liberou pedidos nem confirmou saída física.</p>
+      <div class="comparison">
+        {results.map(({ id, label, title, explanation, check }) => (
+          <article class="case" data-scenario={id} data-status={check.status} aria-labelledby={'caso-' + id}>
+            <p class="state">{label}</p>
+            <h3 id={'caso-' + id}>{title}</h3>
+            <dl class="tally">
+              <div><dt>Planejado</dt><dd data-count="planned" data-value={check.planned}>{check.planned} peças</dd></div>
+              <div><dt>Contado</dt><dd data-count="counted" data-value={check.counted}>{check.counted} peças</dd></div>
+            </dl>
+            <p>{explanation}</p>
+            <p class="limit"><strong>Faltas:</strong> {check.shortage} · <strong>Sobras:</strong> {check.surplus}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="sheet" aria-labelledby="titulo-fluxo">
+      <h2 id="titulo-fluxo">Antes da conferência</h2>
+      <div class="flow">
+        <article>
+          <p class="stamp">01 / REGISTROS NA FILA</p>
+          <h3>Recepção</h3>
+          <p>{reception.arrivals} entraram e {reception.departures} saíram. <strong>Saldo observado: {reception.observedBalance} na fila.</strong></p>
+          <p>Um registro repetido foi ignorado. Uma lacuna ficou sem estimativa.</p>
+        </article>
+        <article>
+          <p class="stamp">02 / POSIÇÕES FÍSICAS</p>
+          <h3>Capacidade do estoque</h3>
+          <dl class="tally capacity">
+            <div><dt>Físicas</dt><dd>{storage.physical}</dd></div>
+            <div><dt>Livre</dt><dd data-free={storage.buckets.allocatable}>{storage.buckets.allocatable}</dd></div>
+            <div><dt>Sem confirmação</dt><dd data-unknown={storage.buckets.unknown}>{storage.buckets.unknown}</dd></div>
+          </dl>
+          <p><strong>Posição sem confirmação não é posição livre.</strong> Reserva também não entra como disponível.</p>
+        </article>
+        <article>
+          <p class="stamp">03 / PEÇAS</p>
+          <h3>Separação</h3>
+          <p><strong>{picking.stock} peças em estoque = {picking.picked} separadas + {picking.remaining} restantes.</strong></p>
+          <p>As peças separadas por tipo formam a lista da conferência. Não há conversão de posição física em peça.</p>
+        </article>
+      </div>
+    </section>
+    <p class="limit">Dados fictícios. A demonstração mostra regras de conferência, não um piloto industrial.</p>
+  </main>
+</BaseLayout>
+
+<style>
+  .bench { inline-size: min(100% - 2rem, 62rem); margin-inline: auto; padding-block: clamp(2rem, 7vw, 5rem); color: var(--vl-color-text); font-family: var(--vl-font-sans); overflow-wrap: anywhere; }
+  .bench-head { padding-block-end: clamp(2rem, 6vw, 3.5rem); }
+  .stamp { color: var(--vl-color-muted); font: 400 .75rem/1.5 var(--vl-font-mono); letter-spacing: .08em; margin-block: 0 .55rem; }
+  h1, h2 { font-family: var(--vl-font-display); font-weight: 400; letter-spacing: -.02em; line-height: 1; }
+  h1 { margin: 0; font-size: clamp(3rem, 9vw, 6.5rem); }
+  h2 { margin-block: 0 .65rem; font-size: clamp(1.9rem, 5vw, 3rem); }
+  h3 { margin: 0; font-weight: 650; font-size: clamp(1.15rem, 3vw, 1.5rem); line-height: 1.13; }
+  .lead, .limit { max-inline-size: 58ch; color: var(--vl-color-muted); }
+  .lead { font-size: 1.12rem; margin-block: .8rem 1rem; }
+  .jump { display: inline-flex; gap: .45rem; align-items: center; min-block-size: 44px; padding: .35rem .65rem; border: 1px solid var(--vl-color-accent); border-radius: var(--vl-radius-control); color: var(--vl-color-accent); }
+  .jump:hover { background: var(--vl-color-surface); }
+  .jump:focus-visible { outline: 2px solid var(--vl-color-focus); outline-offset: 4px; }
+  .sheet { border-block-start: 1px solid var(--vl-color-line); padding-block: 1.25rem 2rem; scroll-margin-block-start: 1rem; }
+  .comparison, .flow { display: grid; grid-template-columns: 1fr; gap: .85rem; }
+  .case { min-inline-size: 0; border: 1px solid var(--vl-color-line); border-radius: var(--vl-radius-panel); padding: clamp(.85rem, 3vw, 1.45rem); background: var(--vl-color-surface); }
+  p { margin-block: .5rem; }
+  .state { color: var(--vl-color-success); font: 600 .87rem/1.35 var(--vl-font-mono); margin: 0 0 .45rem; }
+  .case[data-status="BLOCKED_DIVERGENCE"] .state { color: var(--vl-color-error); }
+  .tally { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin: .75rem 0; }
+  .tally div { border-block-start: 1px solid var(--vl-color-line); padding-block-start: .35rem; }
+  dt { color: var(--vl-color-muted); font: 400 .78rem/1.35 var(--vl-font-mono); }
+  dd { margin: 0; font-size: 1.2rem; font-variant-numeric: tabular-nums; font-weight: 650; }
+  .capacity { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .flow article { border-block-start: 1px solid var(--vl-color-line); padding-block-start: .65rem; min-inline-size: 0; }
+  @media (min-width: 42rem) {
+    .comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

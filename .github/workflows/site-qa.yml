@@ -47,6 +47,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Validate N1 asset imports in Chromium
         run: node --test --test-timeout=45000 tests/n1-assets.test.mjs
+      - name: Validate N1 industrial bench at 320 and 360 pixels
+        run: node --test --test-timeout=45000 tests/n1-lab-route.test.mjs
       - name: Validate offline N1 training and CSV download in Chromium
         run: node --test --test-timeout=45000 tests/n1-offline-receipt.test.mjs
       - name: Start local static server and run Chromium smoke checks
