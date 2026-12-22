@@ -40,6 +40,7 @@ function plus(a, b) {
  * a distinct incremental count; repeat the identical receipt ID to replay it.
  * Conflicting identities must be corrected before reconciliation can resume.
  * COUNTS_MATCH is only equality of counts by identity, not dispatch evidence.
+ * receiptCount reports distinct receipts as documentary coverage only.
  */
 export function reconcileDispatch(orderId, plan, receipts) {
   id(orderId, 'orderId');
@@ -85,5 +86,5 @@ export function reconcileDispatch(orderId, plan, receipts) {
     else if (checked > expected) surpluses.push({ componentId, quantity: checked - expected });
   }
   const status = shortages.length || surpluses.length || unknown.length ? 'DISCREPANCY' : 'COUNTS_MATCH';
-  return { orderId, status, plannedUnits, checkedUnits, shortages, surpluses, unknown };
+  return { orderId, status, plannedUnits, checkedUnits, receiptCount: receiptsById.size, shortages, surpluses, unknown };
 }
