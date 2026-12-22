@@ -74,6 +74,13 @@ try {
   await page.keyboard.press('Control+k');
   await page.getByRole('dialog').waitFor();
   assert.deepEqual(obsoleteRequests, [], 'Retired endpoint must not be requested');
+  for(const route of ['/studio/','/studio/oficina/','/studio/oficina/diario/']){
+    const response=await page.goto(site+route,{waitUntil:'domcontentloaded'});
+    assert.equal(response.status(),200,route);
+    console.log('Studio production',route,response.status());
+    if(route.endsWith('/diario/'))await page.locator('#summary').filter({hasText:'Saldo'}).waitFor();
+    if(route.endsWith('/oficina/'))assert.ok(await page.locator('#picker option').count()>=13);
+  }
 } finally {
   await browser.close();
 }
