@@ -1612,5 +1612,410 @@
     ],
     "next": "Validar etapas, responsabilidades e requisitos de carregamento com equipe responsável.",
     "scope": "synthetic_prototype"
+  },
+  {
+    "n": 17,
+    "id": 13197,
+    "client": "SENAI · Documentação",
+    "title": "Matriz documental fictícia",
+    "desc": "Perfil, requisito declarado e evidência.",
+    "problem": "O brief busca conectar registros de EPIs, requisitos de capacitação e matriz de riscos. Recorte de rastreabilidade documental, sem determinar requisitos normativos reais.",
+    "history": [
+      "Klein pediu unificação das ferramentas verticais.",
+      "Astra recuperou o brief; o módulo 003 acompanha registros administrativos de EPI.",
+      "Tamá cruzou função, requisito e tag abstratos, registro mais recente, conflito, pendência e vencimento declarado."
+    ],
+    "proof": [
+      [
+        "8/8",
+        "motor independente"
+      ],
+      [
+        "28/28",
+        "interface independente"
+      ],
+      [
+        "378",
+        "motor autoral"
+      ]
+    ],
+    "example": "Dois perfis com dois requisitos cada: um registro declarado, um vencido, um pendente e um ausente. Registro incerto mais recente bloqueia o resultado; sem aptidão automática.",
+    "limits": "Atendimento parcial: matriz fictícia, nenhum EPI/tipo de treinamento prescrito, validade legal, classificação de risco, aptidão ou segurança determinada.",
+    "ideas": [
+      [
+        "Conciliação documental",
+        "Comparar registro ausente, futuro e conflitante."
+      ],
+      [
+        "Revisão de evidências",
+        "Verificar integridade e vínculo sem validar requisito real."
+      ],
+      [
+        "Validação profissional",
+        "Revisar matriz e requisitos reais com responsável habilitado."
+      ]
+    ],
+    "next": "Obter matriz oficial e revisão de SST, antes de qualquer piloto.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 801,
+    "id": 12879,
+    "client": "SENAI · Separação",
+    "title": "Contagem por caixa e SKU",
+    "desc": "Pedido acima de 30 peças sem compensação.",
+    "problem": "O brief descreve erros de separação em caixas, especialmente pedidos acima de 30 peças. Recorte: reconciliação fictícia de manifesto por caixa, SKU e ID.",
+    "history": [
+      "Klein pediu aproveitar ferramentas existentes.",
+      "Os módulos 007/796/797 trazem contagem e manifesto; Astra recuperou o brief.",
+      "Tamá adicionou quantidade por caixa/SKU, identidade de peça, recontagem explícita, incerteza, excesso e faltas sem compensação."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "24/24",
+        "interface independente"
+      ],
+      [
+        "2550",
+        "motor autoral"
+      ]
+    ],
+    "example": "36 previstas e 36 confirmadas agregadas; só 34 correspondem, faltam 2, há excesso 1 e peça não prevista 1. Reenvio e recontagem ficam rastreados.",
+    "limits": "Recorte sintético responsivo: não é leitor físico, ERP, autorização de expedição ou eficiência comprovada.",
+    "ideas": [
+      [
+        "Pedidos grandes",
+        "Comparar contagem agregada e separação por identidade."
+      ],
+      [
+        "Recontagem",
+        "Introduzir leitura incerta e testar rastreabilidade."
+      ],
+      [
+        "Validação",
+        "Testar amostra física autorizada com conferência manual independente."
+      ]
+    ],
+    "next": "Definir identificação e manifesto real com responsável antes de piloto.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 1571,
+    "id": 13356,
+    "client": "SENAI · Inspeção documental",
+    "title": "Mapa de registros de iluminação",
+    "desc": "Trechos fictícios, revisão e lacunas.",
+    "problem": "O brief busca soluções inteligentes para iluminação de minas. Recorte exclusivamente administrativo: mapa de cobertura de registros de inspeção por revisão.",
+    "history": [
+      "Klein pediu protótipos sem depender de bancada.",
+      "Astra recuperou o brief da demanda.",
+      "Tamá implementou grade simbólica sem coordenadas, revisão vigente, observações e referências declaradas, lacunas e repetição idempotente."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "21/21",
+        "interface independente"
+      ],
+      [
+        "343",
+        "cenários autorais"
+      ]
+    ],
+    "example": "Seis trechos fictícios: quatro lacunas, uma revisão pendente e um registro declarado; registro antigo não conta na revisão atual.",
+    "limits": "Atendimento parcial: não mede iluminação, não dimensiona, não recomenda lux, instalação, equipamento ou segurança, não certifica operação. Nenhum terreno ou dado real.",
+    "ideas": [
+      [
+        "Cobertura",
+        "Verificar trechos sem evidência na revisão atual."
+      ],
+      [
+        "Rastreabilidade",
+        "Separar registros antigos e conflitos."
+      ],
+      [
+        "Revisão técnica",
+        "Definir requisitos por profissional competente sem recomendar instalação."
+      ]
+    ],
+    "next": "Projeto e inspeção de iluminação reais dependem de profissionais habilitados.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 18,
+    "id": 11494,
+    "client": "SENAI · Estoque",
+    "title": "Estoque com trilha verificável",
+    "desc": "Encadeamento SHA-256 e contraexemplos.",
+    "problem": "O brief pede visibilidade de estoque e rastreabilidade resistente a erros e fraude. Recorte: cadeia de movimentos fictícios e verificação de adulteração.",
+    "history": [
+      "Klein pediu prova e unificação do estoque.",
+      "Astra recuperou o brief; o estoque 001 já usa movimentos por item.",
+      "Tamá criou cadeia SHA-256, saldo não negativo, replay idempotente, verificação interna e comparação com referência declarada, demonstrando limite do recálculo."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "25/25",
+        "interface independente"
+      ],
+      [
+        "73",
+        "motor autoral"
+      ]
+    ],
+    "example": "SIM-A saldo 7, SIM-B saldo 5. Editar evento sem recálculo é detectado; cadeia inteira recalculada pode ser internamente válida, mas não coincide com referência antiga.",
+    "limits": "Atendimento parcial: cadeia local em memória, sem imutabilidade real, identidade autenticada, âncora confiável, integração em tempo real ou sistema distribuído.",
+    "ideas": [
+      [
+        "Âncora independente",
+        "Definir armazenamento autorizado da impressão digital e comparação."
+      ],
+      [
+        "Reenvio",
+        "Introduzir IDs repetidos/conflitantes em amostras sintéticas."
+      ],
+      [
+        "Revisão de fraude",
+        "Testar recálculo, truncamento e limites sem alegar autenticação."
+      ]
+    ],
+    "next": "Validar identidade, armazenamento e sistema de auditoria autorizado, antes de produção.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 802,
+    "id": 12881,
+    "client": "SENAI · Orçamento",
+    "title": "Orçamento dimensional",
+    "desc": "Dimensão declarada, preço hipotético e revisão.",
+    "problem": "Empresário recebe desenho de arquiteto e calcula manualmente dimensões/itens para orçamento de móveis planejados. Recorte: orçamento por dimensões fornecidas ou CSV simples.",
+    "history": [
+      "Klein pediu reutilizar módulos de móveis.",
+      "Astra recuperou o brief e o Studio oferece romaneio/chapas.",
+      "Tamá implementou dimensões declaradas, unidade, quantidade, custo de linha, CSV e gate de revisão, comparando estimativa manual."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "22/22",
+        "interface independente"
+      ],
+      [
+        "3",
+        "itens fictícios"
+      ]
+    ],
+    "example": "4 portas, 8 prateleiras e 10 acessórios: área 3,8 m², total hipotético R$478 versus referência R$480; uma linha ainda não revisada.",
+    "limits": "Atendimento parcial: sem leitura automática de CAD/desenho, preço real, frete, instalação, orçamento enviado ou dimensionamento físico certificado.",
+    "ideas": [
+      [
+        "Importação estruturada",
+        "Validar dimensões contra CSV autorizado."
+      ],
+      [
+        "Comparação manual",
+        "Medir diferença por item e tempo em amostra fictícia."
+      ],
+      [
+        "Parser futuro",
+        "Testar formatos CAD autorizados com revisão humana."
+      ]
+    ],
+    "next": "Definir formatos reais dos desenhos, unidades e tabela de custo autorizada.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1570,
+    "id": 13341,
+    "client": "SENAI · Inspeção documental",
+    "title": "Cobertura documental cruzada",
+    "desc": "Condições fictícias e lacunas por revisão.",
+    "problem": "Brief da família iluminação de minas, com condições de baixa visibilidade. Recorte administrativo por condição observacional declarada, não engenharia de iluminação.",
+    "history": [
+      "Klein pediu evitar soluções duplicadas.",
+      "A ordem 1571 trata cobertura de registros; seu motor foi preservado.",
+      "Tamá acrescentou observação usual versus visibilidade reduzida declarada, cobertura pareada, lacunas e revisão."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "19/19",
+        "interface independente"
+      ],
+      [
+        "625",
+        "cenários autorais"
+      ]
+    ],
+    "example": "Três trechos simbólicos, somente TR-01 com referências nas duas condições; três pares pendentes. Registro antigo e reenvio não geram cobertura fictícia.",
+    "limits": "Atendimento parcial; nenhuma medida de iluminação, lux, distância, traçado real, instalação, operação ou avaliação/certificação de segurança.",
+    "ideas": [
+      [
+        "Cobertura pareada",
+        "Teste como registros de uma condição não preenchem a outra."
+      ],
+      [
+        "Revisões",
+        "Separar referência antiga de vigente."
+      ],
+      [
+        "Revisão qualificada",
+        "Profissional competente define plano de inspeção e projeto real."
+      ]
+    ],
+    "next": "Revisão de engenharia antes de qualquer uso real.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 19,
+    "id": 12151,
+    "client": "SENAI · Rastreabilidade",
+    "title": "Pesagem e trilha por caixa",
+    "desc": "Peso declarado, lote e última localização.",
+    "problem": "O brief descreve inconsistências de pesagem manual e movimentação de caixas de muçarela. Recorte: rastreabilidade administrativa por caixa e lote.",
+    "history": [
+      "Klein pediu reutilização entre áreas.",
+      "Astra recuperou o brief; pesagem 010 e identificação 797 contribuem conceitos compartilhados.",
+      "Tamá separou peso bruto dos eventos e último confirmado, localização incerta e duplicidade, sem inventar peso/local."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "24/24",
+        "interface independente"
+      ],
+      [
+        "111",
+        "motor autoral"
+      ]
+    ],
+    "example": "B1 repesada de 1.000 para 950 g e movida; B2 tem nova pesagem incerta; B3 sem pesagem. Eventos brutos 3.950 g não equivalem aos 950 g confirmados atuais.",
+    "limits": "Recorte sintético responsivo; sem balança real, temperatura/câmara, segurança de alimentos, validade, processamento físico ou integração.",
+    "ideas": [
+      [
+        "Recontagem",
+        "Comparar evento bruto e último confirmado."
+      ],
+      [
+        "Localização incerta",
+        "Testar lacunas de movimento sem atribuir local."
+      ],
+      [
+        "Validação autorizada",
+        "Medir divergências reais com responsáveis antes de integração."
+      ]
+    ],
+    "next": "Confirmar fluxo documental e requisitos sanitários com equipe competente.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 803,
+    "id": 12138,
+    "client": "SENAI · Fluxo",
+    "title": "Lotes e ocupação declarada",
+    "desc": "Capacidade e lacunas administrativas.",
+    "problem": "O brief relata aumento de produção e gargalos de acondicionamento e fluxo antes da expedição. Recorte: comparação administrativa de ocupação de lotes fictícios.",
+    "history": [
+      "Klein pediu prototipagem segura e integrada.",
+      "Astra recuperou o brief.",
+      "Tamá compara ocupação declarada, capacidade abstrata e tempos de entrada/saída; não calcula diferenças se evidência incompleta."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "23/23",
+        "interface independente"
+      ],
+      [
+        "5484",
+        "motor autoral"
+      ]
+    ],
+    "example": "Pico registrado A 14/10 caixas, B 10/10; há saída não registrada e lote sem quantidade. As diferenças de ocupação/tempo não são calculadas com lacunas.",
+    "limits": "Atendimento parcial: sem parâmetros de resfriamento, duração segura, escolha de material/embalagem, temperatura, validade, segurança de alimento ou expedição real.",
+    "ideas": [
+      [
+        "Cobertura de registro",
+        "Introduzir saída ausente e caixa desconhecida."
+      ],
+      [
+        "Fluxo comparável",
+        "Avaliar diferença somente com amostras sintéticas completas."
+      ],
+      [
+        "Validação especializada",
+        "Definir requisitos de qualidade e processo com profissional competente."
+      ]
+    ],
+    "next": "Obter fluxo/documentação autorizados, sem alterar processo físico.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1569,
+    "id": 13330,
+    "client": "SENAI · Dados documentais",
+    "title": "Registros documentais cruzados",
+    "desc": "Lacunas e discordâncias, sem controle.",
+    "problem": "O brief pede melhoria de sincronismo e monitoramento de ocorrências industriais. Recorte estritamente análise documental retrospectiva de fontes simbólicas fictícias, não lógica de comando.",
+    "history": [
+      "Klein pediu ferramentas baseadas em evidência.",
+      "Astra recuperou o brief.",
+      "Tamá limitou o protótipo a registros abstratos, duplicidades, pares incompletos/discordantes e proporção descritiva de ocorrências declaradas."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "21/21",
+        "interface independente"
+      ],
+      [
+        "256",
+        "combinações autorais"
+      ]
+    ],
+    "example": "6 registros únicos, um reenvio, dois pares incompletos e um discordante entre dois completos, duas ocorrências em cinco conhecidas. Não é taxa da máquina.",
+    "limits": "Atendimento parcial estritamente documental: não fornece comando, CLP, Ladder, sensor, posição, atuador, intertravamento, diagnóstico, teste de operação ou orientação de segurança.",
+    "ideas": [
+      [
+        "Cobertura de documentos",
+        "Separar lacuna e discordância de evidência."
+      ],
+      [
+        "Registro idempotente",
+        "Comparar leituras duplicadas em dados abstratos."
+      ],
+      [
+        "Revisão de escopo",
+        "Obter requisitos autorizados com profissionais responsáveis, sem automatizar decisão."
+      ]
+    ],
+    "next": "Revisão por profissionais habilitados para qualquer atividade industrial real.",
+    "scope": "partial_prototype"
   }
 ]
