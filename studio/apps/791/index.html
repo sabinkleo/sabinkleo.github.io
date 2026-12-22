@@ -1,0 +1,94 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3fc"><title>Vértice Studio · Altimetria | 791</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:#f6f3fc;color:#271c3f}main{max-width:620px;margin:auto;padding:18px 16px 100px}h1{margin:12px 0 4px;font-size:2rem;line-height:1.08;letter-spacing:-.055em}h2{font-size:1.2rem;margin:0 0 12px}p{line-height:1.5}small,.muted{color:#645875}header .tag{font-size:.75rem;font-weight:750;text-transform:uppercase;letter-spacing:.09em;color:#6041a1}section,.card{background:#fff;border:1px solid #e9e2f4;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 5px 20px #6a4b9a0a}.badge{display:inline-block;background:#e9defb;color:#4a2e80;padding:6px 10px;border-radius:99px;font-size:.75rem;font-weight:750}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f6f3fc;border-radius:14px;padding:12px;overflow-wrap:anywhere}.stat strong{font-size:1.8rem;display:block}.stat span{font-size:.81rem}button,input{font:inherit;min-height:48px;width:100%;border-radius:12px}input{padding:10px 12px;border:1px solid #c7b9db;background:white;color:#271c3f}label{font-size:.88rem;font-weight:650;display:block;margin:12px 0 6px}button{cursor:pointer;padding:10px 12px;border:0;color:white;background:#6241a6;font-weight:700;margin-top:10px}button.secondary{background:#eee7f8;color:#432974}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #8e69ca;outline-offset:2px}nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,620px);padding:8px 10px max(8px,env(safe-area-inset-bottom));background:#fff;border:1px solid #e6dfef;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-radius:20px 20px 0 0}nav button{margin:0;background:transparent;color:#5d526e;min-height:48px;font-size:.84rem}nav button[aria-selected=true]{background:#eee5fb;color:#4e2b8a}.line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;align-items:center;padding:11px 0;border-bottom:1px solid #eee9f5;overflow-wrap:anywhere}.line:last-child{border:0}.line strong{max-width:100%}.status{font-size:.78rem;font-weight:700}.ok{color:#186647}.warn{color:#98601b}.bad{color:#a0314e}.note{border:1px solid #dfd2ee;border-radius:14px;background:#eee6fa;padding:12px;font-size:.86rem}.error{background:#fce9ec;color:#86283f;padding:12px;border-radius:14px}.bar{height:9px;border-radius:8px;background:#e9e1f5;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:#7550b8}hr{border:0;border-top:1px solid #eee9f4;margin:16px 0}[hidden]{display:none!important}
+</style><meta name="description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:title" content="Vértice Studio · Altimetria | 791"><meta property="og:description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:url" content="https://verticelabs.me/studio/apps/791/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/791/"></head><body><div style="max-width:740px;margin:8px auto;padding:0 16px;font:14px system-ui"><a href="/studio/casos/791/">← Conhecer o caso</a></div><main>
+<header><span class="tag">Vértice Studio · SENAI #12087</span><h1>Dois sinais.<br>Uma concordância.</h1><p class="muted">Auditoria de leituras altimétricas fictícias</p><span class="badge">SIMULAÇÃO · 791</span></header>
+<p id="message" class="note" role="status" aria-live="polite"></p>
+<section id="view"><h2>Visão geral</h2><div class="metrics"><div class="stat"><strong id="agreed">—</strong><span>Concordantes</span></div><div class="stat"><strong id="naive">—</strong><span>Primeira leitura aceita</span></div><div class="stat"><strong id="divergent">—</strong><span>Divergentes</span></div><div class="stat"><strong id="incomplete">—</strong><span>Incompletos</span></div></div><p class="muted" id="comparison"></p><div class="bar" aria-hidden="true"><i id="bar"></i></div><hr><form id="toleranceForm"><label for="tolerance">Tolerância de diferença absoluta (mm)</label><input id="tolerance" inputmode="numeric" autocomplete="off" maxlength="7" value="20" required><button id="saveTolerance">Recalcular</button></form><p class="muted">Só duas leituras completas, dentro da tolerância, geram uma estimativa pela média. A concordância não prova exatidão.</p></section>
+<section id="register" hidden><h2>Registrar ponto fictício</h2><form id="recordForm"><label for="pointId">Identificador único</label><input id="pointId" maxlength="64" placeholder="P05" required autocomplete="off" pattern="[A-Za-z0-9_\-]{1,64}"><label for="a">Observação A (mm)</label><input id="a" inputmode="text" maxlength="10" placeholder="10001" autocomplete="off"><label for="b">Observação B (mm)</label><input id="b" inputmode="text" maxlength="10" placeholder="10004" autocomplete="off"><p class="muted">Deixe em branco uma leitura ausente. Reenvio idêntico não conta outro ponto; valores conflitantes são rejeitados.</p><button id="saveRecord">Salvar leitura</button></form></section>
+<section id="data" hidden><h2>Dados e evidências</h2><p id="totals" class="muted"></p><div id="points"></div><button id="json" class="secondary">Exportar JSON</button><button id="csv" class="secondary">Exportar CSV</button><button class="secondary" id="reset">Restaurar demonstração</button><p class="muted">A restauração apaga apenas dados desta simulação, se você confirmar.</p></section>
+<aside class="note"><strong>Limites</strong><br>Não é laudo topográfico, ferramenta de navegação, indicação de acesso seguro ou medição de terreno. Duas leituras podem compartilhar erro sistemático. Os dados são fictícios e ficam neste navegador.</aside>
+</main><nav role="tablist" aria-label="Seções"><button role="tab" aria-controls="view" aria-selected="true" data-target="view">Visão</button><button role="tab" aria-controls="register" aria-selected="false" data-target="register">Registrar</button><button role="tab" aria-controls="data" aria-selected="false" data-target="data">Dados</button></nav>
+<script>
+'use strict';
+/** Pure synthetic dual-altitude audit. All values are in integer mm. */
+function summarize(records,toleranceMm) {
+  if (!Number.isSafeInteger(toleranceMm) || toleranceMm < 0 || toleranceMm > 1000000)
+    throw new TypeError('Tolerância inválida: use inteiro de 0 a 1.000.000 mm.');
+  if (!Array.isArray(records) || records.length > 10000)
+    throw new TypeError('Leituras devem formar uma lista de até 10.000 registros.');
+  const wellformed=v=>v===null||(Number.isSafeInteger(v)&&v>=-100000000&&v<=100000000);
+  const rows=new Map(), points=[];
+  let agreed=0,incomplete=0,divergent=0,duplicates=0,naive=0;
+  for(let i=0;i<records.length;i++){
+    const row=records[i];
+    if(!row || typeof row!=='object' || Array.isArray(row))throw new TypeError('Registro inválido.');
+    const keys=Reflect.ownKeys(row);
+    if(keys.length!==3 || !['id','a','b'].every(k=>Object.hasOwn(row,k)))throw new TypeError('Registro deve conter exatamente id, a e b.');
+    const descriptors=Object.getOwnPropertyDescriptors(row);
+    if(!['id','a','b'].every(k=>Object.hasOwn(descriptors[k],'value')))throw new TypeError('Registro contém acesso dinâmico.');
+    const {id,a,b}=row;
+    if(typeof id!=='string'||id.length<1||id.length>64||/[^A-Za-z0-9_-]/.test(id))throw new TypeError('ID inválido.');
+    if(!wellformed(a)||!wellformed(b))throw new TypeError('Altitude inválida: inteiro em mm entre −100.000.000 e 100.000.000 ou null.');
+    if(rows.has(id)){
+      const old=rows.get(id);
+      if(old.a!==a||old.b!==b)throw new TypeError('Conflito: o ID '+id+' já tem valores diferentes.');
+      duplicates++;continue;
+    }
+    rows.set(id,{a,b});
+    if(a!==null)naive++;
+    let status,estimateMm=null;
+    if(a===null||b===null){status='incomplete';incomplete++;}
+    else if(Math.abs(a-b)<=toleranceMm){status='agreed';estimateMm=(a+b)/2;agreed++;}
+    else{status='divergent';divergent++;}
+    points.push({id,status,estimateMm});
+  }
+  return {agreed,incomplete,divergent,duplicates,naive,points};
+}
+if(typeof module==='object'&&module.exports)module.exports={summarize};
+
+const KEY='vertice.studio.synthetic.12087.v1';
+const demo=()=>({version:1,toleranceMm:20,records:[{id:'P01',a:10000,b:10010},{id:'P02',a:20000,b:20004},{id:'P03',a:30000,b:30300},{id:'P04',a:40000,b:null}]});
+const el=id=>document.getElementById(id);
+let state=null, raw=null, blocked=false;
+function validateState(obj){
+ if(!obj||typeof obj!=='object'||Array.isArray(obj)||Object.keys(obj).length!==3||obj.version!==1||!Object.hasOwn(obj,'records')||!Object.hasOwn(obj,'toleranceMm'))throw Error('Formato local inválido.');
+ summarize(obj.records,obj.toleranceMm);return obj;
+}
+function message(msg,error=false){el('message').textContent=msg;el('message').className=error?'error':'note'}
+function update(){
+ for(const id of ['saveRecord','saveTolerance','json','csv'])el(id).disabled=blocked;
+ if(blocked||!state){for(const id of ['agreed','incomplete','divergent','naive'])el(id).textContent='—';el('points').replaceChildren();el('totals').textContent='Sem dados válidos.';el('comparison').textContent='Análise bloqueada.';el('bar').style.width='0%';return}
+ const s=summarize(state.records,state.toleranceMm);for(const id of ['agreed','incomplete','divergent','naive'])el(id).textContent=s[id];
+ el('tolerance').value=state.toleranceMm;el('comparison').textContent=(s.naive-s.agreed)+' pontos com primeira leitura foram retidos por falta de consenso. Não é uma medida de acurácia.';
+ el('bar').style.width=(s.naive?100*s.agreed/s.naive:0)+'%';el('totals').textContent=s.points.length+' pontos únicos · '+s.duplicates+' reenvios idênticos · tolerância '+state.toleranceMm+' mm';
+ const frag=document.createDocumentFragment(), names={agreed:'Concordante',incomplete:'Incompleto',divergent:'Divergente'}, classes={agreed:'ok',incomplete:'warn',divergent:'bad'};
+ for(const p of s.points){const row=document.createElement('div');row.className='line';const left=document.createElement('strong');left.textContent=p.id;const right=document.createElement('span');right.className='status '+classes[p.status];right.textContent=names[p.status]+' · '+(p.estimateMm===null?'sem estimativa':p.estimateMm+' mm');row.append(left,right);frag.append(row)}
+ el('points').replaceChildren(frag)
+}
+function load(){
+ try{raw=localStorage.getItem(KEY);state=raw===null?demo():validateState(JSON.parse(raw));blocked=false;update();message(raw===null?'Demonstração fictícia carregada; alterações serão salvas localmente.':'Dados locais validados.')}
+ catch(err){blocked=true;state=null;update();message('Leitura local bloqueada: '+err.message+' Restaure a demonstração em Dados somente se quiser descartar o conteúdo local.',true)}
+}
+function save(next,reset=false){
+ validateState(next);
+ if(blocked&&!reset)throw Error('Dados locais bloqueados.');
+ if(localStorage.getItem(KEY)!==raw){load();throw Error('Os dados mudaram em outra aba. Revise os valores e tente novamente.')}
+ const encoded=JSON.stringify(next);localStorage.setItem(KEY,encoded);
+ if(localStorage.getItem(KEY)!==encoded){load();throw Error('A gravação não foi verificada.')}
+ raw=encoded;state=next;blocked=false;update();
+}
+function integer(value,optional=false){const v=value.trim();if(optional&&v==='')return null;if(!(optional?/^-?\d+$/:/^\d+$/).test(v))throw Error('Use um número inteiro em milímetros.');return Number(v)}
+el('toleranceForm').addEventListener('submit',ev=>{ev.preventDefault();try{save({...state,toleranceMm:integer(el('tolerance').value)});message('Tolerância salva; resultados recalculados.')}catch(e){message(e.message,true)}});
+el('recordForm').addEventListener('submit',ev=>{ev.preventDefault();try{const record={id:el('pointId').value,a:integer(el('a').value,true),b:integer(el('b').value,true)};save({...state,records:[...state.records,record]});ev.target.reset();message('Leitura validada e salva.')}catch(e){message(e.message,true)}});
+function exportReport(format){try{if(blocked||!state)throw Error('Sem dados locais válidos.');if(localStorage.getItem(KEY)!==raw){load();throw Error('Dados alterados; revise e exporte novamente.')}const s=summarize(state.records,state.toleranceMm);
+ const safe=id=>id.startsWith('-')?"'"+id:id;
+ const content=format==='json'?JSON.stringify({synthetic:true,demand:12087,...state,...s},null,2):['synthetic,tolerance_mm,id,status,estimate_mm',...s.points.map(p=>[true,state.toleranceMm,safe(p.id),p.status,p.estimateMm??''].join(','))].join('\r\n');
+ const url=URL.createObjectURL(new Blob([content],{type:format==='json'?'application/json':'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='vertice-12087-simulacao.'+format;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);message('Exportação preparada: '+format.toUpperCase()+'.')
+ }catch(e){message(e.message,true)}}
+ el('json').onclick=()=>exportReport('json');el('csv').onclick=()=>exportReport('csv');
+ el('reset').onclick=()=>{if(confirm('Descartar os dados locais desta simulação e restaurar os quatro pontos fictícios?')){try{save(demo(),true);message('Demonstração restaurada.')}catch(e){message(e.message,true)}}};
+ for(const button of document.querySelectorAll('nav button'))button.onclick=()=>{for(const b of document.querySelectorAll('nav button')){const selected=b===button;b.setAttribute('aria-selected',String(selected));el(b.dataset.target).hidden=!selected}window.scrollTo(0,0)};
+ window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null)load()});
+ load();
+</script></body></html>

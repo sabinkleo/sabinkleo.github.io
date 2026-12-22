@@ -262,5 +262,137 @@
       ]
     ],
     "next": "Validar um lote autorizado, conferindo unidades e área útil, reutilizável, perdida e desconhecida independentemente."
+  },
+  {
+    "n": 7,
+    "id": 12509,
+    "client": "SENAI · Produção",
+    "title": "Contador de grampos",
+    "desc": "Grupos de 20, sobras e incerteza.",
+    "problem": "Automatizar a contagem de grampos sem confundir leitura incerta ou repetida com grampo confirmado.",
+    "history": [
+      "Klein priorizou um aplicativo por demanda; a frente inicial iniciou o lote de contagem.",
+      "A referência básica conta leituras; a alternativa separa evidência confirmada, incerta e rejeitada, deduplicando IDs.",
+      "Exame independente compara grupos, sobras, conflitos de ID e cenários sintéticos."
+    ],
+    "example": "43 confirmadas = 2 grupos completos e 3 sobras; 3 incertas, 2 rejeitadas, 1 duplicada. A contagem ingênua tem 49 eventos.",
+    "limits": "Dados fictícios; sem câmera, sensor, PLC ou controle de linha. ID único é hipótese, não medição física.",
+    "ideas": [
+      [
+        "Contador com abstinência",
+        "Simular imagens fictícias de grampos sobrepostos e medir falso positivo."
+      ],
+      [
+        "Reconciliação de lote",
+        "Comparar contagem manual cega e contagem simulada com duplicidades."
+      ],
+      [
+        "Feedback visual",
+        "Testar tempo para reconhecer incerteza antes de liberar um lote fictício."
+      ]
+    ],
+    "next": "Validar uma bancada autorizada, com contagem manual independente e amostras rotuladas.",
+    "proof": [
+      [
+        "140/140",
+        "exame do motor"
+      ],
+      [
+        "40/40",
+        "fluxo simulado"
+      ],
+      [
+        "0",
+        "pilotos físicos"
+      ]
+    ]
+  },
+  {
+    "n": 791,
+    "id": 12087,
+    "client": "SENAI · Topografia",
+    "title": "Concordância de pontos",
+    "desc": "Duas leituras; decisão com incerteza.",
+    "problem": "Comparar duas observações de altitude de pontos fictícios; não declarar consenso quando uma falta ou diverge.",
+    "history": [
+      "Klein abriu a frente do meio da fila para testar soluções independentes.",
+      "A hipótese combina duas leituras e uma tolerância explícita, conservando incompletudes.",
+      "O motor foi confrontado com valores limite, divergência, dados ausentes e duplicidades, em cenário sintético."
+    ],
+    "example": "Duas observações de um ponto diferem por 1 mm: são concordantes se a tolerância for pelo menos 1 mm. Se uma leitura faltar, o ponto é incompleto.",
+    "limits": "Somente dados sintéticos e concordância altimétrica; não é levantamento, laudo de segurança, navegação ou operação de drone.",
+    "ideas": [
+      [
+        "Redundância independente",
+        "Simular distribuição de erros e falsos consensos."
+      ],
+      [
+        "Cobertura de dados",
+        "Medir pontos incompletos e divergentes por zona fictícia."
+      ],
+      [
+        "Tolerância por finalidade",
+        "Avaliar sensibilidade em amostras artificiais sem alegar tolerância normativa."
+      ]
+    ],
+    "next": "Definir, com responsável habilitado, instrumento e requisitos de medição para uma amostra autorizada.",
+    "proof": [
+      [
+        "126/126",
+        "exame do motor"
+      ],
+      [
+        "19/19",
+        "fluxo simulado"
+      ],
+      [
+        "0",
+        "pilotos físicos"
+      ]
+    ]
+  },
+  {
+    "n": 1581,
+    "id": 13745,
+    "client": "SENAI · Infraestrutura",
+    "title": "Planejamento de cabos",
+    "desc": "Trechos, estoque e lacunas de medição.",
+    "problem": "Verificar se o material disponível cobre os comprimentos conhecidos, sem considerar trecho não medido como zero.",
+    "history": [
+      "Klein abriu a frente reversa do catálogo.",
+      "A hipótese usa um balanço de comprimentos com duplicidades idempotentes e déficit mínimo.",
+      "A referência simples ignora lacunas; a alternativa conserva status incompleto enquanto houver trecho não medido."
+    ],
+    "example": "20 m + 30 m + trecho desconhecido, estoque 60 m: 50 m conhecidos e 10 m restantes para os conhecidos, status incompleto.",
+    "limits": "Simulação de comprimentos, não projeto elétrico, dimensionamento, tensão mecânica, instalação ou recomendação de segurança.",
+    "ideas": [
+      [
+        "Inventário por trecho",
+        "Comparar quantidade mensurada com registro de material em lote fictício."
+      ],
+      [
+        "Sobra de material",
+        "Simular erros de unidades e medir divergências."
+      ],
+      [
+        "Orçamento de incerteza",
+        "Comparar estratégia de medição de trechos faltantes antes de reservar material."
+      ]
+    ],
+    "next": "Solicitar mapa e medições de trechos autorizados, conferindo unidades antes de qualquer piloto.",
+    "proof": [
+      [
+        "129/129",
+        "exame do motor"
+      ],
+      [
+        "14/14",
+        "fluxo simulado"
+      ],
+      [
+        "0",
+        "pilotos físicos"
+      ]
+    ]
   }
 ]
