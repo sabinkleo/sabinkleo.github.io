@@ -1,0 +1,77 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2fc"><title>Contagens sem conversão · Vértice Studio 839</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f5f2fc;color:#2b2140}main{max-width:640px;margin:auto;padding:18px 16px 100px}h1{font-size:2.1rem;line-height:1.06;letter-spacing:-.055em;margin:10px 0}h2{font-size:1.25rem;margin:0 0 10px}h3{font-size:1rem;margin:14px 0 4px}.tag{font-size:.75rem;color:#6845aa;text-transform:uppercase;letter-spacing:.1em;font-weight:750}.badge{display:inline-block;background:#e9dcfa;color:#51318a;border-radius:100px;padding:6px 10px;font-size:.8rem;font-weight:750}.muted,small{color:#665875}.card{border-radius:22px;background:white;border:1px solid #ebe3f5;padding:18px;margin:14px 0;box-shadow:0 5px 20px #4828790a;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px;border-radius:14px;background:#f5f2fc;overflow-wrap:anywhere}.stat strong{font-size:1.65rem;display:block}.stat span{font-size:.8rem}.note,.error{padding:12px;border-radius:14px;font-size:.87rem;background:#eee6fa;border:1px solid #e3d6f7}.error{color:#812b43;background:#fce8ef}button,input,select{font:inherit;border-radius:12px;min-height:48px;width:100%;min-width:0;padding:10px 12px;border:1px solid #d3c4e7;color:inherit;background:white}button{background:#6241a6;color:white;border:0;font-weight:700;cursor:pointer;margin:10px 0 0}button.secondary{background:#eee7f8;color:#432974}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9674c8;outline-offset:2px}label{font-size:.87rem;font-weight:650;display:block;margin:12px 0 5px}.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:10px 0;border-bottom:1px solid #eee8f5;overflow-wrap:anywhere;align-items:center}.row:last-child{border:0}.row strong{max-width:100%}.row span{font-size:.83rem}.scroll{max-height:440px;overflow:auto}nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,640px);padding:8px 10px max(8px,env(safe-area-inset-bottom));border:1px solid #e6dfef;border-radius:20px 20px 0 0;background:white;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}nav button{margin:0;background:transparent;color:#5d526e;font-size:.85rem}nav button[aria-current=page]{background:#eee5fb;color:#4e2b8a}[hidden]{display:none!important}</style><meta name="description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:title" content="Contagens sem conversão · Vértice Studio 839"><meta property="og:description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:url" content="https://verticelabs.me/studio/apps/839/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/839/"></head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body><div style="max-width:720px;margin:8px auto;padding:0 16px;font:14px system-ui"><a href="/studio/casos/839/">← Conhecer o caso</a></div><main><header><span class="tag">Vértice Studio · SENAI #12752</span><h1>Unidade não é pacote</h1><p class="muted">Conciliação de contagens fictícias por SKU.</p><span class="badge">839 · PARCIAL · SEM CONTAGEM FÍSICA</span></header><p class="note" id="message" role="status">Exemplo documental exclusivamente fictício.</p>
+<section id="view" class="card"><h2>Diferenças sem conversão</h2><div class="grid"><div class="stat"><strong id="unitExcess">—</strong><span>Excesso em unidades</span></div><div class="stat"><strong id="packMissing">—</strong><span>Falta em pacotes</span></div><div class="stat"><strong id="coverage">—</strong><span>Grupos calculáveis</span></div><div class="stat"><strong id="expected">—</strong><span>Grupos previstos</span></div></div><p class="note" id="contrast"></p><h3>Totais por unidade simbólica</h3><div id="units"></div><h3>Relações de registros</h3><div id="metrics"></div><h3>Grupos previstos</h3><div id="groups" class="scroll"></div><p class="muted">Unidade e pacote são categorias simbólicas distintas; não há conversão nem soma entre elas. Zero declarado difere de ausência. Diferenças por SKU não se compensam.</p></section>
+<section id="setup" class="card" hidden><h2>Registrar contagem fictícia</h2><form id="recordForm"><label for="recordNo">Número sintético do registro</label><input id="recordNo" inputmode="numeric" required><label for="sku">SKU fictício</label><select id="sku"></select><label for="unit">Unidade simbólica</label><select id="unit"><option value="">Ausente</option><option value="unit">Unidade</option><option value="pack">Pacote</option></select><label for="quantity">Quantidade declarada</label><input id="quantity" inputmode="numeric" placeholder="Ausente"><button>Adicionar registro</button></form><p class="muted">Reenvio idêntico deduplica. Conflito não sobrescreve.</p><form id="manifestForm"><h3>Novo SKU fictício</h3><label for="expectedUnit">Unidade prevista</label><select id="expectedUnit"><option value="">Selecione</option><option value="unit">Unidade</option><option value="pack">Pacote</option></select><label for="expectedQuantity">Quantidade prevista</label><input id="expectedQuantity" inputmode="numeric" required><button>Criar SKU</button></form></section>
+<section id="data" class="card" hidden><h2>Registros declarados</h2><div id="records" class="scroll"></div><button id="json" class="secondary">Exportar JSON completo</button><button id="csv" class="secondary">Exportar CSV por grupo</button><button id="reset" class="secondary">Restaurar exemplo</button><p class="muted">Dados só nesta aba; exporte antes de fechar.</p></section><aside class="note"><strong>Escopo parcial</strong><br>Apenas conciliação matemática de contagens fictícias. Sem peça, contagem física, tamanho, método, sensor, processo, automação, operação ou segurança.</aside></main>
+<nav aria-label="Seções"><button aria-current="page" data-tab="view">Visão</button><button data-tab="setup">Registrar</button><button data-tab="data">Dados</button></nav><script>
+'use strict';
+const integer=(v,a,b)=>Number.isSafeInteger(v)&&v>=a&&v<=b;
+const nullable=(v,a,b)=>v===null||integer(v,a,b);
+const code=v=>typeof v==='string'&&v.length>=1&&v.length<=40&&!/[^A-Za-z0-9_-]/.test(v);
+const check=(v,m)=>{if(!v)throw new TypeError(m)};
+function exact(obj,keys){return obj&&typeof obj==='object'&&!Array.isArray(obj)&&Reflect.ownKeys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k)&&Object.hasOwn(Object.getOwnPropertyDescriptor(obj,k),'value'))}
+const units=['unit','pack'];
+function summarize(manifest,records){
+ check(Array.isArray(manifest)&&manifest.length>=1&&manifest.length<=1000,'Manifesto inválido');check(Array.isArray(records)&&records.length<=10000,'Registros inválidos');
+ const map=new Map(),skus=new Set(),seen=new Map(),out=[],relationCounts={'unknown-sku':0,'missing-unit':0,'unit-mismatch':0,incomplete:0,exact:0},byUnit=units.map(unit=>({unit,knownExpected:0,knownDeclared:0,missing:0,excess:0,calculableGroups:0}));let duplicates=0,calculable=0;
+ for(const m of manifest){check(exact(m,['sku','unit','quantity'])&&code(m.sku)&&units.includes(m.unit)&&integer(m.quantity,0,1000000),'Linha prevista inválida');const key=m.sku+'/'+m.unit;check(!map.has(key),'Linha prevista repetida');map.set(key,{sku:m.sku,unit:m.unit,expected:m.quantity,observed:0,recordCount:0,incompleteCount:0});skus.add(m.sku)}
+ for(const r of records){
+  check(exact(r,['id','sku','unit','quantity'])&&code(r.id)&&code(r.sku)&&(r.unit===null||units.includes(r.unit))&&nullable(r.quantity,0,1000000),'Registro inválido');
+  if(seen.has(r.id)){const p=seen.get(r.id);check(Object.keys(p).every(k=>p[k]===r[k]),'ID em conflito');duplicates++;continue}seen.set(r.id,{...r});
+  const g=map.get(r.sku+'/'+r.unit),relation=!skus.has(r.sku)?'unknown-sku':r.unit===null?'missing-unit':!g?'unit-mismatch':r.quantity===null?'incomplete':'exact';relationCounts[relation]++;
+  if(g){g.recordCount++;if(r.quantity===null)g.incompleteCount++;else g.observed+=r.quantity}out.push({...r,relation});
+ }
+ const groups=[...map.values()].map(g=>{
+  let delta=null,status;if(!g.recordCount)status='absent';else if(g.incompleteCount)status='incomplete';else{delta=g.observed-g.expected;status=delta<0?'below':delta>0?'above':'equal';calculable++;const t=byUnit[units.indexOf(g.unit)];t.calculableGroups++;t.knownExpected+=g.expected;t.knownDeclared+=g.observed;t.missing+=Math.max(0,-delta);t.excess+=Math.max(0,delta)}
+  return {...g,status,delta}
+ });
+ return {expectedGroups:manifest.length,total:out.length,duplicates,relationCounts,byUnit,coverage:{numerator:calculable,denominator:manifest.length},groups,records:out,completeCoverage:calculable===manifest.length&&relationCounts.exact===out.length,assessment:'not-assessed'};
+}
+function demo(){return {manifest:[{sku:'SKU-1',unit:'unit',quantity:6},{sku:'SKU-1',unit:'pack',quantity:2},{sku:'SKU-2',unit:'unit',quantity:3},{sku:'SKU-3',unit:'pack',quantity:1},{sku:'SKU-4',unit:'unit',quantity:0}],records:[{id:'R1',sku:'SKU-1',unit:'unit',quantity:8},{id:'R2',sku:'SKU-1',unit:'pack',quantity:1},{id:'R3',sku:'SKU-2',unit:'unit',quantity:3},{id:'R4',sku:'SKU-2',unit:'pack',quantity:2},{id:'R5',sku:'SKU-3',unit:'pack',quantity:null},{id:'R6',sku:'SKU-1',unit:null,quantity:3},{id:'R7',sku:'SKU-99',unit:'unit',quantity:1},{id:'R1',sku:'SKU-1',unit:'unit',quantity:8}]}}
+if(typeof module==='object'&&module.exports)module.exports={summarize,demo};
+
+const $=id=>document.getElementById(id);let state=demo();
+const fmt=v=>v===null?'Ausente':String(v);
+const names={'unknown-sku':'SKU desconhecido','missing-unit':'Unidade ausente','unit-mismatch':'Unidade fora do manifesto',incomplete:'Incompleto',exact:'Par exato',absent:'Ausente',equal:'Igual declarado',below:'Abaixo',above:'Acima',unit:'Unidade',pack:'Pacote'};
+function msg(t,error=false){$('message').textContent=t;$('message').className=error?'error':'note'}
+function report(){return summarize(state.manifest,state.records)}
+function row(parent,label,value){const d=document.createElement('div'),a=document.createElement('strong'),b=document.createElement('span');d.className='row';a.textContent=label;b.textContent=value;d.append(a,b);parent.append(d)}
+function render(){const r=report();
+$('unitExcess').textContent=r.byUnit[0].excess;$('packMissing').textContent=r.byUnit[1].missing;$('coverage').textContent=r.coverage.numerator;$('expected').textContent=r.expectedGroups;
+$('contrast').textContent=(r.completeCoverage?'Cobertura documental completa, não significa igualdade.':'Cobertura incompleta; não extrapolar.')+' '+r.duplicates+' reenvios; '+r.total+' registros únicos.';
+for(const id of ['units','metrics','groups','records'])$(id).replaceChildren();
+for(const x of r.byUnit)row($('units'),names[x.unit],'Grupos '+x.calculableGroups+' · previsto '+x.knownExpected+' · declarado '+x.knownDeclared+' · falta '+x.missing+' · excesso '+x.excess);
+for(const [k,v] of Object.entries(r.relationCounts))row($('metrics'),names[k],v);
+for(const x of r.groups)row($('groups'),x.sku+' · '+names[x.unit]+' · '+names[x.status],'Previsto '+x.expected+' · declarado '+(x.recordCount>x.incompleteCount?x.observed:'Ausente')+' · Δ '+fmt(x.delta));
+for(const x of r.records)row($('records'),x.id+' · '+x.sku+' · '+(names[x.unit]||'Ausente'),fmt(x.quantity)+' · '+names[x.relation]);
+const skus=[...new Set(state.manifest.map(x=>x.sku))],prev=$('sku').value;$('sku').replaceChildren();for(const [value,label] of [['','Selecione'],...skus.map(x=>[x,x]),['UNKNOWN','SKU desconhecido fictício']]){const o=document.createElement('option');o.value=value;o.textContent=label;$('sku').append(o)}$('sku').value=skus.includes(prev)||prev==='UNKNOWN'?prev:'';
+}
+function set(next){summarize(next.manifest,next.records);state=next;render()}
+function number(id,optional=false){const v=String($(id).value).trim();if(optional&&v==='')return null;if(!/^\d+$/.test(v))throw Error('Use números inteiros.');return Number(v)}
+function resetValues(){$('unit').value='';$('quantity').value=''}
+$('recordNo').oninput=resetValues;$('sku').onchange=resetValues;$('unit').onchange=()=>{$('quantity').value=''};
+$('recordForm').onsubmit=e=>{e.preventDefault();try{const n=number('recordNo');if(!Number.isSafeInteger(n)||n<1||n>1000000)throw Error('Número sintético de 1 a 1000000');if(!$('sku').value)throw Error('Selecione SKU.');const x={id:'R'+n,sku:$('sku').value,unit:$('unit').value||null,quantity:number('quantity',true)},old=report();set({...state,records:[...state.records,x]});resetValues();$('sku').value='';$('recordNo').value='';msg(report().duplicates>old.duplicates?'Reenvio idêntico; não contado novamente.':'Registro fictício adicionado.')}catch(error){msg(error.message,true)}};
+$('manifestForm').onsubmit=e=>{e.preventDefault();try{let i=1;while(state.manifest.some(x=>x.sku==='SKU-'+i)||state.records.some(x=>x.sku==='SKU-'+i))i++;set({...state,manifest:[...state.manifest,{sku:'SKU-'+i,unit:$('expectedUnit').value,quantity:number('expectedQuantity')}]});$('expectedUnit').value='';$('expectedQuantity').value='';msg('SKU fictício criado.')}catch(error){msg(error.message,true)}};
+function save(format){const r=report(),safe=v=>v.startsWith('-')?"'"+v:v;const content=format==='json'?JSON.stringify({synthetic:true,demand:12752,partial:true,inputs:state,result:r},null,2):['synthetic,sku,unit,expected,observed,record_count,incomplete_count,status,delta',...r.groups.map(x=>[true,safe(x.sku),x.unit,x.expected,x.observed,x.recordCount,x.incompleteCount,x.status,x.delta].join(','))].join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:format==='json'?'application/json':'text/csv;charset=utf-8'}));a.href=url;a.download='vertice-12752-contagens-ficticias.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Arquivo preparado.')}
+$('json').onclick=()=>save('json');$('csv').onclick=()=>save('csv');$('reset').onclick=()=>{if(confirm('Descartar cenário e restaurar exemplo?')){set(demo());resetValues();$('sku').value='';$('recordNo').value='';$('expectedUnit').value='';$('expectedQuantity').value='';msg('Exemplo restaurado.')}};
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{for(const x of document.querySelectorAll('nav button')){const yes=x===b;if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');$(x.dataset.tab).hidden=!yes}window.scrollTo(0,0)};
+resetValues();render();
+</script></body></html>

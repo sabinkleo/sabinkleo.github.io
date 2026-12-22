@@ -6144,5 +6144,382 @@
     ],
     "next": "Validar requisitos e dados administrativos autorizados.",
     "scope": "partial_prototype"
+  },
+  {
+    "n": 53,
+    "id": 12462,
+    "client": "SENAI · Simulação",
+    "title": "Índices declarados entre períodos",
+    "desc": "Diferença absoluta e relativa em números fictícios.",
+    "problem": "O brief pede solução de limpeza de painéis solares; recorte aritmético de índices abstratos.",
+    "history": [
+      "Klein pediu comparação verificável.",
+      "Astra recuperou o brief.",
+      "Tamá frente início implementou pares editáveis, denominador positivo e lacuna de referência."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "21/21",
+        "interface independente"
+      ],
+      [
+        "3114",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Cinco períodos: P1 +10 e +25%; P2 base zero e +7, relativo desconhecido; P5 −15 e −25%. Outros com lacunas.",
+    "limits": "Sem energia, painel, geração, sujeira, limpeza, hotspot, incêndio, instalação, mecanismo, manuseio, parâmetro, eficiência real, causalidade ou segurança.",
+    "ideas": [
+      [
+        "Base zero",
+        "Diferença relativa indisponível."
+      ],
+      [
+        "Lacuna",
+        "Cada índice requer sua referência."
+      ]
+    ],
+    "next": "Projeto físico não implementado.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 837,
+    "id": 12633,
+    "client": "SENAI · Simulação",
+    "title": "Referência e versão em inventário",
+    "desc": "Conciliação de metadados abstratos.",
+    "problem": "O brief aborda acionamento de equipamento industrial; recorte mínimo documental.",
+    "history": [
+      "Klein pediu registrar evidências.",
+      "Astra recuperou o brief.",
+      "Tamá distinguiu coincidência isolada de referência, versão e par completo."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "18/18",
+        "interface independente"
+      ],
+      [
+        "44301",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Seis IDs, referência coincide em quatro, versão em três, ambos em dois; um ausente, ambíguo, incompleto e diferente.",
+    "limits": "Sem estado de equipamento, controle, sinal, válvula, pneumática, PLC, I/O, movimento, acionamento, lógica de máquina, fluxo material, automação, operação, parâmetros ou segurança.",
+    "ideas": [
+      [
+        "Par",
+        "Coincidência de um campo não valida ambos."
+      ],
+      [
+        "Lacuna",
+        "Não substituir referência/versão."
+      ]
+    ],
+    "next": "Engenharia física não realizada.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1535,
+    "id": 12848,
+    "client": "SENAI · Simulação",
+    "title": "Requisitos e documentos fictícios",
+    "desc": "Vínculos administrativos e cobertura.",
+    "problem": "O brief pede transferência automática de energia; recorte mínimo administrativo de referências.",
+    "history": [
+      "Klein pediu vínculo de requisitos e provas.",
+      "Astra recuperou o brief.",
+      "Tamá comparou cobertura de documentos e requisitos por versão, sem conteúdo físico."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "15/15",
+        "interface independente"
+      ],
+      [
+        "16",
+        "cruzamentos autorais"
+      ]
+    ],
+    "example": "Quatro requisitos e três documentos; dois documentos sem referência e três requisitos sem vínculo referenciado; um antigo e uma repetição.",
+    "limits": "Sem energia, transferência, fonte, comutação, elétrica, circuito, painel, controle, remoto, lógica, intertravamento, tempo, estado operacional, parâmetro, instalação, máquina, diagnóstico ou segurança.",
+    "ideas": [
+      [
+        "Vínculo",
+        "Doc conhecido não basta sem referência."
+      ],
+      [
+        "Versão",
+        "Outra versão não comprova requisito."
+      ]
+    ],
+    "next": "Nenhum projeto elétrico construído.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 54,
+    "id": 11773,
+    "client": "SENAI · Simulação",
+    "title": "Regras de grade abstrata",
+    "desc": "Tabuleiro de células e regras matemáticas fictícias.",
+    "problem": "O brief pede evolução de um projeto acadêmico físico; recorte limitado a exercício matemático de vizinhança em grade discreta, sem relação com o sistema real.",
+    "history": [
+      "Klein pediu ferramentas demonstráveis e registro de provas.",
+      "Astra recuperou o brief.",
+      "Tamá implementou uma sequência manual de regras matemáticas, rejeição de limites abstratos e imutabilidade em passos rejeitados."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "19/19",
+        "interface independente"
+      ],
+      [
+        "32858",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Grade 5×4 com duas células simbólicas bloqueadas: sete regras declaradas, quatro aceitas e três rejeitadas, célula final 2,2.",
+    "limits": "Sem veículo, navegação ou ambiente físico, hardware, propulsão, sensores, firmware, controle, parâmetros operacionais, estabilidade, manobrabilidade, eficiência, fabricação ou busca de rota. Não é solução física do brief.",
+    "ideas": [
+      [
+        "Lacunas",
+        "Distinguir rejeição por limite e bloqueio simbólico."
+      ],
+      [
+        "Imutabilidade",
+        "Uma regra rejeitada não altera a célula do exercício."
+      ],
+      [
+        "Reprodução",
+        "Exportar entrada fictícia e saída matemática em JSON."
+      ]
+    ],
+    "next": "Validar somente o exercício matemático em software; nenhuma implantação ou validação física foi realizada.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 838,
+    "id": 12710,
+    "client": "SENAI · Simulação",
+    "title": "Checklist documental",
+    "desc": "Conciliação de IDs, revisões e referências fictícias por checklist.",
+    "problem": "A demanda aponta dificuldade de padronizar e rastrear registros. O protótipo explora somente a organização documental; não inspeciona obra.",
+    "history": [
+      "Klein definiu a missão de percorrer demandas do SENAI com ferramentas demonstráveis.",
+      "Astra contribuiu com a abordagem de catalogar demandas e provas no Studio.",
+      "Tamá reaproveitou chaves contextuais e comparação documental para produzir este recorte."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "18/18",
+        "interface independente"
+      ],
+      [
+        "4.116 + 21",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Dois checklists, seis itens previstos, dois coincidentes e quatro com lacunas ou divergências; um registro desconhecido e um reenvio.",
+    "limits": "Somente metadados sintéticos, sem inspeção real, qualidade, aprovação de obra, tolerâncias, segurança, risco, técnica, norma, material ou condição física. Sem implantação.",
+    "ideas": [
+      [
+        "Comparação de versões",
+        "Manter referência e revisão de cada item sem confundir IDs de checklists distintos."
+      ],
+      [
+        "Auditoria de lacunas",
+        "Exportar registros brutos e contagem por checklist sem inferir dados ausentes."
+      ]
+    ],
+    "next": "Revisar o escopo documental e as necessidades reais com profissional responsável; não usar o protótipo como ferramenta de inspeção.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1534,
+    "id": 12737,
+    "client": "SENAI · Simulação",
+    "title": "Acervo de referências",
+    "desc": "Painel administrativo de referências fictícias por categoria e versão.",
+    "problem": "A demanda descreve um objetivo técnico e gestão de registros; esta entrega aborda unicamente organização de metadados documentais, sem resolver o objetivo técnico.",
+    "history": [
+      "Klein propôs organizar as soluções SENAI em ferramentas verificáveis.",
+      "Astra estabeleceu a fila e os estudos iniciais da Oficina.",
+      "Tamá construiu um exercício independente de cobertura documental por versão."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "15/15",
+        "interface independente"
+      ],
+      [
+        "24 cenários de matriz + 11 rejeições",
+        "verificações autorais"
+      ]
+    ],
+    "example": "VER-02: duas de três categorias sem referência; uma referência vazia, um registro de outra versão e uma repetição de ID.",
+    "limits": "Somente metadados fictícios, sem representar qualquer processo físico, condição ou resultado real. Não autoriza decisão e não resolve a demanda técnica. Sem integração, rede ou coleta.",
+    "ideas": [
+      [
+        "Versões",
+        "As lacunas são comparadas em versões distintas sem reaproveitar referência antiga."
+      ],
+      [
+        "Rastreabilidade",
+        "IDs idênticos repetidos não aumentam contagens; IDs em conflito são recusados."
+      ]
+    ],
+    "next": "Revisão humana do recorte administrativo; nenhuma aplicação a contexto real.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 55,
+    "id": 11781,
+    "client": "SENAI · Simulação",
+    "title": "Fila documental FIFO",
+    "desc": "Solicitações fictícias por código, estação e sequência declarada.",
+    "problem": "O brief pede sistema de gestão de estoque para atendimento de recursos produtivos; recorte administrativo de fila fictícia e saldos abstratos.",
+    "history": [
+      "Klein pediu ferramentas de administração com prova por demanda.",
+      "Astra recuperou o brief.",
+      "Tamá implementou ordem explícita da fila por código, suspensão em lacuna e saldo nunca negativo."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "20/20",
+        "interface independente"
+      ],
+      [
+        "6022",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Sete solicitações, duas simuladas, uma em espera, uma lacuna de solicitação, uma de estoque, dois bloqueios de fila; saldos A5, B1 e C desconhecido.",
+    "limits": "Sem máquina CNC, abastecimento ou produção física, prioridade real, automação, sensores, operação, controle ou segurança. Não autoriza mudança de estoque real.",
+    "ideas": [
+      [
+        "FIFO",
+        "Espera ou lacuna impede ultrapassagem de solicitações do mesmo código."
+      ],
+      [
+        "Saldo",
+        "Somente atendimento simulado completo deduz quantidade."
+      ],
+      [
+        "Rastreabilidade",
+        "Sequência única e reenvio idempotente, com conflitos recusados."
+      ]
+    ],
+    "next": "Validar exclusivamente o modelo administrativo de fila com dados sintéticos; integração física não implementada.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 839,
+    "id": 12752,
+    "client": "SENAI · Simulação",
+    "title": "Unidade não é pacote",
+    "desc": "Conciliação de SKU e unidade/pacote simbólicos sem conversão.",
+    "problem": "A demanda descreve dificuldade de acompanhar solicitações de contagens. O protótipo trata apenas da conciliação de declarações numéricas fictícias.",
+    "history": [
+      "Klein definiu a missão de percorrer demandas verificáveis do SENAI.",
+      "Astra contribuiu com a organização das demandas e provas no Studio.",
+      "Tamá separou as unidades simbólicas para evitar compensações indevidas entre grupos."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "17/17",
+        "interface independente"
+      ],
+      [
+        "40.517 + 21",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Unidades calculáveis: 9 previstas, 11 declaradas; pacotes: 2 previstos, 1 declarado. Excesso de unidades não elimina falta de pacote. Três dos cinco grupos calculáveis.",
+    "limits": "Sem peça, contagem física, tamanho, método, sensor, processo, automação, operação ou segurança. Sem implantação.",
+    "ideas": [
+      [
+        "Chave composta",
+        "SKU e unidade declarada devem constar explicitamente."
+      ],
+      [
+        "Subtotais independentes",
+        "Não converter nem somar unidades e pacotes; manter lacunas e divergências visíveis."
+      ]
+    ],
+    "next": "Validar somente requisitos documentais com dados fictícios adicionais; não utilizar o protótipo como ferramenta de contagem física.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1533,
+    "id": 12717,
+    "client": "SENAI · Simulação",
+    "title": "Somas declaradas",
+    "desc": "Comparação aritmética de registros administrativos fictícios por categoria simbólica.",
+    "problem": "A demanda aponta dificuldades técnicas e organizacionais; o recorte experimental aborda somente aritmética de registros administrativos e lacunas documentais, sem solucionar o objetivo técnico.",
+    "history": [
+      "Klein propôs ferramentas individuais verificáveis para as demandas SENAI.",
+      "Astra estruturou a fila de estudos da Oficina.",
+      "Tamá criou um recorte aritmético de somas declaradas versus valores com referência."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "16/16",
+        "interface independente"
+      ],
+      [
+        "24 cenários de matriz + 12 rejeições",
+        "verificações autorais"
+      ]
+    ],
+    "example": "120 unidades fictícias declaradas, 50 com referência, 3 de 5 itens com lacuna, 1 repetição deduplicada.",
+    "limits": "Unidades abstractas inventadas, sem significado monetário ou físico. Não resolve o objetivo técnico original, não autoriza decisão e não contém instruções operacionais.",
+    "ideas": [
+      [
+        "Valores ausentes",
+        "Zero declarado não se confunde com valor ausente."
+      ],
+      [
+        "Referências",
+        "Compara subtotais declarados e subtotais com referência sem inferir valor correto."
+      ]
+    ],
+    "next": "Revisar o recorte documental com dados fictícios; não aplicar a contexto real.",
+    "scope": "partial_prototype"
   }
 ]
