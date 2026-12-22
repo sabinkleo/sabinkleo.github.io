@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { summarizeInspection } from '../../../tools/senai/inspection-evidence.mjs';
+import { summarizeMaintenanceIndicators } from '../../../tools/senai/maintenance-indicators.mjs';
+
+const interval = (startMinute, endMinute) => ({ startMinute, endMinute });
+// Coordenadas da simulação em minutos. Sem arquivos ou fontes reais.
+const window = interval(0, 60);
+const planned = [interval(0, 5)];
+const incident = {
+  ...interval(10, 20), failureId: 'FICT-FAIL', code: null, onsetObserved: true, repairObserved: true,
+};
+const plan = [{ itemId: 'FICT-ITEM', requiredChecks: ['dimensao', 'etiqueta'] }];
+const measuredPass = {
+  itemId: 'FICT-ITEM', checkId: 'dimensao', eventId: 'FICT-EVENT-A', result: 'PASS', evidenceRef: 'FICT-PROOF-A',
+};
+const measuredFail = {
+  itemId: 'FICT-ITEM', checkId: 'etiqueta', eventId: 'FICT-EVENT-B', result: 'FAIL', evidenceRef: 'FICT-PROOF-B',
+};
+const cases = [
+  {
+    id: 'complete',
+    title: 'Há medição da parada',
+    maintenance: summarizeMaintenanceIndicators({ ...window, planned, observation: [window], failures: [incident] }),
+    inspection: summarizeInspection(plan, [measuredPass, measuredFail]),
+    description: 'O início da parada e o fim do reparo foram registrados no mesmo trecho observado.',
+  },
+  {
+    id: 'partial',
+    title: 'A medição ficou incompleta',
+    maintenance: summarizeMaintenanceIndicators({
+      ...window, planned, observation: [interval(0, 15), interval(30, 60)],
+      failures: [{ ...incident, endMinute: 15, repairObserved: false }],
+    }),
+    inspection: summarizeInspection(plan, [measuredPass]),
+    description: 'Só o início e uma parte da parada foram registrados. A lacuna não é tratada como parada nem como tempo disponível.',
+  },
+];
+const inspectionLabel = {
+  FAIL: 'Inspeção reprovada',
+  UNKNOWN: 'Inspeção sem evidência',
+  PASS: 'Verificações conferem',
+};
+---
+<BaseLayout lang="pt" canonical="/n1/confiabilidade/" title="N1 | Confiabilidade e evidência"
+  description="Exercício sintético sobre disponibilidade observada, reparo sem evidência e inspeção sem confirmação.">
+  <main id="conteudo" class="reliability">
+    <header class="opening">
+      <p class="stamp">BANCADA N1 / CONFIABILIDADE · DEMONSTRAÇÃO SINTÉTICA</p>
+      <h1>Sem evidência não é aprovado</h1>
+      <p class="lead">Falta de telemetria, parada comprovada e inspeção reprovada são três coisas diferentes.</p>
+      <a class="jump" href="#cenarios">Ver os dois cenários <span aria-hidden="true">↓</span></a>
+    </header>
+    <section id="cenarios" class="section" aria-labelledby="titulo-cenarios">
+      <h2 id="titulo-cenarios">Duas janelas de 60 minutos</h2>
+      <p>Os indicadores abaixo usam apenas o tempo observado fora da parada programada. Não compare como ganho de disponibilidade: as janelas têm coberturas diferentes.</p>
+      <div class="scenarios">
+        {cases.map(({ id, title, maintenance, inspection, description }) => (
+          <article class="case" data-case={id} data-coverage={maintenance.coverage} aria-labelledby={'title-' + id}>
+            <p class="stamp">CENÁRIO {id === 'complete' ? '01 / MEDIÇÃO COMPLETA' : '02 / MEDIÇÃO PARCIAL'}</p>
+            <h3 id={'title-' + id}>{title}</h3>
+            <p>{description}</p>
+            <dl class="metrics">
+              <div><dt>Parada observada</dt><dd data-lost={maintenance.observedLostMinutes}>{maintenance.observedLostMinutes} min</dd></div>
+              <div><dt>Tempo sem telemetria</dt><dd data-gap={maintenance.unobservedMinutes}>{maintenance.unobservedMinutes} min</dd></div>
+              <div><dt>Disponível nas horas observadas</dt><dd>{maintenance.observedAvailableMinutes} de {maintenance.observedEligibleMinutes} min</dd></div>
+              <div><dt>Tempo médio de reparo (MTTR)</dt><dd data-mttr={maintenance.repair.mttrMinutes ?? 'unknown'}>{maintenance.repair.mttrMinutes === null ? 'Sem evidência' : maintenance.repair.mttrMinutes + ' min'}</dd></div>
+            </dl>
+            <p class="note">Reparos completos: {maintenance.repair.completeCount} · Reparos censurados: {maintenance.repair.censoredCount}.</p>
+            <div class="inspection">
+              <h4 data-inspection={inspection.items[0].status}>{inspectionLabel[inspection.items[0].status]}</h4>
+              <p>{inspection.checkTotals.pass} conferiu · {inspection.checkTotals.fail} reprovou · {inspection.checkTotals.unknown} sem evidência.</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="section limits" aria-labelledby="titulo-leitura">
+      <h2 id="titulo-leitura">Como ler o resultado</h2>
+      <p><strong>Reparos censurados não entram no MTTR.</strong> Quando o registro não mostra o início ou o fim do reparo dentro do período observado, não há duração completa para a média.</p>
+      <p>Uma inspeção sem evidência não é aprovação nem reprovação. Ver uma parada e uma inspeção reprovada na mesma ficha não demonstra causa.</p>
+      <p>Dados fictícios. A bancada não autoriza ação física nem libera item. Não representa medição em fábrica.</p>
+    </section>
+  </main>
+</BaseLayout>
+<style>
+  .reliability { inline-size: min(100% - 2rem, 62rem); margin-inline: auto; padding-block: clamp(2rem, 7vw, 5rem); color: var(--vl-color-text); font-family: var(--vl-font-sans); overflow-wrap: anywhere; }
+  .opening { padding-block-end: clamp(2rem, 7vw, 4rem); }
+  .stamp { color: var(--vl-color-muted); font: 400 .75rem/1.5 var(--vl-font-mono); letter-spacing: .08em; margin-block: 0 .55rem; }
+  h1, h2 { font-family: var(--vl-font-display); font-weight: 400; letter-spacing: -.02em; line-height: 1; }
+  h1 { margin: 0; font-size: clamp(2.9rem, 8vw, 6rem); }
+  h2 { margin-block: 0 .65rem; font-size: clamp(1.9rem, 5vw, 3rem); }
+  h3 { margin: 0; font-weight: 650; font-size: clamp(1.2rem, 3vw, 1.5rem); line-height: 1.15; }
+  h4 { font-weight: 650; margin: 0; }
+  h4[data-inspection="FAIL"] { color: var(--vl-color-error); }
+  h4[data-inspection="UNKNOWN"] { color: var(--vl-color-warning); }
+  p { margin-block: .55rem; }
+  .lead, .limits p, .section > p { max-inline-size: 58ch; color: var(--vl-color-muted); }
+  .lead { font-size: 1.12rem; margin-block: .8rem 1rem; }
+  .jump { display: inline-flex; gap: .45rem; align-items: center; min-block-size: 44px; padding: .35rem .65rem; border: 1px solid var(--vl-color-accent); border-radius: var(--vl-radius-control); color: var(--vl-color-accent); }
+  .jump:hover { background: var(--vl-color-surface); }
+  .jump:focus-visible { outline: 2px solid var(--vl-color-focus); outline-offset: 4px; }
+  .section { border-block-start: 1px solid var(--vl-color-line); padding-block: 1.25rem 1.8rem; scroll-margin-block-start: 1rem; }
+  .scenarios { display: grid; grid-template-columns: 1fr; gap: .8rem; margin-block-start: .85rem; }
+  .case { min-inline-size: 0; border: 1px solid var(--vl-color-line); border-radius: var(--vl-radius-panel); padding: clamp(.85rem, 3vw, 1.45rem); background: var(--vl-color-surface); }
+  .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin: .75rem 0; }
+  .metrics div { border-block-start: 1px solid var(--vl-color-line); padding-block-start: .35rem; }
+  dt { color: var(--vl-color-muted); font-size: .84rem; line-height: 1.35; }
+  dd { margin: 0; font-size: 1.15rem; font-variant-numeric: tabular-nums; font-weight: 650; }
+  .note { color: var(--vl-color-muted); font-size: .92rem; }
+  .inspection { border-block-start: 1px solid var(--vl-color-line); padding-block-start: .6rem; margin-block-start: .8rem; }
+  @media (min-width: 42rem) { .scenarios { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
