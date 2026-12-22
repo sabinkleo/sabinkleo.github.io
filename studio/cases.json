@@ -7652,5 +7652,374 @@
     ],
     "next": "Revisar os dois rascunhos fictícios e seus limites; nenhuma publicação real.",
     "scope": "partial_prototype"
+  },
+  {
+    "n": 65,
+    "id": 12031,
+    "client": "SENAI · Simulação",
+    "title": "Checklist de referências por versão",
+    "desc": "Exercício genérico de metadados fictícios, revisão de referências e lacunas documentais.",
+    "problem": "O pedido original tem componente físico fora do recorte. A entrega limita-se a um checklist genérico de documentação inventada.",
+    "history": [
+      "Klein solicitou a fila de demonstrações verificáveis.",
+      "Astra registrou o identificador de referência.",
+      "Tamá reutilizou os conceitos W56 e W58 para inventário documental com revisões imutáveis por código."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "22/22",
+        "interface independente"
+      ],
+      [
+        "3913",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Cinco documentos/versões; dois declarados, uma referência ausente, um registro ausente e um conflito. Cobertura documental V1 1/3 e V2 1/2.",
+    "limits": "Somente metadados fictícios; não representa condições reais, não autoriza decisão e não resolve o pedido físico.",
+    "ideas": [
+      [
+        "Referência explícita",
+        "Versões independentes, sem recuperar evidência anterior automaticamente."
+      ],
+      [
+        "Conflito documental",
+        "IDs concorrentes não recebem referência selecionada."
+      ]
+    ],
+    "next": "Manter demonstração estritamente genérica, sem extrapolar para o pedido físico.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 849,
+    "id": 13124,
+    "client": "SENAI · Simulação",
+    "title": "Painel de cobertura documental",
+    "desc": "Dashboard de referências, versões e lacunas por grupos fictícios.",
+    "problem": "A demanda descreve dificuldade de consolidar dados em uma interface. Este recorte demonstra apenas cobertura de metadados inventados, sem monitorar processo ou qualidade.",
+    "history": [
+      "Klein definiu a missão de percorrer demandas demonstráveis.",
+      "Astra contribuiu com a organização das demandas e provas no Studio.",
+      "Tamá reaproveitou coberturas documentais independentes e acrescentou visualização por grupos simbólicos."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "22/22",
+        "interface independente"
+      ],
+      [
+        "5.756 + 22",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Seis itens previstos; quatro referências coincidentes, três versões coincidentes, dois pares coincidentes. Grupo A 1/2, B 0/2, C 1/2 pares.",
+    "limits": "Sem cerveja, álcool, alimento, grandezas físico-químicas, qualidade, sensor, tempo real, processo, parâmetro, operação, segurança, recomendação ou decisão. Não implantado.",
+    "ideas": [
+      [
+        "Coberturas independentes",
+        "Separar referência, versão e par para manter lacunas visíveis."
+      ],
+      [
+        "Gráfico documental",
+        "Barras por grupo mostram somente metadados coincidentes, não qualidade."
+      ]
+    ],
+    "next": "Validar requisitos documentais com dados inventados adicionais; não utilizar para controle ou decisão de processo.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1523,
+    "id": 13441,
+    "client": "Não reproduzido neste recorte fictício",
+    "title": "Versões de conteúdo",
+    "desc": "Workflow administrativo fictício para metadados de ativos de treinamento, revisões e versões.",
+    "problem": "A demanda busca organizar atualização e criação de conteúdo digital; o recorte implementa somente um fluxo documental fictício de metadados, sem conteúdo ou integração real.",
+    "history": [
+      "Klein propôs ferramentas verificáveis para cada demanda SENAI.",
+      "Astra estruturou os estudos iniciais da Oficina.",
+      "Tamá reutilizou os padrões de revisão e cobertura documental para versionar ativos fictícios."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "20/20",
+        "interface independente"
+      ],
+      [
+        "48 cenários de matriz + 11 rejeições",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Dois de três ativos com registro: TXT-A versão 1 arquivada e v2 rascunho sem marcações; VIS-B rascunho v1 com uma marcação; INT-C sem registro.",
+    "limits": "Não cria material de treinamento real, não comprova conteúdo, acessibilidade, revisão efetiva ou autorização de publicação. Sem empresa real, dados pessoais ou integração. Arquivo é estado fictício em memória.",
+    "ideas": [
+      [
+        "Histórico preservado",
+        "Uma versão nova inicia com checklist vazio e não altera versão anterior."
+      ],
+      [
+        "Revisão documental",
+        "Transições exigem marcações hipotéticas explícitas, sem representar aprovação real."
+      ]
+    ],
+    "next": "Revisar o fluxo com dados fictícios; conteúdo e integração reais seguem fora do escopo.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 66,
+    "id": 12035,
+    "client": "SENAI · Simulação",
+    "title": "Histórico documental local",
+    "desc": "Histórico de itens/documentos fictícios e referências por revisão, com exportação local.",
+    "problem": "O pedido inclui recuperar históricos de registros. Este protótipo limita-se à organização de metadados inventados, sem compartilhamento externo.",
+    "history": [
+      "Klein pediu demonstrações individuais verificáveis.",
+      "Astra registrou a ordem da demanda.",
+      "Tamá reutilizou conceitos W43 lifecycle e W31 conciliação para revisão documental e histórico explícito."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "24/24",
+        "interface independente"
+      ],
+      [
+        "3481",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Cinco pares: dois declarados, um sem referência, um sem registro e um conflito. O histórico mantém a referência antiga sem preencher a lacuna atual.",
+    "limits": "Documental fictício sem identidade, ativo real, manutenção física, diagnóstico, compartilhamento, integração ou autorização de decisão.",
+    "ideas": [
+      [
+        "Histórico expandível",
+        "Revisões por código em ordem explícita, incluindo ausência de referência."
+      ],
+      [
+        "Exportação local",
+        "Mantém entrada e resultado sintéticos no próprio navegador."
+      ]
+    ],
+    "next": "Manter a demonstração documental isolada, sem alegar integração ou validação de fatos externos.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 850,
+    "id": 13137,
+    "client": "SENAI · Simulação",
+    "title": "Painel de intervalos simbólicos",
+    "desc": "Dashboard de subtotais, cobertura e proporções de números abstratos.",
+    "problem": "A demanda original descreve necessidade de consolidar indicadores. O recorte demonstra apenas tratamento matemático de registros e lacunas inventados, sem monitoramento ou modelagem física.",
+    "history": [
+      "Klein definiu a missão de percorrer demandas demonstráveis.",
+      "Astra contribuiu com a organização das demandas e provas no Studio.",
+      "Tamá reutilizou visualização de lacunas e intervalos, preservando abstenção quando falta cobertura."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "20/20",
+        "interface independente"
+      ],
+      [
+        "1.964 + 21",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Três períodos, 7/9 células calculáveis, subtotal conhecido [4,9], total integral indisponível. P-1 [3,6], P-2 parcial, P-3 zero declarado e proporções indisponíveis.",
+    "limits": "Sem energia, água, servidor, IA real, eficiência física, diagnóstico, recomendação, parâmetro, operação ou segurança. Não implantado.",
+    "ideas": [
+      [
+        "Gráfico de lacunas",
+        "Distinguir ausência de registro de zero declarado e subtotal de total."
+      ],
+      [
+        "Proporção intervalar",
+        "Exibir limites fracionários somente quando o período é completo e o denominador não pode ser zero."
+      ]
+    ],
+    "next": "Validar mais fixtures aritméticas inventadas sem utilizar para decisões técnicas ou físicas.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1522,
+    "id": 13411,
+    "client": "SENAI · Simulação",
+    "title": "Conjuntos de índices",
+    "desc": "Exercício matemático documental de interseção e diferença de conjuntos discretos fictícios.",
+    "problem": "A demanda busca resolver uma análise técnica; o recorte trata unicamente de operações matemáticas de conjuntos de índices abstratos, sem representar ou solucionar o objetivo técnico.",
+    "history": [
+      "Klein propôs ferramentas verificáveis para as demandas SENAI.",
+      "Astra estruturou os estudos iniciais da Oficina.",
+      "Tamá reutilizou o inventário de referências e rótulos, ampliando-o para comparação de conjuntos discretos fictícios."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "16/16",
+        "interface independente"
+      ],
+      [
+        "24 cenários de matriz + 13 rejeições",
+        "verificações autorais"
+      ]
+    ],
+    "example": "VER-02, A: referência {2,3,4,5}, declaração {3,4,5,6}; interseção {3,4,5}, ausência {2}, adicional {6}; B/C não comparados.",
+    "limits": "Inteiros são índices abstratos, sem unidade, dimensão, condição ou critério físico. Não comprova conteúdo, não autoriza decisão e não resolve a demanda técnica. Sem dados reais, integração ou envio.",
+    "ideas": [
+      [
+        "Operações explícitas",
+        "Interseção, diferença e conjunto vazio aparecem separadamente."
+      ],
+      [
+        "Ausência documental",
+        "Sem intervalo declarado ou referência, não há comparação inferida."
+      ]
+    ],
+    "next": "Revisar o exercício matemático abstrato, sem aplicação técnica real.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 67,
+    "id": 12037,
+    "client": "SENAI · Simulação",
+    "title": "Busca no catálogo versionado",
+    "desc": "Pesquisa literal de códigos, categorias, termos e revisões; contagens declaradas fictícias.",
+    "problem": "O pedido inclui dificuldade em pesquisar registros de itens. O recorte resolve apenas busca documental abstrata, não localização física.",
+    "history": [
+      "Klein solicitou protótipos em ordem verificável.",
+      "Astra manteve a referência de cada demanda na fila.",
+      "Tamá reutilizou W34 e o motor W58, adicionando pesquisa na revisão atual sem ranking."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "23/23",
+        "interface independente"
+      ],
+      [
+        "14576",
+        "verificações autorais"
+      ]
+    ],
+    "example": "A consulta ALFA retorna dois de quatro códigos atuais, soma conhecida 8 e soma completa desconhecida; um reenvio no conjunto.",
+    "limits": "Dados fictícios; sem material, estoque ou localização física, operação, recomendações ou decisão.",
+    "ideas": [
+      [
+        "Filtro literal",
+        "Todos os termos devem aparecer nos campos da revisão atual."
+      ],
+      [
+        "Reuso verificável",
+        "Motor W58 mantido como prefixo idêntico e extensão de busca separada."
+      ]
+    ],
+    "next": "Validar somente a experiência de busca documental, sem alegar localização ou implantação física.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 851,
+    "id": 13313,
+    "client": "SENAI · Simulação",
+    "title": "Retângulos abstratos",
+    "desc": "Geometria toy de interseção e união com visual SVG e lacunas.",
+    "problem": "A demanda original envolve compatibilização de projetos reais. O recorte demonstra somente relações geométricas entre dois retângulos inventados, sem interpretar projetos.",
+    "history": [
+      "Klein definiu a missão de percorrer demandas demonstráveis.",
+      "Astra contribuiu com a organização das demandas e provas no Studio.",
+      "Tamá implementou a interseção matemática bidimensional e uma visualização SVG sem unidade física."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "22/22",
+        "interface independente"
+      ],
+      [
+        "253.140 + 20",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Quatro pares fictícios: uma sobreposição, um contato, um disjunto, um incompleto. P1 áreas 20 e 16, interseção 4, união 32.",
+    "limits": "Sem desenho arquitetônico, layout real, estrutura/elétrica/hidrossanitária, BIM, dimensões físicas, tolerância, conflito técnico, quantitativo/orçamento real, recomendação de projeto, segurança ou execução. Não implantado.",
+    "ideas": [
+      [
+        "Contato distinto de sobreposição",
+        "Interseção pontual ou linear tem área zero."
+      ],
+      [
+        "Lacuna sem extrapolação",
+        "O par incompleto não recebe área de interseção ou união."
+      ]
+    ],
+    "next": "Conferir mais casos geométricos inventados, sem utilizar ferramenta para projetos ou decisões de execução.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1521,
+    "id": 13387,
+    "client": "SENAI · Simulação",
+    "title": "Matriz de referências",
+    "desc": "Matriz documental fictícia de referências e lacunas por categoria e múltiplas versões.",
+    "problem": "A demanda aborda um objetivo técnico; este recorte demonstra apenas comparação de metadados documentais fictícios, sem resolver o objetivo original.",
+    "history": [
+      "Klein propôs ferramentas verificáveis por demanda SENAI.",
+      "Astra estruturou os estudos iniciais da Oficina.",
+      "Tamá ampliou a comparação de duas versões W53 para matriz multiversão e diferenças adjacentes."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "16/16",
+        "interface independente"
+      ],
+      [
+        "120 cenários de matriz + 12 rejeições",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Três versões, quatro categorias, duas referências presentes por versão; A e C deixam de constar em transições distintas, B e D aparecem; uma referência vazia e uma repetição de ID.",
+    "limits": "Somente metadados documentais fictícios; não comprova conteúdo, condição, conformidade ou resultado real. Sem contexto técnico, recomendação, decisão, integração ou envio. Não resolve a demanda técnica original.",
+    "ideas": [
+      [
+        "Comparação multiversão",
+        "As diferenças adjacentes distinguem referências que aparecem, deixam de constar ou mantêm estado."
+      ],
+      [
+        "Leitura reversível",
+        "A ordem pode ser invertida sem mudar a base fictícia."
+      ]
+    ],
+    "next": "Revisar a matriz fictícia sem aplicação a contexto real.",
+    "scope": "partial_prototype"
   }
 ]
