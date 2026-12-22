@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { comparePeps } from '../tools/senai/peps-compare.mjs';
+import { compareFefo, comparePeps } from '../tools/senai/peps-compare.mjs';
 
 const item = (id, qty, arrivedAt, extras = {}) => ({ id, sku: 'P', qty, arrivedAt, ...extras });
 const demand = (id, qty, requestedAt, extras = {}) => ({ id, sku: 'P', qty, requestedAt, ...extras });
@@ -148,4 +148,81 @@ test('PEPS invariants hold for varied synthetic timelines and lot tie-breaks', (
       assert.ok(oldest.left >= 0);
     }
   }
+});
+
+test('FEFO saves the expiring lot without changing the current or PEPS policy', () => {
+  const input = {
+    until: 4,
+    lots: [item('older-later-expiry', 1, 0, { expiresAt: 20 }), item('newer-sooner-expiry', 1, 1, { expiresAt: 4 })],
+    currentLotOrder: ['older-later-expiry', 'newer-sooner-expiry'],
+    demands: [demand('a', 1, 2), demand('b', 1, 4)],
+  };
+  const original = structuredClone(input);
+  const out = compareFefo(input);
+  assert.deepEqual(input, original);
+  assert.equal(out.evidence, 'synthetic-simulation');
+  assert.equal(out.timeUnit, 'minute');
+  const peps = comparePeps(input);
+  assert.deepEqual(out.current, peps.current);
+  assert.deepEqual(out.cohort, peps.cohort);
+  assert.equal(peps.peps.allocated, 1);
+  assert.equal(out.current.allocated, 1);
+  assert.equal(out.current.unfilled, 1);
+  assert.equal(out.fefo.allocated, 2);
+  assert.equal(out.fefo.unfilled, 0);
+  assert.deepEqual(out.fefo.demandBalances.map(order => order.allocations), [
+    [{ lotId: 'newer-sooner-expiry', at: 2, units: 1 }],
+    [{ lotId: 'older-later-expiry', at: 4, units: 1 }],
+  ]);
+  assert.deepEqual(out.comparison, {
+    allocatedDelta: 1, matchedUnits: 1, currentMatchedMeanWaitMinutes: 0,
+    fefoMatchedMeanWaitMinutes: 0, matchedMeanWaitDeltaMinutes: 0,
+  });
+  balances({ ...out, peps: out.fefo });
+});
+
+test('FEFO ranks dated lots first, ties by arrival and ID, and excludes ineligible stock', () => {
+  const input = {
+    until: 5,
+    lots: [
+      item('null', 1, 0), item('later', 1, 0, { expiresAt: 12 }),
+      item('Z', 1, 1, { expiresAt: 8 }), item('A', 1, 1, { expiresAt: 8 }),
+      item('earlier', 1, 0, { expiresAt: 8 }), item('expired', 1, 0, { expiresAt: 5 }),
+      item('blocked', 1, 0, { expiresAt: 6, blocked: true }), item('future', 1, 6, { expiresAt: 7 }),
+      item('other-sku', 1, 0, { sku: 'Q', expiresAt: 6 }),
+    ],
+    currentLotOrder: ['null', 'later', 'Z', 'A', 'earlier', 'expired', 'blocked', 'future', 'other-sku'],
+    demands: [demand('order-2', 3, 5), demand('order-1', 2, 5)],
+  };
+  const out = compareFefo(input);
+  assert.deepEqual(out.fefo.demandBalances.map(order => order.demandId), ['order-1', 'order-2']);
+  assert.deepEqual(out.fefo.demandBalances.flatMap(order => order.allocations.map(a => a.lotId)),
+    ['earlier', 'A', 'Z', 'later', 'null']);
+  assert.equal(out.fefo.allocated, 5);
+  for (const id of ['expired', 'blocked', 'future', 'other-sku']) {
+    assert.equal(out.fefo.lotBalances.find(lot => lot.lotId === id).used, 0);
+  }
+  assert.deepEqual(compareFefo({ ...input, lots: [...input.lots].reverse(), demands: [...input.demands].reverse() }), out);
+  balances({ ...out, peps: out.fefo });
+});
+
+test('FEFO uses the same paired waiting rules, including no served pairs', () => {
+  const input = {
+    until: 5,
+    lots: [item('older', 1, 0, { expiresAt: 10 }), item('newer', 1, 1, { expiresAt: 4 }), item('fallback', 1, 5)],
+    currentLotOrder: ['older', 'newer', 'fallback'],
+    demands: [demand('a', 1, 2), demand('b', 1, 4)],
+  };
+  const out = compareFefo(input);
+  assert.deepEqual(out.comparison, {
+    allocatedDelta: 0, matchedUnits: 2, currentMatchedMeanWaitMinutes: 0.5,
+    fefoMatchedMeanWaitMinutes: 0, matchedMeanWaitDeltaMinutes: -0.5,
+  });
+  balances({ ...out, peps: out.fefo });
+  const empty = compareFefo({ until: 5, lots: [], currentLotOrder: [], demands: [demand('a', 1, 2)] });
+  assert.deepEqual(empty.comparison, {
+    allocatedDelta: 0, matchedUnits: 0, currentMatchedMeanWaitMinutes: null,
+    fefoMatchedMeanWaitMinutes: null, matchedMeanWaitDeltaMinutes: null,
+  });
+  balances({ ...empty, peps: empty.fefo });
 });
