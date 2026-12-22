@@ -2763,3 +2763,36 @@ await expect(page.locator('h1')).toContainText('Comparador de cartões');
 await expect(page.locator('#indeterminate')).toContainText('1');
 await expect.poll(async()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
+
+test('Diário · ferramenta compartilhada entre turnos',async({page})=>{
+ await page.setViewportSize({width:320,height:760})
+ for(const n of ['020','024','044','045','070','072']){
+  await page.goto(origin+'/studio/apps/'+n+'/')
+  await page.locator('a[href="/studio/oficina/diario/#custody"]').click()
+  await expect(page.locator('#mode')).toHaveValue('custody')
+ }
+ await page.fill('#code','F01')
+ const record=async(action,who,place,ref='L1',due='2099-12-31')=>{
+  await page.selectOption('#action',action)
+  await page.fill('#holder',who);await page.fill('#place',place);await page.fill('#ref',ref)
+  if(['Retirar','Transferir'].includes(action))await page.fill('#due',due)
+  await page.click('#save')
+ }
+ await record('Cadastrar','A','BOX');await record('Cadastrar','B','BOX')
+ await record('Retirar','B','CAMPO','L1','2001-01-01')
+ await expect(page.locator('#historyList p')).toHaveCount(1)
+ await record('Retirar','B','CAMPO');await record('Retirar','C','CAMPO')
+ await record('Transferir','C','LINHA','L2');await record('Transferir','B','LINHA')
+ await expect(page.locator('#historyList p')).toHaveCount(2)
+ await record('Transferir','C','LINHA');await page.reload()
+ await page.fill('#searchTool','linha');await page.locator('#tools button').click()
+ await expect(page.locator('#code')).toHaveValue('F01')
+ await record('Devolver','B','BOX');await expect(page.locator('#historyList p')).toHaveCount(3)
+ await record('Devolver','C','BOX');await page.fill('#searchTool','')
+ await expect(page.locator('#tools')).toContainText('Disponível')
+ const pending=page.waitForEvent('download');await page.click('#export')
+ const data=JSON.parse(readFileSync(await (await pending).path(),'utf8'))
+ expect(data.events.map(x=>x.action)).toEqual(['Cadastrar','Retirar','Transferir','Devolver'])
+ expect(data.events[2].previous).toBe('B')
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})

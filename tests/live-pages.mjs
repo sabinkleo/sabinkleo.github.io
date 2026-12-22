@@ -12,11 +12,11 @@ try {
     console.log(route,res.status());assert.equal(res.status(),200,route);
     await page.locator(type==='apps'?'#summary':'h1').waitFor();
   }
-  for(const n of ['047','056','057','078']){
+  for(const n of ['047','056','057','078','020','024','044','045','070','072']){
     const route='/studio/apps/'+n+'/';
     const response=await page.goto(site+route,{waitUntil:'domcontentloaded'});
     assert.equal(response.status(),200,route);
-    await page.locator('a[href="/studio/oficina/diario/"]').first().waitFor();
+    await page.locator(['020','024','044','045','070','072'].includes(n)?'a[href="/studio/oficina/diario/#custody"]':'a[href="/studio/oficina/diario/"]').first().waitFor();
     console.log(route,200);
   }
   const obsoleteRequests = [];
