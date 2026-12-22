@@ -3,9 +3,49 @@ import { readFile, stat } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { summarizeInspectionByCheck } from '../tools/senai/inspection-evidence.mjs';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const route = resolve(dist, 'n1/confiabilidade/index.html');
+const plan = [{ itemId: 'SYN-1', requiredChecks: ['dimensao', 'etiqueta'] }];
+const pass = { itemId: 'SYN-1', checkId: 'dimensao', eventId: 'E1', result: 'PASS', evidenceRef: 'P1' };
+const fail = { itemId: 'SYN-1', checkId: 'etiqueta', eventId: 'E2', result: 'FAIL', evidenceRef: 'P2' };
+const expectedCases = {
+  complete: summarizeInspectionByCheck(plan, [pass, fail]).byCheck,
+  partial: summarizeInspectionByCheck(plan, [pass]).byCheck,
+};
+const rateLabel = (rate) => rate === null ? 'Sem base para taxa' : new Intl.NumberFormat('pt-BR', { style: 'percent' }).format(rate);
+
+test('HTML construído mostra triagem por tipo, denominador e taxa desconhecida distintos', async () => {
+  const html = await readFile(route, 'utf8');
+  assert.deepEqual(expectedCases.complete.map(x => [x.checkId, x.pass, x.fail, x.unknown, x.determinate, x.determinateFailureRate]),
+    [['etiqueta', 0, 1, 0, 1, 1], ['dimensao', 1, 0, 0, 1, 0]]);
+  assert.deepEqual(expectedCases.partial.map(x => [x.checkId, x.pass, x.fail, x.unknown, x.determinate, x.determinateFailureRate]),
+    [['dimensao', 1, 0, 0, 1, 0], ['etiqueta', 0, 0, 1, 0, null]]);
+  for (const [id, expected] of Object.entries(expectedCases)) {
+    const card = html.match(new RegExp('<article[^>]*data-case="' + id + '"[^>]*>[\\s\\S]*?<\\/article>'))?.[0];
+    assert.ok(card, id);
+    const rows = [...card.matchAll(/<li[^>]*data-check="([^"]+)"[^>]*>[\s\S]*?<\/li>/g)];
+    assert.deepEqual(rows.map(row => row[1]), expected.map(check => check.checkId));
+    for (const [index, check] of expected.entries()) {
+      const row = rows[index][0];
+      for (const [name, value] of Object.entries({
+        pass: check.pass, fail: check.fail, unknown: check.unknown, determinate: check.determinate,
+        rate: check.determinateFailureRate ?? 'unknown',
+        'no-observation': check.unknownReasons.NO_OBSERVATION,
+        incomplete: check.unknownReasons.INCOMPLETE_EVIDENCE,
+        conflicting: check.unknownReasons.CONFLICTING_OBSERVATIONS,
+      })) assert.match(row, new RegExp('data-' + name + '="' + value + '"'));
+      assert.ok(row.includes(rateLabel(check.determinateFailureRate)));
+      if (check.unknown > 0) {
+        assert.match(row, /data-unknown-breakdown/);
+        assert.ok(row.includes('Sem observação: ' + check.unknownReasons.NO_OBSERVATION));
+      } else assert.doesNotMatch(row, /data-unknown-breakdown/);
+    }
+  }
+  assert.match(html, /A taxa de falhas considera apenas verificações determinadas/);
+  assert.match(html, /não mede a taxa de defeitos da produção/);
+});
 
 test('HTML construído diferencia medição de lacuna e não melhora a disponibilidade por inferência', async () => {
   const html = await readFile(route, 'utf8');
@@ -66,6 +106,32 @@ test('Chromium a 320/360 px mostra os estados sem overflow e sem requisições e
       assert.equal(await page.getByRole('article').count(), 2);
       assert.ok(await page.getByText('Inspeção reprovada', { exact: true }).isVisible());
       assert.ok(await page.getByText('Inspeção sem evidência', { exact: true }).isVisible());
+      for (const [id, expected] of Object.entries(expectedCases)) {
+        const card = page.locator(`article[data-case="${id}"]`);
+        assert.ok(await card.getByRole('heading', { name: 'Verificações por tipo' }).isVisible());
+        assert.deepEqual(await card.locator('[data-check]').evaluateAll(rows => rows.map(row => row.getAttribute('data-check'))),
+          expected.map(check => check.checkId));
+        for (const check of expected) {
+          const row = card.locator(`[data-check="${check.checkId}"]`);
+          assert.ok(await row.getByText(check.checkId === 'dimensao' ? 'Dimensão' : 'Etiqueta', { exact: true }).isVisible());
+          for (const [name, value] of Object.entries({
+            pass: check.pass, fail: check.fail, unknown: check.unknown, determinate: check.determinate,
+            rate: check.determinateFailureRate ?? 'unknown',
+            'no-observation': check.unknownReasons.NO_OBSERVATION,
+            incomplete: check.unknownReasons.INCOMPLETE_EVIDENCE,
+            conflicting: check.unknownReasons.CONFLICTING_OBSERVATIONS,
+          })) assert.equal(await row.getAttribute('data-' + name), String(value));
+          assert.ok(await row.getByText(`Conferiram: ${check.pass} · Reprovaram: ${check.fail} · Sem evidência: ${check.unknown}`, { exact: true }).isVisible());
+          assert.ok(await row.getByText(`Falhas entre verificações determinadas: ${check.fail} de ${check.determinate}`, { exact: true }).isVisible());
+          assert.equal((await row.locator('[data-rate-label]').textContent()).trim(), rateLabel(check.determinateFailureRate));
+          assert.ok(await row.locator('[data-rate-label]').isVisible());
+          if (check.unknown > 0) {
+            const reasons = row.locator('[data-unknown-breakdown]');
+            assert.ok(await reasons.isVisible());
+            assert.equal((await reasons.textContent()).trim(), `Sem observação: ${check.unknownReasons.NO_OBSERVATION} · Evidência incompleta: ${check.unknownReasons.INCOMPLETE_EVIDENCE} · Observações conflitantes: ${check.unknownReasons.CONFLICTING_OBSERVATIONS}`);
+          } else assert.equal(await row.locator('[data-unknown-breakdown]').count(), 0);
+        }
+      }
       await page.getByRole('link', { name: 'Ver os dois cenários' }).click();
       assert.match(page.url(), /#cenarios$/);
       assert.equal(await page.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth), true, 'overflow em ' + width);
