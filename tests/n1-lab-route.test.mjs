@@ -4,9 +4,48 @@ import { extname, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { runLab } from '../tools/senai/lab-runner.mjs';
+import { compareFefo, comparePeps } from '../tools/senai/peps-compare.mjs';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const route = resolve(dist, 'n1/bancada/index.html');
+const expiryFixture = {
+  until: 4,
+  lots: [
+    { id: 'a', sku: 'SYN', qty: 1, arrivedAt: 0, expiresAt: 20 },
+    { id: 'b', sku: 'SYN', qty: 1, arrivedAt: 1, expiresAt: 4 },
+  ],
+  currentLotOrder: ['a', 'b'],
+  demands: [
+    { id: 'r1', sku: 'SYN', qty: 1, requestedAt: 2 },
+    { id: 'r2', sku: 'SYN', qty: 1, requestedAt: 4 },
+  ],
+};
+const expiryExpected = compareFefo(expiryFixture);
+const pieceLabel = value => value + (value === 1 ? ' peça' : ' peças');
+
+test('built route shows the separate FEFO and entry-order counterfactual', async () => {
+  const html = await readFile(route, 'utf8');
+  assert.deepEqual(expiryExpected.current, comparePeps(expiryFixture).peps);
+  assert.deepEqual([expiryExpected.current.allocated, expiryExpected.current.unfilled], [1, 1]);
+  assert.deepEqual([expiryExpected.fefo.allocated, expiryExpected.fefo.unfilled], [2, 0]);
+  assert.deepEqual(expiryExpected.fefo.demandBalances.map(order => order.allocations), [
+    [{ lotId: 'b', at: 2, units: 1 }], [{ lotId: 'a', at: 4, units: 1 }],
+  ]);
+  assert.match(html, /<h2[^>]*>PEPS e FEFO: ordem de retirada<\/h2>/);
+  assert.match(html, /Outro cenário fictício, separado da conferência acima/);
+  assert.match(html, /No minuto 4, o lote B já não é elegível/);
+  assert.match(html, /FEFO prioriza o vencimento mais próximo: retira B no minuto 2 e A no minuto 4/);
+  assert.match(html, /Esta simulação não comprova ganho industrial, redução de desperdício nem saída física/);
+  for (const policy of ['current', 'fefo']) {
+    const card = html.match(new RegExp('<article[^>]*data-policy="' + policy + '"[^>]*>[\\s\\S]*?<\\/article>'))?.[0];
+    assert.ok(card, policy);
+    for (const metric of ['allocated', 'unfilled']) {
+      const value = expiryExpected[policy][metric];
+      assert.match(card, new RegExp('data-count="' + metric + '"[^>]*data-value="' + value + '"'));
+      assert.ok(card.includes(pieceLabel(value)));
+    }
+  }
+});
 
 test('built route shows both decisions, the same totals, and no release claim or raw IDs', async () => {
   const html = await readFile(route, 'utf8');
@@ -84,6 +123,22 @@ test('Chromium sees both states at 320/360 without JavaScript, overflow or exter
         assert.ok(await article.getByText(`Faltas: ${shortage} · Sobras: ${surplus}`, { exact: true }).isVisible());
       }
       assert.ok(await page.getByText('não liberou pedidos nem confirmou saída física').isVisible());
+      const expiry = page.locator('#validade');
+      assert.ok(await expiry.getByRole('heading', { name: 'PEPS e FEFO: ordem de retirada' }).isVisible());
+      assert.ok(await expiry.getByText('Esta simulação não comprova ganho industrial, redução de desperdício nem saída física', { exact: false }).isVisible());
+      for (const [policy, title] of [['current', 'PEPS neste exemplo'], ['fefo', 'FEFO (primeiro a vencer)']]) {
+        const card = expiry.locator(`article[data-policy="${policy}"]`);
+        assert.ok(await card.getByRole('heading', { name: title, exact: true }).isVisible());
+        assert.ok(await card.getByText('Atendidas', { exact: true }).isVisible());
+        assert.ok(await card.getByText('Pendentes', { exact: true }).isVisible());
+        for (const metric of ['allocated', 'unfilled']) {
+          const value = expiryExpected[policy][metric];
+          const output = card.locator(`[data-count="${metric}"]`);
+          assert.equal(await output.getAttribute('data-value'), String(value));
+          assert.equal((await output.textContent()).trim(), pieceLabel(value));
+          assert.ok(await output.isVisible());
+        }
+      }
       await page.getByRole('link', { name: 'Comparar os resultados' }).click();
       assert.match(page.url(), /#conferencia$/);
       assert.equal(await page.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth), true);

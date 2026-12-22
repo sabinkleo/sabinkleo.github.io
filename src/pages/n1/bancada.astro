@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { runLab } from '../../../tools/senai/lab-runner.mjs';
+import { compareFefo } from '../../../tools/senai/peps-compare.mjs';
 
 const demo = runLab('divergent');
 const { reception, storageCapacity: storage, picking } = demo.stages;
@@ -11,6 +12,24 @@ const results = [
   { id: 'matched', label: 'Contagem confere', title: 'Mesmo total, peças certas',
     explanation: 'Os tipos e as quantidades conferem. Isso não comprova que a carga saiu.',
     check: runLab('matched').stages.dispatchCheck },
+];
+// Outro cenário sintético, independente da conferência acima.
+const expiryExample = {
+  until: 4,
+  lots: [
+    { id: 'lot-a', sku: 'sample', qty: 1, arrivedAt: 0, expiresAt: 20 },
+    { id: 'lot-b', sku: 'sample', qty: 1, arrivedAt: 1, expiresAt: 4 },
+  ],
+  currentLotOrder: ['lot-a', 'lot-b'],
+  demands: [
+    { id: 'request-a', sku: 'sample', qty: 1, requestedAt: 2 },
+    { id: 'request-b', sku: 'sample', qty: 1, requestedAt: 4 },
+  ],
+};
+const expiryResult = compareFefo(expiryExample);
+const expiryPolicies = [
+  { id: 'current', title: 'PEPS neste exemplo', result: expiryResult.current },
+  { id: 'fefo', title: 'FEFO (primeiro a vencer)', result: expiryResult.fefo },
 ];
 ---
 <BaseLayout lang="pt" canonical="/n1/bancada/" title="Bancada N1 | Conferência de expedição"
@@ -68,6 +87,24 @@ const results = [
           <p>As peças separadas por tipo formam a lista da conferência. Não há conversão de posição física em peça.</p>
         </article>
       </div>
+    </section>
+    <section class="sheet" id="validade" aria-labelledby="titulo-validade">
+      <h2 id="titulo-validade">PEPS e FEFO: ordem de retirada</h2>
+      <p class="limit">Outro cenário fictício, separado da conferência acima: dois lotes de uma peça do mesmo tipo e dois pedidos de uma peça, nos minutos 2 e 4.</p>
+      <p>O lote A chega no minuto 0 e vence no 20. O lote B chega no minuto 1 e vence no 4. No minuto 4, o lote B já não é elegível.</p>
+      <div class="comparison">
+        {expiryPolicies.map(({ id, title, result }) => (
+          <article class="case" data-policy={id} aria-labelledby={'politica-' + id}>
+            <h3 id={'politica-' + id}>{title}</h3>
+            <dl class="tally">
+              <div><dt>Atendidas</dt><dd data-count="allocated" data-value={result.allocated}>{result.allocated} {result.allocated === 1 ? 'peça' : 'peças'}</dd></div>
+              <div><dt>Pendentes</dt><dd data-count="unfilled" data-value={result.unfilled}>{result.unfilled} {result.unfilled === 1 ? 'peça' : 'peças'}</dd></div>
+            </dl>
+          </article>
+        ))}
+      </div>
+      <p>PEPS prioriza o lote mais antigo na entrada: retira A primeiro. FEFO prioriza o vencimento mais próximo: retira B no minuto 2 e A no minuto 4.</p>
+      <p class="limit">Esta simulação não comprova ganho industrial, redução de desperdício nem saída física.</p>
     </section>
     <p class="limit">Dados fictícios. A demonstração mostra regras de conferência, não um piloto industrial.</p>
   </main>
