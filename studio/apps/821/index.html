@@ -1,0 +1,79 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2fc"><title>Fila documental · Vértice Studio 821</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f5f2fc;color:#2b2140}main{max-width:640px;margin:auto;padding:18px 16px 100px}h1{font-size:2.1rem;line-height:1.06;letter-spacing:-.055em;margin:10px 0}h2{font-size:1.25rem;margin:0 0 10px}h3{font-size:1rem;margin:14px 0 4px}.tag{font-size:.75rem;color:#6845aa;text-transform:uppercase;letter-spacing:.1em;font-weight:750}.badge{display:inline-block;background:#e9dcfa;color:#51318a;border-radius:100px;padding:6px 10px;font-size:.8rem;font-weight:750}.muted,small{color:#665875}.card{border-radius:22px;background:white;border:1px solid #ebe3f5;padding:18px;margin:14px 0;box-shadow:0 5px 20px #4828790a;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px;border-radius:14px;background:#f5f2fc;overflow-wrap:anywhere}.stat strong{font-size:1.65rem;display:block}.stat span{font-size:.8rem}.note,.error{padding:12px;border-radius:14px;font-size:.87rem;background:#eee6fa;border:1px solid #e3d6f7}.error{color:#812b43;background:#fce8ef}button,input,select{font:inherit;border-radius:12px;min-height:48px;width:100%;min-width:0;padding:10px 12px;border:1px solid #d3c4e7;color:inherit;background:white}button{background:#6241a6;color:white;border:0;font-weight:700;cursor:pointer;margin:10px 0 0}button.secondary{background:#eee7f8;color:#432974}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9674c8;outline-offset:2px}label{font-size:.87rem;font-weight:650;display:block;margin:12px 0 5px}.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:10px 0;border-bottom:1px solid #eee8f5;overflow-wrap:anywhere;align-items:center}.row:last-child{border:0}.row strong{max-width:100%}.row span{font-size:.83rem}.scroll{max-height:440px;overflow:auto}nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,640px);padding:8px 10px max(8px,env(safe-area-inset-bottom));border:1px solid #e6dfef;border-radius:20px 20px 0 0;background:white;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}nav button{margin:0;background:transparent;color:#5d526e;font-size:.85rem}nav button[aria-current=page]{background:#eee5fb;color:#4e2b8a}[hidden]{display:none!important}</style><meta name="description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:title" content="Fila documental · Vértice Studio 821"><meta property="og:description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:url" content="https://verticelabs.me/studio/apps/821/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/821/"></head>
+
+<body><div style="max-width:720px;margin:8px auto;padding:0 16px;font:14px system-ui"><a href="/studio/casos/821/">← Conhecer o caso</a></div><main><header><span class="tag">Vértice Studio · SENAI #12367</span><h1>Fila de registros</h1><p class="muted">Entradas e saídas retrospectivas em índices fictícios.</p><span class="badge">821 · PARCIAL · DADOS FICTÍCIOS</span></header><p class="note" id="message" role="status">Exemplo sintético sem unidades de tempo real.</p>
+<section id="view" class="card"><h2>Estado retrospectivo</h2><div class="grid"><div class="stat"><strong id="age">—</strong><span>Idade aberta (soma)</span></div><div class="stat"><strong id="peak">—</strong><span>Pico aberto conhecido</span></div><div class="stat"><strong id="eligible">—</strong><span>Estados calculáveis</span></div><div class="stat"><strong id="unknown">—</strong><span>Itens não calculáveis</span></div></div><p class="note" id="contrast"></p><h3>Estados documentais</h3><div id="metrics"></div><h3>Itens fictícios</h3><div id="groups"></div><p class="muted">Idades e durações são somas por item, não tempo global. Pico conhecido exclui registros inválidos e lacunas. Uma entrada sem saída registrada é aberta documentalmente, não comprova presença real.</p></section>
+<section id="setup" class="card" hidden><h2>Registrar declaração</h2><form id="recordForm"><label for="recordNo">Número sintético de registro</label><input id="recordNo" inputmode="numeric" required><label for="item">Item fictício</label><select id="item"></select><label for="kind">Evento abstrato</label><select id="kind"><option value="">Selecione</option><option value="entry">Entrada declarada</option><option value="exit">Saída declarada</option></select><label for="tick">Índice declarado</label><input id="tick" inputmode="numeric" placeholder="Ausente"><button>Adicionar registro</button></form><p class="muted">Reenvio idêntico não conta duas vezes. Registro conflitante não sobrescreve. Eventos múltiplos distintos do mesmo tipo tornam o item ambíguo.</p><button id="addItem" class="secondary">Criar próximo item fictício</button><h3>Horizonte abstrato</h3><form id="horizonForm"><label for="horizon">Índice final</label><input id="horizon" inputmode="numeric" required><button>Recalcular</button></form></section>
+<section id="data" class="card" hidden><h2>Registros declarados</h2><div id="records" class="scroll"></div><button id="json" class="secondary">Exportar JSON completo</button><button id="csv" class="secondary">Exportar CSV por item</button><button id="reset" class="secondary">Restaurar exemplo</button><p class="muted">Dados só nesta aba. Exporte antes de fechar.</p></section><aside class="note"><strong>Escopo parcial</strong><br>Fila documental e índices fictícios. Não representa tempo ou processo físico, perda produtiva, alimentos, velocidade, otimização, equipamentos, intervenção ou segurança. Não autoriza operação real.</aside></main>
+<nav aria-label="Seções"><button aria-current="page" data-tab="view">Visão</button><button data-tab="setup">Registrar</button><button data-tab="data">Dados</button></nav><script>
+'use strict';
+const integer=(v,a,b)=>Number.isSafeInteger(v)&&v>=a&&v<=b;
+const nullable=(v,a,b)=>v===null||integer(v,a,b);
+const code=v=>typeof v==='string'&&v.length>=1&&v.length<=40&&!/[^A-Za-z0-9_-]/.test(v);
+const check=(v,m)=>{if(!v)throw new TypeError(m)};
+function exact(obj,keys){return obj&&typeof obj==='object'&&!Array.isArray(obj)&&Reflect.ownKeys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k)&&Object.hasOwn(Object.getOwnPropertyDescriptor(obj,k),'value'))}
+const statuses=['ambiguous','missing-entry','incomplete','invalid-order','open','closed'];
+function summarize(items,records,horizon){
+ check(integer(horizon,0,10000),'Horizonte inválido');check(Array.isArray(items)&&items.length>=1&&items.length<=1000,'Manifesto inválido');check(Array.isArray(records)&&records.length<=10000,'Registros inválidos');
+ const map=new Map(),seen=new Map();
+ for(const x of items){check(exact(x,['id'])&&code(x.id)&&!map.has(x.id),'Item inválido ou repetido');map.set(x.id,{entry:[],exit:[]})}
+ let duplicates=0,unknownRecords=0;
+ for(const x of records){
+  check(exact(x,['id','itemId','kind','tick'])&&code(x.id)&&code(x.itemId)&&['entry','exit'].includes(x.kind)&&nullable(x.tick,0,horizon),'Registro inválido');
+  if(seen.has(x.id)){const p=seen.get(x.id);check(Object.keys(p).every(k=>p[k]===x[k]),'ID em conflito');duplicates++;continue}
+  seen.set(x.id,{...x});if(map.has(x.itemId))map.get(x.itemId)[x.kind].push(x);else unknownRecords++;
+ }
+ const statusCounts=Object.fromEntries(statuses.map(s=>[s,0])),points=new Map();let totalOpenAgeTicks=0,totalClosedDurationTicks=0;
+ const point=(t,delta)=>points.set(t,(points.get(t)||0)+delta);
+ const groups=[...map].map(([id,{entry,exit}])=>{
+  const a=entry[0],b=exit[0];let status,ageTicks=null,durationTicks=null;
+  if(entry.length>1||exit.length>1)status='ambiguous';
+  else if(!a)status='missing-entry';
+  else if(a.tick===null||(b&&b.tick===null))status='incomplete';
+  else if(b&&b.tick<a.tick)status='invalid-order';
+  else if(!b){status='open';ageTicks=horizon-a.tick;totalOpenAgeTicks+=ageTicks;point(a.tick,1);point(horizon+1,-1)}
+  else{status='closed';durationTicks=b.tick-a.tick;totalClosedDurationTicks+=durationTicks;point(a.tick,1);point(b.tick,-1)}
+  statusCounts[status]++;return {id,entryCount:entry.length,exitCount:exit.length,status,ageTicks,durationTicks}
+ });
+ let active=0,peakKnownOpen=0;
+ for(const [t,delta] of [...points].sort((a,b)=>a[0]-b[0])){active+=delta;if(t<=horizon)peakKnownOpen=Math.max(peakKnownOpen,active)}
+ const openCount=statusCounts.open,closedCount=statusCounts.closed;
+ return {horizon,expectedItems:items.length,groups,duplicates,unknownRecords,totalRecords:seen.size,statusCounts,openCount,closedCount,totalOpenAgeTicks,totalClosedDurationTicks,peakKnownOpen,completeCoverage:unknownRecords===0&&openCount+closedCount===items.length,assessment:'not-assessed'};
+}
+function demo(){
+ const items=Array.from({length:6},(_,i)=>({id:'ITEM-'+(i+1)}));
+ const records=[
+ [1,1,'entry',1],[2,1,'exit',5],[3,2,'entry',2],[4,3,'entry',3],[5,3,'exit',7],[6,4,'exit',4],[7,5,'entry',null],[8,6,'entry',6],[9,6,'exit',4],[10,99,'entry',0],[1,1,'entry',1]
+ ].map(([n,i,kind,tick])=>({id:'R'+n,itemId:'ITEM-'+i,kind,tick}));
+ return {horizon:10,items,records};
+}
+if(typeof module==='object'&&module.exports)module.exports={summarize,demo};
+
+const $=id=>document.getElementById(id);let state=demo();
+const fmt=v=>v===null?'Ausente':String(v);
+const labels={'missing-entry':'Entrada ausente',ambiguous:'Ambíguo',incomplete:'Incompleto','invalid-order':'Ordem inválida',open:'Aberto documental',closed:'Encerrado documental'};
+function msg(t,error=false){$('message').textContent=t;$('message').className=error?'error':'note'}
+function report(){return summarize(state.items,state.records,state.horizon)}
+function row(parent,label,value){const d=document.createElement('div'),a=document.createElement('strong'),b=document.createElement('span');d.className='row';a.textContent=label;b.textContent=value;d.append(a,b);parent.append(d)}
+function render(){
+const r=report(),eligible=r.openCount+r.closedCount;
+$('age').textContent=r.totalOpenAgeTicks;$('peak').textContent=r.peakKnownOpen;$('eligible').textContent=eligible;$('unknown').textContent=r.expectedItems-eligible;
+$('contrast').textContent=(r.completeCoverage?'Estados documentais calculáveis.':'Cobertura incompleta: não extrapolar.')+' '+r.totalRecords+' registros únicos; '+r.openCount+' abertos; '+r.closedCount+' encerrados; duração encerrada somada '+r.totalClosedDurationTicks+'; '+r.duplicates+' reenvios; '+r.unknownRecords+' registros fora do manifesto.';
+for(const id of ['metrics','groups','records'])$(id).replaceChildren();
+for(const [k,v] of Object.entries(r.statusCounts))row($('metrics'),labels[k],v);
+for(const x of r.groups)row($('groups'),x.id+' · '+labels[x.status],'Entradas '+x.entryCount+' / saídas '+x.exitCount+' · idade '+fmt(x.ageTicks)+' · duração '+fmt(x.durationTicks));
+for(const x of state.records)row($('records'),x.id+' · '+x.itemId+' · '+(x.kind==='entry'?'entrada':'saída'),fmt(x.tick));
+const prev=$('item').value;$('item').replaceChildren();for(const [value,label] of [['','Selecione'],...state.items.map(x=>[x.id,x.id]),['UNKNOWN','Fora do manifesto (fictício)']]){const o=document.createElement('option');o.value=value;o.textContent=label;$('item').append(o)}$('item').value=state.items.some(x=>x.id===prev)||prev==='UNKNOWN'?prev:'';$('horizon').value=state.horizon;
+}
+function set(next){summarize(next.items,next.records,next.horizon);state=next;render()}
+function number(id,optional=false){const v=String($(id).value).trim();if(optional&&v==='')return null;if(!/^\d+$/.test(v))throw Error('Use números inteiros.');return Number(v)}
+function resetTimes(){$('tick').value=''}
+$('recordNo').oninput=resetTimes;$('item').onchange=resetTimes;$('kind').onchange=resetTimes;
+$('recordForm').onsubmit=e=>{e.preventDefault();try{const n=number('recordNo');if(!Number.isSafeInteger(n)||n<1||n>1000000)throw Error('Número sintético de 1 a 1000000');if(!$('item').value||!$('kind').value)throw Error('Selecione item e evento.');const x={id:'R'+n,itemId:$('item').value,kind:$('kind').value,tick:number('tick',true)},old=report();set({...state,records:[...state.records,x]});resetTimes();$('item').value='';$('kind').value='';$('recordNo').value='';msg(report().duplicates>old.duplicates?'Reenvio idêntico; não contado novamente.':'Registro adicionado.')}catch(error){msg(error.message,true)}};
+$('addItem').onclick=()=>{try{let i=1;while(state.items.some(x=>x.id==='ITEM-'+i)||state.records.some(x=>x.itemId==='ITEM-'+i))i++;set({...state,items:[...state.items,{id:'ITEM-'+i}]});msg('Item fictício criado.')}catch(error){msg(error.message,true)}};
+$('horizonForm').onsubmit=e=>{e.preventDefault();try{set({...state,horizon:number('horizon')});msg('Horizonte recalculado.')}catch(error){render();msg('Configuração não aplicada: '+error.message,true)}};
+function save(format){const r=report(),safe=v=>v.startsWith('-')?"'"+v:v;const content=format==='json'?JSON.stringify({synthetic:true,demand:12367,partial:true,inputs:state,result:r},null,2):['synthetic,item_id,entry_count,exit_count,status,age_ticks,duration_ticks',...r.groups.map(x=>[true,safe(x.id),x.entryCount,x.exitCount,x.status,x.ageTicks,x.durationTicks].join(','))].join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:format==='json'?'application/json':'text/csv;charset=utf-8'}));a.href=url;a.download='vertice-12367-indices-ficticios.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Arquivo preparado.')}
+$('json').onclick=()=>save('json');$('csv').onclick=()=>save('csv');$('reset').onclick=()=>{if(confirm('Descartar cenário e restaurar exemplo?')){set(demo());resetTimes();$('item').value='';$('kind').value='';$('recordNo').value='';msg('Exemplo restaurado.')}};
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{for(const x of document.querySelectorAll('nav button')){const yes=x===b;if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');$(x.dataset.tab).hidden=!yes}window.scrollTo(0,0)};
+resetTimes();render();
+</script></body></html>
