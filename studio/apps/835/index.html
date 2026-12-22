@@ -1,0 +1,79 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2fc"><title>Inventário de versões · Vértice Studio 835</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f5f2fc;color:#2b2140}main{max-width:640px;margin:auto;padding:18px 16px 100px}h1{font-size:2.1rem;line-height:1.06;letter-spacing:-.055em;margin:10px 0}h2{font-size:1.25rem;margin:0 0 10px}h3{font-size:1rem;margin:14px 0 4px}.tag{font-size:.75rem;color:#6845aa;text-transform:uppercase;letter-spacing:.1em;font-weight:750}.badge{display:inline-block;background:#e9dcfa;color:#51318a;border-radius:100px;padding:6px 10px;font-size:.8rem;font-weight:750}.muted,small{color:#665875}.card{border-radius:22px;background:white;border:1px solid #ebe3f5;padding:18px;margin:14px 0;box-shadow:0 5px 20px #4828790a;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px;border-radius:14px;background:#f5f2fc;overflow-wrap:anywhere}.stat strong{font-size:1.65rem;display:block}.stat span{font-size:.8rem}.note,.error{padding:12px;border-radius:14px;font-size:.87rem;background:#eee6fa;border:1px solid #e3d6f7}.error{color:#812b43;background:#fce8ef}button,input,select{font:inherit;border-radius:12px;min-height:48px;width:100%;min-width:0;padding:10px 12px;border:1px solid #d3c4e7;color:inherit;background:white}button{background:#6241a6;color:white;border:0;font-weight:700;cursor:pointer;margin:10px 0 0}button.secondary{background:#eee7f8;color:#432974}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9674c8;outline-offset:2px}label{font-size:.87rem;font-weight:650;display:block;margin:12px 0 5px}.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:10px 0;border-bottom:1px solid #eee8f5;overflow-wrap:anywhere;align-items:center}.row:last-child{border:0}.row strong{max-width:100%}.row span{font-size:.83rem}.scroll{max-height:440px;overflow:auto}nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,640px);padding:8px 10px max(8px,env(safe-area-inset-bottom));border:1px solid #e6dfef;border-radius:20px 20px 0 0;background:white;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}nav button{margin:0;background:transparent;color:#5d526e;font-size:.85rem}nav button[aria-current=page]{background:#eee5fb;color:#4e2b8a}[hidden]{display:none!important}</style><meta name="description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:title" content="Inventário de versões · Vértice Studio 835"><meta property="og:description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:url" content="https://verticelabs.me/studio/apps/835/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/835/"></head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body><div style="max-width:720px;margin:8px auto;padding:0 16px;font:14px system-ui"><a href="/studio/casos/835/">← Conhecer o caso</a></div><main><header><span class="tag">Vértice Studio · SENAI #12476</span><h1>Documentos e solicitações</h1><p class="muted">Inventário de IDs documentais exclusivamente fictícios.</p><span class="badge">835 · PARCIAL · SEM INFRAESTRUTURA REAL</span></header><p class="note" id="message" role="status">Exemplo exclusivamente fictício.</p>
+<section id="view" class="card"><h2>Cobertura documental</h2><div class="grid"><div class="stat"><strong id="recorded">—</strong><span>Documentos com versão</span></div><div class="stat"><strong id="expected">—</strong><span>Documentos previstos</span></div><div class="stat"><strong id="current">—</strong><span>Solicitações versão atual</span></div><div class="stat"><strong id="rejected">—</strong><span>Atualizações rejeitadas</span></div></div><p class="note" id="contrast"></p><h3>Solicitações fictícias</h3><div id="metrics"></div><h3>Documentos fictícios</h3><div id="groups" class="scroll"></div><p class="muted">Uma versão ausente não autoriza voltar a versão anterior. Solicitações são comparadas ao estado documental atual, não ao momento histórico de criação. Não representam pedido real, acesso ou infraestrutura.</p></section>
+<section id="setup" class="card" hidden><h2>Registrar metadados fictícios</h2><form id="recordForm"><label for="kind">Tipo de registro</label><select id="kind"><option value="">Selecione</option><option value="event">Atualização documental</option><option value="request">Solicitação de referência</option></select><label for="recordNo">Número sintético</label><input id="recordNo" inputmode="numeric" required><label for="doc">Documento fictício</label><select id="doc"></select><label for="version">Versão declarada</label><input id="version" inputmode="numeric" placeholder="Ausente"><button>Adicionar registro</button></form><p class="muted">Reenvio idêntico deduplica. Conflito não sobrescreve. Versão não crescente é rejeitada; ausência explícita deixa documento incompleto.</p><button class="secondary" id="addDoc">Criar próximo ID documental fictício</button></section>
+<section id="data" class="card" hidden><h2>Histórico documental</h2><div id="audit" class="scroll"></div><h3>Solicitações</h3><div id="requests" class="scroll"></div><button id="json" class="secondary">Exportar JSON completo</button><button id="csv" class="secondary">Exportar CSV por documento</button><button id="reset" class="secondary">Restaurar exemplo</button><p class="muted">Dados só nesta aba; exporte antes de fechar.</p></section><aside class="note"><strong>Escopo parcial</strong><br>Apenas IDs documentais, versões e solicitações fictícias. Sem postes, cabos, caixas, ocupação física, rede, capacidade, localização, rota, lançamento, método, acesso, energia, operação ou segurança.</aside></main>
+<nav aria-label="Seções"><button aria-current="page" data-tab="view">Visão</button><button data-tab="setup">Registrar</button><button data-tab="data">Dados</button></nav><script>
+'use strict';
+const integer=(v,a,b)=>Number.isSafeInteger(v)&&v>=a&&v<=b;
+const nullable=(v,a,b)=>v===null||integer(v,a,b);
+const code=v=>typeof v==='string'&&v.length>=1&&v.length<=40&&!/[^A-Za-z0-9_-]/.test(v);
+const check=(v,m)=>{if(!v)throw new TypeError(m)};
+function exact(obj,keys){return obj&&typeof obj==='object'&&!Array.isArray(obj)&&Reflect.ownKeys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k)&&Object.hasOwn(Object.getOwnPropertyDescriptor(obj,k),'value'))}
+function summarize(manifest,events,requests){
+ check(Array.isArray(manifest)&&manifest.length>=1&&manifest.length<=1000,'Manifesto inválido');check(Array.isArray(events)&&events.length<=10000&&Array.isArray(requests)&&requests.length<=10000,'Registros inválidos');
+ const map=new Map(),seenE=new Map(),seenR=new Map(),audit=[],out=[],statusCounts={absent:0,incomplete:0,recorded:0},requestCounts={'unknown-doc':0,'missing-document':0,incomplete:0,current:0,'different-version':0};let eventDuplicates=0,requestDuplicates=0,rejectedEvents=0,unknownEvents=0;
+ const validate=e=>exact(e,['id','docId','version'])&&code(e.id)&&code(e.docId)&&nullable(e.version,1,10000);
+ function newRecord(seen,e){check(validate(e),'Registro inválido');if(seen.has(e.id)){const p=seen.get(e.id);check(Object.keys(p).every(k=>p[k]===e[k]),'ID em conflito');return false}seen.set(e.id,{...e});return true}
+ for(const m of manifest){check(exact(m,['docId'])&&code(m.docId)&&!map.has(m.docId),'Documento inválido ou repetido');map.set(m.docId,{docId:m.docId,currentVersion:null,highestVersion:null,acceptedCount:0,rejectedCount:0})}
+ for(const e of events){
+  if(!newRecord(seenE,e)){eventDuplicates++;continue}
+  const g=map.get(e.docId);let reason='accepted';
+  if(!g){reason='unknown-doc';unknownEvents++}
+  else if(e.version!==null&&g.highestVersion!==null&&e.version<=g.highestVersion)reason='non-increasing';
+  if(reason==='accepted'){g.currentVersion=e.version;if(e.version!==null)g.highestVersion=e.version;g.acceptedCount++}else{if(g)g.rejectedCount++;rejectedEvents++}
+  audit.push({...e,reason})
+ }
+ const groups=[...map.values()].map(g=>{const status=!g.acceptedCount?'absent':g.currentVersion===null?'incomplete':'recorded';statusCounts[status]++;return {...g,status}});
+ for(const e of requests){
+  if(!newRecord(seenR,e)){requestDuplicates++;continue}
+  const g=map.get(e.docId),relation=!g?'unknown-doc':!g.acceptedCount?'missing-document':g.currentVersion===null||e.version===null?'incomplete':g.currentVersion===e.version?'current':'different-version';
+  requestCounts[relation]++;out.push({...e,relation});
+ }
+ const coverage={numerator:statusCounts.recorded,denominator:manifest.length};
+ return {expected:manifest.length,totalEvents:seenE.size,totalRequests:seenR.size,eventDuplicates,requestDuplicates,rejectedEvents,unknownEvents,statusCounts,requestCounts,coverage,groups,audit,requests:out,completeCoverage:coverage.numerator===coverage.denominator&&rejectedEvents===0&&requestCounts.current===out.length,assessment:'not-assessed'};
+}
+function demo(){return {manifest:['D-1','D-2','D-3','D-4','D-5'].map(docId=>({docId})),events:[{id:'E1',docId:'D-1',version:1},{id:'E2',docId:'D-1',version:2},{id:'E3',docId:'D-1',version:1},{id:'E4',docId:'D-2',version:2},{id:'E5',docId:'D-2',version:null},{id:'E6',docId:'D-2',version:1},{id:'E7',docId:'D-3',version:1},{id:'E8',docId:'D-5',version:3},{id:'E9',docId:'D-99',version:1},{id:'E1',docId:'D-1',version:1}],requests:[{id:'R1',docId:'D-1',version:2},{id:'R2',docId:'D-1',version:1},{id:'R3',docId:'D-2',version:2},{id:'R4',docId:'D-4',version:1},{id:'R5',docId:'D-99',version:1},{id:'R6',docId:'D-3',version:null},{id:'R1',docId:'D-1',version:2}]}}
+if(typeof module==='object'&&module.exports)module.exports={summarize,demo};
+
+const $=id=>document.getElementById(id);let state=demo();
+const fmt=v=>v===null?'Ausente':String(v);
+const names={absent:'Ausente',incomplete:'Incompleto',recorded:'Versão registrada',accepted:'Aceito','non-increasing':'Versão não crescente','unknown-doc':'Documento desconhecido','missing-document':'Documento sem registro',current:'Versão atual','different-version':'Versão diferente'};
+function msg(t,error=false){$('message').textContent=t;$('message').className=error?'error':'note'}
+function report(){return summarize(state.manifest,state.events,state.requests)}
+function row(parent,label,value){const d=document.createElement('div'),a=document.createElement('strong'),b=document.createElement('span');d.className='row';a.textContent=label;b.textContent=value;d.append(a,b);parent.append(d)}
+function render(){const r=report();
+$('recorded').textContent=r.coverage.numerator;$('expected').textContent=r.expected;$('current').textContent=r.requestCounts.current;$('rejected').textContent=r.rejectedEvents;
+$('contrast').textContent=(r.completeCoverage?'Cobertura documental completa.':'Cobertura documental incompleta.')+' '+r.eventDuplicates+' reenvios de atualização; '+r.requestDuplicates+' reenvios de solicitação; '+r.statusCounts.incomplete+' documentos incompletos; '+r.statusCounts.absent+' ausentes.';
+for(const id of ['metrics','groups','audit','requests'])$(id).replaceChildren();
+for(const [k,v] of Object.entries(r.requestCounts))row($('metrics'),names[k],v);
+for(const x of r.groups)row($('groups'),x.docId+' · '+names[x.status],'Atual '+fmt(x.currentVersion)+' · maior histórica '+fmt(x.highestVersion)+' · '+x.acceptedCount+' aceitos');
+for(const x of r.audit)row($('audit'),x.id+' · '+x.docId,fmt(x.version)+' · '+names[x.reason]);
+for(const x of r.requests)row($('requests'),x.id+' · '+x.docId,fmt(x.version)+' · '+names[x.relation]);
+const prev=$('doc').value;$('doc').replaceChildren();for(const [value,label] of [['','Selecione'],...state.manifest.map(x=>[x.docId,x.docId]),['UNKNOWN','Documento desconhecido fictício']]){const o=document.createElement('option');o.value=value;o.textContent=label;$('doc').append(o)}$('doc').value=state.manifest.some(x=>x.docId===prev)||prev==='UNKNOWN'?prev:'';
+}
+function set(next){summarize(next.manifest,next.events,next.requests);state=next;render()}
+function number(id,optional=false){const v=String($(id).value).trim();if(optional&&v==='')return null;if(!/^\d+$/.test(v))throw Error('Use números inteiros.');return Number(v)}
+function resetValues(){$('version').value=''}
+$('recordNo').oninput=resetValues;$('doc').onchange=resetValues;$('kind').onchange=()=>{$('recordNo').value='';$('doc').value='';resetValues()};
+$('recordForm').onsubmit=e=>{e.preventDefault();try{const n=number('recordNo'),kind=$('kind').value;if(!Number.isSafeInteger(n)||n<1||n>1000000)throw Error('Número sintético de 1 a 1000000');if(!$('doc').value||!['event','request'].includes(kind))throw Error('Selecione documento e tipo.');const x={id:(kind==='event'?'E':'R')+n,docId:$('doc').value,version:number('version',true)},old=report();set(kind==='event'?{...state,events:[...state.events,x]}:{...state,requests:[...state.requests,x]});resetValues();$('doc').value='';$('recordNo').value='';$('kind').value='';const r=report();msg(r.eventDuplicates+r.requestDuplicates>old.eventDuplicates+old.requestDuplicates?'Reenvio idêntico; não contado novamente.':r.rejectedEvents>old.rejectedEvents?'Atualização rejeitada e auditada.':'Registro fictício adicionado.')}catch(error){msg(error.message,true)}};
+$('addDoc').onclick=()=>{try{let i=1;while(state.manifest.some(x=>x.docId==='D-'+i)||state.events.some(x=>x.docId==='D-'+i)||state.requests.some(x=>x.docId==='D-'+i))i++;set({...state,manifest:[...state.manifest,{docId:'D-'+i}]});msg('Documento fictício criado.')}catch(error){msg(error.message,true)}};
+function save(format){const r=report(),safe=v=>v.startsWith('-')?"'"+v:v;const content=format==='json'?JSON.stringify({synthetic:true,demand:12476,partial:true,inputs:state,result:r},null,2):['synthetic,doc_id,current_version,highest_version,accepted_count,rejected_count,status',...r.groups.map(x=>[true,safe(x.docId),x.currentVersion,x.highestVersion,x.acceptedCount,x.rejectedCount,x.status].join(','))].join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:format==='json'?'application/json':'text/csv;charset=utf-8'}));a.href=url;a.download='vertice-12476-inventario-ficticio.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Arquivo preparado.')}
+$('json').onclick=()=>save('json');$('csv').onclick=()=>save('csv');$('reset').onclick=()=>{if(confirm('Descartar cenário e restaurar exemplo?')){set(demo());resetValues();$('doc').value='';$('recordNo').value='';$('kind').value='';msg('Exemplo restaurado.')}};
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{for(const x of document.querySelectorAll('nav button')){const yes=x===b;if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');$(x.dataset.tab).hidden=!yes}window.scrollTo(0,0)};
+resetValues();render();
+</script></body></html>

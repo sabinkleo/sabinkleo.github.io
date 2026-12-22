@@ -5775,5 +5775,374 @@
     ],
     "next": "Engenharia e avaliação real não realizadas.",
     "scope": "partial_prototype"
+  },
+  {
+    "n": 50,
+    "id": 12679,
+    "client": "SENAI · Simulação",
+    "title": "Inventário de categorias documentais",
+    "desc": "Rótulos fictícios e referências por revisão.",
+    "problem": "O brief pede gerir resíduos; recorte administrativo de categorias simbólicas.",
+    "history": [
+      "Klein pediu ferramentas de rastreabilidade.",
+      "Astra recuperou o brief.",
+      "Tamá separou categoria declarada, desconhecido, conflito, ausência e extra."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "25/25",
+        "interface independente"
+      ],
+      [
+        "2400",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Cinco previstos: dois declarados A/B, um desconhecido, um conflito, um ausente; um extra não compensa ausência.",
+    "limits": "Sem material, resíduo real, qualidade, contaminação, compostagem, triagem física, processo, operação ou liberação.",
+    "ideas": [
+      [
+        "Categoria",
+        "Somente declarada com referência."
+      ],
+      [
+        "Lacuna",
+        "Extra não preenche manifesto."
+      ]
+    ],
+    "next": "Validar somente registros administrativos autorizados.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 834,
+    "id": 12447,
+    "client": "SENAI · Simulação",
+    "title": "Conciliação de contagens fictícias",
+    "desc": "Divergências por lote e revisão vinculada.",
+    "problem": "O brief pede reduzir esforço na contagem manual de pequenas peças; recorte digital administrativo.",
+    "history": [
+      "Klein pediu reduzir divergências.",
+      "Astra recuperou o brief.",
+      "Tamá comparou saldo bruto e individual, com revisão vinculada e rejeições."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "19/19",
+        "interface independente"
+      ],
+      [
+        "3518",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Cinco lotes, três calculáveis; somas previstas e declaradas 17 ocultariam −2/+2; um ausente e um incompleto.",
+    "limits": "Sem peça real, sensor, contagem física, tamanho, método, automação, operação ou segurança.",
+    "ideas": [
+      [
+        "Conciliação",
+        "Falta e excesso não se compensam."
+      ],
+      [
+        "Revisão",
+        "Vincular correção ao ID corrente."
+      ]
+    ],
+    "next": "Validar importação administrativa com dados autorizados.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1538,
+    "id": 12906,
+    "client": "SENAI · Simulação",
+    "title": "Inventário genérico de metadados",
+    "desc": "Recorte documental que não resolve a demanda original.",
+    "problem": "O brief trata de uma operação de mineração. Nenhuma solução física foi elaborada; somente exercício independente de cobertura de metadados fictícios.",
+    "history": [
+      "Klein pediu registro de cada demanda.",
+      "Astra recuperou o brief.",
+      "Tamá registrou a insuficiência do recorte e manteve prova exclusivamente documental."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "14/14",
+        "interface independente"
+      ],
+      [
+        "64",
+        "combinações autorais"
+      ]
+    ],
+    "example": "Quatro documentos fictícios: uma referência, três lacunas, um registro de outra versão e uma repetição.",
+    "limits": "Não resolve o brief original. Não modela detonação, ondas, efeito, zona, projeção, mapa, cálculo, distância, tempo, explosivo, diagnóstico, mitigação, operação ou segurança; não serve à decisão real.",
+    "ideas": [
+      [
+        "Lacuna",
+        "Referência ausente não vira evidência."
+      ],
+      [
+        "Honestidade",
+        "Não contar como solução da demanda física."
+      ]
+    ],
+    "next": "Nenhuma solução física construída.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 51,
+    "id": 12759,
+    "client": "SENAI · Simulação",
+    "title": "Saldo e movimento declarados",
+    "desc": "Valor simbólico e razão aritmética.",
+    "problem": "O brief pede gestão de estoques de baixo giro; recorte aritmético de registros inventados.",
+    "history": [
+      "Klein pediu ferramentas de organização e comparação.",
+      "Astra recuperou o brief.",
+      "Tamá, frente início, separou valor conhecido, total parcial e razão hipotética sem classificar giro."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "20/20",
+        "interface independente"
+      ],
+      [
+        "3814",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Cinco itens; subtotal 6600 unidades abstratas, total indisponível por um desconhecido; dois completos e três parciais.",
+    "limits": "Sem valoração real, baixo giro, compra/venda, recomendação, decisão de reposição, otimização física ou operação.",
+    "ideas": [
+      [
+        "Lacuna",
+        "Subtotal conhecido não é total."
+      ],
+      [
+        "Razão",
+        "Saldo zero não permite divisão."
+      ]
+    ],
+    "next": "Validar dados e objetivos administrativos autorizados.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 835,
+    "id": 12476,
+    "client": "SENAI · Simulação",
+    "title": "Versões e solicitações documentais",
+    "desc": "Atualizações simbólicas e lacunas.",
+    "problem": "O brief aborda infraestrutura de telecomunicações; recorte mínimo de inventário documental fictício.",
+    "history": [
+      "Klein pediu rastreabilidade.",
+      "Astra recuperou o brief.",
+      "Tamá preservou a revisão histórica e recusou regressões e solicitações incompletas."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "18/18",
+        "interface independente"
+      ],
+      [
+        "27351",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Cinco documentos, três com versão, um incompleto, um ausente; nove atualizações únicas, três rejeitadas; seis solicitações com estados distintos.",
+    "limits": "Sem postes, cabos, caixas, rede, capacidade, localização, rota, energia, instalação, métodos, operação ou segurança.",
+    "ideas": [
+      [
+        "Histórico",
+        "Versão antiga não substitui atual."
+      ],
+      [
+        "Lacuna",
+        "Estado nulo não reseta monotonicidade."
+      ]
+    ],
+    "next": "Infraestrutura real não modelada.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1537,
+    "id": 12867,
+    "client": "SENAI · Simulação",
+    "title": "Sessão e pagamento simulados",
+    "desc": "Fluxo local com retry e acessibilidade básica.",
+    "problem": "O brief pede pagamento e acessibilidade em plataforma existente; recorte de navegação e transação de demonstração sem integração.",
+    "history": [
+      "Klein pediu app utilizável no celular.",
+      "Astra recuperou o brief.",
+      "Tamá criou fluxo fictício de reserva, falha, repetição, sucesso e cancelamento, com controles nativos e foco."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "30/30",
+        "interface/estático independente"
+      ],
+      [
+        "52",
+        "transições autorais"
+      ]
+    ],
+    "example": "Duas tentativas fictícias, uma falha única, uma repetição e cancelamento. Sem reserva ou cobrança real.",
+    "limits": "Sem atendimento, conta, dinheiro, cartão, compra, dados pessoais, integração, serviço externo ou reserva real. Não certifica WCAG, Libras, audiodescrição nem acessibilidade integral.",
+    "ideas": [
+      [
+        "Retry",
+        "Repetição idempotente após falha."
+      ],
+      [
+        "Acessibilidade",
+        "Contraste, rótulos, foco, aria-live e texto fictício; precisa teste assistivo real."
+      ]
+    ],
+    "next": "Validar fluxo com usuários e assistivos, integrar pagamento somente com autorização.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 52,
+    "id": 11772,
+    "client": "SENAI · Simulação",
+    "title": "Geometria abstrata em tela SVG",
+    "desc": "Formas e pontos editáveis em unidades abstratas.",
+    "problem": "O brief pede plotter educacional; recorte exclusivamente visual matemático, sem equipamento.",
+    "history": [
+      "Klein pediu laboratório simulado.",
+      "Astra recuperou o brief.",
+      "Tamá frente início desenvolveu editor SVG e validação de pontos/limites abstratos."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "19/19",
+        "interface independente"
+      ],
+      [
+        "10610",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Tela fictícia 12×8, três formas e seis pontos; comprimentos 0,5,12 unidades abstratas, total 17.",
+    "limits": "Sem CNC, hardware, firmware, G-code, eletrônica, fiação, construção, dimensão física, velocidade, controle real ou operação.",
+    "ideas": [
+      [
+        "Geometria",
+        "Validar vértices dentro da tela."
+      ],
+      [
+        "Edição",
+        "Entrada inválida preserva a forma anterior."
+      ]
+    ],
+    "next": "Projeto mecânico e eletrônico não implementado.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 836,
+    "id": 12623,
+    "client": "SENAI · Simulação",
+    "title": "Política abstrata de acesso offline",
+    "desc": "Matriz fictícia deny-by-default.",
+    "problem": "O brief pede acesso corporativo seguro; recorte de teste defensivo de regras sobre contextos fictícios.",
+    "history": [
+      "Klein pediu prova de integração.",
+      "Astra recuperou o brief.",
+      "Tamá testou política offline que nega campos ausentes/invalidos e contextos não autorizados."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "18/18",
+        "interface independente"
+      ],
+      [
+        "20493",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Dez fixtures, três permissões fictícias, sete negações, expectativas coincidentes.",
+    "limits": "Sem credencial, token, autenticação ou acesso real, pessoa, dispositivo, infraestrutura, ataque, bypass, exploração ou certificação de segurança.",
+    "ideas": [
+      [
+        "Fail-closed",
+        "Ausência de contexto ou consentimento nega."
+      ],
+      [
+        "Prova",
+        "Declaração fictícia não comprova sessão real."
+      ]
+    ],
+    "next": "Avaliação de segurança e integração real não realizadas.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1536,
+    "id": 12856,
+    "client": "SENAI · Simulação",
+    "title": "Conciliação administrativa A/B",
+    "desc": "Registros e exportação não fiscal fictícios.",
+    "problem": "O brief relata lançamento duplicado de documentos; recorte digital administrativo de conciliação local.",
+    "history": [
+      "Klein pediu reduzir duplicação.",
+      "Astra recuperou o brief.",
+      "Tamá comparou ID, versão, valores simbólicos e categorias, com CSV neutralizando fórmulas."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "14/14",
+        "interface independente"
+      ],
+      [
+        "289",
+        "combinações autorais"
+      ]
+    ],
+    "example": "Quatro entradas: uma coincidência, um conflito de valor e categoria, duas faltas, uma versão antiga e uma repetição.",
+    "limits": "Sem CPF/CNPJ, pessoa, dado fiscal, tributo, documento real, ERP, orientação fiscal/legal, integração, envio, lançamento ou decisão.",
+    "ideas": [
+      [
+        "Conflito",
+        "Não sobrescrever divergência."
+      ],
+      [
+        "Exportação",
+        "CSV não fiscal e JSON local."
+      ]
+    ],
+    "next": "Validar requisitos e dados administrativos autorizados.",
+    "scope": "partial_prototype"
   }
 ]
