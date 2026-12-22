@@ -26,6 +26,13 @@ try {
     await page.locator('a[href="/studio/oficina/diario/#fifo"]').waitFor();
     console.log(route,200);
   }
+  for(const n of ["030","085","087","117","120","154"]){
+    const route='/studio/apps/'+n+'/';
+    const response=await page.goto(site+route,{waitUntil:'domcontentloaded'});
+    assert.equal(response.status(),200,route);
+    await page.locator('a[href="/studio/oficina/diario/#transfer"]').waitFor();
+    console.log(route,200);
+  }
   const obsoleteRequests = [];
   page.on('request', req => { if(new URL(req.url()).pathname === '/api/ai') obsoleteRequests.push(req.url()); });
   for (const route of ['/', '/pt/', '/pt/catalogo/', '/en/', '/en/lab', '/en/teardown', '/crm/']) {
