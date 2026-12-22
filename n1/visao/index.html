@@ -99,7 +99,6 @@ body.treino-endereco .top{border-top:3px solid var(--green)}[hidden]{display:non
  <p class="muted normal-only">Os eventos ficam neste navegador, separados por perfil e ambiente. Exporte o CSV para entregar o histórico a um colega.</p>
 </section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
 <script>
 "use strict";
 (function(){
@@ -277,6 +276,11 @@ if(treino){
  $("page-title").textContent="Treino de conferência de endereço";
  $("practice").hidden=false;
  document.querySelectorAll("[data-etiqueta]").forEach(b=>b.addEventListener("click",()=>scan(b.dataset.etiqueta)));
+}else{
+ // O treino sem câmera não deve depender de uma CDN.
+ const fallback=document.createElement("script");
+ fallback.src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js";
+ document.head.append(fallback);
 }
 $("secure").textContent=isSecureContext?"HTTPS/contexto seguro: câmera habilitável":"Contexto inseguro: câmera bloqueada";
 $("secure").className="tag "+(isSecureContext?"":"bad");
