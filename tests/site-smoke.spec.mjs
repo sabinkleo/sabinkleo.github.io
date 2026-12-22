@@ -3351,3 +3351,30 @@ await expect(page.locator('#summary')).toContainText('6 pares documentais · 4 p
 await expect(page.locator('#lifecycleSummary')).toContainText('6 ativos · 0 removidos');
 await expect.poll(async()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
+
+test('Lotes por endereço · ordem, conferência e exportação',async({page})=>{
+ await page.setViewportSize({width:320,height:760})
+ for(const n of ["067","079","080","081","088","089","093","126","139","145"]){
+  await page.goto(origin+'/studio/apps/'+n+'/')
+  await page.locator('a[href="/studio/oficina/diario/#fifo"]').click()
+  await expect(page.locator('#mode')).toHaveValue('fifo')
+ }
+ const move=async(action,ref,place,q)=>{
+  await page.selectOption('#action',action);await page.fill('#ref',ref);await page.fill('#place',place);await page.fill('#qty',String(q));await page.click('#save')
+ }
+ await page.fill('#code','M1')
+ await move('Receber','L1','A-01-02',5);await move('Receber','L2','B-01-03',7)
+ await move('Receber','L1','A-01-02',1);await move('Retirar','L2','B-01-03',1)
+ await expect(page.locator('#feedback')).toContainText('primeiro')
+ await move('Realocar','L1','C-02-03',3);await move('Retirar','L1','A-01-02',6)
+ await move('Receber','L3','inválido',2);await expect(page.locator('#historyList p')).toHaveCount(2)
+ await move('Realocar','L1','C-02-03',5);await move('Conferir','L1','C-02-03',4)
+ await expect(page.locator('#feedback')).toContainText('Diferença -1')
+ await page.reload();await page.fill('#findLot','c-02');await page.locator('#lotList button').click()
+ await expect(page.locator('#summary')).toContainText('Saldo 12 un. · próximo lote L1')
+ await move('Retirar','L1','C-02-03',5);await expect(page.locator('#summary')).toContainText('próximo lote L2')
+ const pending=page.waitForEvent('download');await page.click('#export')
+ const data=JSON.parse(readFileSync(await (await pending).path(),'utf8'))
+ expect(data.events).toHaveLength(5);expect(data.lots).toHaveLength(1);expect(data.lots[0]).toMatchObject({lot:'L2',qty:7,place:'B-01-03'})
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
