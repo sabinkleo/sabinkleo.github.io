@@ -11213,5 +11213,726 @@
         "pilotos físicos"
       ]
     ]
+  },
+  {
+    "n": 92,
+    "id": 13566,
+    "client": "SENAI · Simulação",
+    "title": "Conciliação contábil por unidade",
+    "desc": "OS/OP e saldos fictícios, histórico de lançamentos, contagens declaradas independentes e persistência offline.",
+    "problem": "O pedido relata inconsistências entre registros de unidades e baixas associadas a ordens. O recorte entrega software contábil sintético, não integração ao sistema real ou controle físico.",
+    "history": [
+      "Klein solicitou demonstrações verificáveis por demanda.",
+      "Astra manteve a referência original.",
+      "Tamá reutilizou W84 e conceito W85 para chave unidade/código e conciliação independente de contagens."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "26/26",
+        "interface independente · DOM simulado"
+      ],
+      [
+        "1168",
+        "verificações autorais"
+      ],
+      [
+        "12",
+        "verificações UI em mock local"
+      ]
+    ],
+    "example": "Três pares unidade/código, saldo registrado 7, contagem conhecida 7, diferença líquida conhecida zero e absoluta 2; comparação completa desconhecida. Cinco aceitos e quatro rejeitados.",
+    "limits": "Registros inventados; sem ERP, estoque real, presença física, operação, integração, liberação ou decisão. Persistência somente no navegador quando disponível.",
+    "ideas": [
+      [
+        "Contagem independente",
+        "Diferença é registrada sem alterar o saldo contábil."
+      ],
+      [
+        "Chave composta",
+        "Mesmo código e ordem em unidades distintas permanecem separados; exportação reúne evidências fictícias."
+      ]
+    ],
+    "next": "Validar requisitos de software em cenário autorizado separado, sem alegar controle físico ou integração real.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 876,
+    "id": 12039,
+    "client": "SENAI · Simulação",
+    "title": "Identificação e trilha fictícia",
+    "desc": "Busca por código/alias exato, ambiguidades e eventos documentais declarados com cópia local explícita.",
+    "problem": "A demanda envolve inconsistências na identificação e no registro. O recorte demonstra apenas associação de códigos inventados e cobertura de declarações documentais, sem processo físico.",
+    "history": [
+      "Klein definiu a missão de protótipos verificáveis.",
+      "Astra organizou demandas e provas no Studio.",
+      "Tamá combinou identificação exata e histórico documental, preservando ambiguidades e habilitando cópia local do cenário fictício."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "22/22",
+        "interface independente · DOM simulado"
+      ],
+      [
+        "3.298 + 26",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Quatro IDs: uma trilha completa, uma pendente, uma incompleta e uma em conflito. Onze eventos únicos, um código ambíguo, um desconhecido e um reenvio. Código SHARED aponta para dois IDs, sem vínculo automático.",
+    "limits": "Sem materiais, processo físico, segurança, chão de fábrica ou alegação de desempenho. Persistência local foi testada em mock, não implantação real.",
+    "ideas": [
+      [
+        "Alias compartilhado",
+        "Exibir candidatos sem escolher arbitrariamente um ID."
+      ],
+      [
+        "Trilha documental",
+        "Preservar declarações conflitantes, reenvios e IDs sem vínculo; cópia local explícita."
+      ]
+    ],
+    "next": "Validar somente outros códigos e eventos fictícios, sem integração ou operação industrial.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1496,
+    "id": 12983,
+    "client": "Não reproduzido no recorte fictício",
+    "title": "Trilhas de pedidos fictícios",
+    "desc": "Mapa documental de pedidos abstratos por rótulo B2B/B2C, etapas declaradas e comparações ordinais.",
+    "problem": "A demanda busca análise e organização de processos de marcas; este recorte implementa registros documentais inteiramente fictícios e comparações aritméticas, sem análise real de empresa, clientes ou vendas.",
+    "history": [
+      "Klein propôs ferramentas verificáveis para cada demanda.",
+      "Astra estruturou os estudos iniciais da Oficina.",
+      "Tamá reutilizou os intervalos ordinais W84 e exclusão de conflitos W85 para comparar trilhas documentais fictícias por canal simbólico."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "24/24",
+        "interface independente · DOM simulado"
+      ],
+      [
+        "54 cenários de matriz + 11 rejeições",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Cinco pedidos fictícios: B2B um encerrado (diferença ordinal 4), um aberto (6 até horizonte); B2C um encerrado (2), um incompleto e um conflitante. Um ID repetido.",
+    "limits": "Índices abstratos não representam duração, desempenho, pedido, contato, marca, empresa, cliente ou venda reais. Sem recomendações ou decisão empresarial, integração ou envio. Não resolve a demanda original.",
+    "ideas": [
+      [
+        "Comparação sem ranking",
+        "Médias ordinais dos encerrados por canal são descritivas."
+      ],
+      [
+        "Conflitos e lacunas",
+        "Declarações incompatíveis não entram em médias e não são corrigidas automaticamente."
+      ]
+    ],
+    "next": "Revisar trilhas fictícias e seus limites sem aplicar a uma empresa real.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 93,
+    "id": 13753,
+    "client": "SENAI · Simulação",
+    "title": "Gestão de materiais fictícios",
+    "desc": "Software offline de cadastro, movimentos contábeis, saldos, mínimo/meta declarados, histórico, pesquisa e exportação.",
+    "problem": "O pedido inclui inconsistência de registros centralizados e consulta de quantidades. O recorte entrega software funcional com dados artificiais, sem implantação ou estoque real.",
+    "history": [
+      "Klein solicitou demonstrações funcionais verificáveis por demanda.",
+      "Astra manteve a referência original.",
+      "Tamá reutilizou W84 e conceito W87, acrescentando cadastro editável, busca e distância aritmética a uma meta declarada."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "37/37",
+        "interface independente · DOM simulado"
+      ],
+      [
+        "2849",
+        "verificações autorais"
+      ],
+      [
+        "19",
+        "verificações UI em mock local"
+      ]
+    ],
+    "example": "Três códigos; M01 saldo 3, mínimo declarado 4, meta 10, diferença aritmética 7; M02 saldo 8 e diferença 0. Três aceitos, dois rejeitados e um reenvio.",
+    "limits": "Dados artificiais, sem estoque/material real, implantação, recomendação de compra, operação física, integração ou autorização. Persistência somente quando navegador permite.",
+    "ideas": [
+      [
+        "Parâmetros explícitos",
+        "Mínimo e meta declarados, editáveis, sem recomendar ações."
+      ],
+      [
+        "Exportação comum",
+        "Envelope Studio v1 com ordem, demanda, synthetic:true e decisão não autorizada."
+      ]
+    ],
+    "next": "Protótipo sintético funcional no escopo software verificado; validar em ambiente autorizado antes de qualquer uso real, sem alegar implantação.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 877,
+    "id": 12735,
+    "client": "SENAI · Simulação",
+    "title": "Séries de contagens fictícias",
+    "desc": "Índices ordinais A/B com lacunas, conflitos, zeros explícitos e diferenças consecutivas.",
+    "problem": "A demanda trata de monitoramento físico. Este recorte demonstra somente organização de contagens inventadas e diferenças aritméticas adjacentes, sem monitoramento ou inferência física.",
+    "history": [
+      "Klein definiu a missão de protótipos verificáveis.",
+      "Astra organizou demandas e provas no Studio.",
+      "Tamá reutilizou registros documentais e acrescentou diferenças apenas adjacentes e alertas de ausência/não confirmação."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "29/29",
+        "interface independente · DOM simulado"
+      ],
+      [
+        "4.149 + 26",
+        "verificações autorais"
+      ]
+    ],
+    "example": "6/10 índices confirmados, quatro alertas documentais. Diferenças A +4 e 0, B −2, restantes indisponíveis. Dez registros únicos, um reenvio, filtro não altera export.",
+    "limits": "Sem água, reservatório, material, química, volume físico, sensor, nível, controle, reposição ou recomendação real. Não implantado.",
+    "ideas": [
+      [
+        "Diferença adjacente",
+        "Não confundir índice ausente ou não confirmado com zero, nem atravessar lacuna."
+      ],
+      [
+        "Envelope comum",
+        "Exportar cenário fictício completo com autorização de decisão explicitamente falsa."
+      ]
+    ],
+    "next": "Validar somente outras séries inventadas, sem inferência física ou execução real.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1495,
+    "id": 12452,
+    "client": "SENAI · Simulação",
+    "title": "Matriz de declarações",
+    "desc": "Indicadores numéricos fictícios por marcadores de etapa e dimensão categórica, comparação descritiva A/B e cobertura.",
+    "problem": "A demanda aborda análise de processos e valor estratégico; o recorte demonstra exclusivamente comparação aritmética de metadados e números abstratos inventados, sem representar negócios ou avaliar valor real.",
+    "history": [
+      "Klein propôs ferramentas verificáveis por demanda SENAI.",
+      "Astra estruturou os estudos iniciais da Oficina.",
+      "Tamá reutilizou filtros e conflitos W85/W87 para criar uma matriz de dimensões abstratas com comparação bilateral."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "24/24",
+        "interface independente · DOM simulado"
+      ],
+      [
+        "48 cenários de matriz + 12 rejeições e envelope unificado",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Seis células por lado; duas comparáveis, valores iguais em E1/D1 e diferença de +2 em E1/D2. A: 2 declaradas, 2 ausentes, 1 incompleta, 1 conflito; B: 4 declaradas e 2 ausentes.",
+    "limits": "Números inventados não representam mercado, sustentabilidade, valor, desempenho, marca, negócio ou condição real. Sem ranking, recomendação, decisão ou integração. Não resolve objetivo original.",
+    "ideas": [
+      [
+        "Matriz por dimensão",
+        "Comparação B−A ocorre somente dentro da mesma célula com declarações unívocas e completas."
+      ],
+      [
+        "Exportação comum",
+        "Envelope sintético preserva entradas fictícias e resultado filtrado para validação."
+      ]
+    ],
+    "next": "Revisar matriz abstrata e compatibilidade de exportação, sem aplicação empresarial real.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 94,
+    "id": 12488,
+    "client": "SENAI · Simulação",
+    "title": "Revisão offline de baixas documentais",
+    "desc": "Ordens e baixas fictícias, conciliação com contagem independente, fila descritiva de divergências, busca e exportação.",
+    "problem": "O pedido relata divergências entre registros e contagens. Este recorte demonstra software offline de conciliação sintética, não baixa online ou integração real.",
+    "history": [
+      "Klein solicitou demonstrações verificáveis por demanda.",
+      "Astra manteve a ordem original.",
+      "Tamá reutilizou W87 e busca W88, acrescentando fila documental por unidade/item/ordem."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "32/32",
+        "interface independente · DOM simulado"
+      ],
+      [
+        "2821",
+        "verificações autorais"
+      ],
+      [
+        "14",
+        "verificações UI em mock local"
+      ]
+    ],
+    "example": "Três pares, saldo conhecido 7 e contagem conhecida 7, diferença absoluta 2 e completa desconhecida. Fila tem nove entradas; OP2 filtra uma ordem pendente.",
+    "limits": "Dados inventados, software offline sem baixa online, ERP, estoque real, produção, integração, operação, recomendação ou decisão. Persistência somente quando navegador permite.",
+    "ideas": [
+      [
+        "Fila descritiva",
+        "Separa lacunas de contagem, ordens pendentes e rejeições sem priorização automática."
+      ],
+      [
+        "Conciliação independente",
+        "Nova revisão de contagem modifica divergência, nunca o saldo contábil."
+      ]
+    ],
+    "next": "Validar requisitos de software em cenário autorizado, sem alegar operação online ou implantação.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 878,
+    "id": 12843,
+    "client": "SENAI · Simulação",
+    "title": "Transições documentais fictícias",
+    "desc": "Ordinais, revisões de rótulos inventados, lacunas e discrepâncias adjacentes.",
+    "problem": "A demanda original é física e não atendida por este software. O recorte demonstra somente registro de revisões e comparação de metadados fictícios.",
+    "history": [
+      "Klein definiu a missão de protótipos verificáveis.",
+      "Astra organizou demandas e provas no Studio.",
+      "Tamá reutilizou W87 identificação por alias e adicionou revisão declarada e comparação ordinal."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "26/26",
+        "interface independente · DOM simulado"
+      ],
+      [
+        "4.112 + 23",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Dois IDs × quatro ordinais: 4/8 registrados, uma igualdade de rótulos adjacentes, uma diferença, seis indisponíveis. Dez eventos únicos; um desconhecido, um ambíguo e um reenvio.",
+    "limits": "Sem cargas, escada, silo, movimentação física, trabalho, ergonomia, dispositivo, segurança ou instrução física. Não implantado; não resolve demanda física.",
+    "ideas": [
+      [
+        "Revisões preservadas",
+        "Maior revisão para visão documental, histórico anterior mantido, conflitos explícitos."
+      ],
+      [
+        "Comparação adjacente",
+        "Não atravessar lacunas ou atribuir significado físico a rótulos inventados."
+      ]
+    ],
+    "next": "Verificar somente outras trilhas documentais fictícias, sem execução física.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1494,
+    "id": 12328,
+    "client": "SENAI · Simulação",
+    "title": "Planejador de dependências",
+    "desc": "Projeto digital fictício de tarefas abstratas, relações, ciclos de grafo e capacidade simbólica.",
+    "problem": "A demanda propõe planejamento e desenvolvimento de uma coleção real; este recorte demonstra somente tarefas genéricas e dependências declaradas de um projeto fictício, sem projetar ou orientar produto ou execução real.",
+    "history": [
+      "Klein propôs ferramentas verificáveis por demanda SENAI.",
+      "Astra estruturou os estudos iniciais da Oficina.",
+      "Tamá reutilizou padrões de estados documentais e aritmética abstrata para detectar dependências não resolvidas e comparar capacidade fictícia."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "25/25",
+        "interface independente · DOM simulado"
+      ],
+      [
+        "160 cenários de matriz + 10 rejeições e envelope unificado",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Cenário sem ciclo: T-A declarada encerrada, T-B/D sem bloqueio documental, T-C bloqueada, ciclo simbólico 2 soma 7 frente a capacidade 5. Outro cenário detecta T-B/T-C em ciclo de grafo e dependência ausente de T-D.",
+    "limits": "Tarefas e ciclos inventados, sem tempo físico, material, design, produção, fabricação, marca, produto, normas, segurança, ambiente, recomendação ou decisão real. Não resolve objetivo técnico original.",
+    "ideas": [
+      [
+        "Ciclo de grafo",
+        "Detecta dependências circulares e evita tratar encerramento declarado inconsistente como efetivo."
+      ],
+      [
+        "Capacidade declarada",
+        "Exibe soma de esforço atribuído sem redistribuir tarefas ou sugerir plano real."
+      ]
+    ],
+    "next": "Revisar grafo e capacidade fictícios, sem aplicação a projeto real.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 95,
+    "id": 12573,
+    "client": "SENAI · Simulação",
+    "title": "Registro offline de componentes fictícios",
+    "desc": "ID único, busca exata, estado e localização declarados, trilha documental, exportação e persistência.",
+    "problem": "O pedido inclui agilidade para consultar informações de identificadores únicos. Este recorte demonstra software offline com declarações fictícias, não estado real ou integração.",
+    "history": [
+      "Klein pediu demonstrações verificáveis por demanda.",
+      "Astra registrou a ordem da referência.",
+      "Tamá reutilizou W86/W85/W82 e acrescentou trilha de estado documental independente do endereço e zona."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "30/30",
+        "interface independente · DOM simulado"
+      ],
+      [
+        "1463",
+        "verificações autorais"
+      ],
+      [
+        "12",
+        "verificações UI em mock local"
+      ]
+    ],
+    "example": "C01 retorna último estado documental não especificado, endereço A/P1 e zona ZB, sem inferir situação física; três estados aceitos, um rejeitado e um reenvio.",
+    "limits": "Identidades, localizações e estados inventados; sem sondas, presença/condição física, manutenção, integração, operação ou decisão. Persistência somente quando navegador permite.",
+    "ideas": [
+      [
+        "Último declarado",
+        "Referência ausente não substitui declaração anterior."
+      ],
+      [
+        "Independência verificada",
+        "Mudança de rótulo de estado não modifica endereço/zona; busca exata distingue códigos semelhantes."
+      ]
+    ],
+    "next": "Validar requisitos de software em ambiente autorizado separado, sem alegar status físico real ou implantação.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1493,
+    "id": 12307,
+    "client": "SENAI · Simulação",
+    "title": "Classificador de tokens",
+    "desc": "Classificador matemático de tokens fictícios por categorias simbólicas A/B/C, limiar editável e matriz de rótulos sintéticos.",
+    "problem": "A demanda prevê uma classificação de objetos reais; este recorte deliberadamente não a resolve e demonstra somente regras matemáticas abstratas sobre pontuações inventadas.",
+    "history": [
+      "Klein propôs ferramentas verificáveis por demanda SENAI.",
+      "Astra estruturou os estudos iniciais da Oficina.",
+      "Tamá reutilizou padrões de deduplicação e categorias fictícias para testar limiar, recusa e matriz sintética."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "25/25",
+        "interface independente · DOM simulado"
+      ],
+      [
+        "1024 cenários de matriz + 12 rejeições e envelope unificado",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Limiar abstrato 60: seis tokens fictícios, três classificados, três recusados (um desconhecido, um empate, um abaixo do limiar); um rótulo sintético desconhecido excluído da matriz.",
+    "limits": "Pontuações são números inventados, não probabilidades, medições, material ou classificação real. Não resolve demanda técnica, sem equipamento, processo, automação, recomendação ou decisão real.",
+    "ideas": [
+      [
+        "Recusa explícita",
+        "Pontuação ausente, empate ou valor abaixo do limiar não geram categoria."
+      ],
+      [
+        "Matriz sintética",
+        "Rótulos desconhecidos ficam fora da matriz sem desaparecer da contagem de cobertura."
+      ]
+    ],
+    "next": "Revisar regras matemáticas com tokens fictícios, sem aplicar a contexto físico real.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 96,
+    "id": 12582,
+    "client": "SENAI · Simulação",
+    "title": "Quadro de horários fictício",
+    "desc": "Códigos de professores, turmas, disciplinas e horários artificiais, disponibilidade e conflitos declarados.",
+    "problem": "O pedido relata conflitos em quadros de horários e visibilidade de disponibilidade. O protótipo cobre software offline em cenário didático fictício, sem agenda ou pessoas reais.",
+    "history": [
+      "Klein solicitou demonstrações funcionais com evidência.",
+      "Astra registrou a referência da fila.",
+      "Tamá implementou validação de propostas por disponibilidade e choques de professor/turma, com edição e persistência."
+    ],
+    "proof": [
+      [
+        "6/6",
+        "motor independente"
+      ],
+      [
+        "36/36",
+        "interface independente · DOM simulado"
+      ],
+      [
+        "2716",
+        "verificações autorais"
+      ],
+      [
+        "13",
+        "verificações UI em mock local"
+      ]
+    ],
+    "example": "Dois registros aceitos no quadro fictício, cinco rejeitados e quatro lacunas; motivos incluem choque de professor, choque de turma, disponibilidade desconhecida e não disponível.",
+    "limits": "Todos códigos e horários inventados; sem pessoa real, instituição, agenda externa, decisão de emprego/alocação ou implantação. Lacuna não é obrigação de preencher.",
+    "ideas": [
+      [
+        "Conflitos explícitos",
+        "Propostas conflitantes ficam no histórico, sem ocupar o quadro."
+      ],
+      [
+        "Edição de cenário",
+        "Alterações recalculam o cenário fictício, com disponibilidade declarada e exportação Studio v1."
+      ]
+    ],
+    "next": "Protótipo de software didático fictício verificado, sem alocação real/agenda externa/implantação.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 880,
+    "id": 13051,
+    "client": "SENAI · Simulação",
+    "title": "Conferência documental revisável",
+    "desc": "Identificação por alias exato e correção documental com base explícita e revisão consecutiva.",
+    "problem": "A demanda envolve organizar a identificação e conferência. O recorte demonstra somente códigos e declarações fictícias, preservando lacunas e rejeições sem representar controle físico.",
+    "history": [
+      "Klein definiu a missão de protótipos verificáveis.",
+      "Astra organizou demandas e provas no Studio.",
+      "Tamá reutilizou W87 identificação por alias e W89 revisão, exigindo agora referência ao evento corrente."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "27/27",
+        "interface independente · DOM simulado"
+      ],
+      [
+        "341 + 28",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Quatro IDs, dois com declaração conhecida, um incompleto e um sem registro. Oito eventos únicos, quatro aceitos/quatro rejeitados, um reenvio não aplicado. Correção com base obsoleta não sobrescreve.",
+    "limits": "Sem materiais, condição física, garantia de controle ou benefício real. Cópia local verificada em mock; não implantado.",
+    "ideas": [
+      [
+        "Base explícita",
+        "Impedir atualização a partir de revisão desatualizada sem apagar evidência."
+      ],
+      [
+        "Identificação não ambígua",
+        "Não vincular códigos compartilhados a um ID arbitrário."
+      ]
+    ],
+    "next": "Verificar somente outras revisões documentais fictícias, sem integração ou controle real.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1492,
+    "id": 12284,
+    "client": "SENAI · Simulação",
+    "title": "Trilha de revisões",
+    "desc": "Inventário de marcadores documentais fictícios, ordem ordinal declarada, dependências, referência por revisão e conflitos.",
+    "problem": "A demanda descreve controle de uma sequência técnica real; o recorte aborda exclusivamente relações declaradas entre metadados fictícios, sem representar ou solucionar o objetivo técnico original.",
+    "history": [
+      "Klein propôs ferramentas verificáveis por demanda SENAI.",
+      "Astra estruturou os estudos iniciais da Oficina.",
+      "Tamá reutilizou a validação de dependências W89 e acrescentou conflitos de ordinais e referências por revisão."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "26/26",
+        "interface independente · DOM simulado"
+      ],
+      [
+        "72 cenários de matriz + 10 rejeições e envelope unificado",
+        "verificações autorais"
+      ]
+    ],
+    "example": "REV-02: S-A documentado, S-B pendente, S-C conflitante por dependência não documentada, S-D sem registro atual. Cenário alternativo: ciclo S-B/S-C, ordinal compartilhado e ID de dependência ausente.",
+    "limits": "Somente marcadores e referências fictícios, índices ordinais não são sequência física. Nenhum objeto, identificação, método, procedimento, engenharia, avaliação, recomendação ou decisão real. Não resolve demanda original.",
+    "ideas": [
+      [
+        "Dependências transitivas",
+        "Referência declarada não torna automaticamente suas dependências documentadas."
+      ],
+      [
+        "Revisão explícita",
+        "Registros de outra revisão não completam a matriz atual; conflitos mantidos sem correção automática."
+      ]
+    ],
+    "next": "Revisar a estrutura de metadados fictícios, sem orientar procedimento real.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 97,
+    "id": 13733,
+    "client": "SENAI · Simulação",
+    "title": "Reservas de salas fictícias",
+    "desc": "Software offline de salas e períodos inventados, capacidade declarada, conflitos, edição, filtros e persistência.",
+    "problem": "O pedido relata conflitos e duplicidades em controles de reserva. Este recorte demonstra um quadro de software inteiramente fictício, sem efetuar reservas reais.",
+    "history": [
+      "Klein solicitou demonstrações funcionais com prova.",
+      "Astra registrou a referência original.",
+      "Tamá implementou validação por capacidade declarada e par sala/período, com edição e filtros locais."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "36/36",
+        "interface independente · DOM simulado"
+      ],
+      [
+        "15139",
+        "verificações autorais"
+      ],
+      [
+        "16",
+        "verificações UI em mock local"
+      ]
+    ],
+    "example": "Duas solicitações aceitas, cinco rejeitadas, quatro lacunas. Motivos incluem conflito de sala/período, capacidade excedida ou desconhecida e referência ausente.",
+    "limits": "Somente salas, períodos e quantidades inventados; sem reserva real, pessoa, instituição, agenda externa, decisão ou implantação.",
+    "ideas": [
+      [
+        "Conflito por par",
+        "Uma única solicitação aceita por sala/período no cenário fictício."
+      ],
+      [
+        "Capacidade explícita",
+        "Capacidade desconhecida não permite aceitação; edição recalcula o cenário e filtro não altera resultado global."
+      ]
+    ],
+    "next": "Protótipo de software de reservas fictícias verificado, sem reserva real, integração de agendas ou implantação.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 881,
+    "id": 13246,
+    "client": "SENAI · Simulação",
+    "title": "Conciliação de saldos fictícios",
+    "desc": "Registros declarados por período/grupo, saldos aritméticos, erros com sinal e absolutos e lacunas.",
+    "problem": "A demanda envolve diferença entre registros de consumo e saldo. Este recorte demonstra somente conciliação aritmética de valores inventados, sem inferir causa ou decidir estoque real.",
+    "history": [
+      "Klein definiu a missão de protótipos verificáveis.",
+      "Astra organizou demandas e provas no Studio.",
+      "Tamá reutilizou W86/W90 registros e agregação, acrescentando conciliações com denominadores independentes."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "30/30",
+        "interface independente · DOM simulado"
+      ],
+      [
+        "10.297 + 26",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Seis registros únicos, 5/6 comparáveis consumo (sinal 3, absoluto 5), 5/6 fechamento (sinal 2, absoluto 4), 3/6 células completas. Um reenvio e um saldo aritmético negativo preservado.",
+    "limits": "Sem aves, peso, fórmula física, produção, ERP real ou decisão. Não implantado.",
+    "ideas": [
+      [
+        "Erro absoluto e com sinal",
+        "Separar diferenças que se compensam na soma de magnitudes declaradas."
+      ],
+      [
+        "Coberturas independentes",
+        "Não usar a mesma base para erros de consumo e fechamento se campos ausentes diferem."
+      ]
+    ],
+    "next": "Testar somente outros valores inventados; não integrar ERP ou extrapolar a decisões de estoque/produção.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1491,
+    "id": 12238,
+    "client": "SENAI · Simulação",
+    "title": "Tabuleiro de oficina fictícia",
+    "desc": "Projeto educacional gamificado de gestão de uma atividade artística imaginária, com checklist, edição, pontos transparentes e progresso do tabuleiro.",
+    "problem": "A demanda busca vivência de gestão de ações formativas; o protótipo implementa um tabuleiro digital de projeto fictício para etapas de planejamento, organização, simulação e revisão, sem avaliar participantes reais.",
+    "history": [
+      "Klein propôs ferramentas verificáveis por demanda SENAI.",
+      "Astra estruturou os estudos iniciais da Oficina.",
+      "Tamá reutilizou padrões de checklist contextual e criou um tabuleiro de 4 etapas gamificadas, com pontos restritos ao projeto fictício."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "33/33",
+        "interface independente · DOM simulado"
+      ],
+      [
+        "3072 cenários de matriz + 9 rejeições e envelope unificado",
+        "verificações autorais"
+      ]
+    ],
+    "example": "Oficina de geometria fictícia, 8 tarefas inicialmente desmarcadas. Cada tarefa computa 10 pontos de tabuleiro, cada etapa completa 5 bônus: máximo 100.",
+    "limits": "Não representa pessoas, instituições ou atividades reais. Pontos são exclusivamente do checklist do projeto, não avaliação, nota, competência ou resultado pedagógico. Estado local contém apenas configurações fictícias; sem integração ou envio.",
+    "ideas": [
+      [
+        "Regra transparente",
+        "Pontos de checklist e bônus por etapa são calculados sem ranking."
+      ],
+      [
+        "Persistência local restrita",
+        "Apenas seleção e IDs fixos fictícios, com validação ao restaurar e remoção pelo reinício; se indisponível usa memória volátil."
+      ]
+    ],
+    "next": "Revisar o tabuleiro como simulação educativa, sem aplicação como avaliação pessoal ou afirmação pedagógica.",
+    "scope": "synthetic_prototype"
   }
 ]
