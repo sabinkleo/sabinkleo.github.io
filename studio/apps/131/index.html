@@ -1,0 +1,131 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Catálogo de saldos fictícios | Vértice Studio</title><meta name="description" content="Catálogo offline sintético, entradas e retiradas, saldos e metas aritméticas declaradas."><style>
+:root{color-scheme:light;--ink:#211b37;--muted:#6c647e;--accent:#5939b6;--paper:#f7f5fa;--line:#e1dced}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:20px 16px 96px}header{font-weight:750;letter-spacing:.05em;color:var(--accent);font-size:13px}h1{font-size:2rem;line-height:1.05;letter-spacing:-.06em;margin:16px 0 8px}h2{font-size:1.18rem;margin-top:0}p{margin:8px 0}small,.muted{color:var(--muted)}section,.card{background:#fff;border-radius:21px;padding:16px;margin:14px 0;box-shadow:0 3px 15px #30234f0c}a{color:var(--accent)}label{display:block;margin:6px 0;font-weight:600}input,select,button{font:inherit;width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}button{cursor:pointer;font-weight:650}button.primary,nav button[aria-selected=true]{background:var(--accent);color:white}button.secondary{background:#eee9ff;color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{background:#f3f0fb;border-radius:14px;padding:12px;overflow-wrap:anywhere}.stat strong{display:block;font-size:1.5rem}.row{border-top:1px solid var(--line);padding:11px 0}.row button{margin-top:6px}.message{color:#a2232a;font-weight:650;white-space:pre-wrap}nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px max(12px,calc((100vw - 700px)/2));background:#fff;border-top:1px solid var(--line);z-index:2}nav button{flex:1;min-width:0;font-size:.9rem}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1 1 140px} [hidden]{display:none!important}#list{overflow-wrap:anywhere}
+ .wrap{overflow-wrap:anywhere}.row{overflow-wrap:anywhere}
+/* Mobile intrinsic sizing: preserve full text and controls; never clip horizontal overflow. */
+main,section,.card,form,fieldset,.grid,.stat,.row,.actions,label,nav{min-inline-size:0;max-inline-size:100%}
+main{inline-size:100%}
+.grid>* ,.actions>* ,nav>*{min-inline-size:0;max-inline-size:100%}
+input,select,button,textarea{min-inline-size:0;max-inline-size:100%;inline-size:100%}
+button,label,header,h1,h2,p,small,.stat,.row,.message{overflow-wrap:anywhere;word-break:normal}
+button{white-space:normal}
+.actions button{flex:1 1 min(140px,100%)}
+nav button{flex:1 1 0}
+@media(max-width:480px){main{padding-inline:12px}section,.card{padding-inline:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{padding-inline:12px}}
+</style><meta property="og:title" content="Catálogo de saldos fictícios | Vértice Studio"><meta property="og:description" content="Catálogo offline sintético, entradas e retiradas, saldos e metas aritméticas declaradas."><meta property="og:url" content="https://verticelabs.me/studio/apps/131/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/131/"></head><body><main><header><a href="/studio/">← VÉRTICE STUDIO</a> / 131 · SENAI #13535</header><h1>Catálogo de saldos fictícios</h1><p>Software offline com códigos integralmente artificiais, lançamentos contábeis e mínimo/meta declarados pelo usuário. Saldo é soma de registros do cenário, inicia em zero, não representa estoque real. Limites e metas são números declarados, sem recomendação de compra, previsão ou decisão financeira/comercial. Não insira dados reais.</p><p id="storageStatus" class="muted" aria-live="polite"></p>
+<div id="visao"><section><h2>Resumo de registros</h2><div id="results" class="grid"></div><p id="summary" aria-live="polite"></p></section><section><h2>Buscar catálogo</h2><form id="queryForm"><label>Código ou termos<input id="query" maxlength="120"></label><button class="primary">Pesquisar</button></form><p id="queryError" class="message"></p><form id="statusForm"><label>Estado do saldo declarado<select id="statusFilter"><option value="">Todos</option><option value="ZERO">Zero</option><option value="BELOW_LIMIT">Positivo abaixo do limite</option><option value="AT_OR_ABOVE_LIMIT">Positivo no/acima do limite</option></select></label><button>Filtrar estado</button></form><p id="statusError" class="message"></p><div id="rows"></div></section><section><h2>Lacunas de lançamento e rejeições</h2><p>Rejeições não reduzem saldo. Ausência de referência ou quantidade permanece explícita.</p><div id="gaps"></div></section><section><h2>Histórico contábil</h2><div id="events"></div></section></div>
+<div id="registro" hidden><section><h2>Cadastro e parâmetros fictícios</h2><form id="itemForm"><label>Modo<select id="itemMode"><option value="add">Cadastrar</option><option value="edit">Editar parâmetros</option></select></label><label>Código<input id="item" required pattern="[A-Za-z0-9_-]{1,40}" maxlength="40"></label><label>Rótulo<input id="label" required maxlength="80"></label><div class="grid"><label>Mínimo declarado<input id="minimum" type="number" min="0" max="1000000" step="1" required></label><label>Meta declarada<input id="target" type="number" min="0" max="1000000" step="1" required></label></div><button class="primary">Salvar cadastro</button></form><p id="itemError" class="message"></p></section><section><h2>Entrada / retirada contábil fictícia</h2><form id="form"><label>Código<select id="slot" required></select></label><label>ID de registro<input id="eid" required pattern="[A-Za-z0-9_-]{1,40}" maxlength="40"></label><label>Sequência<input id="seq" type="number" min="1" max="1000000" step="1" required></label><label>Tipo<select id="type"><option value="IN">Entrada declarada</option><option value="OUT">Retirada declarada</option></select></label><label>Contagem<input id="qty" type="number" min="1" max="1000000" step="1"></label><label>Referência simbólica<input id="reference" pattern="[A-Za-z0-9_-]{1,40}" maxlength="40"></label><button class="primary">Acrescentar lançamento</button></form><p id="error" class="message"></p></section></div>
+<section><h2>Artefato local</h2><div class="actions"><button id="reset">Restaurar exemplo</button><button id="export" class="secondary">Exportar JSON</button></div><p><a href="/studio/casos/131/">Ver documentação</a></p></section></main><nav><button id="tab1" aria-selected="true">Catálogo</button><button id="tab2" aria-selected="false">Editar</button></nav><script>'use strict';
+function allocate(input){
+ const fail=s=>{throw new Error(s)},exact=(o,k)=>o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).sort().join('|')===k.slice().sort().join('|'),txt=x=>typeof x==='string'&&x.trim()&&x.length<=100,ref=x=>typeof x==='string'&&x.length<=100,num=(x,lo)=>x===null||Number.isSafeInteger(x)&&x>=lo&&x<=1e6;
+ if(!exact(input,['stocks','requests'])||!Array.isArray(input.stocks)||input.stocks.length>1000||!Array.isArray(input.requests)||input.requests.length>1000)fail('Entrada inválida');
+ const stock=new Map(),seen=new Map(),seqs=new Set();let duplicates=0;
+ for(const s of input.stocks){
+  if(!exact(s,['code','qty','ref'])||!txt(s.code)||!num(s.qty,0)||!ref(s.ref)||stock.has(s.code.trim()))fail('Estoque inválido ou código duplicado');
+  stock.set(s.code.trim(),s.ref.trim()&&s.qty!==null?s.qty:null)
+ }
+ for(const r of input.requests){
+  if(!exact(r,['id','seq','station','code','qty','ref'])||![r.id,r.station,r.code].every(txt)||r.seq===null||!num(r.seq,1)||!num(r.qty,1)||!ref(r.ref))fail('Solicitação inválida');
+  const e={id:r.id.trim(),seq:r.seq,station:r.station.trim(),code:r.code.trim(),qty:r.qty,ref:r.ref.trim()};
+  if(seen.has(e.id)){if(JSON.stringify(seen.get(e.id))!==JSON.stringify(e))fail('ID conflitante');duplicates++;continue}
+  if(seqs.has(e.seq))fail('Sequência duplicada');seqs.add(e.seq);seen.set(e.id,e)
+ }
+ const blocked=new Set(),counts={SIMULATED:0,WAITING:0,UNKNOWN_REQUEST:0,UNKNOWN_STOCK:0,FIFO_BLOCKED:0},rows=[];
+ for(const r of [...seen.values()].sort((a,b)=>a.seq-b.seq)){
+  const qty=r.ref?r.qty:null,remaining=stock.get(r.code);
+  let state=blocked.has(r.code)?'FIFO_BLOCKED':qty===null?'UNKNOWN_REQUEST':remaining===null||remaining===undefined?'UNKNOWN_STOCK':qty>remaining?'WAITING':'SIMULATED',fulfilled=state==='SIMULATED'?qty:0;
+  if(state==='SIMULATED')stock.set(r.code,remaining-qty);else blocked.add(r.code);
+  counts[state]++;rows.push({id:r.id,seq:r.seq,station:r.station,code:r.code,qty,state,fulfilled})
+ }
+ return{rows,balances:[...stock.entries()].map(([code,remaining])=>({code,remaining})),counts,duplicates,physical:false,supplyAuthorized:false}
+}
+function demo(){return{stocks:[{code:'A',qty:8,ref:'SA'},{code:'B',qty:3,ref:'SB'},{code:'C',qty:null,ref:'SC'}],requests:[
+{id:'R1',seq:1,station:'E1',code:'A',qty:3,ref:'RA1'},
+{id:'R2',seq:2,station:'E2',code:'A',qty:6,ref:'RA2'},
+{id:'R3',seq:3,station:'E3',code:'A',qty:2,ref:'RA3'},
+{id:'R4',seq:4,station:'E1',code:'B',qty:2,ref:'RB1'},
+{id:'R5',seq:5,station:'E2',code:'B',qty:null,ref:'RB2'},
+{id:'R6',seq:6,station:'E3',code:'B',qty:1,ref:'RB3'},
+{id:'R7',seq:7,station:'E1',code:'C',qty:1,ref:'RC1'}
+]}}
+if(typeof module!=='undefined')module.exports={allocate,demo}
+
+// W84: FIFO por lotes de recebimento declarado, com OP fictícia e conciliação.
+// Reusa W50 allocate como gate de disponibilidade para cada baixa contábil.
+function opLedger(input){
+ const fail=s=>{throw Error(s)},symbol=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(x),ref=x=>x===''||symbol(x),qty=x=>x===null||Number.isInteger(x)&&x>=1&&x<=1e6,exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.prototype.hasOwnProperty.call(x,y));
+ if(!exact(input,['items','orders','events'])||!Array.isArray(input.items)||input.items.length>100||!Array.isArray(input.orders)||input.orders.length>100||!Array.isArray(input.events)||input.events.length>1000)fail('Cenário inválido');
+ const items=new Map(),orders=new Map(),seen=new Map(),seqs=new Set();let duplicates=0;
+ for(const r of input.items){if(!exact(r,['code'])||!symbol(r.code)||items.has(r.code))fail('Código inválido ou duplicado');items.set(r.code,[])}
+ for(const r of input.orders){if(!exact(r,['id','code','qty','reference'])||!symbol(r.id)||!items.has(r.code)||r.qty===null||!qty(r.qty)||!ref(r.reference)||orders.has(r.id))fail('Ordem inválida ou duplicada');orders.set(r.id,{id:r.id,code:r.code,qty:r.qty,reference:r.reference,fulfilled:0})}
+ for(const r of input.events){if(!exact(r,['id','seq','type','code','lot','order','qty','reference'])||!symbol(r.id)||!Number.isInteger(r.seq)||r.seq<1||r.seq>1e6||!['RECEIPT','ISSUE'].includes(r.type)||!items.has(r.code)||!qty(r.qty)||!ref(r.reference)||!(r.type==='RECEIPT'?symbol(r.lot)&&r.order==='':r.lot===''&&symbol(r.order)))fail('Movimento inválido');
+ const e={id:r.id,seq:r.seq,type:r.type,code:r.code,lot:r.lot,order:r.order,qty:r.qty,reference:r.reference};if(seen.has(e.id)){if(JSON.stringify(seen.get(e.id))!==JSON.stringify(e))fail('ID em conflito');duplicates++;continue}if(seqs.has(e.seq))fail('Sequência duplicada');seqs.add(e.seq);seen.set(e.id,e)}
+ const events=[];let accepted=0,rejected=0;const balance=code=>items.get(code).reduce((a,l)=>a+l.remaining,0);
+ for(const e of [...seen.values()].sort((a,b)=>a.seq-b.seq)){const lots=items.get(e.code),before=balance(e.code),o=orders.get(e.order),allocations=[];let reason=!e.reference?'NO_REFERENCE':e.qty===null?'UNKNOWN_QTY':'NONE';
+ if(reason==='NONE'&&e.type==='RECEIPT'&&lots.some(l=>l.lot===e.lot))reason='LOT_EXISTS';
+ if(reason==='NONE'&&e.type==='ISSUE'){if(!o||o.code!==e.code)reason='INVALID_ORDER';else if(!o.reference)reason='ORDER_NO_REFERENCE';else if(e.qty>o.qty-o.fulfilled)reason='ORDER_LIMIT';else{
+ // W50 supports one input balance at most 1e6; cap at requested max without losing yes/no.
+ const gate=allocate({stocks:[{code:e.code,qty:Math.min(before,1e6),ref:'SYNTHETIC'}],requests:[{id:e.id,seq:e.seq,station:'DOC',code:e.code,qty:e.qty,ref:e.reference}]});
+ if(gate.rows[0].state!=='SIMULATED')reason='INSUFFICIENT';
+ }}
+ const ok=reason==='NONE';
+ if(ok){if(e.type==='RECEIPT')lots.push({code:e.code,lot:e.lot,receivedSeq:e.seq,received:e.qty,remaining:e.qty});else{let need=e.qty;for(const l of lots){if(!need)break;let take=Math.min(need,l.remaining);if(take){l.remaining-=take;need-=take;allocations.push({lot:l.lot,qty:take})}}o.fulfilled+=e.qty}accepted++}else rejected++;
+ events.push({...e,accepted:ok,reason,before,after:balance(e.code),allocations})}
+ return{orders:[...orders.values()].map(o=>({...o,pending:o.qty-o.fulfilled,status:!o.reference?'UNKNOWN_REFERENCE':o.fulfilled===o.qty?'COMPLETE':o.fulfilled?'PARTIAL':'OPEN'})),lots:[...items.values()].flat(),events,balances:[...items.keys()].map(code=>({code,balance:balance(code)})),totals:{accepted,rejected,duplicates},synthetic:true,physical:false,integrated:false,decisionAuthorized:false}
+}
+function opDemo(){const e=(id,seq,type,code,lot,order,qty,reference='F')=>({id,seq,type,code,lot,order,qty,reference});return{items:[{code:'C1'},{code:'C2'}],orders:[{id:'OP1',code:'C1',qty:7,reference:'R1'},{id:'OP2',code:'C1',qty:4,reference:'R2'},{id:'OP3',code:'C2',qty:2,reference:''}],events:[e('E1',1,'RECEIPT','C1','L2','',4),e('E2',2,'RECEIPT','C1','L1','',5),e('E3',3,'ISSUE','C1','','OP1',6),e('E4',4,'ISSUE','C1','','OP2',4),e('E5',5,'ISSUE','C1','','OP1',2),e('E6',6,'ISSUE','C2','','OP1',1),e('E7',7,'ISSUE','C2','','OP3',1),e('E8',8,'ISSUE','C1','','OP1',1),e('E8',8,'ISSUE','C1','','OP1',1)]}}
+if(typeof module!=='undefined')module.exports={allocate,opLedger,demo:opDemo}
+
+// W88: catálogo de contagens matemáticas, mínimo/meta declarados; W84/W87.
+function materialsLedger(input){
+ const fail=s=>{throw Error(s)},symbol=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(x),exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.prototype.hasOwnProperty.call(x,y)),int=(x,min)=>Number.isInteger(x)&&x>=min&&x<=1e6,norm=x=>x.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+ if(!exact(input,['items','events','query'])||!Array.isArray(input.items)||input.items.length>100||!Array.isArray(input.events)||input.events.length>1000||typeof input.query!=='string'||input.query.length>120||!/^[\p{L}\p{M}0-9 _-]*$/u.test(input.query))fail('Cenário inválido');
+ const catalog=new Map(),seen=new Map(),seqs=new Set();let duplicates=0;
+ for(const r of input.items){if(!exact(r,['id','label','minimum','target'])||!symbol(r.id)||typeof r.label!=='string'||r.label.length>80||!/^[\p{L}\p{M}0-9 _-]+$/u.test(r.label)||!r.label.trim()||!int(r.minimum,0)||!int(r.target,0)||r.target<r.minimum||catalog.has(r.id.toUpperCase()))fail('Item inválido ou duplicado');const e={id:r.id.toUpperCase(),label:r.label.normalize('NFC').trim(),minimum:r.minimum===0?0:r.minimum,target:r.target===0?0:r.target};catalog.set(e.id,e)}
+ for(const r of input.events){if(!exact(r,['id','item','seq','type','qty','reference'])||!symbol(r.id)||!symbol(r.item)||!catalog.has(r.item.toUpperCase())||!int(r.seq,1)||!['IN','OUT'].includes(r.type)||!(r.qty===null||int(r.qty,1))||!(r.reference===''||symbol(r.reference)))fail('Evento inválido');
+ const e={id:r.id.toUpperCase(),item:r.item.toUpperCase(),seq:r.seq,type:r.type,qty:r.qty,reference:r.reference.toUpperCase()};if(seen.has(e.id)){if(JSON.stringify(seen.get(e.id))!==JSON.stringify(e))fail('ID em conflito');duplicates++;continue}if(seqs.has(e.seq))fail('Sequência duplicada');seqs.add(e.seq);seen.set(e.id,e)}
+ // W84 max 100 orders per call. Replay one item in bounded chunks? Use W84 for each event with retained symbolic balance as receipt and one order.
+ const states=new Map([...catalog.keys()].map(id=>[id,{balance:0,entered:0,withdrawn:0,accepted:0,rejected:0}])),events=[];let accepted=0,rejected=0;
+ for(const e of [...seen.values()].sort((a,b)=>a.seq-b.seq)){const s=states.get(e.item),before=s.balance;let reason=!e.reference?'NO_REFERENCE':e.qty===null?'UNKNOWN_QTY':'NONE';
+ if(reason==='NONE'&&e.type==='OUT'){
+ // W84 availability gate with synthetic capped carry-in; max issue qty is 1e6.
+ const test=opLedger({items:[{code:'C'}],orders:[{id:'O',code:'C',qty:e.qty,reference:'F'}],events:[...(before?[{id:'R',seq:1,type:'RECEIPT',code:'C',lot:'L',order:'',qty:Math.min(before,1e6),reference:'F'}]:[]),{id:'I',seq:2,type:'ISSUE',code:'C',lot:'',order:'O',qty:e.qty,reference:e.reference}]});reason=test.events[test.events.length-1].reason;
+ }
+ const ok=reason==='NONE';if(ok){s.balance+=e.type==='IN'?e.qty:-e.qty;s[e.type==='IN'?'entered':'withdrawn']+=e.qty;s.accepted++;accepted++}else{s.rejected++;rejected++}
+ events.push({...e,before,after:s.balance,accepted:ok,reason})}
+ const rows=[...catalog.keys()].sort().map(id=>{let r=catalog.get(id),s=states.get(id);return{...r,...s,belowMinimum:s.balance<r.minimum,arithmeticToTarget:Math.max(0,r.target-s.balance)}}),tokens=norm(input.query).trim().split(/ +/).filter(Boolean);
+ return{rows,visibleRows:rows.filter(r=>tokens.every(t=>[r.id,r.label].some(x=>norm(x).includes(t)))),events,totals:{accepted,rejected,duplicates},synthetic:true,physical:false,integrated:false,decisionAuthorized:false}
+}
+function materialsDemo(){const e=(id,item,seq,type,qty,reference='F')=>({id,item,seq,type,qty,reference});return{query:'',items:[{id:'M01',label:'Rótulo Alfa',minimum:4,target:10},{id:'M02',label:'Rótulo Beta',minimum:2,target:5},{id:'M03',label:'Rótulo Gama',minimum:0,target:0}],events:[e('E1','M01',1,'IN',7),e('E2','M01',2,'OUT',4),e('E3','M01',3,'OUT',5),e('E4','M02',4,'IN',8),e('E5','M02',5,'OUT',1,''),e('e2','m01',2,'OUT',4,'f')]}}
+if(typeof module!=='undefined')module.exports={opLedger,materialsLedger,demo:materialsDemo}
+function supplyLedger(input){
+ const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.prototype.hasOwnProperty.call(x,y));
+ if(!exact(input,['items','events','query','statusFilter'])||!['','ZERO','BELOW_LIMIT','AT_OR_ABOVE_LIMIT'].includes(input.statusFilter))throw Error('Filtro documental inválido');
+ const {statusFilter,...args}=input,r=materialsLedger(args),classify=x=>x.balance===0?'ZERO':x.belowMinimum?'BELOW_LIMIT':'AT_OR_ABOVE_LIMIT',rows=r.rows.map(x=>({...x,levelStatus:classify(x)})),matched=new Set(r.visibleRows.map(x=>x.id)),visibleRows=rows.filter(x=>matched.has(x.id)&&(!statusFilter||x.levelStatus===statusFilter)),visibleIds=new Set(visibleRows.map(x=>x.id)),gaps=r.events.filter(x=>!x.accepted),levelTotals=Object.fromEntries(['ZERO','BELOW_LIMIT','AT_OR_ABOVE_LIMIT'].map(s=>[s,rows.filter(x=>x.levelStatus===s).length]));
+ return{...r,rows,visibleRows,gaps,visibleGaps:gaps.filter(x=>visibleIds.has(x.item)),levelTotals,visibleEvents:r.events.filter(x=>visibleIds.has(x.item))}
+}
+function supplyDemo(){return{...materialsDemo(),statusFilter:''}}
+if(typeof module!=='undefined')module.exports={materialsLedger,supplyLedger,demo:supplyDemo}
+
+const $=id=>document.getElementById(id),el=(tag,text,cls)=>{let x=document.createElement(tag);x.textContent=text;if(cls)x.className=cls;return x},reasons={NONE:'Aceito documentalmente',NO_REFERENCE:'Sem referência',UNKNOWN_QTY:'Contagem desconhecida',INSUFFICIENT:'Saldo documental insuficiente'},storageKey='vertice-w124-synthetic-v1';let input=supplyDemo(),last;
+function msg(s){$('storageStatus').textContent=s}
+function restore(){try{let raw=localStorage.getItem(storageKey);if(raw===null){msg('Exemplo local; alterações válidas são armazenadas neste navegador.');return}let e=JSON.parse(raw);if(!e||e.schema!==1||e.synthetic!==true)throw Error('Formato inválido');supplyLedger(e.input);input=e.input;msg('Espaço sintético restaurado.')}catch(err){msg('Espaço local inválido ou indisponível; exemplo apresentado sem aplicar dados inválidos.')}}
+function commit(next){supplyLedger(next);input=next;try{localStorage.setItem(storageKey,JSON.stringify({schema:1,synthetic:true,input}));msg('Espaço sintético salvo neste navegador.')}catch(err){msg('Persistência indisponível; alterações mantidas nesta sessão. Exporte para guardar.')}render()}
+function tab(show){$('visao').hidden=!show;$('registro').hidden=show;$('tab1').setAttribute('aria-selected',show);$('tab2').setAttribute('aria-selected',!show)}
+$('tab1').onclick=()=>tab(true);$('tab2').onclick=()=>tab(false);
+function prepare(r){$('itemMode').value='edit';$('item').value=r.id;$('label').value=r.label;$('minimum').value=r.minimum;$('target').value=r.target;$('itemError').textContent='';tab(false)}
+function render(){last=supplyLedger(input);let t=last.totals;$('results').replaceChildren();for(let [title,value] of [['Códigos',last.rows.length],['Aceitos',t.accepted],['Rejeitados',t.rejected],['Reenvios',t.duplicates],['Saldo zero',last.levelTotals.ZERO],['Positivo abaixo do limite',last.levelTotals.BELOW_LIMIT]]){let x=el('div',title,'stat');x.append(el('strong',value));$('results').append(x)}$('summary').textContent=last.visibleRows.length+' de '+last.rows.length+' códigos · '+t.accepted+' aceitos · '+t.rejected+' rejeitados';
+$('rows').replaceChildren();for(let r of last.visibleRows){let x=el('div','','row'),edit=el('button','Editar parâmetros');x.append(el('strong',r.id+' · '+r.label),el('p','Saldo '+r.balance+' · entradas '+r.entered+' · retiradas '+r.withdrawn),el('p','Mínimo declarado '+r.minimum+' · meta declarada '+r.target+' · '+(r.belowMinimum?'Abaixo do mínimo':'Não abaixo do mínimo')),el('small','Distância aritmética à meta: '+r.arithmeticToTarget),edit);edit.onclick=()=>prepare(r);$('rows').append(x)}
+$('events').replaceChildren();for(let e of last.visibleEvents){let x=el('div','','row');x.append(el('strong',e.seq+' / '+e.id+' · '+e.item+' · '+(e.type==='IN'?'Entrada':'Retirada')),el('p','Contagem '+(e.qty??'Desconhecida')+' · '+reasons[e.reason]+' · saldo '+e.before+' → '+e.after),el('small','Referência '+(e.reference||'Ausente')));$('events').append(x)}
+$('statusFilter').value=input.statusFilter;$('gaps').replaceChildren();for(let e of last.visibleGaps)$('gaps').append(el('div',e.id+' / '+e.item+' · '+reasons[e.reason]+' · saldo '+e.before+' → '+e.after,'row'));
+let current=$('slot').value;$('slot').replaceChildren();last.rows.forEach(r=>{let o=el('option',r.id+' · '+r.label);o.value=r.id;$('slot').append(o)});if(last.rows.some(r=>r.id===current))$('slot').value=current}
+restore();$('query').value=input.query;$('queryForm').onsubmit=e=>{e.preventDefault();try{commit({...input,query:$('query').value});$('queryError').textContent=''}catch(err){$('query').value=input.query;$('queryError').textContent=err.message}};
+$('statusForm').onsubmit=e=>{e.preventDefault();try{commit({...input,statusFilter:$('statusFilter').value});$('statusError').textContent=''}catch(err){$('statusFilter').value=input.statusFilter;$('statusError').textContent=err.message}};
+$('item').addEventListener('input',()=>{$('itemMode').value='add';for(let k of ['label','minimum','target'])$(k).value=''});
+$('itemForm').onsubmit=e=>{e.preventDefault();try{if($('minimum').value===''||$('target').value==='')throw Error('Mínimo e meta devem ser declarados');let r={id:$('item').value,label:$('label').value,minimum:Number($('minimum').value),target:Number($('target').value)},next=structuredClone(input);if($('itemMode').value==='edit'){let i=next.items.findIndex(x=>x.id.toUpperCase()===r.id.toUpperCase());if(i<0)throw Error('Código inexistente');next.items[i]=r}else if($('itemMode').value==='add')next.items.push(r);else throw Error('Modo inválido');commit(next);$('itemForm').reset();$('itemError').textContent=''}catch(err){$('itemError').textContent=err.message}};
+function clearRecord(){for(let k of ['seq','qty','reference'])$(k).value='';$('type').value='IN'}
+$('slot').addEventListener('change',()=>{$('eid').value='';clearRecord()});$('eid').addEventListener('input',clearRecord);for(let k of ['seq','type','qty'])$(k).addEventListener('input',()=>{$('reference').value=''});
+$('form').onsubmit=e=>{e.preventDefault();try{let r={id:$('eid').value,item:$('slot').value,seq:Number($('seq').value),type:$('type').value,qty:$('qty').value===''?null:Number($('qty').value),reference:$('reference').value};commit({...input,events:[...input.events,r]});$('form').reset();$('error').textContent=''}catch(err){$('error').textContent=err.message}};
+$('reset').onclick=()=>{if(!confirm('Restaurar o exemplo substitui o espaço sintético deste navegador. Continuar?'))return;commit(supplyDemo());$('statusError').textContent='';$('query').value=input.query;$('form').reset();$('itemForm').reset();$('itemError').textContent='';$('error').textContent='';$('queryError').textContent='';tab(true)};
+function exportEnvelope(){return{schema:'vertice-studio-export/v1',demandId:13535,order:131,synthetic:true,physical:false,integrated:false,decisionAuthorized:false,input,inputs:input,result:last}}
+$('export').onclick=()=>{let url=URL.createObjectURL(new Blob([JSON.stringify(exportEnvelope(),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='saldos-ficticios-131.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};render();
+</script></body></html>
