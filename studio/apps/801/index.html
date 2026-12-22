@@ -1,0 +1,82 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2fc"><title>Separação por caixa e SKU · Vértice Studio 801</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f5f2fc;color:#2b2140}main{max-width:640px;margin:auto;padding:18px 16px 100px}h1{font-size:2.1rem;line-height:1.06;letter-spacing:-.055em;margin:10px 0}h2{font-size:1.25rem;margin:0 0 10px}h3{font-size:1rem;margin:14px 0 4px}.tag{font-size:.75rem;color:#6845aa;text-transform:uppercase;letter-spacing:.1em;font-weight:750}.badge{display:inline-block;background:#e9dcfa;color:#51318a;border-radius:100px;padding:6px 10px;font-size:.75rem;font-weight:750}.muted,small{color:#665875}.card{border-radius:22px;background:white;border:1px solid #ebe3f5;padding:18px;margin:14px 0;box-shadow:0 5px 20px #4828790a;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px;border-radius:14px;background:#f5f2fc;overflow-wrap:anywhere}.stat strong{font-size:1.65rem;display:block}.stat span{font-size:.8rem}.note,.error{padding:12px;border-radius:14px;font-size:.87rem;background:#eee6fa;border:1px solid #e3d6f7}.error{color:#812b43;background:#fce8ef}button,input,select{font:inherit;border-radius:12px;min-height:48px;width:100%;min-width:0;padding:10px 12px;border:1px solid #d3c4e7;color:inherit;background:white}button{background:#6241a6;color:white;border:0;font-weight:700;cursor:pointer;margin:10px 0 0}button.secondary{background:#eee7f8;color:#432974}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9674c8;outline-offset:2px}label{font-size:.87rem;font-weight:650;display:block;margin:12px 0 5px}.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:10px 0;border-bottom:1px solid #eee8f5;overflow-wrap:anywhere;align-items:center}.row:last-child{border:0}.row strong{max-width:100%}.row span{font-size:.83rem}.scroll{max-height:440px;overflow:auto}nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,640px);padding:8px 10px max(8px,env(safe-area-inset-bottom));border:1px solid #e6dfef;border-radius:20px 20px 0 0;background:white;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}nav button{margin:0;background:transparent;color:#5d526e;font-size:.85rem}nav button[aria-selected=true]{background:#eee5fb;color:#4e2b8a}[hidden]{display:none!important}</style><meta name="description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:title" content="Separação por caixa e SKU · Vértice Studio 801"><meta property="og:description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:url" content="https://verticelabs.me/studio/apps/801/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/801/"></head>
+<body><div style="max-width:720px;margin:8px auto;padding:0 16px;font:14px system-ui"><a href="/studio/casos/801/">← Conhecer o caso</a></div><main><header><span class="tag">Vértice Studio · SENAI #12879</span><h1>36 peças.<br>Mas quais caixas?</h1><p class="muted">Separação fictícia de peças por SKU e ID</p><span class="badge">801 · SIMULAÇÃO ACIMA DE 30</span></header><p class="note" id="message" role="status">Exemplo inventado com pedido de 36 peças.</p>
+<section class="card" id="view"><h2>Contagem bruta × conferência por grupo</h2><div class="grid"><div class="stat"><strong id="expected">—</strong><span>Previstas</span></div><div class="stat"><strong id="confirmed">—</strong><span>IDs declarados confirmados</span></div><div class="stat"><strong id="matched">—</strong><span>Correspondem a caixa/SKU</span></div><div class="stat"><strong id="missing">—</strong><span>Faltantes por grupo</span></div></div><p class="note" id="contrast"></p><h3>Caixa / SKU</h3><div id="groups"></div><h3>Leituras e lacunas</h3><div id="metrics"></div><p class="muted">Excedente em outro grupo nunca compensa falta. Recontagem é evento explícito; não altera caixa ou SKU. Estado confirmado é declaração fictícia, não comprovação física.</p></section>
+<section class="card" id="setup" hidden><h2>Registrar leitura sintética</h2><form id="readingForm"><label for="eventId">ID único do evento</label><input id="eventId" required maxlength="40" placeholder="EV40"><label for="pieceId">ID único da peça</label><input id="pieceId" required maxlength="40" placeholder="E15"><div class="grid"><div><label for="box">Caixa</label><input id="box" required maxlength="40" placeholder="CX1"></div><div><label for="sku">SKU</label><input id="sku" required maxlength="40" placeholder="ENG"></div></div><label for="kind">Tipo</label><select id="kind"><option value="observe">Observar</option><option value="recount">Recontar explicitamente</option></select><label for="status">Estado declarado</label><select id="status"><option value="uncertain" selected>Incerto</option><option value="confirmed">Confirmado (sintético)</option><option value="rejected">Rejeitado (leitura)</option></select><button>Auditar leitura</button></form><p class="muted">Mudança de estado exige recontagem com ID de evento novo. Rejeitado indica leitura não aceita, não peça defeituosa real.</p><details><summary>Definir grupo previsto</summary><form id="manifestForm"><div class="grid"><div><label for="mbox">Caixa</label><input id="mbox" required maxlength="40"></div><div><label for="msku">SKU</label><input id="msku" required maxlength="40"></div></div><label for="qty">Quantidade prevista (substitui a anterior para este grupo)</label><input id="qty" required inputmode="numeric"><button>Atualizar previsão fictícia</button></form></details></section>
+<section class="card" id="data" hidden><h2>Rastreabilidade da contagem</h2><h3>Estado atual</h3><div class="scroll" id="pieces"></div><h3>Eventos aplicados</h3><div class="scroll" id="audit"></div><button id="json" class="secondary">Exportar JSON completo</button><button id="csv" class="secondary">Exportar conferência CSV</button><button id="reset" class="secondary">Restaurar exemplo</button><p class="muted">Dados somente nesta aba; exporte antes de fechar.</p></section>
+<aside class="note"><strong>Créditos e limites</strong><br>Contador 007: IDs únicos, leituras incertas e reenvio idempotente. W7/W8: manifesto por composição e rastreabilidade. Este recorte adiciona caixa/SKU, recontagem explícita e pedido acima de 30. Sem scanner, câmera, ERP, separação física, frete ou garantia de contagem real.</aside></main>
+<nav role="tablist"><button role="tab" aria-selected="true" data-tab="view">Visão</button><button role="tab" aria-selected="false" data-tab="setup">Registrar</button><button role="tab" aria-selected="false" data-tab="data">Dados</button></nav>
+<script>
+'use strict';
+const STATES=['confirmed','uncertain','rejected'];
+const integer=(v,a,b)=>Number.isSafeInteger(v)&&v>=a&&v<=b;
+const code=v=>typeof v==='string'&&v.length>=1&&v.length<=40&&!/[^A-Za-z0-9_-]/.test(v);
+const check=(v,m)=>{if(!v)throw new TypeError(m)};
+function exact(obj,keys){return obj&&typeof obj==='object'&&!Array.isArray(obj)&&Reflect.ownKeys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k)&&Object.hasOwn(Object.getOwnPropertyDescriptor(obj,k),'value'))}
+const FIELDS=['eventId','pieceId','box','sku','state','kind'];
+function same(a,b){return FIELDS.every(k=>a[k]===b[k])}
+function summarize(manifest,readings){
+ check(Array.isArray(manifest)&&manifest.length>=1&&manifest.length<=1000,'Manifesto de 1 a 1000 grupos');
+ check(Array.isArray(readings)&&readings.length<=10000,'Até 10000 leituras');
+ const groups=new Map(),pieces=new Map(),seen=new Map(),audit=[];
+ for(const m of manifest){check(exact(m,['box','sku','quantity'])&&code(m.box)&&code(m.sku)&&integer(m.quantity,1,10000),'Grupo previsto inválido');const key=m.box+'/'+m.sku;check(!groups.has(key),'Grupo previsto duplicado');groups.set(key,{box:m.box,sku:m.sku,expected:m.quantity,confirmed:0,uncertain:0,rejected:0,missing:0,excess:0,unexpected:false})}
+ let duplicates=0,recounts=0,rawConfirmed=0;
+ for(const r of readings){
+  check(exact(r,FIELDS)&&code(r.eventId)&&code(r.pieceId)&&code(r.box)&&code(r.sku)&&STATES.includes(r.state)&&['observe','recount'].includes(r.kind),'Leitura inválida');
+  if(r.state==='confirmed')rawConfirmed++;
+  if(seen.has(r.eventId)){check(same(seen.get(r.eventId),r),'ID de evento em conflito');duplicates++;continue}
+  seen.set(r.eventId,r);
+  const p=pieces.get(r.pieceId);
+  if(p){
+   check(p.box===r.box&&p.sku===r.sku,'Identidade de grupo em conflito');
+   if(r.kind==='observe'){check(p.state===r.state,'Estado diferente exige recontagem explícita');duplicates++;continue}
+   p.state=r.state;recounts++;
+  }else{
+   check(r.kind==='observe','Recontagem requer observação anterior');
+   pieces.set(r.pieceId,{pieceId:r.pieceId,box:r.box,sku:r.sku,state:r.state});
+   const key=r.box+'/'+r.sku;
+   if(!groups.has(key))groups.set(key,{box:r.box,sku:r.sku,expected:0,confirmed:0,uncertain:0,rejected:0,missing:0,excess:0,unexpected:true});
+  }
+  audit.push({eventId:r.eventId,pieceId:r.pieceId,kind:r.kind,state:r.state});
+ }
+ let expected=0,confirmed=0,uncertain=0,rejected=0,matched=0,missing=0,excess=0,unexpectedConfirmed=0;
+ for(const p of pieces.values()){groups.get(p.box+'/'+p.sku)[p.state]++;if(p.state==='confirmed')confirmed++;else if(p.state==='uncertain')uncertain++;else rejected++}
+ for(const g of groups.values()){expected+=g.expected;if(g.unexpected){unexpectedConfirmed+=g.confirmed;continue}g.missing=Math.max(0,g.expected-g.confirmed);g.excess=Math.max(0,g.confirmed-g.expected);matched+=Math.min(g.expected,g.confirmed);missing+=g.missing;excess+=g.excess}
+ const ready=missing===0&&excess===0&&unexpectedConfirmed===0&&uncertain===0&&rejected===0;
+ return {expected,confirmed,uncertain,rejected,matched,missing,excess,unexpectedConfirmed,duplicates,recounts,ready,baseline:{rawReads:readings.length,rawConfirmed},groups:[...groups.values()],pieces:[...pieces.values()],audit}
+}
+function demo(){const manifest=[{box:'CX1',sku:'ENG',quantity:16},{box:'CX2',sku:'ROL',quantity:20}],readings=[];
+ const add=(pieceId,box,sku,state='confirmed',kind='observe')=>readings.push({eventId:'E'+(readings.length+1),pieceId,box,sku,state,kind});
+ for(let i=1;i<=13;i++)add('E'+i,'CX1','ENG');
+ add('E14','CX1','ENG','uncertain');add('E14','CX1','ENG','confirmed','recount');add('E15','CX1','ENG','uncertain');
+ for(let i=1;i<=21;i++)add('R'+i,'CX2','ROL');
+ add('X1','CX3','OUTRO');
+ readings.push({...readings[0]});return {manifest,readings}
+}
+if(typeof module==='object'&&module.exports)module.exports={summarize,demo,STATES};
+
+const $=id=>document.getElementById(id);let state=demo();
+const labels={confirmed:'Confirmado declarado',uncertain:'Incerto',rejected:'Leitura rejeitada'};
+function msg(text,error=false){$('message').textContent=text;$('message').className=error?'error':'note'}
+function result(){return summarize(state.manifest,state.readings)}
+function row(parent,label,value){const d=document.createElement('div'),a=document.createElement('strong'),b=document.createElement('span');d.className='row';a.textContent=label;b.textContent=value;d.append(a,b);parent.append(d);return d}
+function render(){const r=result();$('expected').textContent=r.expected;$('confirmed').textContent=r.confirmed;$('matched').textContent=r.matched;$('missing').textContent=r.missing;
+$('contrast').textContent=(r.confirmed===r.expected?'O total coincide com a previsão. ':'')+(r.ready?'Todos os critérios fictícios atendidos; não é liberação física.':'Conferência fictícia incompleta: '+r.missing+' faltantes, '+r.excess+' excedentes em grupos previstos, '+r.unexpectedConfirmed+' confirmados fora da previsão e '+r.uncertain+' incertos.');
+for(const id of ['groups','metrics','pieces','audit'])$(id).replaceChildren();
+for(const g of r.groups)row($('groups'),g.box+'/'+g.sku,g.unexpected?'Fora da previsão · '+g.confirmed+' confirmados':g.confirmed+'/'+g.expected+' · falta '+g.missing+' · excede '+g.excess);
+for(const [k,t] of [['uncertain','Incertos'],['rejected','Leituras rejeitadas'],['duplicates','Reenvios idênticos'],['recounts','Recontagens']])row($('metrics'),t,r[k]);
+row($('metrics'),'Eventos brutos / declarados confirmados',r.baseline.rawReads+' / '+r.baseline.rawConfirmed);
+for(const p of r.pieces)row($('pieces'),p.pieceId+' · '+p.box+'/'+p.sku,labels[p.state]);
+for(const a of [...r.audit].reverse())row($('audit'),a.eventId+' · '+a.pieceId,(a.kind==='recount'?'Recontagem':'Observação')+' · '+labels[a.state]);
+}
+function set(next){summarize(next.manifest,next.readings);state=next;render()}
+function resetDeclaration(){$('status').value='uncertain';$('kind').value='observe'}
+resetDeclaration();for(const id of ['pieceId','box','sku'])$(id).oninput=resetDeclaration;$('kind').onchange=()=>{$('status').value='uncertain'};
+$('readingForm').onsubmit=e=>{e.preventDefault();try{const x={eventId:$('eventId').value,pieceId:$('pieceId').value,box:$('box').value,sku:$('sku').value,state:$('status').value,kind:$('kind').value},next={...state,readings:[...state.readings,x]},old=result(),r=summarize(next.manifest,next.readings);set(next);resetDeclaration();msg(r.duplicates>old.duplicates?'Reenvio idêntico; nenhuma nova peça contada.':x.kind==='recount'?'Recontagem explícita aplicada.':'Observação fictícia registrada.')}catch(error){msg(error.message,true)}};
+function number(id){const v=String($(id).value).trim();if(!/^\d+$/.test(v))throw Error('Use números inteiros.');return Number(v)}
+$('manifestForm').onsubmit=e=>{e.preventDefault();try{const g={box:$('mbox').value,sku:$('msku').value,quantity:number('qty')},same=x=>x.box===g.box&&x.sku===g.sku,has=state.manifest.some(same);if(!has&&state.readings.some(same))throw Error('Grupo não previsto já aparece nas leituras; restaure a simulação para criar previsão nova.');const manifest=has?state.manifest.map(x=>same(x)?g:x):[...state.manifest,g];set({...state,manifest});msg('Previsão fictícia atualizada explicitamente.')}catch(error){msg(error.message,true)}};
+function save(format){const r=result(),safe=v=>typeof v==='string'&&v.startsWith('-')?"'"+v:v;const content=format==='json'?JSON.stringify({synthetic:true,demand:12879,inputs:state,result:r},null,2):['synthetic,box,sku,expected,confirmed,uncertain,rejected,missing,excess,unexpected',...r.groups.map(g=>[true,safe(g.box),safe(g.sku),g.expected,g.confirmed,g.uncertain,g.rejected,g.missing,g.excess,g.unexpected].join(','))].join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:format==='json'?'application/json':'text/csv;charset=utf-8'}));a.href=url;a.download='vertice-12879-simulacao.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Arquivo '+format.toUpperCase()+' preparado.')}
+$('json').onclick=()=>save('json');$('csv').onclick=()=>save('csv');$('reset').onclick=()=>{if(confirm('Descartar cenário e restaurar exemplo?')){set(demo());resetDeclaration();msg('Exemplo restaurado.')}};
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{for(const x of document.querySelectorAll('nav button')){x.setAttribute('aria-selected',String(x===b));$(x.dataset.tab).hidden=x!==b}window.scrollTo(0,0)};
+render();
+</script></body></html>
