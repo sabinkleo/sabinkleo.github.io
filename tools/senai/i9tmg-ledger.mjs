@@ -6,20 +6,47 @@ function fail(index, reason) {
 
 function normalize(raw, index) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) fail(index, 'expected an event record');
-  const { eventId, lotId, type } = raw;
+  const prototype = Object.getPrototypeOf(raw);
+  if (prototype !== Object.prototype && prototype !== null) fail(index, 'expected an event record');
+
+  const typeDescriptor = Object.getOwnPropertyDescriptor(raw, 'type');
+  if (!typeDescriptor || !Object.hasOwn(typeDescriptor, 'value')) fail(index, 'unknown event type');
+  const type = typeDescriptor.value;
+  if (type !== 'measure' && type !== 'reserve') fail(index, 'unknown event type');
+
+  const required = type === 'measure'
+    ? ['eventId', 'lotId', 'type', ...names]
+    : ['eventId', 'lotId', 'type'];
+  const ownKeys = Reflect.ownKeys(raw);
+  for (const key of ownKeys) {
+    if (typeof key !== 'string' || !required.includes(key)) fail(index, 'unexpected field');
+  }
+  for (const key of required) {
+    if (!Object.hasOwn(raw, key)) {
+      if (key === 'eventId' || key === 'lotId') fail(index, `invalid ${key}`);
+      fail(index, `${key} must be a non-negative safe integer`);
+    }
+  }
+
+  const values = Object.create(null);
+  for (const key of required) {
+    const descriptor = Object.getOwnPropertyDescriptor(raw, key);
+    if (!descriptor || !Object.hasOwn(descriptor, 'value')) fail(index, `invalid ${key}`);
+    values[key] = descriptor.value;
+  }
+
+  const { eventId, lotId } = values;
   for (const [key, value] of Object.entries({ eventId, lotId })) {
     if (typeof value !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(value)) fail(index, `invalid ${key}`);
   }
-  if (type !== 'measure' && type !== 'reserve') fail(index, 'unknown event type');
-  const allowed = new Set(['eventId', 'lotId', 'type', ...(type === 'measure' ? names : [])]);
-  if (Object.keys(raw).some(key => !allowed.has(key))) fail(index, 'unexpected field');
   const measure = [];
   if (type === 'measure') {
     for (const name of names) {
-      if (!Object.hasOwn(raw, name) || !Number.isSafeInteger(raw[name]) || raw[name] < 0) {
+      const value = values[name];
+      if (!Number.isSafeInteger(value) || value < 0) {
         fail(index, `${name} must be a non-negative safe integer`);
       }
-      measure.push(raw[name]);
+      measure.push(value);
     }
     if (measure[0] === 0) fail(index, 'input must be positive');
   }

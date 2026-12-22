@@ -66,3 +66,50 @@ test('tracks independent lots and rejects ambiguous payloads', () => {
   assert.throws(() => first([measure({ lotId: '' })]), /invalid lotId/);
   assert.throws(() => first([measure({ unknown: 1 })]), /unexpected field/);
 });
+test('requires exact own data fields on measure and reserve records', () => {
+  const inherited = Object.create({ extra: true });
+  Object.assign(inherited, measure());
+  assert.throws(() => accountMaterial([measure(), inherited]), error => error instanceof TypeError && /events\[1\]/.test(error.message));
+  const inheritedReserve = Object.create(reserve());
+  assert.deepEqual(Reflect.ownKeys(inheritedReserve), []);
+  assert.throws(() => accountMaterial([measure(), inheritedReserve]), error => error instanceof TypeError && /events\[1\]/.test(error.message));
+
+  let reads = 0;
+  for (const key of ['lotId', 'reusable', 'type']) {
+    const record = key === 'type' ? reserve() : measure();
+    Object.defineProperty(record, key, { get() { reads += 1; return key === 'type' ? 'reserve' : 'SYN-LOT'; }, enumerable: true });
+    assert.throws(() => accountMaterial([record]), TypeError);
+  }
+  assert.equal(reads, 0);
+
+  const symbolExtra = measure();
+  symbolExtra[Symbol('extra')] = true;
+  assert.throws(() => accountMaterial([symbolExtra]), /unexpected field/);
+  const hiddenExtra = measure();
+  Object.defineProperty(hiddenExtra, 'extra', { value: true });
+  assert.throws(() => accountMaterial([hiddenExtra]), /unexpected field/);
+  const missing = measure();
+  delete missing.reusable;
+  assert.throws(() => accountMaterial([missing]), /events\[0\]: reusable must be a non-negative safe integer/);
+  for (const missingId of ['eventId', 'lotId']) {
+    const record = reserve();
+    delete record[missingId];
+    assert.throws(() => accountMaterial([measure(), record]), new RegExp('events\\[1\\]: invalid ' + missingId));
+  }
+});
+
+test('accepts frozen ordinary and null prototype measure and reserve records', () => {
+  const ordinaryMeasure = Object.freeze(measure());
+  const nullMeasure = Object.freeze(Object.assign(Object.create(null), measure({ eventId: 'E-11', lotId: 'SYN-NULL' })));
+  const ordinaryReserve = Object.freeze(reserve());
+  const nullReserve = Object.freeze(Object.assign(Object.create(null), reserve({ eventId: 'E-12', lotId: 'SYN-NULL' })));
+  const rows = accountMaterial([ordinaryMeasure, nullMeasure, ordinaryReserve, nullReserve]);
+  assert.deepEqual(rows.map(row => [row.lotId, row.reserved, row.available]), [['SYN-LOT', 30, 0], ['SYN-NULL', 30, 0]]);
+});
+
+test('keeps a valid reserve after invalid input and preserves replay and reservation rules', () => {
+  assert.throws(() => accountMaterial([measure(), Object.create(null)]), /events\[1\]/);
+  const replayed = first([measure(), reserve(), { ...reserve() }]);
+  assert.deepEqual([replayed.reserved, replayed.available], [30, 0]);
+  assert.throws(() => first([measure(), reserve(), reserve({ eventId: 'E-03' })]), /already reserved/);
+});
