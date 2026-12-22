@@ -394,5 +394,137 @@
         "pilotos físicos"
       ]
     ]
+  },
+  {
+    "n": 8,
+    "id": 12139,
+    "client": "SENAI · Manutenção",
+    "title": "Confiabilidade de ferramentas",
+    "desc": "Paradas únicas, cobertura e lacunas.",
+    "problem": "Medir confiabilidade de esmerilhadeiras no processo produtivo. Recorte hipotético: registro retrospectivo de uma ferramenta por janela e comparação de disponibilidade.",
+    "history": [
+      "Klein abriu três frentes e pediu unificação no Studio.",
+      "Astra publicou a calculadora LAB-8 e o diário de falhas; a soma simples não controla sobreposição ou lacunas.",
+      "Tamá acrescentou união de intervalos, incerteza, reenvio idempotente, validação de conflitos e exportação. O juiz verificou os limites."
+    ],
+    "proof": [
+      [
+        "11/11",
+        "exame independente"
+      ],
+      [
+        "114/114",
+        "motor"
+      ],
+      [
+        "26/26",
+        "interface simulada"
+      ]
+    ],
+    "example": "390 min em operação, 60 min de ocorrências brutas com sobreposição de 10 min: 50 min parados únicos, 40 min sem observação, disponibilidade observada 88,6%.",
+    "limits": "Título e ficha D001 disponíveis; brief integral não localizado. Sem sensor, bancada, segurança operacional, MTBF/MTTR real ou autorização de intervenção.",
+    "ideas": [
+      [
+        "Paradas sobrepostas",
+        "Injetar registros duplicados e comparar diferença na soma de minutos."
+      ],
+      [
+        "Cobertura por equipamento",
+        "Simular janelas sem observação e medir taxa de relatórios incompletos."
+      ],
+      [
+        "Causa confirmada",
+        "Comparar registros cegos entre operadores, sem inventar diagnósticos."
+      ]
+    ],
+    "next": "Definir registros retrospectivos e escopo com responsável habilitado; sem operar ou modificar máquinas."
+  },
+  {
+    "n": 792,
+    "id": 12097,
+    "client": "SENAI · Móveis",
+    "title": "Romaneio por peça",
+    "desc": "Uma peça certa em cada etapa.",
+    "problem": "Acompanhar produção personalizada de móveis por peça, pedido e especificação; não compensar ausência com excedente.",
+    "history": [
+      "Klein abriu a frente central, com demanda serializada.",
+      "Astra publicou LAB-792 e diário de especificação por peça. A contagem agregada não prova o fluxo completo.",
+      "Tamá reaproveitou 4 portas, 6 gavetas e 8 prateleiras, acrescentando IDs, sequência, idempotência e auditoria de recusas. O juiz testou ordem e reenvio."
+    ],
+    "proof": [
+      [
+        "9/9",
+        "exame do motor"
+      ],
+      [
+        "17/17",
+        "interface independente"
+      ],
+      [
+        "38/38",
+        "motor autoral"
+      ]
+    ],
+    "example": "18 expedições brutas, porém 17 peças completas: P4 faltante e G7 extra. Quatro etapas conformes de P4 levam a 18.",
+    "limits": "Título e D088 verificados; brief integral indisponível. Medidas e cor declaradas, sem tolerância industrial, ERP ou autorização de expedição.",
+    "ideas": [
+      [
+        "Romaneio serializado",
+        "Comparar quantidade agregada versus peças identificadas com falhas inseridas."
+      ],
+      [
+        "Desvio de especificação",
+        "Testar diferenças de cor e dimensões num pedido fictício."
+      ],
+      [
+        "Reenvio offline",
+        "Simular eventos fora de ordem, medir perda e divergências."
+      ]
+    ],
+    "next": "Definir etiquetas, etapas e tolerâncias reais com equipe autorizada."
+  },
+  {
+    "n": 1580,
+    "id": 13724,
+    "client": "SENAI · Comercial",
+    "title": "Kit L4OS",
+    "desc": "Mensagem, materiais e revisão humana.",
+    "problem": "Estruturar posicionamento e kit de lançamento L4OS. Recorte hipotético: mensagem e quatro materiais de lançamento com requisitos declarados.",
+    "history": [
+      "Klein pediu que a frente reversa avançasse por uma demanda.",
+      "Astra LAB-1580 já compunha mensagem com cinco campos, mas preenchimento não prova preparação dos materiais.",
+      "Tamá manteve os cinco campos e adicionou gates declarativos para responsável, evidência, aprovação e direitos. O juiz revisou combinações e exportação."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "exame do motor"
+      ],
+      [
+        "9/9",
+        "interface independente"
+      ],
+      [
+        "256",
+        "combinações"
+      ]
+    ],
+    "example": "Mensagem preenchida, mas apenas 1/4 materiais preparados; o resultado é kit bloqueado. Com requisitos declarados, fica pronto somente para revisão humana.",
+    "limits": "Título e D180 disponíveis; brief integral indisponível. Quatro materiais são hipótese; aprovação, direitos e evidência não autenticados. Sem divulgação ou parceria.",
+    "ideas": [
+      [
+        "Mensagem por público",
+        "Testar compreensão em entrevistas autorizadas, não divulgar alegações fictícias."
+      ],
+      [
+        "Checklist de kit",
+        "Medir campos ausentes versus erro de aprovação humana."
+      ],
+      [
+        "Prova por benefício",
+        "Registrar fonte e revisão responsável antes de validar cada afirmação."
+      ]
+    ],
+    "next": "Obter brief do L4OS, materiais autorizados e revisão responsável antes de qualquer comunicação."
   }
 ]

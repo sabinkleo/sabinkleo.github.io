@@ -1001,7 +1001,7 @@ test('The catalog audit remains reachable and corrects its sample records', asyn
 
 test('Vértice Studio: mobile app routes, short cases and tabs', async ({page}) => {
   await page.setViewportSize({width:360,height:800});
-  for (const route of ['/studio/','/studio/casos/001/','/studio/casos/002/','/studio/casos/003/','/studio/casos/004/','/studio/casos/005/','/studio/casos/006/','/studio/apps/001/','/studio/apps/002/','/studio/apps/003/','/studio/apps/004/','/studio/apps/005/','/studio/apps/006/','/studio/apps/007/','/studio/casos/007/','/studio/apps/791/','/studio/casos/791/','/studio/apps/1581/','/studio/casos/1581/']) {
+  for (const route of ['/studio/','/studio/casos/001/','/studio/casos/002/','/studio/casos/003/','/studio/casos/004/','/studio/casos/005/','/studio/casos/006/','/studio/apps/001/','/studio/apps/002/','/studio/apps/003/','/studio/apps/004/','/studio/apps/005/','/studio/apps/006/','/studio/apps/007/','/studio/casos/007/','/studio/apps/791/','/studio/casos/791/','/studio/apps/1581/','/studio/casos/1581/','/studio/apps/008/','/studio/casos/008/','/studio/apps/792/','/studio/casos/792/','/studio/apps/1580/','/studio/casos/1580/']) {
     const errors=[];const listener=e=>errors.push(e.message);page.on('pageerror',listener);
     const response=await page.goto(origin+route,{waitUntil:'domcontentloaded'});
     expect(response?.status(),route).toBe(200);
@@ -1149,4 +1149,22 @@ test('Diário: 1000 conjuntos de limites por função sem gravação',async({pag
     return failed;
   });
   expect(failures).toEqual([]);
+});
+
+test('Studio: complementos da Oficina, três apps com evidência', async ({page}) => {
+ await page.setViewportSize({width:360,height:800});
+ await page.goto(origin+'/studio/apps/008/');
+ await expect(page.locator('#results')).toContainText('50 min');
+ await expect(page.locator('#results')).toContainText('40 min');
+ await page.getByRole('button',{name:'Eventos',exact:true}).click();
+ await page.locator('#eid').fill('SIM-QA008'); await page.locator('#start').fill('140'); await page.locator('#end').fill('150');
+ await page.getByRole('button',{name:'Adicionar ocorrência'}).click();
+ await page.getByRole('button',{name:'Visão',exact:true}).click();
+ await expect(page.locator('#results')).toContainText('60 min');
+ await page.goto(origin+'/studio/apps/792/');
+ await expect(page.locator('#ready')).toHaveText('17'); await expect(page.locator('#missing')).toHaveText('1');
+ await page.locator('button[data-tab="register"]').click(); await expect(page.locator('#eventForm')).toBeVisible();
+ await page.goto(origin+'/studio/apps/1580/');
+ await expect(page.locator('#ready')).toHaveText('1 / 4'); await expect(page.locator('#status')).toHaveText('Kit bloqueado');
+ await page.locator('button[data-tab="kit"]').click(); await expect(page.locator('#assetForm')).toBeVisible();
 });
