@@ -1001,7 +1001,7 @@ test('The catalog audit remains reachable and corrects its sample records', asyn
 
 test('Vértice Studio: mobile app routes, short cases and tabs', async ({page}) => {
   await page.setViewportSize({width:360,height:800});
-  for (const route of ['/studio/','/studio/casos/001/','/studio/casos/002/','/studio/casos/003/','/studio/casos/004/','/studio/casos/005/','/studio/casos/006/','/studio/apps/001/','/studio/apps/002/','/studio/apps/003/','/studio/apps/004/','/studio/apps/005/','/studio/apps/006/','/studio/apps/007/','/studio/casos/007/','/studio/apps/791/','/studio/casos/791/','/studio/apps/1581/','/studio/casos/1581/','/studio/apps/008/','/studio/casos/008/','/studio/apps/792/','/studio/casos/792/','/studio/apps/1580/','/studio/casos/1580/','/studio/apps/009/','/studio/casos/009/','/studio/apps/793/','/studio/casos/793/','/studio/apps/1579/','/studio/casos/1579/']) {
+  for (const route of ['/studio/','/studio/casos/001/','/studio/casos/002/','/studio/casos/003/','/studio/casos/004/','/studio/casos/005/','/studio/casos/006/','/studio/apps/001/','/studio/apps/002/','/studio/apps/003/','/studio/apps/004/','/studio/apps/005/','/studio/apps/006/','/studio/apps/007/','/studio/casos/007/','/studio/apps/791/','/studio/casos/791/','/studio/apps/1581/','/studio/casos/1581/','/studio/apps/008/','/studio/casos/008/','/studio/apps/792/','/studio/casos/792/','/studio/apps/1580/','/studio/casos/1580/','/studio/apps/009/','/studio/casos/009/','/studio/apps/793/','/studio/casos/793/','/studio/apps/1579/','/studio/casos/1579/','/studio/apps/010/','/studio/casos/010/','/studio/apps/794/','/studio/casos/794/','/studio/apps/1578/','/studio/casos/1578/']) {
     const errors=[];const listener=e=>errors.push(e.message);page.on('pageerror',listener);
     const response=await page.goto(origin+route,{waitUntil:'domcontentloaded'});
     expect(response?.status(),route).toBe(200);
@@ -1179,4 +1179,22 @@ test('Studio W3: perdas, ciclo de qualidade e priorização CTI', async ({page})
  await expect(page.locator('#nomA')).toHaveText('525'); await expect(page.locator('#goodB')).toHaveText('315'); await page.locator('button[data-tab="scenario"]').click(); await expect(page.locator('#addForm')).toBeVisible();
  await page.goto(origin+'/studio/apps/1579/');
  await expect(page.locator('#recommendation')).toContainText('Capital'); await page.locator('button[data-tab="cells"]').click(); await expect(page.locator('#cellFields')).toBeVisible();
+});
+ 
+test('Studio W4: pesagem, fluxo e informação de acolhimento', async ({page}) => {
+ await page.setViewportSize({width:360,height:800});
+ await page.goto(origin+'/studio/apps/010/');
+ await expect(page.locator('#balance')).toContainText('5,80');
+ await page.getByRole('button',{name:'Leituras',exact:true}).click();
+ await page.locator('#eid').fill('SIM-QA010'); await page.locator('#grams').fill('100200'); await page.getByRole('button',{name:'Adicionar leitura'}).click();
+ await page.getByRole('button',{name:'Visão',exact:true}).click(); await expect(page.locator('#balance')).toContainText('6,60');
+ await page.goto(origin+'/studio/apps/794/');
+ await expect(page.locator('#ontimeA')).toHaveText('2'); await expect(page.locator('#ontimeB')).toHaveText('3');
+ await page.locator('button[data-tab="setup"]').click(); await expect(page.locator('#orderForm')).toBeVisible();
+ await page.goto(origin+'/studio/apps/1578/');
+ await expect(page.locator('input,textarea,form')).toHaveCount(0);
+ await expect(page.locator('#always-urgent')).toBeVisible();
+ await page.getByRole('button',{name:'Conhecer canais de escuta'}).click();
+ await expect(page.locator('a[href="tel:188"]')).toBeVisible();
+ await page.locator('#urgent').click(); await expect(page.locator('a[href="tel:192"]').first()).toBeVisible();
 });
