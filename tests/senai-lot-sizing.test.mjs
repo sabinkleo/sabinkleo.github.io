@@ -39,3 +39,11 @@ test('conserves units and does not overflow near the safe-integer bound', () => 
     }
   }
 });
+
+test('maximum safe integer units with lot size one are fully consumed', () => {
+  assert.deepEqual(calculateLots(Number.MAX_SAFE_INTEGER, 1), {
+    fullLots: Number.MAX_SAFE_INTEGER,
+    remainder: 0,
+    shortfall: 0,
+  });
+});
