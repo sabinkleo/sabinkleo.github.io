@@ -1342,5 +1342,275 @@
     ],
     "next": "Obter produto, identidade atual, requisitos legais e aprovação do responsável antes de produzir arte real.",
     "scope": "partial_prototype"
+  },
+  {
+    "n": 15,
+    "id": 12121,
+    "client": "SENAI · Produção",
+    "title": "Ciclo e checklist de telas",
+    "desc": "Produtividade fictícia e evidência declarada.",
+    "problem": "O brief descreve fabricação manual de telas para peneiras e perda de produtividade/qualidade. Recorte: comparação sintética de ciclo, retrabalho e checklist declarativo.",
+    "history": [
+      "Klein solicitou solução verificável por ID.",
+      "Astra recuperou o brief; comparação de ciclo e qualidade da 793 ofereceu base conceitual.",
+      "Tamá acrescentou evidência declarada de identidade, tela e aro, classificando divergência e ausência em vez de presumir conformidade."
+    ],
+    "proof": [
+      [
+        "9/9",
+        "motor independente"
+      ],
+      [
+        "26/26",
+        "interface independente"
+      ],
+      [
+        "128",
+        "motor autoral"
+      ]
+    ],
+    "example": "Janela fictícia 60 min: A 5 boas projetadas, B 2, com melhoria de tempo individual mas evidência divergente/pendente. Novo registro inicia sem evidência, não presumindo conformidade.",
+    "limits": "Atendimento parcial: não automatiza montagem, não define dimensões, parâmetros, máquina, tolerâncias ou liberação de tela real.",
+    "ideas": [
+      [
+        "Completude da evidência",
+        "Comparar resultado declarado e campos ausentes em amostras artificiais."
+      ],
+      [
+        "Retrabalho",
+        "Medir diferença entre tempo nominal e boas projetadas."
+      ],
+      [
+        "Validação industrial",
+        "Definir requisitos com responsável habilitado antes de qualquer projeto."
+      ]
+    ],
+    "next": "Obter requisitos de qualidade e avaliação técnica autorizada, sem operação física.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 799,
+    "id": 12822,
+    "client": "SENAI · Embalagem",
+    "title": "Embalagem: tempo e repetições",
+    "desc": "Comparação retrospectiva sem avaliação de risco.",
+    "problem": "O brief descreve esforço físico e lentidão na embalagem de esteiras modulares. Recorte: análise retrospectiva de tempos, repetições declaradas e custos fictícios, sem instrução de manuseio.",
+    "history": [
+      "Klein pediu protótipo simulável.",
+      "Astra recuperou o brief.",
+      "Tamá separou tempo, repetições e custo, exige comparabilidade e cobertura, e não infere ergonomia ou segurança pela velocidade."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "17/17",
+        "interface independente"
+      ],
+      [
+        "5688",
+        "motor autoral"
+      ]
+    ],
+    "example": "A 100 s/5 repetições; B 80 s/7 repetições. Custo de B desconhecido por 2/3 cobertura. Δ−20 s/+2 repetições não prova menor esforço nem segurança.",
+    "limits": "Atendimento parcial: sem carga, postura, força, limites, risco, avaliação ergonômica, sugestão de equipamento, operação ou segurança real.",
+    "ideas": [
+      [
+        "Cobertura",
+        "Separar custo e tempos incompletos."
+      ],
+      [
+        "Comparabilidade",
+        "Simular medidas distintas em períodos equivalentes."
+      ],
+      [
+        "Ergonomia",
+        "Solicitar avaliação presencial por profissional qualificado, sem recomendação de manuseio."
+      ]
+    ],
+    "next": "Avaliação ergonômica e técnica profissional antes de qualquer alteração.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1573,
+    "id": 13474,
+    "client": "SENAI · Comercial",
+    "title": "Rafano Connect",
+    "desc": "Presença física e digital, orçamento e alcance.",
+    "problem": "Rafano Joias e Consultoria busca presença física de baixo custo integrada ao digital para confiança e novas oportunidades. Recorte: planejamento econômico hipotético de alternativas.",
+    "history": [
+      "Klein pediu ferramenta comercial sem execução externa.",
+      "Astra recuperou o brief.",
+      "Tamá enumera sete combinações de digital/possíveis formatos físicos, filtra custo/capacidade/confiança declarados, considera sobreposição e entrega rascunhos sem destinatários."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "13/13",
+        "interface independente"
+      ],
+      [
+        "576",
+        "cenários autorais"
+      ]
+    ],
+    "example": "Baseline digital R$100/300 alcance declarado; digital+evento hipotético R$450 e 300–480 alcance, capacidade 35 dentro de R$600/40. Sem gasto real.",
+    "limits": "Protótipo responsivo ao planejamento hipotético; não valida contato, confiança, parceiro, local, tráfego, orçamento real, venda ou reserva.",
+    "ideas": [
+      [
+        "Sobreposição",
+        "Comparar alcance mínimo/máximo antes de planejar teste."
+      ],
+      [
+        "Capacidade",
+        "Validar atendimento e orçamento declarados com responsável."
+      ],
+      [
+        "Presença física",
+        "Avaliar formatos autorizados e conversão, sem reservar nem enviar."
+      ]
+    ],
+    "next": "Pesquisar alternativas concretas autorizadas e validar estratégia com Rafano antes de gasto.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 16,
+    "id": 11198,
+    "client": "SENAI · Rastreabilidade",
+    "title": "Identificação de cilindros",
+    "desc": "Cadastro, locação e troca por ID.",
+    "problem": "Oxigênio Cariri busca reduzir inconsistências na identificação e rastreabilidade administrativa de cilindros em locação e troca.",
+    "history": [
+      "Klein pediu reaproveitar rastreabilidade industrial.",
+      "Astra recuperou o brief; módulos de estoque e fluxo anteriores forneceram conceitos.",
+      "Tamá criou cadastro único com modalidades distintas, movimento idempotente, histórico de recusa e última localização declarada."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "28/28",
+        "interface independente"
+      ],
+      [
+        "115",
+        "motor autoral"
+      ]
+    ],
+    "example": "Três IDs fictícios, um disponível no cadastro, um em locação, um em troca; retorno locação incompatível com troca é recusado.",
+    "limits": "Recorte administrativo sintético; disponível no cadastro não significa seguro ou apto. Sem tipo de gás, pressão, manuseio, atendimento, GPS, pacientes, uso médico ou troca física pareada.",
+    "ideas": [
+      [
+        "Conciliação por ID",
+        "Simular duplicatas e transições incompatíveis."
+      ],
+      [
+        "Última localização",
+        "Comparar planilha agregada versus trilha de identificadores fictícios."
+      ],
+      [
+        "Revisão autorizada",
+        "Validar rastreabilidade real com responsável, sem fazer avaliação de condição de cilindro."
+      ]
+    ],
+    "next": "Validar cadastro e fluxo documental com responsável, preservando requisitos clínicos/segurança fora deste protótipo.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 800,
+    "id": 12824,
+    "client": "SENAI · Abastecimento",
+    "title": "Abastecimento de componentes",
+    "desc": "Registro bruto versus confirmado.",
+    "problem": "O brief descreve falta de componentes e atraso ligado a etapa manual de travamento de pinos. Recorte administrativo de disponibilidade declarada e demanda fictícia.",
+    "history": [
+      "Klein pediu simulação sem bancada.",
+      "Astra recuperou o brief.",
+      "Tamá acrescentou fila FIFO de solicitações, estoque confirmado versus bruto, pendências e falta no instante de pedido."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "25/25",
+        "interface independente"
+      ],
+      [
+        "4144",
+        "motor autoral"
+      ]
+    ],
+    "example": "6 registros e 5 pedidos por unidade; contagem bruta aloca 5, confirmada apenas 4, saldo pendente 1. Não confundir registrado com disponível.",
+    "limits": "Atendimento parcial: sem técnicas de conformação térmica, parâmetro, segurança, recomendação operacional ou máquina real; nenhum diagnóstico de risco.",
+    "ideas": [
+      [
+        "Falta na solicitação",
+        "Medir quantidade em espera sem inventar disponibilidade."
+      ],
+      [
+        "Evidência",
+        "Simular pendências e rejeições na contagem."
+      ],
+      [
+        "Validação de engenharia",
+        "Obter requisitos com profissional habilitado antes de qualquer alteração física."
+      ]
+    ],
+    "next": "Validar registros de suprimento e escopo técnico autorizado, sem atuação.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1572,
+    "id": 13424,
+    "client": "SENAI · Logística",
+    "title": "Fluxo de expedição",
+    "desc": "Rastrear volumes por carga fictícia.",
+    "problem": "O brief aponta ausência de acompanhamento integrado desde liberação de materiais até saída do veículo, gerando espera e falta de visibilidade.",
+    "history": [
+      "Klein pediu consolidar módulos industriais.",
+      "Astra recuperou o brief e ferramentas anteriores de fluxo usam identidade por etapa.",
+      "Tamá implementou manifesto da carga, sequência dos volumes, timestamps, espera, reenvio idempotente e hold declarativo, sem autorizar saída."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "23/23",
+        "interface independente"
+      ],
+      [
+        "216",
+        "combinações autorais"
+      ]
+    ],
+    "example": "Carga de três volumes: um carregado, um separado e um sem liberação registrada. Dois permanecem em hold, reenvio não duplica evento.",
+    "limits": "Recorte administrativo sintético; não é integração ERP/fiscal, operação de veículo, liberação física, segurança ou garantia de prazo.",
+    "ideas": [
+      [
+        "Trilha por volume",
+        "Simular atrasos e eventos fora de ordem."
+      ],
+      [
+        "Visibilidade de pendências",
+        "Comparar manifesto e contadores brutos."
+      ],
+      [
+        "Tempo de permanência",
+        "Medir espera declarada com coleta autorizada."
+      ]
+    ],
+    "next": "Validar etapas, responsabilidades e requisitos de carregamento com equipe responsável.",
+    "scope": "synthetic_prototype"
   }
 ]
