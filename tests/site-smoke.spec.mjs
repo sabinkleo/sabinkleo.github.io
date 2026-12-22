@@ -2116,7 +2116,7 @@ test('Diário · conciliação, perdas, reparos e giro',async({page})=>{
  await page.setViewportSize({width:320,height:740});
  for(const n of ['047','056','057','078']){
   await page.goto(origin+'/studio/apps/'+n+'/');
-  await page.locator('a[href="/studio/oficina/diario/#stock"]').click();
+  await page.locator('a[href="/studio/oficina/diario/"]').click();
   await expect(page.locator('#inventory')).toBeVisible();
  }
  const move=async(action,qty)=>{

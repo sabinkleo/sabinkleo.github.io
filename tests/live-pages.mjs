@@ -16,7 +16,7 @@ try {
     const route='/studio/apps/'+n+'/';
     const response=await page.goto(site+route,{waitUntil:'domcontentloaded'});
     assert.equal(response.status(),200,route);
-    await page.locator('a[href="/studio/oficina/diario/#stock"]').first().waitFor();
+    await page.locator('a[href="/studio/oficina/diario/"]').first().waitFor();
     console.log(route,200);
   }
   const obsoleteRequests = [];
