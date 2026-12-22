@@ -3911,3 +3911,28 @@ test('Lotes por endereço · ordem, conferência e exportação',async({page})=>
  expect(data.events).toHaveLength(5);expect(data.lots).toHaveLength(1);expect(data.lots[0]).toMatchObject({lot:'L2',qty:7,place:'B-01-03'})
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
 })
+
+test('Diário · transferências e recontagem por setor',async({page})=>{
+ await page.setViewportSize({width:320,height:760})
+ for(const n of ["030","085","087","117","120","154"]){
+  await page.goto(origin+'/studio/apps/'+n+'/')
+  await page.locator('a[href="/studio/oficina/diario/#transfer"]').click()
+  await expect(page.locator('#mode')).toHaveValue('transfer')
+ }
+ const move=async(action,ref,place,q)=>{
+  await page.selectOption('#action',action);await page.fill('#ref',ref);await page.fill('#operator','OP1');await page.fill('#place',place);await page.fill('#qty',String(q));await page.click('#save')
+ }
+ await page.fill('#code','M1')
+ await move('Origem','A','Prensa',8);await move('Enviar','B','Prensa',8)
+ await move('Enviar','B','Expedição',7);await move('Enviar','B','Expedição',8)
+ await move('Conferir','X','Expedição',8);await move('Conferir','B','Expedição',6)
+ await move('Enviar','C','Pátio',6)
+ await expect(page.locator('#historyList p')).toHaveCount(3)
+ await page.reload();await page.fill('#track','expedição');await page.locator('#tracked button').click()
+ await expect(page.locator('#summary')).toContainText('diferença -2')
+ await move('Conferir','B','Expedição',8);await expect(page.locator('#summary')).toContainText('Disponível')
+ const pending=page.waitForEvent('download');await page.click('#export')
+ const data=JSON.parse(readFileSync(await (await pending).path(),'utf8'))
+ expect(data.events.map(e=>e.status)).toEqual(['Disponível','Em trânsito','Divergência','Disponível'])
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})

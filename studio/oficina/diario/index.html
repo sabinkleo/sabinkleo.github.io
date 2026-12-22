@@ -1,9 +1,9 @@
 <!doctype html><html lang="pt-BR"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Diário de operação | Vértice Studio</title><meta name="description" content="Controle estoque, ordens de manutenção e medições fictícias com histórico local por código."><meta property="og:title" content="Diário de operação | Vértice Studio"><meta property="og:description" content="Registre movimentações, manutenção e medições simuladas."><meta property="og:url" content="https://verticelabs.me/studio/oficina/diario/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/oficina/diario/">
 <style>p{overflow-wrap:anywhere}button:disabled{opacity:.55}output,h2{overflow-wrap:anywhere}*{box-sizing:border-box}body{margin:auto;max-width:690px;background:#f5f4fb;color:#221d39;font:16px/1.45 system-ui;padding:20px}header,b{color:#5432ad}header{font-weight:750;letter-spacing:.11em;font-size:12px}h1{letter-spacing:-1px;margin:12px 0;font-size:30px;line-height:1.15}h2{font-size:20px}button,input,select{font:inherit;border-radius:13px;border:1px solid #d6cfea;padding:12px;background:white;color:inherit;width:100%;margin:4px 0;min-width:0}button{cursor:pointer;text-align:left}nav{display:flex;gap:6px;overflow:auto}nav button{width:auto}button:hover,.on,#save{background:#5730ad;color:white}section{padding:18px;border-radius:22px;background:white;margin:14px 0}output{display:block;background:#eee9ff;color:#401f8a;padding:16px;border-radius:14px;font-weight:650;margin:14px 0;white-space:pre-line}small{display:block;color:#605974}label{display:block;margin:9px 0}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}#list{max-height:320px;overflow:auto}summary{cursor:pointer}#save{text-align:center}p{margin:10px 0}</style>
 </head><body><header><a href="/studio/oficina/">← OFICINA</a>　 /　 DIÁRIO LOCAL</header>
-<main id="custody"><span id="fifo"></span><h1>Diário de operação</h1><small>Demonstração com dados fictícios. Os registros ficam neste navegador. Use um código por material, equipamento ou ponto de leitura. Não inclua dados pessoais.</small>
+<main id="custody"><span id="transfer"></span><span id="fifo"></span><h1>Diário de operação</h1><small>Demonstração com dados fictícios. Os registros ficam neste navegador. Use um código por material, equipamento ou ponto de leitura. Não inclua dados pessoais.</small>
 <section>
-<label>Área<select id="mode"><option value="stock">Estoque</option><option value="service">Manutenção</option><option value="read">Medição</option><option value="loss">Perdas por etapa</option><option value="piece">Romaneio de móveis</option><option value="inspect">Inspeção visual</option><option value="flow">Rastrear componente</option><option value="minimum">Limite de estoque</option><option value="stop">Falha e intervenção</option><option value="custody">Ferramentas por turno</option><option value="fifo">Lotes e endereços FIFO</option></select></label>
+<label>Área<select id="mode"><option value="stock">Estoque</option><option value="service">Manutenção</option><option value="read">Medição</option><option value="loss">Perdas por etapa</option><option value="piece">Romaneio de móveis</option><option value="inspect">Inspeção visual</option><option value="flow">Rastrear componente</option><option value="minimum">Limite de estoque</option><option value="stop">Falha e intervenção</option><option value="custody">Ferramentas por turno</option><option value="fifo">Lotes e endereços FIFO</option><option value="transfer">Transferência entre setores</option></select></label>
 <label>Código do item ou equipamento<input id="code" maxlength="36" value="CX-01" autocomplete="off"></label>
 <p id="advice"></p><output id="summary" aria-live="polite"></output>
 <form id="event">
@@ -13,7 +13,7 @@
 </form>
 <p id="feedback" role="status"></p>
 </section>
-<section id="toolBoard" hidden><h2>Localizar ferramenta</h2><label>Buscar código, responsável, local ou situação<input id="searchTool" type="search"></label><small id="found"></small><div id="tools"></div></section><section id="lotPanel" hidden><h2>Localizar lotes</h2><label>Filtrar por código, endereço ou lote<input id="findLot" type="search"></label><small id="lotCount"></small><div id="lotList"></div></section><section id="inventory" hidden><h2>Estoque por código</h2><p>Use um código por item e unidade. Informe a ordem, nota ou lote na referência. A contagem compara o físico disponível com o saldo local e preserva o histórico.</p><small>Sem giro indica saldo positivo, entrada há pelo menos 30 dias e nenhuma saída de consumo nos últimos 30 dias. Perdas e envios para reparo ficam separados. Não há integração com ERP.</small><label><input type="checkbox" id="attention"> Apenas reposição, reparo, divergência ou falta de giro</label><small id="itemCount"></small><div id="items"></div></section><section><h2>Histórico do código</h2>
+<section id="toolBoard" hidden><h2>Localizar ferramenta</h2><label>Buscar código, responsável, local ou situação<input id="searchTool" type="search"></label><small id="found"></small><div id="tools"></div></section><section id="lotPanel" hidden><h2>Localizar lotes</h2><label>Filtrar por código, endereço ou lote<input id="findLot" type="search"></label><small id="lotCount"></small><div id="lotList"></div></section><section id="transfers" hidden><h2>Último registro por código</h2><label>Buscar local, código ou situação<input id="track" type="search"></label><div id="tracked"></div></section><section id="inventory" hidden><h2>Estoque por código</h2><p>Use um código por item e unidade. Informe a ordem, nota ou lote na referência. A contagem compara o físico disponível com o saldo local e preserva o histórico.</p><small>Sem giro indica saldo positivo, entrada há pelo menos 30 dias e nenhuma saída de consumo nos últimos 30 dias. Perdas e envios para reparo ficam separados. Não há integração com ERP.</small><label><input type="checkbox" id="attention"> Apenas reposição, reparo, divergência ou falta de giro</label><small id="itemCount"></small><div id="items"></div></section><section><h2>Histórico do código</h2>
 <button id="export">Exportar histórico JSON</button>
 <div id="historyList"></div></section>
 <small>Simulação local de um operador. Sem sincronização, sensores ou comando de máquinas. A limpeza dos dados do navegador remove os registros. Exporte para preservar o histórico.</small></main>
@@ -22,6 +22,7 @@ const $=id=>document.getElementById(id)
 const fmt=value=>value.toLocaleString('pt-BR',{maximumFractionDigits:6})
 const storageKey='vertice.oficina.diario.v1'
 const guidance={
+ transfer:'Um código por ativo ou lote indivisível. Registre a origem e envie com nova referência. Na chegada repita o destino e a referência. Se a quantidade divergir, reconte e registre nova conferência. Posições manuais locais, sem sensores ou autenticação.',
  fifo:'Código por material e unidade. Use a referência como lote único e endereço no formato A-02-05. A retirada segue a ordem de registro por material. Realocar move todo o saldo e mantém a ordem. Conferir não ajusta o estoque. Simulação separada do módulo Estoque.',
  custody:'Cadastre cada ferramenta com um código único. Na retirada, indique prazo e referência. Repita ambos ao trocar de turno. Para devolver, informe o último responsável e o endereço de guarda. Os códigos são fictícios e não autenticam pessoas.',
  loss:'Registre a massa descartada uma vez por ocorrência. Selecione onde ocorreu a perda e sua causa observada. Use a referência do lote.',
@@ -35,6 +36,7 @@ const guidance={
  service:'Para encerrar, informe a referência da ordem aberta neste equipamento.'
 }
 const fields={
+ transfer:[['action','Evento',['Origem','Enviar','Conferir']],['place','Setor ou posição','text'],['operator','Operador fictício','text'],['qty','Quantidade inteira','number']],
  fifo:[['action','Operação',['Receber','Retirar','Realocar','Conferir']],['place','Depósito-setor-posição','text'],['qty','Quantidade inteira','number']],
  custody:[['action','Operação',['Cadastrar','Retirar','Transferir','Devolver']],['holder','Código fictício do responsável','text'],['place','Local da ferramenta','text'],['due','Prazo de devolução','date']],
  loss:[['stage','Etapa',['Extrusão','Impressão','Corte','Solda','Embalagem','Outra']],['cause','Causa',['Ajuste inicial','Apara','Dimensão','Matéria-prima','Falha de processo','Em investigação']],['mass','Perda em kg','number']],
@@ -177,8 +179,44 @@ function showLots(rows){
  $('lotCount').textContent=$('lotList').children.length+' lotes disponíveis na busca'
 }
 $('findLot').oninput=render
+function transferEvent(rows,r){
+ const prev=rows.at(-1)
+ r.place=r.place.toUpperCase()
+ check(r.place&&r.operator,'Informe local e operador fictício.')
+ check(Number.isSafeInteger(r.qty)&&r.qty>0&&r.qty<=1e9,'Quantidade inválida.')
+ if(r.action==='Origem'){
+  check(!prev,'Código já iniciado.')
+  r.status='Disponível'
+ }else if(r.action==='Enviar'){
+  check(prev?.status==='Disponível','Confirme a origem ou o recebimento anterior.')
+  check(r.place!==prev.place&&r.qty===prev.qty,'Use outro destino e envie o lote inteiro.')
+  check(!rows.some(x=>x.ref===r.ref),'Referência já usada.')
+  r.from=prev.place;r.status='Em trânsito'
+ }else{
+  check(['Em trânsito','Divergência'].includes(prev?.status)&&prev.ref===r.ref&&prev.place===r.place,'Não há envio correspondente para este local e referência.')
+  r.expected=prev.expected??prev.qty
+  r.from=prev.from
+  r.status=r.expected===r.qty?'Disponível':'Divergência'
+ }
+ return r.status+' · '+(r.from?r.from+' → ':'')+r.place+' · '+r.qty+' un.'+(r.status==='Divergência'?' · diferença '+(r.qty-r.expected):'')+' · '+r.operator
+}
+function transferList(rows){
+ $('transfers').hidden=$('mode').value!=='transfer'
+ $('tracked').replaceChildren()
+ if($('transfers').hidden)return
+ const items=new Map(rows.filter(x=>x.mode==='transfer').map(x=>[x.code,x]))
+ for(const item of items.values()){
+  const label=item.code+' · '+item.ref+' · '+item.result
+  if(!label.toUpperCase().includes($('track').value.trim().toUpperCase()))continue
+  const b=document.createElement('button');b.type='button';b.style.overflowWrap='anywhere';b.textContent=label
+  b.onclick=()=>{$('code').value=item.code;$('ref').value=item.ref;$('place').value=item.place;$('qty').value='';$('operator').value='';$('action').value=item.status==='Disponível'?'Enviar':'Conferir';render()}
+  $('tracked').append(b)
+ }
+}
+$('track').oninput=render
 function evaluateEvent(rows,r){
  check(r.code&&r.ref,'Informe o código e a referência.')
+ if(r.mode==='transfer')return transferEvent(rows,r)
  if(r.mode==='fifo')return fifoEvent(rows,r)
  if(r.mode==='custody')return custodyEvent(rows,r)
  const positive=x=>Number.isFinite(x)&&x>=0.000001&&x<=1e9
@@ -268,7 +306,7 @@ function render(){
   }
   if(mode==='stop'&&rows.length)$('summary').textContent=rows.length+' intervenções · '+fmt(rows.reduce((a,r)=>a+r.duration,0))+' min · R$ '+fmt(rows.reduce((a,r)=>a+r.cost,0))
   if(mode==='piece'&&rows.length)$('summary').textContent=rows[0].result+'\n'+(rows.length>1?rows.at(-1).result:'Aguardando conferência')
-  showLots(loadRows());$('export').disabled=!rows.length
+  transferList(loadRows());showLots(loadRows());$('export').disabled=!rows.length
   for(const row of rows.reverse()){
    let item=document.createElement('p'),meta=document.createElement('small')
    item.textContent=row.result;meta.textContent=row.ref+' · '+new Date(row.at).toLocaleString('pt-BR')
