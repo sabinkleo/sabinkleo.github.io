@@ -1,0 +1,76 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2fc"><title>Manifesto de declarações · Vértice Studio 845</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f5f2fc;color:#2b2140}main{max-width:640px;margin:auto;padding:18px 16px 100px}h1{font-size:2.1rem;line-height:1.06;letter-spacing:-.055em;margin:10px 0}h2{font-size:1.25rem;margin:0 0 10px}h3{font-size:1rem;margin:14px 0 4px}.tag{font-size:.75rem;color:#6845aa;text-transform:uppercase;letter-spacing:.1em;font-weight:750}.badge{display:inline-block;background:#e9dcfa;color:#51318a;border-radius:100px;padding:6px 10px;font-size:.8rem;font-weight:750}.muted,small{color:#665875}.card{border-radius:22px;background:white;border:1px solid #ebe3f5;padding:18px;margin:14px 0;box-shadow:0 5px 20px #4828790a;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px;border-radius:14px;background:#f5f2fc;overflow-wrap:anywhere}.stat strong{font-size:1.65rem;display:block}.stat span{font-size:.8rem}.note,.error{padding:12px;border-radius:14px;font-size:.87rem;background:#eee6fa;border:1px solid #e3d6f7}.error{color:#812b43;background:#fce8ef}button,input,select{font:inherit;border-radius:12px;min-height:48px;width:100%;min-width:0;padding:10px 12px;border:1px solid #d3c4e7;color:inherit;background:white}button{background:#6241a6;color:white;border:0;font-weight:700;cursor:pointer;margin:10px 0 0}button.secondary{background:#eee7f8;color:#432974}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9674c8;outline-offset:2px}label{font-size:.87rem;font-weight:650;display:block;margin:12px 0 5px}.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:10px 0;border-bottom:1px solid #eee8f5;overflow-wrap:anywhere;align-items:center}.row:last-child{border:0}.row strong{max-width:100%}.row span{font-size:.83rem}.scroll{max-height:440px;overflow:auto}nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,640px);padding:8px 10px max(8px,env(safe-area-inset-bottom));border:1px solid #e6dfef;border-radius:20px 20px 0 0;background:white;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}nav button{margin:0;background:transparent;color:#5d526e;font-size:.85rem}nav button[aria-current=page]{background:#eee5fb;color:#4e2b8a}[hidden]{display:none!important}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:240px;margin:8px 0}.tile{display:grid;place-items:center;aspect-ratio:1;border:1px solid #cdbbdf;border-radius:9px;font-weight:750;background:#eee5fb;color:#422866}.difference{background:#ffe2ec;color:#862040}.missing{background:#f5ead8;color:#68480c}.unknown{background:#eee;color:#555}.binary-one{background:#6241a6;color:white}.tilebutton{margin:0;min-height:48px;padding:2px}.tilebutton:focus-visible{outline:3px solid #9271d0}.chartrow{padding:12px 0;border-bottom:1px solid #eee8f5}.track{background:#eee5fb;border-radius:10px;height:18px;overflow:hidden;margin:8px 0}.bar{height:100%;background:#6241a6;border-radius:8px;min-width:0}.barlabel{display:flex;justify-content:space-between;gap:6px;font-size:.85rem}.barlabel span{color:#665875}.steps{display:grid;gap:8px;margin:12px 0}.step{border:1px solid #ded1eb;border-radius:14px;padding:10px;background:#f5f2fc}.steps strong{display:block}.step small{display:block}</style><meta name="description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:title" content="Manifesto de declarações · Vértice Studio 845"><meta property="og:description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:url" content="https://verticelabs.me/studio/apps/845/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/845/"></head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body><div style="max-width:720px;margin:8px auto;padding:0 16px;font:14px system-ui"><a href="/studio/casos/845/">← Conhecer o caso</a></div><main><header><span class="tag">Vértice Studio · SENAI #12940</span><h1>Um ID, uma quantidade</h1><p class="muted">Conciliação de manifestos documentais fictícios.</p><span class="badge">845 · PARCIAL · SEM PROCESSO FÍSICO</span></header><p class="note" id="message" role="status">Exemplo exclusivamente fictício.</p>
+<section id="view" class="card"><h2>Soma bruta × conciliação</h2><div class="grid"><div class="stat"><strong id="raw">—</strong><span>Soma bruta de declarações</span></div><div class="stat"><strong id="declared">—</strong><span>Declarado calculável</span></div><div class="stat"><strong id="missing">—</strong><span>Falta calculável</span></div><div class="stat"><strong id="excess">—</strong><span>Excesso calculável</span></div></div><p class="note" id="contrast"></p><h3>Estados documentais</h3><div id="metrics"></div><h3>IDs de manifesto</h3><div id="groups" class="scroll"></div><p class="muted">Duas declarações iguais para um mesmo ID não representam duas quantidades; corroboram um valor simbólico. Divergências ou lacunas impedem calcular o ID. Não se compensam faltas e excessos de IDs distintos.</p></section>
+<section id="setup" class="card" hidden><h2>Registrar declaração fictícia</h2><form id="recordForm"><label for="recordNo">Número sintético do registro</label><input id="recordNo" inputmode="numeric" required><label for="manifestId">ID fictício do manifesto</label><select id="manifestId"></select><label for="quantity">Quantidade abstrata declarada</label><input id="quantity" inputmode="numeric" placeholder="Ausente"><button>Adicionar registro</button></form><p class="muted">Reenvio idêntico deduplica. Conflito de ID não sobrescreve. Zero é declaração explícita; não equivale à ausência.</p><form id="manifestForm"><h3>Novo ID de manifesto</h3><label for="expectedQuantity">Quantidade abstrata prevista</label><input id="expectedQuantity" inputmode="numeric" required><button>Criar ID fictício</button></form></section>
+<section id="data" class="card" hidden><h2>Declarações registradas</h2><div id="records" class="scroll"></div><button id="json" class="secondary">Exportar JSON completo</button><button id="csv" class="secondary">Exportar CSV por ID</button><button id="reset" class="secondary">Restaurar exemplo</button><p class="muted">Dados só nesta aba; exporte antes de fechar.</p></section><aside class="note"><strong>Escopo parcial</strong><br>Somente conciliação de IDs e quantidades abstratas documentais, sem peso, altura, pallet, empilhamento, amarração, material, embalagem física, mecanismo, configuração, automação, produtividade, pessoas, processo, operação ou segurança.</aside></main>
+<nav aria-label="Seções"><button aria-current="page" data-tab="view">Visão</button><button data-tab="setup">Registrar</button><button data-tab="data">Dados</button></nav><script>
+'use strict';
+const integer=(v,a,b)=>Number.isSafeInteger(v)&&v>=a&&v<=b;
+const nullable=(v,a,b)=>v===null||integer(v,a,b);
+const code=v=>typeof v==='string'&&v.length>=1&&v.length<=40&&!/[^A-Za-z0-9_-]/.test(v);
+const check=(v,m)=>{if(!v)throw new TypeError(m)};
+function exact(obj,keys){return obj&&typeof obj==='object'&&!Array.isArray(obj)&&Reflect.ownKeys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k)&&Object.hasOwn(Object.getOwnPropertyDescriptor(obj,k),'value'))}
+function summarize(manifest,records){
+ check(Array.isArray(manifest)&&manifest.length>=1&&manifest.length<=1000,'Manifesto inválido');check(Array.isArray(records)&&records.length<=10000,'Registros inválidos');
+ const map=new Map(),seen=new Map(),statusCounts={absent:0,conflicting:0,incomplete:0,equal:0,below:0,above:0};let duplicates=0,unknownRecords=0,rawKnownQuantity=0,knownExpected=0,knownDeclared=0,missing=0,excess=0,calculable=0;
+ for(const m of manifest){check(exact(m,['id','quantity'])&&code(m.id)&&integer(m.quantity,0,1000000)&&!map.has(m.id),'ID previsto inválido ou repetido');map.set(m.id,{expected:m.quantity,records:[]})}
+ for(const r of records){
+  check(exact(r,['recordId','id','quantity'])&&code(r.recordId)&&code(r.id)&&nullable(r.quantity,0,1000000),'Registro inválido');
+  if(seen.has(r.recordId)){const p=seen.get(r.recordId);check(Object.keys(p).every(k=>p[k]===r[k]),'ID em conflito');duplicates++;continue}seen.set(r.recordId,{...r});
+  if(r.quantity!==null)rawKnownQuantity+=r.quantity;if(map.has(r.id))map.get(r.id).records.push(r.quantity);else unknownRecords++;
+ }
+ const groups=[...map].map(([id,{expected,records:rs}])=>{
+  const distinct=new Set(rs.filter(x=>x!==null));let quantity=null,delta=null,status;
+  if(!rs.length)status='absent';else if(distinct.size>1)status='conflicting';else if(rs.includes(null))status='incomplete';else{quantity=rs[0];delta=quantity-expected;status=delta<0?'below':delta>0?'above':'equal';calculable++;knownExpected+=expected;knownDeclared+=quantity;missing+=Math.max(0,-delta);excess+=Math.max(0,delta)}
+  statusCounts[status]++;return {id,expected,recordCount:rs.length,quantity,status,delta}
+ });
+ return {expected:manifest.length,total:seen.size,duplicates,unknownRecords,statusCounts,rawKnownQuantity,knownExpected,knownDeclared,missing,excess,coverage:{numerator:calculable,denominator:manifest.length},groups,completeCoverage:calculable===manifest.length&&unknownRecords===0,assessment:'not-assessed'};
+}
+function demo(){return {manifest:[{id:'M-1',quantity:4},{id:'M-2',quantity:6},{id:'M-3',quantity:3},{id:'M-4',quantity:2},{id:'M-5',quantity:5},{id:'M-6',quantity:0}],records:[{recordId:'R1',id:'M-1',quantity:4},{recordId:'R2',id:'M-1',quantity:4},{recordId:'R3',id:'M-2',quantity:4},{recordId:'R4',id:'M-3',quantity:5},{recordId:'R5',id:'M-4',quantity:2},{recordId:'R6',id:'M-4',quantity:3},{recordId:'R7',id:'M-5',quantity:null},{recordId:'R8',id:'M-99',quantity:1},{recordId:'R1',id:'M-1',quantity:4}]}}
+if(typeof module==='object'&&module.exports)module.exports={summarize,demo};
+
+const $=id=>document.getElementById(id);let state=demo();
+const fmt=v=>v===null?'Ausente':String(v);
+const names={absent:'Ausente',conflicting:'Contraditório',incomplete:'Incompleto',equal:'Igual declarado',below:'Abaixo',above:'Acima'};
+function msg(t,error=false){$('message').textContent=t;$('message').className=error?'error':'note'}
+function report(){return summarize(state.manifest,state.records)}
+function row(parent,label,value){const d=document.createElement('div'),a=document.createElement('strong'),b=document.createElement('span');d.className='row';a.textContent=label;b.textContent=value;d.append(a,b);parent.append(d)}
+function render(){const r=report();
+$('raw').textContent=r.rawKnownQuantity;$('declared').textContent=r.knownDeclared;$('missing').textContent=r.missing;$('excess').textContent=r.excess;
+$('contrast').textContent='Cobertura '+r.coverage.numerator+'/'+r.coverage.denominator+'; previsto comparável '+r.knownExpected+'. '+(r.completeCoverage?'Cobertura completa, não significa igualdade.':'Cobertura incompleta; não extrapolar.')+' '+r.unknownRecords+' registros desconhecidos; '+r.duplicates+' reenvios.';
+for(const id of ['metrics','groups','records'])$(id).replaceChildren();for(const [k,v] of Object.entries(r.statusCounts))row($('metrics'),names[k],v);
+for(const x of r.groups)row($('groups'),x.id+' · '+names[x.status],'Previsto '+x.expected+' · quantidade '+fmt(x.quantity)+' · Δ '+fmt(x.delta)+' · '+x.recordCount+' registro(s)');
+for(const x of state.records)row($('records'),x.recordId+' · '+x.id,fmt(x.quantity));
+const prev=$('manifestId').value;$('manifestId').replaceChildren();for(const [value,label] of [['','Selecione'],...state.manifest.map(x=>[x.id,x.id]),['UNKNOWN','ID desconhecido fictício']]){const o=document.createElement('option');o.value=value;o.textContent=label;$('manifestId').append(o)}$('manifestId').value=state.manifest.some(x=>x.id===prev)||prev==='UNKNOWN'?prev:'';
+}
+function set(next){summarize(next.manifest,next.records);state=next;render()}
+function number(id,optional=false){const s=String($(id).value).trim();if(optional&&s==='')return null;if(!/^\d+$/.test(s))throw Error('Use números inteiros.');return Number(s)}
+function resetValues(){$('quantity').value=''}
+$('recordNo').oninput=resetValues;$('manifestId').onchange=resetValues;
+$('recordForm').onsubmit=e=>{e.preventDefault();try{const n=number('recordNo');if(!Number.isSafeInteger(n)||n<1||n>1000000)throw Error('Número sintético de 1 a 1000000');if(!$('manifestId').value)throw Error('Selecione ID.');const x={recordId:'R'+n,id:$('manifestId').value,quantity:number('quantity',true)},old=report();set({...state,records:[...state.records,x]});resetValues();$('manifestId').value='';$('recordNo').value='';msg(report().duplicates>old.duplicates?'Reenvio idêntico; não contado novamente.':'Registro fictício adicionado.')}catch(error){msg(error.message,true)}};
+$('manifestForm').onsubmit=e=>{e.preventDefault();try{let i=1;while(state.manifest.some(x=>x.id==='M-'+i)||state.records.some(x=>x.id==='M-'+i))i++;set({...state,manifest:[...state.manifest,{id:'M-'+i,quantity:number('expectedQuantity')}]});$('expectedQuantity').value='';msg('ID fictício previsto criado.')}catch(error){msg(error.message,true)}};
+function save(format){const r=report(),safe=v=>v.startsWith('-')?"'"+v:v;const content=format==='json'?JSON.stringify({synthetic:true,demand:12940,partial:true,inputs:state,result:r},null,2):['synthetic,id,expected,record_count,quantity,status,delta',...r.groups.map(x=>[true,safe(x.id),x.expected,x.recordCount,x.quantity,x.status,x.delta].join(','))].join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:format==='json'?'application/json':'text/csv;charset=utf-8'}));a.href=url;a.download='vertice-12940-manifesto-ficticio.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Arquivo preparado.')}
+$('json').onclick=()=>save('json');$('csv').onclick=()=>save('csv');$('reset').onclick=()=>{if(confirm('Descartar cenário e restaurar exemplo?')){set(demo());resetValues();$('manifestId').value='';$('recordNo').value='';$('expectedQuantity').value='';msg('Exemplo restaurado.')}};
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{for(const x of document.querySelectorAll('nav button')){const yes=x===b;if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');$(x.dataset.tab).hidden=!yes}window.scrollTo(0,0)};
+resetValues();render();
+</script></body></html>

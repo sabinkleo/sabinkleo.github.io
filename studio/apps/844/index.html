@@ -1,0 +1,76 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2fc"><title>Completude de evidências · Vértice Studio 844</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f5f2fc;color:#2b2140}main{max-width:640px;margin:auto;padding:18px 16px 100px}h1{font-size:2.1rem;line-height:1.06;letter-spacing:-.055em;margin:10px 0}h2{font-size:1.25rem;margin:0 0 10px}h3{font-size:1rem;margin:14px 0 4px}.tag{font-size:.75rem;color:#6845aa;text-transform:uppercase;letter-spacing:.1em;font-weight:750}.badge{display:inline-block;background:#e9dcfa;color:#51318a;border-radius:100px;padding:6px 10px;font-size:.8rem;font-weight:750}.muted,small{color:#665875}.card{border-radius:22px;background:white;border:1px solid #ebe3f5;padding:18px;margin:14px 0;box-shadow:0 5px 20px #4828790a;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px;border-radius:14px;background:#f5f2fc;overflow-wrap:anywhere}.stat strong{font-size:1.65rem;display:block}.stat span{font-size:.8rem}.note,.error{padding:12px;border-radius:14px;font-size:.87rem;background:#eee6fa;border:1px solid #e3d6f7}.error{color:#812b43;background:#fce8ef}button,input,select{font:inherit;border-radius:12px;min-height:48px;width:100%;min-width:0;padding:10px 12px;border:1px solid #d3c4e7;color:inherit;background:white}button{background:#6241a6;color:white;border:0;font-weight:700;cursor:pointer;margin:10px 0 0}button.secondary{background:#eee7f8;color:#432974}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9674c8;outline-offset:2px}label{font-size:.87rem;font-weight:650;display:block;margin:12px 0 5px}.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:10px 0;border-bottom:1px solid #eee8f5;overflow-wrap:anywhere;align-items:center}.row:last-child{border:0}.row strong{max-width:100%}.row span{font-size:.83rem}.scroll{max-height:440px;overflow:auto}nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,640px);padding:8px 10px max(8px,env(safe-area-inset-bottom));border:1px solid #e6dfef;border-radius:20px 20px 0 0;background:white;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}nav button{margin:0;background:transparent;color:#5d526e;font-size:.85rem}nav button[aria-current=page]{background:#eee5fb;color:#4e2b8a}[hidden]{display:none!important}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:240px;margin:8px 0}.tile{display:grid;place-items:center;aspect-ratio:1;border:1px solid #cdbbdf;border-radius:9px;font-weight:750;background:#eee5fb;color:#422866}.difference{background:#ffe2ec;color:#862040}.missing{background:#f5ead8;color:#68480c}.unknown{background:#eee;color:#555}.binary-one{background:#6241a6;color:white}.tilebutton{margin:0;min-height:48px;padding:2px}.tilebutton:focus-visible{outline:3px solid #9271d0}.chartrow{padding:12px 0;border-bottom:1px solid #eee8f5}.track{background:#eee5fb;border-radius:10px;height:18px;overflow:hidden;margin:8px 0}.bar{height:100%;background:#6241a6;border-radius:8px;min-width:0}.barlabel{display:flex;justify-content:space-between;gap:6px;font-size:.85rem}.barlabel span{color:#665875}.steps{display:grid;gap:8px;margin:12px 0}.step{border:1px solid #ded1eb;border-radius:14px;padding:10px;background:#f5f2fc}.steps strong{display:block}.step small{display:block}</style><meta name="description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:title" content="Completude de evidências · Vértice Studio 844"><meta property="og:description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:url" content="https://verticelabs.me/studio/apps/844/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/844/"></head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body><div style="max-width:720px;margin:8px auto;padding:0 16px;font:14px system-ui"><a href="/studio/casos/844/">← Conhecer o caso</a></div><main><header><span class="tag">Vértice Studio · SENAI #12930</span><h1>Evidências: completas ou não?</h1><p class="muted">Árvore determinística de completude de testes inventados A/B/C.</p><span class="badge">844 · PARCIAL · SEM DIAGNÓSTICO REAL</span></header><p class="note" id="message" role="status">Rótulos e resultados fictícios, não testes de rede.</p>
+<section id="view" class="card"><h2>Cobertura de evidências</h2><div class="grid"><div class="stat"><strong id="recorded">—</strong><span>Testes documentados</span></div><div class="stat"><strong id="expected">—</strong><span>Testes previstos</span></div><div class="stat"><strong id="contradictory">—</strong><span>Casos contraditórios</span></div><div class="stat"><strong id="complete">—</strong><span>Casos completos</span></div></div><p class="note" id="contrast"></p><h3>Árvore de completude</h3><div class="steps"><div class="step"><strong>1. Contradição no mesmo rótulo?</strong><small>Sim: contraditório. Não: passo 2.</small></div><div class="step"><strong>2. Todos A, B e C documentados?</strong><small>Não: incompleto. Sim: completo documental.</small></div></div><label for="visual">Visualizar caso inventado</label><select id="visual"></select><div id="path" class="steps"></div><p class="muted">Valores 0/1 são símbolos arbitrários. Valores diferentes em A e B não são contradição; 0 e 1 no mesmo rótulo são. Completude não indica diagnóstico, causa, sucesso ou falha real.</p><h3>Todos os casos fictícios</h3><div id="cases"></div></section>
+<section id="setup" class="card" hidden><h2>Registrar evidência inventada</h2><form id="recordForm"><label for="recordNo">Número sintético</label><input id="recordNo" inputmode="numeric" required><label for="caseId">Caso fictício</label><select id="caseId"></select><label for="test">Rótulo de teste</label><select id="test"><option value="">Selecione</option><option>A</option><option>B</option><option>C</option></select><label for="result">Resultado simbólico</label><select id="result"><option value="">Ausente</option><option value="0">0</option><option value="1">1</option></select><button>Adicionar evidência</button></form><p class="muted">Reenvio idêntico deduplica; conflito não sobrescreve. Resultados contraditórios permanecem explícitos, sem interpretação de causa.</p><button id="addCase" class="secondary">Criar próximo caso fictício</button></section>
+<section id="data" class="card" hidden><h2>Registros de evidência</h2><div id="records" class="scroll"></div><button id="json" class="secondary">Exportar JSON completo</button><button id="csv" class="secondary">Exportar CSV por teste</button><button id="reset" class="secondary">Restaurar exemplo</button><p class="muted">Dados só nesta aba; exporte antes de fechar.</p></section><aside class="note"><strong>Escopo parcial</strong><br>Árvore de completude fictícia, sem rede, IP, cliente, dispositivo, roteador, ONT, comando, scan, exploração, acesso, diagnóstico de causa, mitigação real ou recomendação de suporte.</aside></main>
+<nav aria-label="Seções"><button aria-current="page" data-tab="view">Visão</button><button data-tab="setup">Registrar</button><button data-tab="data">Dados</button></nav><script>
+'use strict';
+const integer=(v,a,b)=>Number.isSafeInteger(v)&&v>=a&&v<=b;
+const nullable=(v,a,b)=>v===null||integer(v,a,b);
+const code=v=>typeof v==='string'&&v.length>=1&&v.length<=40&&!/[^A-Za-z0-9_-]/.test(v);
+const check=(v,m)=>{if(!v)throw new TypeError(m)};
+function exact(obj,keys){return obj&&typeof obj==='object'&&!Array.isArray(obj)&&Reflect.ownKeys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k)&&Object.hasOwn(Object.getOwnPropertyDescriptor(obj,k),'value'))}
+const testIds=['A','B','C'];
+function summarize(cases,records){
+ check(Array.isArray(cases)&&cases.length>=1&&cases.length<=1000,'Casos inválidos');check(Array.isArray(records)&&records.length<=10000,'Registros inválidos');
+ const map=new Map(),seen=new Map(),testStatusCounts={absent:0,contradictory:0,incomplete:0,recorded:0},caseStatusCounts={contradictory:0,incomplete:0,complete:0};let duplicates=0,unknownRecords=0;
+ for(const c of cases){check(exact(c,['id'])&&code(c.id)&&!map.has(c.id),'Caso inválido ou repetido');map.set(c.id,Object.fromEntries(testIds.map(t=>[t,[]])))}
+ for(const r of records){
+  check(exact(r,['id','caseId','test','result'])&&code(r.id)&&code(r.caseId)&&testIds.includes(r.test)&&(r.result===null||r.result===0||r.result===1),'Registro inválido');
+  if(seen.has(r.id)){const p=seen.get(r.id);check(Object.keys(p).every(k=>p[k]===r[k]),'ID em conflito');duplicates++;continue}seen.set(r.id,{...r});
+  if(map.has(r.caseId))map.get(r.caseId)[r.test].push(r.result);else unknownRecords++;
+ }
+ const out=[...map].map(([id,testsMap])=>{
+  const tests=testIds.map(test=>{const rs=testsMap[test],status=!rs.length?'absent':rs.includes(0)&&rs.includes(1)?'contradictory':rs.includes(null)?'incomplete':'recorded';testStatusCounts[status]++;return {test,recordCount:rs.length,status,result:status==='recorded'?rs[0]:null}});
+  const recordedTests=tests.filter(x=>x.status==='recorded').length,status=tests.some(x=>x.status==='contradictory')?'contradictory':recordedTests!==3?'incomplete':'complete';caseStatusCounts[status]++;return {id,tests,recordedTests,status}
+ });
+ const coverage={numerator:testStatusCounts.recorded,denominator:cases.length*3};
+ return {expectedCases:cases.length,total:seen.size,duplicates,unknownRecords,testStatusCounts,caseStatusCounts,coverage,cases:out,completeCoverage:unknownRecords===0&&coverage.numerator===coverage.denominator,assessment:'not-assessed'};
+}
+function demo(){return {cases:['C-1','C-2','C-3','C-4'].map(id=>({id})),records:[{id:'R1',caseId:'C-1',test:'A',result:0},{id:'R2',caseId:'C-1',test:'B',result:1},{id:'R3',caseId:'C-1',test:'C',result:0},{id:'R4',caseId:'C-2',test:'A',result:1},{id:'R5',caseId:'C-2',test:'A',result:0},{id:'R6',caseId:'C-2',test:'B',result:1},{id:'R7',caseId:'C-3',test:'A',result:null},{id:'R8',caseId:'C-3',test:'B',result:0},{id:'R9',caseId:'C-99',test:'A',result:1},{id:'R1',caseId:'C-1',test:'A',result:0}]}}
+if(typeof module==='object'&&module.exports)module.exports={summarize,demo};
+
+const $=id=>document.getElementById(id);let state=demo();
+const fmt=v=>v===null?'Ausente':String(v);
+const names={absent:'Ausente',contradictory:'Contraditório',incomplete:'Incompleto',recorded:'Documentado',complete:'Completo documental'};
+function msg(t,error=false){$('message').textContent=t;$('message').className=error?'error':'note'}
+function report(){return summarize(state.cases,state.records)}
+function row(parent,label,value){const d=document.createElement('div'),a=document.createElement('strong'),b=document.createElement('span');d.className='row';a.textContent=label;b.textContent=value;d.append(a,b);parent.append(d)}
+function select(id,options){const prev=$(id).value;$(id).replaceChildren();for(const [value,label] of options){const o=document.createElement('option');o.value=value;o.textContent=label;$(id).append(o)}$(id).value=options.some(x=>x[0]===prev)?prev:options[0][0]}
+function visual(){const x=report().cases.find(c=>c.id===$('visual').value);if(!x)return;const p=$('path');p.replaceChildren();for(const t of x.tests)row(p,t.test+' · '+names[t.status],fmt(t.result)+' · '+t.recordCount+' registro(s)');row(p,'Resultado da árvore',names[x.status]+' · '+x.recordedTests+'/3 documentados')}
+function render(){const r=report();
+$('recorded').textContent=r.coverage.numerator;$('expected').textContent=r.coverage.denominator;$('contradictory').textContent=r.caseStatusCounts.contradictory;$('complete').textContent=r.caseStatusCounts.complete;
+$('contrast').textContent=(r.completeCoverage?'Cobertura documental completa.':'Cobertura documental incompleta.')+' '+r.testStatusCounts.absent+' testes ausentes; '+r.testStatusCounts.incomplete+' incompletos; '+r.unknownRecords+' registros desconhecidos; '+r.duplicates+' reenvios.';
+for(const id of ['cases','records'])$(id).replaceChildren();for(const x of r.cases)row($('cases'),x.id+' · '+names[x.status],x.recordedTests+'/3 documentados');for(const x of state.records)row($('records'),x.id+' · '+x.caseId+' · '+x.test,fmt(x.result));
+const opts=state.cases.map(x=>[x.id,x.id]);select('visual',opts);visual();select('caseId',[['','Selecione'],...opts,['UNKNOWN','Caso desconhecido fictício']]);
+}
+function set(next){summarize(next.cases,next.records);state=next;render()}
+function resetValues(){$('test').value='';$('result').value=''}
+$('recordNo').oninput=resetValues;$('caseId').onchange=resetValues;$('test').onchange=()=>{$('result').value=''};$('visual').onchange=visual;
+function number(){const s=String($('recordNo').value).trim();if(!/^\d+$/.test(s))throw Error('Use número inteiro.');return Number(s)}
+$('recordForm').onsubmit=e=>{e.preventDefault();try{const n=number();if(!Number.isSafeInteger(n)||n<1||n>1000000)throw Error('Número sintético de 1 a 1000000');if(!$('caseId').value||!$('test').value)throw Error('Selecione caso e teste.');const raw=$('result').value,x={id:'R'+n,caseId:$('caseId').value,test:$('test').value,result:raw===''?null:Number(raw)},old=report();set({...state,records:[...state.records,x]});resetValues();$('caseId').value='';$('recordNo').value='';if(state.cases.some(c=>c.id===x.caseId)){$('visual').value=x.caseId;visual()}msg(report().duplicates>old.duplicates?'Reenvio idêntico; não contado novamente.':'Evidência fictícia adicionada.')}catch(error){msg(error.message,true)}};
+$('addCase').onclick=()=>{try{let i=1;while(state.cases.some(x=>x.id==='C-'+i)||state.records.some(x=>x.caseId==='C-'+i))i++;set({...state,cases:[...state.cases,{id:'C-'+i}]});msg('Caso fictício criado.')}catch(error){msg(error.message,true)}};
+function save(format){const r=report(),safe=v=>v.startsWith('-')?"'"+v:v;const content=format==='json'?JSON.stringify({synthetic:true,demand:12930,partial:true,inputs:state,result:r},null,2):['synthetic,case_id,case_status,test,record_count,test_status,result',...r.cases.flatMap(x=>x.tests.map(t=>[true,safe(x.id),x.status,t.test,t.recordCount,t.status,t.result].join(',')))].join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:format==='json'?'application/json':'text/csv;charset=utf-8'}));a.href=url;a.download='vertice-12930-completude-ficticia.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Arquivo preparado.')}
+$('json').onclick=()=>save('json');$('csv').onclick=()=>save('csv');$('reset').onclick=()=>{if(confirm('Descartar cenário e restaurar exemplo?')){set(demo());resetValues();$('caseId').value='';$('recordNo').value='';$('visual').value='C-1';visual();msg('Exemplo restaurado.')}};
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{for(const x of document.querySelectorAll('nav button')){const yes=x===b;if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');$(x.dataset.tab).hidden=!yes}window.scrollTo(0,0)};
+resetValues();render();
+</script></body></html>
