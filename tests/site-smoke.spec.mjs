@@ -2112,6 +2112,33 @@ test('Studio: cinco estudos isolados por código e histórico', async({page})=>{
  }
 });
 
+test('Diário · conciliação, perdas, reparos e giro',async({page})=>{
+ await page.setViewportSize({width:320,height:740});
+ for(const n of ['047','056','057','078']){
+  await page.goto(origin+'/studio/apps/'+n+'/');
+  await page.locator('a[href="/studio/oficina/diario/"]').click();
+  await expect(page.locator('#inventory')).toBeVisible();
+ }
+ const move=async(action,qty)=>{
+  await page.selectOption('#action',action);await page.fill('#qty',String(qty));await page.fill('#ref','OP-01');await page.click('#save')
+ };
+ await page.fill('#code','A');await move('Entrada',20);await move('Enviar para reparo',6);
+ await move('Retorno de reparo',7);await expect(page.locator('#feedback')).toContainText('superior');
+ await move('Retorno de reparo',2);await move('Perda',3);await move('Saída',4);
+ await move('Perda',10);await expect(page.locator('#feedback')).toContainText('insuficiente');
+ await move('Contagem física',0);
+ await page.selectOption('#mode','minimum');await page.fill('#threshold','9');await page.fill('#ref','M');await page.click('#save');
+ await page.reload();await page.fill('#code','A');
+ await expect(page.locator('#items')).toContainText('disponível 9 · em reparo 4 · perdas 3');
+ await expect(page.locator('#items')).toContainText('repor · última diferença -9');
+ await page.fill('#code','B');await move('Entrada',2);await page.check('#attention');
+ await expect(page.locator('#items button')).toHaveCount(1);await page.locator('#items button').click();
+ const pending=page.waitForEvent('download');await page.click('#export');
+ const data=JSON.parse(readFileSync(await (await pending).path(),'utf8'));
+ expect(data.events.length).toBe(6);expect(data.inventory).toMatchObject({code:'A',available:9,repair:4,losses:3,issued30d:4,minimum:9,reorder:true});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+});
+
 test('Studio W87: três protótipos sintéticos', async ({page}) => {
  await page.setViewportSize({width:360,height:800});
 await page.goto(origin+'/studio/apps/092/');
