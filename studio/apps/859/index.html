@@ -1,0 +1,98 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2fc"><title>Editor de composição abstrata · Vértice Studio 859</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f5f2fc;color:#2b2140}main{max-width:640px;margin:auto;padding:18px 16px 100px}h1{font-size:2.1rem;line-height:1.06;letter-spacing:-.055em;margin:10px 0}h2{font-size:1.25rem;margin:0 0 10px}h3{font-size:1rem;margin:14px 0 4px}.tag{font-size:.75rem;color:#6845aa;text-transform:uppercase;letter-spacing:.1em;font-weight:750}.badge{display:inline-block;background:#e9dcfa;color:#51318a;border-radius:100px;padding:6px 10px;font-size:.8rem;font-weight:750}.muted,small{color:#665875}.card{border-radius:22px;background:white;border:1px solid #ebe3f5;padding:18px;margin:14px 0;box-shadow:0 5px 20px #4828790a;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px;border-radius:14px;background:#f5f2fc;overflow-wrap:anywhere}.stat strong{font-size:1.65rem;display:block}.stat span{font-size:.8rem}.note,.error{padding:12px;border-radius:14px;font-size:.87rem;background:#eee6fa;border:1px solid #e3d6f7}.error{color:#812b43;background:#fce8ef}button,input,select{font:inherit;border-radius:12px;min-height:48px;width:100%;min-width:0;padding:10px 12px;border:1px solid #d3c4e7;color:inherit;background:white}button{background:#6241a6;color:white;border:0;font-weight:700;cursor:pointer;margin:10px 0 0}button.secondary{background:#eee7f8;color:#432974}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9674c8;outline-offset:2px}label{font-size:.87rem;font-weight:650;display:block;margin:12px 0 5px}.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:10px 0;border-bottom:1px solid #eee8f5;overflow-wrap:anywhere;align-items:center}.row:last-child{border:0}.row strong{max-width:100%}.row span{font-size:.83rem}.scroll{max-height:440px;overflow:auto}nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,640px);padding:8px 10px max(8px,env(safe-area-inset-bottom));border:1px solid #e6dfef;border-radius:20px 20px 0 0;background:white;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}nav button{margin:0;background:transparent;color:#5d526e;font-size:.85rem}nav button[aria-current=page]{background:#eee5fb;color:#4e2b8a}[hidden]{display:none!important}.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:240px;margin:8px 0}.tile{display:grid;place-items:center;aspect-ratio:1;border:1px solid #cdbbdf;border-radius:9px;font-weight:750;background:#eee5fb;color:#422866}.difference{background:#ffe2ec;color:#862040}.missing{background:#f5ead8;color:#68480c}.unknown{background:#eee;color:#555}.binary-one{background:#6241a6;color:white}.tilebutton{margin:0;min-height:48px;padding:2px}.tilebutton:focus-visible{outline:3px solid #9271d0}.chartrow{padding:12px 0;border-bottom:1px solid #eee8f5}.track{background:#eee5fb;border-radius:10px;height:18px;overflow:hidden;margin:8px 0}.bar{height:100%;background:#6241a6;border-radius:8px;min-width:0}.barlabel{display:flex;justify-content:space-between;gap:6px;font-size:.85rem}.barlabel span{color:#665875}.steps{display:grid;gap:8px;margin:12px 0}.step{border:1px solid #ded1eb;border-radius:14px;padding:10px;background:#f5f2fc}.steps strong{display:block}.step small{display:block}.track{height:10px;background:#eee5fb;border-radius:10px;overflow:hidden;margin:5px 0 10px}.bar{height:100%;background:#6241a6;border-radius:8px}.groupcard{padding:10px 0;border-bottom:1px solid #eee8f5}.diagram{width:100%;min-height:220px;max-height:340px;border:1px solid #ded1eb;border-radius:14px;background:#f9f7ff}.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:.8rem}.swatch{display:inline-block;width:12px;height:12px;margin-right:5px;border-radius:3px}.board{display:grid;gap:10px}.board.grid-mode{grid-template-columns:repeat(2,minmax(0,1fr))}.artcard{border-radius:20px;padding:12px;min-width:0;border:1px solid #cbbbdb;overflow:hidden}.artcard:last-child{grid-column:1/-1}.art{height:110px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:14px;margin-bottom:8px}.shape{width:75%;height:70%;max-width:120px;position:relative}.circle{border-radius:50%;box-shadow:28px 15px 0 -9px var(--secondary)}.arch{border-radius:65% 65% 10% 10%;box-shadow:20px 8px 0 -6px var(--secondary)}.bands{border-radius:8px;background:repeating-linear-gradient(45deg,var(--accent) 0 15px,var(--secondary) 15px 30px)!important}.swatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.swatch{padding:10px;border:1px solid #d3c4e7;border-radius:12px;background:white;min-width:0}.color{height:32px;border-radius:8px;border:1px solid #bdb0cb;margin-bottom:5px}.checkitem{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid #eee8f5}.checkitem input{width:24px;min-height:24px;accent-color:#6241a6}.checkitem label{margin:0;font-size:1rem}</style><meta name="description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:title" content="Editor de composição abstrata · Vértice Studio 859"><meta property="og:description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:url" content="https://verticelabs.me/studio/apps/859/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/859/"></head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<body><div style="max-width:720px;margin:8px auto;padding:0 16px;font:14px system-ui"><a href="/studio/casos/859/">← Conhecer o caso</a></div><main><header><span class="tag">Vértice Studio · SENAI #13402</span><h1>Editor de composição abstrata</h1><p class="muted">Extensão da prancheta 853/858: sequência e paletas por cartão.</p><span class="badge">859 · PARCIAL · SEM PRODUTO REAL</span></header><p class="note" id="message" role="status">Somente formas geométricas inventadas.</p>
+<section id="view" class="card"><h2>Storyboard geométrico</h2><div class="grid"><div class="stat"><strong id="paletteCount">—</strong><span>Paletas combinadas</span></div><div class="stat"><strong id="checkedCount">—</strong><span>Checklist de briefing</span></div></div><p class="note" id="contrast"></p><div id="board" class="board"></div><p class="muted">Cada cartão tem forma e legenda abstratas, com paleta independente. Não representa objeto físico, vestuário, marca, pessoa ou preferência.</p></section>
+<section id="setup" class="card" hidden><h2>Configurar composição</h2><form id="baseForm"><label for="concept">Conceito geométrico base</label><select id="concept"><option value="aurora">Aurora</option><option value="orbita">Órbita</option><option value="mosaico">Mosaico</option></select><label for="layout">Arranjo</label><select id="layout"><option value="sequence">Sequência</option><option value="grid">Grade</option></select><button>Aplicar configuração base</button></form><h3>Sequência e paleta por cartão</h3><div id="editor"></div><p class="muted">Ao mudar ordem, paleta ou configuração base, as marcações de briefing são reiniciadas. Nenhuma composição é recomendada ou aprovada.</p><h3>Checklist abstrato</h3><div id="checks"></div></section>
+<section id="data" class="card" hidden><h2>Composição inventada</h2><div id="summary"></div><button id="json" class="secondary">Exportar JSON de composição</button><button id="csv" class="secondary">Exportar CSV de cartões</button><button id="reset" class="secondary">Restaurar exemplo</button><p class="muted">Dados só nesta aba; exporte antes de fechar.</p></section><aside class="note"><strong>Escopo parcial</strong><br>Somente editor de storyboard geométrico inventado. Sem crianças, adolescentes, pessoas, imagens, vestuário ou produto real, inferência de preferências/consumidores, modelagem, material, fabricação, segurança, mercado, IA treinada, recomendação ou publicação.</aside></main>
+<nav aria-label="Seções"><button aria-current="page" data-tab="view">Visão</button><button data-tab="setup">Registrar</button><button data-tab="data">Dados</button></nav><script>
+'use strict';
+const integer=(v,a,b)=>Number.isSafeInteger(v)&&v>=a&&v<=b;
+const nullable=(v,a,b)=>v===null||integer(v,a,b);
+const code=v=>typeof v==='string'&&v.length>=1&&v.length<=40&&!/[^A-Za-z0-9_-]/.test(v);
+const check=(v,m)=>{if(!v)throw new TypeError(m)};
+function exact(obj,keys){return obj&&typeof obj==='object'&&!Array.isArray(obj)&&Reflect.ownKeys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k)&&Object.hasOwn(Object.getOwnPropertyDescriptor(obj,k),'value'))}
+const concepts=['aurora','orbita','mosaico'],layouts=['sequence','grid'],checks=['concept','palette','composition','variation','review'];
+const palettes={aurora:{background:'#F8F1E7',ink:'#49352D',accent:'#D18C70',secondary:'#819E8F'},orbita:{background:'#E9EAF9',ink:'#282543',accent:'#7778C8',secondary:'#E3BC68'},mosaico:{background:'#EDF3E9',ink:'#253C32',accent:'#7CA79A',secondary:'#D69878'}};
+const shapes={aurora:['circle','arch','bands'],orbita:['arch','bands','circle'],mosaico:['bands','circle','arch']};
+function evaluate(input){
+ check(exact(input,['concept','layout','checked'])&&concepts.includes(input.concept)&&layouts.includes(input.layout)&&Array.isArray(input.checked)&&input.checked.length<=checks.length,'Briefing abstrato inválido');
+ const picked=new Set(),cs=input.checked;
+ check(Reflect.ownKeys(cs).length===cs.length+1,'Checklist inválido');
+ for(let i=0;i<cs.length;i++){check(Object.hasOwn(cs,i)&&Object.hasOwn(Object.getOwnPropertyDescriptor(cs,i),'value'),'Checklist inválido');const c=cs[i];check(checks.includes(c)&&!picked.has(c),'Item de checklist inválido ou repetido');picked.add(c)}
+ const captions=input.layout==='sequence'?['Motivo inicial','Variação visual','Composição final']:['Forma principal','Contraponto','Ritmo gráfico'];
+ const cards=shapes[input.concept].map((shape,i)=>({id:'CARD-'+(i+1),shape,caption:captions[i]})),checklist=checks.map(id=>({id,checked:picked.has(id)})),missing=checks.filter(x=>!picked.has(x));
+ return {concept:input.concept,layout:input.layout,palette:{...palettes[input.concept]},cards,checklist,missing,checkedCount:picked.size,totalChecks:checks.length,status:missing.length?'draft-incomplete':'draft-checklist-complete',synthetic:true,authorizesPublication:false,assessment:'not-assessed'};
+}
+function demoBase(){return {concept:'aurora',layout:'sequence',checked:['concept','palette']}}
+// W64 evaluate preserved; W70 rearranges fixed cards and palette references.
+function denseThree(a){return Array.isArray(a)&&a.length===3&&Reflect.ownKeys(a).length===4&&[0,1,2].every(i=>Object.hasOwn(a,i)&&Object.hasOwn(Object.getOwnPropertyDescriptor(a,i),'value'))}
+function compose(input){
+ check(exact(input,['base','order','paletteConcepts']),'Prancheta inválida');
+ const base=evaluate(input.base),ids=base.cards.map(c=>c.id);
+ check(denseThree(input.order)&&denseThree(input.paletteConcepts),'Sequência ou paletas inválidas');
+ const order=[input.order[0],input.order[1],input.order[2]],paletteConcepts=[input.paletteConcepts[0],input.paletteConcepts[1],input.paletteConcepts[2]];
+ check(order.every(x=>ids.includes(x))&&new Set(order).size===3&&paletteConcepts.every(x=>concepts.includes(x)),'Sequência ou paleta inválida');
+ const palettesById=new Map(ids.map((id,i)=>[id,{paletteConcept:paletteConcepts[i],palette:evaluate({...input.base,concept:paletteConcepts[i],checked:[]}).palette}]));
+ const cards=order.map(id=>({...base.cards.find(c=>c.id===id),...palettesById.get(id)}));
+ return {base,cards,order,paletteConcepts,distinctPalettes:new Set(paletteConcepts).size,synthetic:true,authorizesPublication:false,assessment:'not-assessed'};
+}
+function demo(){return {base:demoBase(),order:['CARD-2','CARD-1','CARD-3'],paletteConcepts:['aurora','orbita','mosaico']}}
+if(typeof module==='object'&&module.exports)module.exports={compose,demo,evaluate};
+
+const $=id=>document.getElementById(id);let state=demo();
+const names={aurora:'Aurora',orbita:'Órbita',mosaico:'Mosaico',sequence:'Sequência',grid:'Grade',concept:'Conceito abstrato',palette:'Paleta revisada',composition:'Composição observada',variation:'Variação visual',review:'Revisão de briefing'};
+function msg(t,error=false){$('message').textContent=t;$('message').className=error?'error':'note'}
+function report(){return compose(state)}
+function row(parent,label,value){const d=document.createElement('div'),a=document.createElement('strong'),b=document.createElement('span');d.className='row';a.textContent=label;b.textContent=value;d.append(a,b);parent.append(d)}
+function set(next){compose(next);state=next;render()}
+function update(next){set({...next,base:{...next.base,checked:[]}});msg('Composição alterada; checklist reiniciado.')}
+function move(index,offset){const dest=index+offset;if(dest<0||dest>=state.order.length)return;const order=state.order.slice();[order[index],order[dest]]=[order[dest],order[index]];update({...state,order});$('editor').children[dest]?.children[1]?.children[offset<0?0:1]?.focus?.()}
+function render(){const r=report();
+$('paletteCount').textContent=r.distinctPalettes;$('checkedCount').textContent=r.base.checkedCount+'/'+r.base.totalChecks;
+$('contrast').textContent='Sequência '+r.order.join(' → ')+'. '+(r.base.missing.length?'Briefing incompleto.':'Checklist abstrato completo.')+' Sem autorização de publicação.';
+for(const id of ['board','editor','checks','summary'])$(id).replaceChildren();
+$('board').className='board '+(r.base.layout==='grid'?'grid-mode':'');
+for(const [i,c] of r.cards.entries()){
+ const d=document.createElement('div'),art=document.createElement('div'),shape=document.createElement('div'),caption=document.createElement('strong');d.className='artcard';d.style.background=c.palette.background;d.style.color=c.palette.ink;d.style.setProperty('--accent',c.palette.accent);d.style.setProperty('--secondary',c.palette.secondary);art.className='art';shape.className='shape '+c.shape;shape.style.background=c.palette.accent;art.setAttribute('role','img');art.setAttribute('aria-label','Forma geométrica abstrata '+c.shape);art.append(shape);caption.textContent=c.id+' · '+c.caption+' · '+names[c.paletteConcept];d.append(art,caption);$('board').append(d);
+ const editor=document.createElement('div'),title=document.createElement('strong'),buttons=document.createElement('div'),up=document.createElement('button'),down=document.createElement('button'),select=document.createElement('select');editor.className='card';title.textContent=c.id+' · '+c.caption;buttons.className='grid';up.textContent='↑ Subir';down.textContent='↓ Descer';up.className=down.className='secondary';up.disabled=i===0;down.disabled=i===2;up.onclick=()=>move(i,-1);down.onclick=()=>move(i,1);buttons.append(up,down);select.setAttribute('aria-label','Paleta de '+c.id);for(const concept of concepts){const option=document.createElement('option');option.value=concept;option.textContent=names[concept];select.append(option)}select.value=c.paletteConcept;select.onchange=()=>{try{const original=Number(c.id.split('-')[1])-1,paletteConcepts=state.paletteConcepts.slice();if(paletteConcepts[original]===select.value)return;paletteConcepts[original]=select.value;update({...state,paletteConcepts})}catch(error){render();msg(error.message,true)}};editor.append(title,buttons,select);$('editor').append(editor)
+}
+for(const c of r.base.checklist){const d=document.createElement('div'),input=document.createElement('input'),label=document.createElement('label');d.className='checkitem';input.type='checkbox';input.id='check-'+c.id;input.checked=c.checked;label.setAttribute('for',input.id);label.textContent=names[c.id];input.onchange=()=>{const checked=input.checked?[...state.base.checked,c.id]:state.base.checked.filter(x=>x!==c.id);set({...state,base:{...state.base,checked}});msg('Checklist atualizado.');$('checks').children[r.base.checklist.indexOf(c)]?.children[0]?.focus?.()};d.append(input,label);$('checks').append(d)}
+for(const c of r.cards)row($('summary'),c.id+' · '+c.shape,names[c.paletteConcept]+' · '+c.caption);
+for(const x of r.base.checklist)row($('summary'),names[x.id],x.checked?'Marcado':'Pendente');
+$('concept').value=state.base.concept;$('layout').value=state.base.layout;
+}
+$('baseForm').onsubmit=e=>{e.preventDefault();try{const concept=$('concept').value,layout=$('layout').value;if(concept===state.base.concept&&layout===state.base.layout){render();msg('Configuração mantida.');return}update({...state,base:{...state.base,concept,layout}})}catch(error){render();msg(error.message,true)}};
+function save(format){const r=report();const content=format==='json'?JSON.stringify({synthetic:true,demand:13402,partial:true,inputs:state,result:r},null,2):['synthetic,position,card_id,shape,caption,palette_concept,background,ink,accent,secondary',...r.cards.map((x,i)=>[true,i+1,x.id,x.shape,x.caption,x.paletteConcept,x.palette.background,x.palette.ink,x.palette.accent,x.palette.secondary].join(','))].join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:format==='json'?'application/json':'text/csv;charset=utf-8'}));a.href=url;a.download='vertice-13402-storyboard-ficticio.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Arquivo preparado.')}
+$('json').onclick=()=>save('json');$('csv').onclick=()=>save('csv');$('reset').onclick=()=>{if(confirm('Descartar cenário e restaurar exemplo?')){set(demo());msg('Exemplo restaurado.')}};
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{for(const x of document.querySelectorAll('nav button')){const yes=x===b;if(yes)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');$(x.dataset.tab).hidden=!yes}window.scrollTo(0,0)};
+render();
+</script></body></html>
