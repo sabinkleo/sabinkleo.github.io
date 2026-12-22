@@ -400,45 +400,46 @@
     "id": 12139,
     "client": "SENAI · Manutenção",
     "title": "Confiabilidade de ferramentas",
-    "desc": "Paradas únicas, cobertura e lacunas.",
-    "problem": "TSEA pretende reduzir intervenções e melhorar rastreabilidade de preparação e acabamento. Recorte demonstrado: registro retrospectivo de uma ferramenta, comparação de disponibilidade e lacunas.",
+    "desc": "Paradas, cobertura e sinais retrospectivos.",
+    "problem": "TSEA pretende reduzir intervenções e melhorar rastreabilidade de preparação e acabamento. Protótipo combina disponibilidade e sinal retrospectivo fictício integrado por minuto.",
     "history": [
-      "Klein abriu três frentes e pediu unificação no Studio.",
-      "Astra publicou a calculadora LAB-8 e o diário de falhas; a soma simples não controla sobreposição ou lacunas.",
-      "Tamá acrescentou união de intervalos, incerteza, reenvio idempotente, validação de conflitos e exportação. O juiz verificou os limites."
+      "Klein abriu três frentes e pediu unificar sistemas.",
+      "Astra publicou LAB-8 e Diário. W2 Tamá consolidou paradas e lacunas.",
+      "W6 preserva o balanço e acrescenta sinais A/B fictícios, alerta de revisão por limiar declarado, abstenção e cruzamento temporal exportável."
     ],
     "proof": [
       [
-        "11/11",
-        "exame independente"
+        "19/19",
+        "motor independente"
       ],
       [
-        "114/114",
-        "motor"
+        "24/24",
+        "interface independente"
       ],
       [
-        "26/26",
-        "interface simulada"
+        "0",
+        "pilotos físicos"
       ]
     ],
-    "example": "390 min em operação, 60 min de ocorrências brutas com sobreposição de 10 min: 50 min parados únicos, 40 min sem observação, disponibilidade observada 88,6%.",
-    "limits": "Brief recuperado por Astra na Terra portátil; atendimento parcial. Registro retrospectivo não é monitoramento inteligente da soldagem, prognóstico de vida útil, sensor, bancada ou autorização de intervenção.",
+    "example": "Seis amostras em janela fictícia: 2 dentro, 2 revisão, 2 incertas; 474 min sem amostra. Uma revisão coincide com parada confirmada, sem inferência causal.",
+    "limits": "Protótipo responsivo ao recorte de monitoramento e integração sintética. Valores 0–1000 não são unidades físicas ou limites recomendados; não é prognóstico, diagnóstico, segurança, vida útil ou controle de máquina.",
     "ideas": [
       [
-        "Paradas sobrepostas",
-        "Injetar registros duplicados e comparar diferença na soma de minutos."
+        "Incerteza",
+        "Testar cobertura e sinais ausentes com amostras rotuladas e autorizadas."
       ],
       [
-        "Cobertura por equipamento",
-        "Simular janelas sem observação e medir taxa de relatórios incompletos."
+        "Cruzamento temporal",
+        "Comparar registros retrospectivos e preservar hipótese sem causa afirmada."
       ],
       [
-        "Causa confirmada",
-        "Comparar registros cegos entre operadores, sem inventar diagnósticos."
+        "Validação industrial",
+        "Definir sensores e procedimento com responsável habilitado; nenhum comando em operação."
       ]
     ],
-    "next": "Definir registros retrospectivos e escopo com responsável habilitado; sem operar ou modificar máquinas.",
-    "scope": "partial_prototype"
+    "next": "Validar dados de sensores e requisitos de manutenção com responsável especializado, antes de piloto.",
+    "scope": "synthetic_prototype",
+    "coverage_note": "recorte funcional responsivo com limitações e validação real pendente; não é aceite integral industrial"
   },
   {
     "n": 792,
@@ -490,45 +491,46 @@
     "id": 13724,
     "client": "SENAI · Comercial",
     "title": "Kit L4OS",
-    "desc": "Mensagem, materiais e revisão humana.",
-    "problem": "O brief da L4 descreve transformar L4OS em produto de mercado, sem nome comercial, site ou material de apresentação. Recorte demonstrado: mensagem e quatro materiais com requisitos declarados.",
+    "desc": "Nome hipotético, landing e materiais.",
+    "problem": "A L4 quer transformar L4OS em produto comercial, com nome, posição e kit. Protótipo gera opções e prévia de ativos a partir de campos declarados.",
     "history": [
-      "Klein pediu que a frente reversa avançasse por uma demanda.",
-      "Astra LAB-1580 já compunha mensagem com cinco campos, mas preenchimento não prova preparação dos materiais.",
-      "Tamá manteve os cinco campos e adicionou gates declarativos para responsável, evidência, aprovação e direitos. O juiz revisou combinações e exportação."
+      "Klein pediu ferramenta funcional em vez de ideias isoladas.",
+      "Astra LAB-1580 estruturou mensagem; W2 Tamá adicionou gate de quatro materiais.",
+      "W6 preserva os gates e acrescenta três nomes hipotéticos, posicionamento, prévia local de landing e quatro materiais textuais exportáveis."
     ],
     "proof": [
       [
-        "7/7",
-        "exame do motor"
+        "11/11",
+        "motor independente"
       ],
       [
-        "9/9",
+        "16/16",
         "interface independente"
       ],
       [
-        "256",
-        "combinações"
+        "0",
+        "publicações de marca"
       ]
     ],
-    "example": "Mensagem preenchida, mas apenas 1/4 materiais preparados; o resultado é kit bloqueado. Com requisitos declarados, fica pronto somente para revisão humana.",
-    "limits": "Brief recuperado por Astra; atendimento parcial. Kit de quatro materiais é hipótese e não entrega marca comercial ou landing page pronta. Direitos e aprovação não autenticados. Sem divulgação ou parceria.",
+    "example": "Escolher nome hipotético e editar público, problema, benefício, evidência e CTA gera rascunhos de landing, email, slides e ficha; CTA cenográfico. O status de revisão não autoriza divulgação.",
+    "limits": "Protótipo responsivo à preparação de kit. Nomes, domínios, marca, funcionalidades, direitos e evidências não validados; não é site comercial público de L4OS nem autorização de divulgação.",
     "ideas": [
       [
-        "Mensagem por público",
-        "Testar compreensão em entrevistas autorizadas, não divulgar alegações fictícias."
+        "Nome",
+        "Verificar disponibilidade e direitos antes de adotar um nome."
       ],
       [
-        "Checklist de kit",
-        "Medir campos ausentes versus erro de aprovação humana."
+        "Posicionamento",
+        "Testar compreensão com público autorizado."
       ],
       [
-        "Prova por benefício",
-        "Registrar fonte e revisão responsável antes de validar cada afirmação."
+        "Kit",
+        "Revisar cada material e prova de benefício com responsáveis."
       ]
     ],
-    "next": "Obter brief do L4OS, materiais autorizados e revisão responsável antes de qualquer comunicação.",
-    "scope": "partial_prototype"
+    "next": "Obter aprovação de marca, materiais e afirmações reais antes de qualquer divulgação.",
+    "scope": "synthetic_prototype",
+    "coverage_note": "recorte funcional responsivo com limitações e validação real pendente; não é aceite integral industrial"
   },
   {
     "n": 9,
@@ -625,45 +627,46 @@
     "id": 13715,
     "client": "SENAI · Comercial B2B",
     "title": "Expansão regional CTI",
-    "desc": "Segmentos, capacidade e evidência de confiança.",
-    "problem": "CTI procura ampliar presença B2B na Grande São Paulo em conectividade, segurança e cloud. Recorte: priorização de regiões e serviços em cenário fictício.",
+    "desc": "Seis hipóteses e orçamento global.",
+    "problem": "CTI busca expansão B2B em Grande ABC e capital por conectividade, segurança e cloud. Protótipo de segmentação e experimentos comerciais hipotéticos.",
     "history": [
-      "Klein abriu frente inversa.",
-      "Astra LAB-1579 compara custo agregado por contato qualificado entre ABC e capital.",
-      "Tamá preservou a comparação e acrescentou seis células, amostra, período, teto, capacidade e sinal de confiança declarado."
+      "Klein abriu frente reversa.",
+      "Astra LAB-1579 e W3 Tamá compararam CPL e critérios de elegibilidade.",
+      "W6 preserva o baseline e acrescenta seis propostas por região/serviço/público, canais, rascunhos e alocação global, com revisão por evidência declarada."
     ],
     "proof": [
       [
-        "9/9",
+        "17/17",
         "motor independente"
       ],
       [
-        "9/9",
+        "18/18",
         "interface independente"
       ],
       [
-        "4096",
-        "combinações autorais"
+        "0",
+        "contatos enviados"
       ]
     ],
-    "example": "CPL agregado ABC R$30 e capital R$36. ABC/Internet R$25 é bloqueado por confiança não declarada; Capital/Cyber R$30 é primeira revisão.",
-    "limits": "Atendimento parcial: priorização sintética não é campanha, validação de ICP, verba, capacidade, canal, confiança, resultado comercial ou ROI. Nenhum contato enviado.",
+    "example": "Orçamento fictício R$400, R$150 por piloto: R$300 alocados a Capital/Cyber e ABC/Cyber, R$100 restantes. Capital/Internet elegível não cabe. Uma revisão humana possível com dados declarados.",
+    "limits": "Protótipo comercial hipotético. Sem ICP confirmado, fonte autenticada, capacidade real, contato, campanha, gasto, venda ou ROI comprovado.",
     "ideas": [
       [
-        "Validação de segmento",
-        "Definir ICP com CTI e comparar amostra mínima por serviço."
+        "Segmentação",
+        "Validar públicos e propostas com CTI."
       ],
       [
-        "Qualidade do contato",
-        "Medir conversão por célula sem prometer resultado."
+        "Capacidade",
+        "Testar teto e critérios de seleção com orçamento autorizado."
       ],
       [
-        "Provas de confiança",
-        "Revisar materiais e evidências reais autorizadas com responsável."
+        "Revisão",
+        "Comparar observação futura por qualidade, CPL e evidência, sem contato automático."
       ]
     ],
-    "next": "Obter ICP, capacidade e restrições de orçamento antes de campanha autorizada.",
-    "scope": "partial_prototype"
+    "next": "Revisar as hipóteses de público, material, orçamento e evidências com o responsável antes de qualquer campanha.",
+    "scope": "synthetic_prototype",
+    "coverage_note": "recorte funcional responsivo com limitações e validação real pendente; não é aceite integral industrial"
   },
   {
     "n": 10,
@@ -798,6 +801,276 @@
       ]
     ],
     "next": "Revisão especializada em saúde mental e proteção de jovens antes de qualquer piloto.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 11,
+    "id": 13759,
+    "client": "SENAI · Qualidade",
+    "title": "Autoinspeção visual",
+    "desc": "Grade, revisão e relato por peça.",
+    "problem": "Plastbel busca padronizar autoinspeção visual, identificação de defeitos e registro/comunicação ao líder e à qualidade.",
+    "history": [
+      "Klein pediu integrar as ferramentas atuais.",
+      "Astra LAB-11 e Diário de inspeção já registram defeitos em zonas; totais não indicam cobertura da peça.",
+      "Tamá acrescentou peça/revisão, grade sintética de nove zonas, conflitos, evidência explícita e comunicação declarada sem liberar produto."
+    ],
+    "proof": [
+      [
+        "10/10",
+        "motor independente"
+      ],
+      [
+        "27/27",
+        "interface independente"
+      ],
+      [
+        "533",
+        "motor autoral"
+      ]
+    ],
+    "example": "Três peças fictícias: uma grade completa sem anomalia, uma com trinca e relato pendente, uma incompleta. Uma segunda observação conflitante bloqueia, não apaga defeito.",
+    "limits": "Recorte sintético; grade e categorias hipotéticas, sem ficha real, visão, liberação automática ou envio de comunicação. A declaração de relato no evento não é prova de envio.",
+    "ideas": [
+      [
+        "Concordância visual",
+        "Avaliar classificação por operadores autorizados com amostras rotuladas."
+      ],
+      [
+        "Cobertura por região",
+        "Simular zonas esquecidas antes de consolidar registros."
+      ],
+      [
+        "Rastreabilidade do relato",
+        "Definir procedimento oficial de comunicação e responsabilidade sem automatizar liberação."
+      ]
+    ],
+    "next": "Obter ficha real, zonas por produto e fluxo autorizado de qualidade.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 795,
+    "id": 12673,
+    "client": "SENAI · Florestas",
+    "title": "Vegetação: sinais e revisão",
+    "desc": "Grade sintética, consenso e abstenção.",
+    "problem": "O brief pede detectar áreas de plantações florestais que precisam de roçada e limpeza com sensores/IA. Recorte: duas leituras fictícias em grade abstrata para inspeção humana.",
+    "history": [
+      "Klein pediu simular em vez de depender de bancada.",
+      "Astra recuperou o brief.",
+      "Tamá compara classificação por sinal único e consenso conservador, conservando lacunas e discordâncias sem comandar execução."
+    ],
+    "proof": [
+      [
+        "8/8",
+        "motor independente"
+      ],
+      [
+        "15/15",
+        "interface independente"
+      ],
+      [
+        "1644",
+        "motor autoral"
+      ]
+    ],
+    "example": "Grade 3×3: baseline classifica 7/9; consenso classifica 3/9 e conserva seis incertas. Candidatas 1–7 é intervalo lógico, não medida de precisão.",
+    "limits": "Atendimento parcial: dados fictícios, não IA treinada, visão real, localização, drone, rota ou corte. Não determina necessidades reais de manutenção.",
+    "ideas": [
+      [
+        "Concordância em amostras",
+        "Comparar abstenção e erro em dados rotulados e autorizados."
+      ],
+      [
+        "Sinal ausente",
+        "Simular cobertura incompleta sem confundir com área limpa."
+      ],
+      [
+        "Inspeção humana",
+        "Definir requisitos do operador responsável, sem comandar máquinas."
+      ]
+    ],
+    "next": "Obter amostras rotuladas autorizadas e critérios florestais; validar antes de qualquer atividade física.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1577,
+    "id": 13533,
+    "client": "SENAI · Comercial B2B",
+    "title": "Funil comercial Supermax",
+    "desc": "Previsão e qualificação por coorte.",
+    "problem": "Supermax quer gestão comercial previsível, qualificar clientes, ampliar presença, inteligência de mercado, GTM e trade marketing. Recorte: funil sintético e probabilidades declaradas.",
+    "history": [
+      "Klein pediu ferramentas funcionais sem meras propostas.",
+      "Astra LAB-1577 calcula valor ponderado de oportunidades.",
+      "Tamá preserva baseline e acrescenta cinco etapas, gates de qualificação, coortes proativa/reativa e separa expectativa de ganho declarado."
+    ],
+    "proof": [
+      [
+        "8/8",
+        "motor independente"
+      ],
+      [
+        "14/14",
+        "interface independente"
+      ],
+      [
+        "80",
+        "cenários autorais"
+      ]
+    ],
+    "example": "Previsão simples R$5.000; qualificada R$3.000; ganho declarado hipotético R$4.000 separado; R$15.000 nominais abertos excluídos por gates.",
+    "limits": "Atendimento parcial: cenário fictício, probabilidade não calibrada; não é plano GTM/trade real, receita recebida, CRM conectado ou prospecção executada.",
+    "ideas": [
+      [
+        "Conversão por coorte",
+        "Medir taxas observadas antes de ajustar probabilidades."
+      ],
+      [
+        "Qualificação",
+        "Revisar requisitos de ICP e caminho decisório com responsável."
+      ],
+      [
+        "GTM/Trade",
+        "Comparar hipóteses e canais autorizados com métricas de conversão e custo."
+      ]
+    ],
+    "next": "Obter dados comerciais autorizados e definir GTM/Trade com equipe responsável.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 12,
+    "id": 11224,
+    "client": "SENAI · Produção",
+    "title": "Fluxo de palmilhas",
+    "desc": "Fila abstrata e demanda de atendimento.",
+    "problem": "O brief pede automatizar a etapa manual de chanfração conforme a demanda da esteira. Recorte: simulação de fila e capacidade, sem projeto/controle mecânico.",
+    "history": [
+      "Klein pediu protótipos simuláveis e provas.",
+      "Astra recuperou o brief na Terra.",
+      "Tamá simulou chegada, FIFO, indisponibilidade, atendimento parcial e dois tempos abstratos no mesmo cenário."
+    ],
+    "proof": [
+      [
+        "8/8",
+        "motor independente"
+      ],
+      [
+        "24/24",
+        "interface independente"
+      ],
+      [
+        "118",
+        "motor autoral"
+      ]
+    ],
+    "example": "6 chegadas em 12 ticks, 2 ticks indisponíveis; cenário A conclui 3, B conclui 5. Pico de fila 4→3. Não representa ciclo de máquina.",
+    "limits": "Atendimento parcial: simulação de capacidade; sem equipamento, PLC, ajuste de velocidade, automação mecânica ou avaliação de segurança.",
+    "ideas": [
+      [
+        "Demanda variável",
+        "Reproduzir filas sintéticas e medir pendências."
+      ],
+      [
+        "Disponibilidade",
+        "Inserir paradas sobrepostas e medir conservação da fila."
+      ],
+      [
+        "Validação responsável",
+        "Obter requisitos de máquina e avaliação por profissional habilitado."
+      ]
+    ],
+    "next": "Validar fluxo abstrato e escopo técnico autorizado antes de qualquer automação real.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 796,
+    "id": 12800,
+    "client": "SENAI · Embalagem",
+    "title": "Kit filtro e anel",
+    "desc": "Completude, retrabalho e custo hipotético.",
+    "problem": "O brief aponta dificuldade em manusear anel de vedação e contar componentes do kit de filtros. Recorte: conciliação fictícia por kit e comparação de fluxo/custo.",
+    "history": [
+      "Klein pediu unificar funcionalidades industriais.",
+      "Astra LAB-796 calcula caixas por quantidade de peças aceitas.",
+      "Tamá acrescentou IDs, filtro e anel por kit, evidência ausente, excesso/falta, retrabalho, tempo hipotético e orçamento."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "23/23",
+        "interface independente"
+      ],
+      [
+        "1822",
+        "motor autoral"
+      ]
+    ],
+    "example": "6 kits fictícios; filtro isolado indica 5, manifesto completo 3, 1 incompleto e 2 divergentes. Projeção 54 conformes em 60 min, custo hipotético R$51,40 versus R$90.",
+    "limits": "Atendimento parcial: simulação visual de contagem/retrabalho e custo; não reduz fisicamente dificuldade de manuseio, não garante qualidade, orçamento ou produtividade real.",
+    "ideas": [
+      [
+        "Conciliação por kit",
+        "Comparar contagem de filtro e completude com amostra cega autorizada."
+      ],
+      [
+        "Incerteza",
+        "Testar leitura ausente e componentes extras sem assumir zero."
+      ],
+      [
+        "Custo",
+        "Medir inspeção e retrabalho reais com responsável antes de piloto."
+      ]
+    ],
+    "next": "Validar a composição real, necessidade de manuseio, segurança e orçamento antes de projeto físico.",
+    "scope": "partial_prototype"
+  },
+  {
+    "n": 1576,
+    "id": 13525,
+    "client": "SENAI · Aprendizagem",
+    "title": "Aprende Fácil",
+    "desc": "Cartões educativos e checagem fictícia.",
+    "problem": "O brief pede treinamento visual, padronizado e interativo antes da atuação, e acompanhamento da evolução. Recorte: conteúdo não operacional sobre revisão e comunicação.",
+    "history": [
+      "Klein pediu apps de celular e provas por demanda.",
+      "Astra recuperou o brief.",
+      "Tamá implementou quatro cartões, quiz com feedback, três sessões fictícias e progresso local em memória, sem dados pessoais ou certificação."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "23/23",
+        "interface e privacidade"
+      ],
+      [
+        "768",
+        "cenários autorais"
+      ]
+    ],
+    "example": "Quatro perguntas sobre revisão, esclarecer dúvida, comunicar desvio e registro objetivo; feedback e evolução de três perfis fictícios; quatro acertos não certificam aptidão.",
+    "limits": "Atendimento parcial: conteúdo não operacional, não ensina máquina, não certifica aptidão, não mede eficácia ou substitui treinamento profissional.",
+    "ideas": [
+      [
+        "Clareza visual",
+        "Revisar conteúdo com instrutor qualificado."
+      ],
+      [
+        "Retenção",
+        "Planejar estudo autorizado e sem dados pessoais desnecessários."
+      ],
+      [
+        "Evolução",
+        "Testar compreensão e revisões, sem vincular pontuação à liberação de operação."
+      ]
+    ],
+    "next": "Revisão de instrutor/SST e conteúdo operacional oficial antes de piloto supervisionado.",
     "scope": "partial_prototype"
   }
 ]

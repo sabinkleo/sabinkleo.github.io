@@ -1,0 +1,75 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2fc"><title>Grade de inspeção florestal · Vértice Studio 795</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f5f2fc;color:#2b2140}main{max-width:640px;margin:auto;padding:18px 16px 100px}h1{font-size:2.1rem;line-height:1.06;letter-spacing:-.055em;margin:10px 0}h2{font-size:1.25rem;margin:0 0 10px}h3{font-size:1rem;margin:14px 0 4px}.tag{font-size:.75rem;color:#6845aa;text-transform:uppercase;letter-spacing:.1em;font-weight:750}.badge{display:inline-block;background:#e9dcfa;color:#51318a;border-radius:100px;padding:6px 10px;font-size:.75rem;font-weight:750}.muted,small{color:#665875}.card{border-radius:22px;background:white;border:1px solid #ebe3f5;padding:18px;margin:14px 0;box-shadow:0 5px 20px #4828790a}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px;border-radius:14px;background:#f5f2fc;overflow-wrap:anywhere}.stat strong{font-size:1.75rem;display:block}.stat span{font-size:.8rem}.note,.error{padding:12px;border-radius:14px;font-size:.87rem;background:#eee6fa;border:1px solid #e3d6f7}.error{color:#812b43;background:#fce8ef}button,input,select{font:inherit;border-radius:12px;min-height:48px;width:100%;min-width:0;padding:10px 12px;border:1px solid #d3c4e7;color:inherit;background:white}button{background:#6241a6;color:white;border:0;font-weight:700;cursor:pointer;margin:10px 0 0}button.secondary{background:#eee7f8;color:#432974}button:focus-visible,input:focus-visible{outline:3px solid #9674c8;outline-offset:2px}label{font-size:.87rem;font-weight:650;display:block;margin:12px 0 5px}.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:10px 0;border-bottom:1px solid #eee8f5;overflow-wrap:anywhere;align-items:center}.row:last-child{border:0}.row strong{max-width:100%}.row span{font-size:.83rem}.scroll{max-height:440px;overflow:auto}.gridScroll{max-width:100%;overflow:auto}.cells{display:grid;gap:6px;width:max-content;min-width:100%}.cells button{width:auto;min-width:52px;padding:7px 3px;margin:0;font-size:.8rem;min-height:48px;line-height:1.3}.candidate{background:#7a54ab;color:#fff}.clear{background:#d9e9e2;color:#245744}.uncertain{background:#fae9cc;color:#754621}nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,640px);padding:8px 10px max(8px,env(safe-area-inset-bottom));border:1px solid #e6dfef;border-radius:20px 20px 0 0;background:white;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}nav button{margin:0;background:transparent;color:#5d526e;font-size:.85rem}nav button[aria-selected=true]{background:#eee5fb;color:#4e2b8a}[hidden]{display:none!important}</style><meta name="description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:title" content="Grade de inspeção florestal · Vértice Studio 795"><meta property="og:description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:url" content="https://verticelabs.me/studio/apps/795/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/795/"></head>
+<body><div style="max-width:720px;margin:8px auto;padding:0 16px;font:14px system-ui"><a href="/studio/casos/795/">← Conhecer o caso</a></div><main><header><span class="tag">Vértice Studio · SENAI #12673</span><h1>Dois sinais.<br>Inspeção consciente.</h1><p class="muted">Grade florestal inteiramente fictícia</p><span class="badge">795 · SIMULAÇÃO SEM CAMPO</span></header><p id="message" role="status" class="note">Demonstração fictícia carregada.</p>
+<section class="card" id="view"><h2>Um sinal × dois sinais</h2><p id="summary" class="muted"></p><div class="grid"><div class="stat"><strong id="base">—</strong><span>Cobertura com sinal A</span></div><div class="stat"><strong id="both">—</strong><span>Cobertura com consenso</span></div><div class="stat"><strong id="candidates">—</strong><span>Candidatas à inspeção</span></div><div class="stat"><strong id="uncertain">—</strong><span>Incertas · revisar</span></div></div><p id="interval" class="note"></p><h3>Grade de consenso</h3><p class="muted">C = candidata à inspeção humana · ? = incerta · B = dois escores abaixo do limiar. Toque uma célula para revisar seus dados fictícios.</p><div class="gridScroll"><div id="grid" class="cells"></div></div><h3>Comparação completa</h3><div id="compare"></div><p class="muted">Cobertura é a fração classificada, não acurácia. Intervalo de candidatas é limite lógico de contagem (não intervalo de confiança).</p></section>
+<section class="card" id="setup" hidden><h2>Editar grade fictícia</h2><form id="config"><div class="grid"><div><label for="rows">Linhas (1–20)</label><input id="rows" inputmode="numeric" required></div><div><label for="cols">Colunas (1–20)</label><input id="cols" inputmode="numeric" required></div></div><label for="threshold">Limiar de escore (1–1000)</label><input id="threshold" inputmode="numeric" required><button>Recalcular</button></form><h3>Registrar célula</h3><form id="cellForm"><div class="grid"><div><label for="row">Linha</label><input id="row" inputmode="numeric" required></div><div><label for="col">Coluna</label><input id="col" inputmode="numeric" required></div></div><label for="a">Escore fictício A (0–1000)</label><input id="a" inputmode="numeric"><label for="b">Escore fictício B (0–1000)</label><input id="b" inputmode="numeric"><button>Salvar dados sintéticos</button><button class="secondary" type="button" id="erase">Limpar registro da célula</button></form><p class="muted">Campo vazio = nenhum sinal. Salvar substitui explicitamente os dois escores da célula selecionada nesta simulação; não é histórico de campo.</p></section>
+<section class="card" id="data" hidden><h2>Fila de revisão humana</h2><p class="muted">Ordem de apresentação por regra sintética: candidatas primeiro, depois incertas. Não é rota, localização real, prioridade de segurança ou ordem de manutenção.</p><div id="queue" class="scroll"></div><button id="json" class="secondary">Exportar JSON completo</button><button id="csv" class="secondary">Exportar grade CSV</button><button id="reset" class="secondary">Restaurar exemplo</button><p class="muted">Dados somente nesta aba; exporte antes de fechar.</p></section>
+<aside class="note"><strong>Limites</strong><br>A e B são escores inventados, não dados de sensores/visão. Concordância não demonstra presença de vegetação nem qualidade do classificador. Escores abaixo do limiar não garantem área livre. Não há coordenadas reais, imagem, IA treinada, recomendação de corte, operação de equipamentos ou avaliação ambiental.</aside>
+</main><nav role="tablist"><button role="tab" aria-selected="true" data-tab="view">Visão</button><button role="tab" aria-selected="false" data-tab="setup">Registrar</button><button role="tab" aria-selected="false" data-tab="data">Dados</button></nav>
+<script>
+'use strict';
+const valid=(v,a,b)=>Number.isSafeInteger(v)&&v>=a&&v<=b;
+const check=(v,m)=>{if(!v)throw new TypeError(m)};
+const score=v=>v===null||valid(v,0,1000);
+function exact(obj,keys){return obj&&typeof obj==='object'&&!Array.isArray(obj)&&Reflect.ownKeys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k)&&Object.hasOwn(Object.getOwnPropertyDescriptor(obj,k),'value'))}
+function summarize(rows,cols,cells,threshold){
+ check(valid(rows,1,20)&&valid(cols,1,20),'Grade de 1 a 20 linhas/colunas');
+ check(valid(threshold,1,1000),'Limiar inteiro de 1 a 1000');
+ check(Array.isArray(cells)&&cells.length<=rows*cols,'Lista de células inválida');
+ const map=new Map();
+ for(const c of cells){
+  check(exact(c,['row','col','a','b'])&&valid(c.row,1,rows)&&valid(c.col,1,cols)&&score(c.a)&&score(c.b),'Célula inválida');
+  const key=c.row+':'+c.col;check(!map.has(key),'Célula duplicada');map.set(key,{a:c.a,b:c.b});
+ }
+ const output=[],inspectionOrder=[],base={candidate:0,clear:0,uncertain:0},cons={candidate:0,clear:0,uncertain:0};
+ for(let row=1;row<=rows;row++)for(let col=1;col<=cols;col++){
+  const {a,b}=map.get(row+':'+col)??{a:null,b:null};
+  const baseline=a===null?'uncertain':a>=threshold?'candidate':'clear';
+  let consensus,reason,scoreInterval=null;
+  if(a===null||b===null){consensus='uncertain';reason='missing'}
+  else{
+   scoreInterval={min:Math.min(a,b),max:Math.max(a,b)};
+   if((a>=threshold)===(b>=threshold)){consensus=a>=threshold?'candidate':'clear';reason='agreed'}
+   else{consensus='uncertain';reason='disagreement'}
+  }
+  base[baseline]++;cons[consensus]++;
+  output.push({row,col,a,b,baseline,consensus,reason,scoreInterval});
+  if(consensus!=='clear')inspectionOrder.push({row,col,reason,priority:consensus==='candidate'?1:2});
+ }
+ inspectionOrder.sort((a,b)=>a.priority-b.priority||a.row-b.row||a.col-b.col);
+ const total=rows*cols;
+ const report=x=>({...x,classified:x.candidate+x.clear,coverage:{numerator:x.candidate+x.clear,denominator:total},candidateInterval:{lower:x.candidate,upper:x.candidate+x.uncertain,denominator:total}});
+ return {rows,cols,threshold,total,baseline:report(base),consensus:report(cons),cells:output,inspectionOrder}
+}
+function demo(){return {rows:3,cols:3,threshold:500,cells:[{row:1,col:1,a:700,b:850},{row:1,col:2,a:800,b:200},{row:1,col:3,a:200,b:900},{row:2,col:1,a:100,b:200},{row:2,col:2,a:900,b:null},{row:2,col:3,a:null,b:900},{row:3,col:1,a:500,b:499},{row:3,col:3,a:0,b:0}]}}
+if(typeof module==='object'&&module.exports)module.exports={summarize,demo};
+
+const $=id=>document.getElementById(id);let state=demo();
+function msg(text,error=false){$('message').textContent=text;$('message').className=error?'error':'note'}
+function result(){return summarize(state.rows,state.cols,state.cells,state.threshold)}
+function row(parent,label,value){const d=document.createElement('div'),a=document.createElement('strong'),b=document.createElement('span');d.className='row';a.textContent=label;b.textContent=value;d.append(a,b);parent.append(d);return d}
+const names={candidate:'Candidata à inspeção',clear:'Ambos abaixo do limiar',uncertain:'Incerta'},reasons={agreed:'Sinais concordantes',missing:'Sinal ausente',disagreement:'Sinais discordantes'};
+const percent=x=>Math.round(1000*x.numerator/x.denominator)/10+'%';
+function tab(id){for(const btn of document.querySelectorAll('nav button')){const match=btn.dataset.tab===id;btn.setAttribute('aria-selected',String(match));$(btn.dataset.tab).hidden=!match}window.scrollTo(0,0)}
+function render(){const r=result(),a=r.baseline,b=r.consensus;
+$('summary').textContent=r.rows+' × '+r.cols+' células sem posição real · limiar '+r.threshold;
+$('base').textContent=percent(a.coverage);$('both').textContent=percent(b.coverage);$('candidates').textContent=b.candidate;$('uncertain').textContent=b.uncertain;
+$('interval').textContent='Contagem lógica de candidatas: '+b.candidateInterval.lower+' a '+b.candidateInterval.upper+' de '+r.total+' células, condicionada à regra de classificação e à resolução das incertas.';
+$('compare').replaceChildren();for(const [k,t] of [['candidate','Candidatas'],['clear','Abaixo do limiar'],['uncertain','Incertas'],['classified','Classificadas']])row($('compare'),t,a[k]+' → '+b[k]);
+row($('compare'),'Intervalo lógico baseline → consenso',a.candidateInterval.lower+'–'+a.candidateInterval.upper+' → '+b.candidateInterval.lower+'–'+b.candidateInterval.upper);
+$('grid').replaceChildren();$('grid').style.gridTemplateColumns='repeat('+r.cols+',minmax(52px,1fr))';
+for(const c of r.cells){const btn=document.createElement('button');btn.className=c.consensus;btn.textContent=c.row+':'+c.col+' '+({candidate:'C',clear:'B',uncertain:'?'})[c.consensus];btn.setAttribute('aria-label','Linha '+c.row+', coluna '+c.col+', '+names[c.consensus]);btn.onclick=()=>{$('row').value=c.row;$('col').value=c.col;$('a').value=c.a??'';$('b').value=c.b??'';tab('setup')};$('grid').append(btn)}
+$('queue').replaceChildren();for(const q of r.inspectionOrder)row($('queue'),'Grupo '+q.priority+' · '+q.row+':'+q.col,reasons[q.reason]);
+$('rows').value=r.rows;$('cols').value=r.cols;$('threshold').value=r.threshold;
+}
+function set(next){summarize(next.rows,next.cols,next.cells,next.threshold);state=next;render()}
+function number(id,optional=false){const v=String($(id).value).trim();if(optional&&v==='')return null;if(!/^\d+$/.test(v))throw Error('Informe número inteiro.');return Number(v)}
+$('config').onsubmit=e=>{e.preventDefault();try{set({...state,rows:number('rows'),cols:number('cols'),threshold:number('threshold')});msg('Grade atualizada.')}catch(error){msg(error.message+' Para reduzir a grade, limpe as células excedentes primeiro.',true)}};
+function coords(){const row=number('row'),col=number('col');if(!valid(row,1,state.rows)||!valid(col,1,state.cols))throw Error('Coordenada fictícia fora da grade');return {row,col}}
+$('cellForm').onsubmit=e=>{e.preventDefault();try{const {row,col}=coords(),c={row,col,a:number('a',true),b:number('b',true)};set({...state,cells:[...state.cells.filter(x=>x.row!==row||x.col!==col),c]});msg('Dados fictícios da célula atualizados.')}catch(error){msg(error.message,true)}};
+$('erase').onclick=()=>{try{const {row,col}=coords();set({...state,cells:state.cells.filter(x=>x.row!==row||x.col!==col)});$('a').value='';$('b').value='';msg('Registro removido; célula incerta por ausência.')}catch(error){msg(error.message,true)}};
+function save(format){const r=result();const content=format==='json'?JSON.stringify({synthetic:true,demand:12673,inputs:state,result:r},null,2):['synthetic,row,col,score_a,score_b,baseline,consensus,reason,score_min,score_max',...r.cells.map(c=>[true,c.row,c.col,c.a??'',c.b??'',c.baseline,c.consensus,c.reason,c.scoreInterval?.min??'',c.scoreInterval?.max??''].join(','))].join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:format==='json'?'application/json':'text/csv;charset=utf-8'}));a.href=url;a.download='vertice-12673-simulacao.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Exportação '+format.toUpperCase()+' preparada.')}
+$('json').onclick=()=>save('json');$('csv').onclick=()=>save('csv');$('reset').onclick=()=>{if(confirm('Descartar cenário atual e restaurar exemplo?')){set(demo());for(const id of ['row','col','a','b'])$(id).value='';msg('Exemplo restaurado.')}};
+for(const btn of document.querySelectorAll('nav button'))btn.onclick=()=>tab(btn.dataset.tab);
+render();
+</script></body></html>
