@@ -84,3 +84,51 @@ test('rejects unexpected fields, unrecognized types and non-data accessors', () 
   const accessor = { ...q, get eventId() { throw new Error('should not run'); } };
   assert.throws(() => report(accessor), /Invalid event field/);
 });
+
+test('rejects accessor and missing own slots without invoking getters and reports each index', () => {
+  let reads = 0;
+  const atZero = [];
+  Object.defineProperty(atZero, '0', { get() { reads += 1; return q; } });
+  atZero.length = 1;
+  assert.throws(() => summarize('LAB', atZero), (error) => error instanceof TypeError && error.eventIndex === 0);
+  const atOne = [q];
+  Object.defineProperty(atOne, '1', { get() { reads += 1; return s; } });
+  atOne.length = 2;
+  assert.throws(() => summarize('LAB', atOne), (error) => error instanceof TypeError && error.eventIndex === 1);
+  assert.equal(reads, 0);
+});
+
+test('rejects holes and inherited getter slots without invoking getters', () => {
+  let reads = 0;
+  const sparse = [q, , s];
+  assert.throws(() => summarize('LAB', sparse), (error) => error instanceof TypeError && error.eventIndex === 1);
+  const prototype = Object.create(Array.prototype);
+  Object.defineProperty(prototype, '1', { get() { reads += 1; return s; } });
+  const inherited = [q, undefined];
+  delete inherited[1];
+  Object.setPrototypeOf(inherited, prototype);
+  inherited.length = 2;
+  assert.throws(() => summarize('LAB', inherited), (error) => error instanceof TypeError && error.eventIndex === 1);
+  assert.equal(reads, 0);
+});
+
+test('ignores overridden entries and iterator on empty and nonempty arrays', () => {
+  let calls = 0;
+  const empty = [];
+  Object.defineProperty(empty, 'entries', { value() { calls += 1; throw new Error('entries'); } });
+  Object.defineProperty(empty, Symbol.iterator, { value() { calls += 1; throw new Error('iterator'); } });
+  assert.deepEqual(summarize('LAB', empty), report());
+  const nonempty = [q];
+  Object.defineProperty(nonempty, 'entries', { value() { calls += 1; throw new Error('entries'); } });
+  Object.defineProperty(nonempty, Symbol.iterator, { value() { calls += 1; throw new Error('iterator'); } });
+  assert.deepEqual(summarize('LAB', nonempty), report(q));
+  assert.equal(calls, 0);
+});
+
+test('accepts frozen arrays and replay through own index descriptors', () => {
+  const batch = Object.freeze([q, { ...q }]);
+  const out = summarize('LAB', batch);
+  assert.equal(out.acceptedCount, 1);
+  assert.equal(out.replayedCount, 1);
+  assert.deepEqual(out, report(q, { ...q }));
+});

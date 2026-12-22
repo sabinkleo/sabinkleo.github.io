@@ -56,7 +56,17 @@ export function summarizeEventLedger(scopeId, batch) {
 
   const events = new Map();
   let replayedCount = 0;
-  for (const [sourceIndex, raw] of batch.entries()) {
+  for (let sourceIndex = 0; sourceIndex < batch.length; sourceIndex += 1) {
+    let descriptor;
+    try {
+      descriptor = Object.getOwnPropertyDescriptor(batch, String(sourceIndex));
+      if (!descriptor || !Object.hasOwn(descriptor, 'value')) {
+        throw new TypeError('Invalid event array slot');
+      }
+    } catch (error) {
+      throw eventError(error, sourceIndex);
+    }
+    const raw = descriptor.value;
     let e;
     try {
       e = { ...normalize(raw, scopeId), sourceIndex };
