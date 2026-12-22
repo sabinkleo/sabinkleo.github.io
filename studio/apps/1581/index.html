@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vértice | Saldo de comprimentos</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#282238;background:#f8f7fc;font-size:16px; color-scheme:light}
+*{box-sizing:border-box} body{margin:0} main{max-width:550px;margin:auto;padding:20px 16px 96px} header{display:flex;justify-content:space-between;align-items:center;gap:10px}.mark{font-weight:800;letter-spacing:.1em;font-size:13px}.tag{font-size:11px;color:#625475;background:#eee8fa;padding:7px 10px;border-radius:999px} h1{font-size:31px;letter-spacing:-1.3px;line-height:1.07;margin:22px 0 8px} h2{font-size:20px;letter-spacing:-.4px;margin:0 0 12px} p{line-height:1.5;margin:8px 0;color:#5b5369;font-size:14px} .card{background:white;border:1px solid #eae5f3;border-radius:22px;box-shadow:0 8px 24px #4938750a;padding:18px;margin-top:16px;overflow-wrap:anywhere}.hero{background:#ebe3fb;border-color:#ded2f2}.label{font-size:12px;color:#625475;font-weight:700;text-transform:uppercase;letter-spacing:.06em}.big{font-size:34px;font-weight:800;letter-spacing:-1px;margin:8px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.metric{background:#f7f4fc;border-radius:14px;padding:13px;min-width:0}.metric strong{display:block;font-size:23px;overflow-wrap:anywhere}.small{font-size:12px;color:#6c627b}.status-shortage{color:#a02334}.status-incomplete{color:#775110}.status-sufficient{color:#245e40} .pill{display:inline-block;padding:6px 10px;background:#f4effa;border-radius:100px;font-weight:700;font-size:12px}label{display:block;margin:14px 0 8px;font-weight:650;font-size:14px}input:not([type=checkbox]){width:100%;font:inherit;border:1px solid #d9d1e5;border-radius:13px;padding:13px;background:#faf9fe;color:#252032}input:focus,button:focus-visible{outline:3px solid #9662db;outline-offset:2px} .check{display:flex;gap:9px;align-items:center;font-weight:400}.check input{width:19px;height:19px}button{border:0;font:inherit;border-radius:13px;padding:13px;min-height:46px;background:#e9e0fa;color:#452d68;font-weight:700;cursor:pointer}button.primary{background:#5e3e91;color:white;width:100%;margin-top:14px}button:disabled{opacity:.45;cursor:not-allowed} .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row button{flex:1} .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);max-width:550px;width:100%;display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e4dcef}.nav button{background:none;flex:1;font-size:14px;padding:10px 6px}.nav button[aria-selected=true]{background:#eae0fa;color:#432c66}.line{display:flex;justify-content:space-between;border-bottom:1px solid #eee9f6;padding:11px 0;gap:12px;font-size:14px}.line strong{min-width:0;overflow-wrap:anywhere}.line span{text-align:right;white-space:nowrap}.notice{border-left:3px solid #8767b4;padding:9px 12px;background:#f1eaf9;border-radius:8px}.error{border-left-color:#9e2c40;color:#9e2c40;background:#ffeff2}.sr{position:absolute;clip:rect(0,0,0,0)}
+</style>
+<meta name="description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:title" content="Vértice | Saldo de comprimentos"><meta property="og:description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:url" content="https://verticelabs.me/studio/apps/1581/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/1581/"></head>
+<body><div style="max-width:740px;margin:8px auto;padding:0 16px;font:14px system-ui"><a href="/studio/casos/1581/">← Conhecer o caso</a></div><main>
+<header><span class="mark">VÉRTICE LABS</span><span class="tag">1581 · #13745</span></header>
+<h1>Saldo de comprimentos</h1><p>Comparação sintética de estoque e trechos. Não é um projeto de instalação.</p>
+<p class="notice" id="message" role="status" aria-live="polite">Planilha local · use em uma única aba.</p>
+<section id="visao"><div class="card hero"><span class="label">Decisão conservadora</span><div id="decision" class="big">—</div><p id="explain"></p></div>
+<div class="card"><h2>Resumo de material</h2><div class="grid">
+<div class="metric"><small class="small">Comprimento conhecido</small><strong id="known">—</strong></div><div class="metric"><small class="small">Estoque informado</small><strong id="available">—</strong></div>
+<div class="metric"><small class="small">Trechos não medidos</small><strong id="unknown">—</strong></div><div class="metric"><small class="small">Déficit mínimo</small><strong id="deficit">—</strong></div></div><p id="remaining"></p><p id="counts"></p></div>
+<div class="card"><h2>Comparação</h2><p><span class="label">Baseline que ignora lacunas</span><br><strong id="baseline">—</strong></p><p><span class="label">Método Vértice</span><br><strong id="conservative">—</strong></p><p>Um comprimento desconhecido nunca é tratado como zero.</p></div></section>
+<section id="registrar" hidden><div class="card"><h2>Adicionar registro</h2><form id="add"><label for="segid">Identificador (até 64 caracteres)</label><input id="segid" maxlength="64" required pattern="[A-Za-z0-9_\-]+" autocomplete="off" placeholder="T-004"><label for="length">Comprimento (mm inteiros)</label><input id="length" inputmode="numeric" type="text" placeholder="10000" required><label class="check"><input id="unmeasured" type="checkbox"> Comprimento ainda desconhecido</label><button class="primary" id="addbutton" type="submit">Registrar trecho</button></form><p>O mesmo ID com o mesmo valor não aumenta o total. Um valor divergente é recusado.</p></div>
+<div class="card"><h2>Estoque</h2><form id="stockform"><label for="stock">Estoque disponível (mm inteiros)</label><input id="stock" type="text" inputmode="numeric" required><button id="stockbutton" class="primary">Atualizar estoque</button></form></div></section>
+<section id="dados" hidden><div class="card"><h2>Trechos registrados</h2><div id="segments"></div></div><div class="card"><h2>Arquivo local</h2><p>Os registros ficam neste navegador. Nenhum dado é transferido.</p><div class="row"><button id="json">JSON</button><button id="csv">CSV</button></div><p id="storage"></p><button id="reset" type="button">Restaurar demo</button><p>Restaurar substitui os dados locais deste módulo, inclusive dados corrompidos.</p></div></section>
+<nav class="nav" aria-label="Telas"><button data-tab="visao" aria-selected="true" type="button">Visão</button><button data-tab="registrar" aria-selected="false" type="button">Registrar</button><button data-tab="dados" aria-selected="false" type="button">Dados</button></nav>
+</main>
+<script>
+"use strict";
+/** SENAI #13745: estimativa sintética de balanço de comprimentos em mm. */
+function summarize(segments, availableMm) {
+  if (!Array.isArray(segments) || segments.length > 10000)
+    throw new TypeError("segments deve ser lista com até 10.000 registros");
+  if (!Number.isSafeInteger(availableMm) || availableMm < 0 || availableMm > 1000000000000)
+    throw new RangeError("availableMm fora do intervalo inteiro permitido");
+  const readings = new Map();
+  for (let i = 0; i < segments.length; i++) {
+    const r = segments[i];
+    if (!r || typeof r !== "object" || Array.isArray(r) ||
+        (Object.getPrototypeOf(r) !== Object.prototype && Object.getPrototypeOf(r) !== null))
+      throw new TypeError("Registro inválido");
+    const keys = Reflect.ownKeys(r);
+    if (keys.length !== 2 || !keys.includes("id") || !keys.includes("lengthMm"))
+      throw new TypeError("Registro deve conter exatamente id e lengthMm");
+    const idField = Object.getOwnPropertyDescriptor(r, "id");
+    const lengthField = Object.getOwnPropertyDescriptor(r, "lengthMm");
+    if (!("value" in idField) || !("value" in lengthField)) throw new TypeError("Registro inválido");
+    const {value: id} = idField;
+    const {value: lengthMm} = lengthField;
+    if (typeof id !== "string" || !/^[A-Za-z0-9_-]{1,64}$/.test(id))
+      throw new TypeError("ID inválido");
+    if (lengthMm !== null && (!Number.isSafeInteger(lengthMm) || lengthMm < 0 || lengthMm > 100000000))
+      throw new RangeError("lengthMm fora do intervalo inteiro permitido");
+    if (readings.has(id)) {
+      if (readings.get(id) !== lengthMm) throw new Error("Conflito de medições para o mesmo ID");
+    } else readings.set(id, lengthMm);
+  }
+  let knownLengthMm = 0, unknownSegments = 0;
+  for (const length of readings.values()) {
+    if (length === null) unknownSegments++;
+    else knownLengthMm += length;
+  }
+  const uniqueSegments = readings.size;
+  const duplicates = segments.length - uniqueSegments;
+  const minimumDeficitMm = Math.max(0, knownLengthMm - availableMm);
+  const remainingKnownMm = Math.max(0, availableMm - knownLengthMm);
+  const status = minimumDeficitMm > 0 ? "shortage" : unknownSegments > 0 ? "incomplete" : "sufficient";
+  return { knownLengthMm, unknownSegments, uniqueSegments, duplicates, availableMm,
+    minimumDeficitMm, remainingKnownMm, status };
+}
+if (typeof module !== "undefined" && module.exports) module.exports = { summarize };
+</script>
+<script>
+"use strict";
+const KEY="vertice.quantic.13745.v1", by=id=>document.getElementById(id);
+const demo=()=>({segments:[{id:"T-001",lengthMm:20000},{id:"T-002",lengthMm:30000},{id:"T-003",lengthMm:null}],availableMm:60000});
+let state=null, snapshot=null, storageError=false;
+const names={shortage:"Estoque insuficiente",incomplete:"Dados incompletos",sufficient:"Saldo suficiente"};
+const desc={shortage:"Os comprimentos conhecidos já excedem o estoque informado.",incomplete:"Ainda faltam medidas; o saldo conhecido não comprova suficiência.",sufficient:"O estoque cobre todos os comprimentos registrados e conhecidos."};
+const fmt=n=>(n/1000).toLocaleString("pt-BR",{maximumFractionDigits:3})+" m";
+function msg(t,error=false){by("message").textContent=t;by("message").className="notice"+(error?" error":"")}
+function valid(x){if(!x||typeof x!=="object"||Array.isArray(x)||Object.keys(x).sort().join(",")!=="availableMm,segments")throw Error("Estrutura inválida");summarize(x.segments,x.availableMm);return x;}
+function load(){try{snapshot=localStorage.getItem(KEY);state=valid(snapshot===null?demo():JSON.parse(snapshot));storageError=false;msg("Planilha local · use em uma única aba.");}catch(e){state=null;storageError=true;msg("Dados locais indisponíveis ou corrompidos. Exporte nada; restaure a demo para substituir o registro.",true);}render();}
+function save(next,reset=false){try{valid(next);if(!reset&&(storageError||!state))throw Error("Registro local indisponível");if(localStorage.getItem(KEY)!==snapshot&&!reset)throw Error("Outra aba alterou os dados; recarregue antes de registrar");const raw=JSON.stringify(next);localStorage.setItem(KEY,raw);if(localStorage.getItem(KEY)!==raw)throw Error("Falha ao conferir a gravação");state=next;snapshot=raw;storageError=false;render();return true;}catch(e){msg("Registro recusado: "+e.message,true);return false;}}
+function clear(el){while(el.firstChild)el.removeChild(el.firstChild);}
+function render(){for(const x of ["addbutton","stockbutton","json","csv"])by(x).disabled=!state;by("storage").textContent=storageError?"Registro inválido: operações bloqueadas.":"Exportação inclui registros criados nesta aba.";clear(by("segments"));
+ if(!state){for(const id of ["decision","explain","known","available","unknown","deficit","remaining","counts","baseline","conservative"])by(id).textContent="—";by("decision").className="big";return;}
+ const s=summarize(state.segments,state.availableMm);
+ for(const [id,value] of Object.entries({decision:names[s.status],explain:desc[s.status],known:fmt(s.knownLengthMm),available:fmt(s.availableMm),unknown:String(s.unknownSegments),deficit:fmt(s.minimumDeficitMm),remaining:"Saldo sobre conhecidos: "+fmt(s.remainingKnownMm),counts:s.uniqueSegments+" trechos únicos · "+s.duplicates+" duplicatas idênticas",baseline:s.minimumDeficitMm>0?"Insuficiente":"Suficiente (ignora lacunas)",conservative:names[s.status]}))by(id).textContent=value;
+ by("decision").className="big status-"+s.status;by("stock").value=String(state.availableMm);
+ const seen=new Set();for(const seg of state.segments){if(seen.has(seg.id))continue;seen.add(seg.id);const line=document.createElement("div"),strong=document.createElement("strong"),span=document.createElement("span");line.className="line";strong.textContent=seg.id;span.textContent=seg.lengthMm===null?"Não medido":fmt(seg.lengthMm);line.append(strong,span);by("segments").append(line);}
+ if(!seen.size)by("segments").textContent="Nenhum trecho registrado.";
+}
+function parseIntExact(value){if(!/^\d+$/.test(value))throw Error("Informe um número inteiro não negativo em milímetros");const n=Number(value);if(!Number.isSafeInteger(n))throw Error("Valor excede o limite de inteiros seguros");return n;}
+function toggleUnknown(){by("length").disabled=by("unmeasured").checked;by("length").required=!by("unmeasured").checked;}
+by("unmeasured").addEventListener("change",toggleUnknown);
+by("add").addEventListener("submit",e=>{e.preventDefault();if(!state)return;try{const seg={id:by("segid").value,lengthMm:by("unmeasured").checked?null:parseIntExact(by("length").value)};const next={segments:[...state.segments,seg],availableMm:state.availableMm};if(save(next)){by("add").reset();toggleUnknown();msg("Registro salvo. Duplicatas idênticas não aumentam o total.");}}catch(err){msg("Registro recusado: "+err.message,true);}});
+by("stockform").addEventListener("submit",e=>{e.preventDefault();if(!state)return;try{if(save({segments:state.segments,availableMm:parseIntExact(by("stock").value)}))msg("Estoque atualizado.");}catch(err){msg("Estoque recusado: "+err.message,true);}});
+for(const b of document.querySelectorAll("[data-tab]"))b.addEventListener("click",()=>{for(const c of document.querySelectorAll("[data-tab]")){const on=c===b;c.setAttribute("aria-selected",String(on));by(c.dataset.tab).hidden=!on;}});
+function download(kind){if(!state)return;let body,type;if(kind==="json"){body=JSON.stringify({schema:"vertice.13745.v1",data:state,summary:summarize(state.segments,state.availableMm)},null,2);type="application/json";}else{body="id,length_mm,status\r\n"+state.segments.map(r=>(r.id.startsWith("-")?"'":"")+r.id+","+(r.lengthMm===null?"":r.lengthMm)+","+(r.lengthMm===null?"unknown":"known")).join("\r\n")+"\r\n";type="text/csv;charset=utf-8";}const url=URL.createObjectURL(new Blob([body],{type})),a=document.createElement("a");a.href=url;a.download="vertice-13745."+kind;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+by("json").addEventListener("click",()=>download("json"));by("csv").addEventListener("click",()=>download("csv"));
+by("reset").addEventListener("click",()=>{if(confirm("Substituir os dados locais desta ferramenta pelos dados fictícios da demo?")&&save(demo(),true))msg("Demo restaurada.");});
+window.addEventListener("storage",e=>{if(e.key===KEY||e.key===null)load();});
+load();
+</script></body></html>

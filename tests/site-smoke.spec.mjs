@@ -1001,7 +1001,7 @@ test('The catalog audit remains reachable and corrects its sample records', asyn
 
 test('Vértice Studio: mobile app routes, short cases and tabs', async ({page}) => {
   await page.setViewportSize({width:360,height:800});
-  for (const route of ['/studio/','/studio/casos/001/','/studio/casos/002/','/studio/casos/003/','/studio/casos/004/','/studio/casos/005/','/studio/casos/006/','/studio/apps/001/','/studio/apps/002/','/studio/apps/003/','/studio/apps/004/','/studio/apps/005/','/studio/apps/006/']) {
+  for (const route of ['/studio/','/studio/casos/001/','/studio/casos/002/','/studio/casos/003/','/studio/casos/004/','/studio/casos/005/','/studio/casos/006/','/studio/apps/001/','/studio/apps/002/','/studio/apps/003/','/studio/apps/004/','/studio/apps/005/','/studio/apps/006/','/studio/apps/007/','/studio/casos/007/','/studio/apps/791/','/studio/casos/791/','/studio/apps/1581/','/studio/casos/1581/']) {
     const errors=[];const listener=e=>errors.push(e.message);page.on('pageerror',listener);
     const response=await page.goto(origin+route,{waitUntil:'domcontentloaded'});
     expect(response?.status(),route).toBe(200);
@@ -1031,4 +1031,30 @@ test('Vértice Studio JTEKT and I9TMG interact on mobile', async ({page}) => {
   await expect(page.locator('#pane-reserve')).toBeVisible();
   await page.locator('#tab-data').click();
   await expect(page.locator('#pane-data')).toBeVisible();
+});
+
+test('Vértice Studio: três frentes aceitas em app móvel', async ({page}) => {
+  await page.setViewportSize({width:360,height:800});
+  await page.goto(origin+'/studio/apps/007/');
+  await expect(page.locator('#bundles')).toHaveText('2');
+  await expect(page.locator('#remainder')).toHaveText('3');
+  await page.locator('#tab-register').click();
+  await page.locator('#reading-id').fill('SIM-QA007');
+  await page.locator('#reading-state').selectOption('confirmed');
+  await page.locator('#submit').click();
+  await page.locator('#tab-overview').click();
+  await expect(page.locator('#confirmed')).toHaveText('44');
+  await page.goto(origin+'/studio/apps/791/');
+  await expect(page.locator('#agreed')).toHaveText('2');
+  await expect(page.locator('#incomplete')).toHaveText('1');
+  await page.locator('#tolerance').fill('400');
+  await page.locator('#saveTolerance').click();
+  await expect(page.locator('#agreed')).toHaveText('3');
+  await page.goto(origin+'/studio/apps/1581/');
+  await expect(page.locator('#decision')).toHaveText('Dados incompletos');
+  await page.locator('button[data-tab="registrar"]').click();
+  await page.locator('#stock').fill('40000');
+  await page.locator('#stockbutton').click();
+  await page.locator('button[data-tab="visao"]').click();
+  await expect(page.locator('#decision')).toHaveText('Estoque insuficiente');
 });
