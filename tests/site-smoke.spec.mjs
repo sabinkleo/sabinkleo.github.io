@@ -1125,3 +1125,28 @@ test('Diário: perdas, peça padrão, inspeção, reposição e parada',async({p
  await area('stop');await page.fill('#cause','Desgaste');await page.fill('#job','Troca');await page.fill('#duration','60');await page.fill('#cost','20');await save('OS2');
  await expect(summary).toContainText('60 min · R$ 20');
 });
+
+test('Diário: 1000 conjuntos de limites por função sem gravação',async({page})=>{
+  await page.goto(origin+'/studio/oficina/diario/');
+  const failures=await page.evaluate(()=>{
+    const failed=[];
+    for(let i=0;i<1000;i++){
+      const row={code:'TEST',ref:'TEST-'+i};
+      const previous={...row,mode:'stock',action:'Entrada',qty:i};
+      let rejected=false;
+      try{evaluateEvent([previous],{...previous,action:'Saída',qty:i+1})}
+      catch(e){rejected=e.message.includes('Saldo insuficiente')}
+      if(!rejected)failed.push(['negative stock',i]);
+      const standard={...row,mode:'piece',stage:'Especificação',color:'R01',width:i+1,height:i+100};
+      const message=evaluateEvent([standard],{...standard,stage:'Corte',width:i+2});
+      if(!message.includes('largura'))failed.push(['width',i]);
+      if(standard.width!==1+i)failed.push(['mutation',i]);
+      const reading={...row,mode:'read',value:i/10-50,low:-15,high:23,margin:2,unit:'mm'};
+      const expected=(i<330||i>750)?'Fora':i>=370&&i<=710?'Dentro':'Inconclusivo';
+      if(!evaluateEvent([],reading).startsWith(expected))failed.push(['bounds',i]);
+      if(pending([{...row,action:'Abrir ordem'},{...row,action:'Concluir ordem'}]).length)failed.push(['pending',i]);
+    }
+    return failed;
+  });
+  expect(failures).toEqual([]);
+});
