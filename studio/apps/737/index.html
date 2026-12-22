@@ -1,0 +1,183 @@
+<!doctype html><html lang="pt-BR"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Intervenções por ativo | Vértice Studio</title><meta name="description" content="Um relatório global mistura máquinas. Separe os códigos e repita a referência da ordem ao registrar a parada. Consulte pendências na área de manutenção."><meta property="og:title" content="Intervenções por ativo | Vértice Studio"><meta property="og:description" content="Intervenções por ativo"><meta property="og:url" content="https://verticelabs.me/studio/apps/737/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/737/">
+<style>p{overflow-wrap:anywhere}button:disabled{opacity:.55}output,h2{overflow-wrap:anywhere}*{box-sizing:border-box}body{margin:auto;max-width:690px;background:#f5f4fb;color:#221d39;font:16px/1.45 system-ui;padding:20px}header,b{color:#5432ad}header{font-weight:750;letter-spacing:.11em;font-size:12px}h1{letter-spacing:-1px;margin:12px 0;font-size:30px;line-height:1.15}h2{font-size:20px}button,input,select{font:inherit;border-radius:13px;border:1px solid #d6cfea;padding:12px;background:white;color:inherit;width:100%;margin:4px 0;min-width:0}button{cursor:pointer;text-align:left}nav{display:flex;gap:6px;overflow:auto}nav button{width:auto}button:hover,.on,#save{background:#5730ad;color:white}section{padding:18px;border-radius:22px;background:white;margin:14px 0}output{display:block;background:#eee9ff;color:#401f8a;padding:16px;border-radius:14px;font-weight:650;margin:14px 0;white-space:pre-line}small{display:block;color:#605974}label{display:block;margin:9px 0}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}#list{max-height:320px;overflow:auto}summary{cursor:pointer}#save{text-align:center}p{margin:10px 0}</style>
+</head><body><header><a href="/studio/oficina/">← OFICINA</a>　 /　 ESTUDO 737</header>
+<main><h1>Intervenções por ativo</h1><p>Um relatório global mistura máquinas. Separe os códigos e repita a referência da ordem ao registrar a parada. Consulte pendências na área de manutenção.</p><details><summary>Exemplo guiado</summary><p>No ativo A, uma falha de alimentação com 18 min de parada custa R$ 45. Uma intervenção no ativo B não altera esse total.</p><a href="/studio/casos/737/">Conhecer o caso</a></details><small>Demonstração com dados fictícios. Os registros ficam neste navegador. Use um código por material, equipamento ou ponto de leitura. Não inclua dados pessoais.</small>
+<section>
+<label>Área<select id="mode"><option value="stop">Falha e intervenção</option><option value="service">Manutenção</option></select></label>
+<label>Código do item ou equipamento<input id="code" maxlength="36" value="ATIVO-01" autocomplete="off"></label>
+<p id="advice"></p><output id="summary" aria-live="polite"></output>
+<form id="event">
+<div id="controls"></div>
+<label>Referência do lote ou ordem<input id="ref" maxlength="60" required></label>
+<button id="save">Registrar</button>
+</form>
+<p id="feedback" role="status"></p>
+</section>
+<section><h2>Histórico do código</h2>
+<button id="export">Exportar histórico JSON</button>
+<div id="historyList"></div></section>
+<small>Simulação local de um operador. Sem sincronização, sensores ou comando de máquinas. A limpeza dos dados do navegador remove os registros. Exporte para preservar o histórico.</small></main>
+<script>
+const $=id=>document.getElementById(id)
+const fmt=value=>value.toLocaleString('pt-BR',{maximumFractionDigits:6})
+const storageKey='vertice.estudo.737.v1'
+const guidance={
+ loss:'Registre a massa descartada uma vez por ocorrência. Selecione onde ocorreu a perda e sua causa observada. Use a referência do lote.',
+ piece:'Use um código único para cada peça. No primeiro registro, copie a especificação da ordem. Depois, confira as mesmas medidas e o código de cor em cada setor. Uma divergência fica registrada e não altera o padrão.',
+ inspect:'Compare com a peça-padrão e a ficha vigente. Selecione a área na grade, registre a anomalia e apresente o relatório ao líder e à qualidade. O sistema não envia mensagens nem autoriza liberação.',
+ flow:'Use o mesmo código de componente e referência de lote em todas as etapas. O histórico indica a última localização informada.',
+ minimum:'Cadastre o saldo mínimo do item. Volte a Estoque para acompanhar o aviso após cada movimento.',
+ stop:'Use o código da máquina e a referência da intervenção. Registre apenas períodos sem sobreposição. Consulte o histórico para comparar causas e custos.',
+ read:'Use limites fornecidos pelo responsável pelo processo. Sem acionamento automático.',
+ stock:'Registre as entradas e saídas em unidades inteiras. Para receber avisos, defina o limite de estoque com o mesmo código.',
+ service:'Para encerrar, informe a referência da ordem aberta neste equipamento.'
+}
+const fields={
+ loss:[['stage','Etapa',['Extrusão','Impressão','Corte','Solda','Embalagem','Outra']],['cause','Causa',['Ajuste inicial','Apara','Dimensão','Matéria-prima','Falha de processo','Em investigação']],['mass','Perda em kg','number']],
+ piece:[['stage','Setor',['Especificação','Corte','Acabamento','Montagem','Expedição']],['color','Código de cor','text'],['width','Largura em mm','number'],['height','Comprimento em mm','number']],
+ inspect:[['revision','Ficha e revisão','text'],['zone','Área da peça vista de frente',['A1','A2','A3','B1','B2','B3','C1','C2','C3']],['defect','Observação',['Sem anomalia visível','Rebarba','Mancha','Trinca','Deformação','Outro desvio']]],
+ flow:[['stage','Etapa',['Corte','Dobra','Separação','Montagem','Etiquetagem','Revisão','Embalagem','Bipagem','Expedição']],['place','Endereço físico','text'],['qty','Peças','number']],
+ minimum:[['threshold','Saldo mínimo em unidades','number']],
+ stop:[['cause','Falha observada','text'],['job','Intervenção','text'],['duration','Minutos parados','number'],['cost','Custo em R$','number']],
+
+ stock:[['action','Movimento',['Entrada','Saída']],['qty','Quantidade inteira','number']],
+ service:[['action','Evento',['Abrir ordem','Concluir ordem']],['due','Data prevista','date'],['job','Serviço fictício','text']],
+ read:[['unit','Unidade',['°C','mm','kg','bar','mm/s','%']],['low','Limite inferior','number'],['high','Limite superior','number'],['value','Leitura','number'],['margin','Incerteza absoluta','number']]
+}
+function check(ok,message){if(!ok)throw new Error(message)}
+function balance(rows){return rows.reduce((sum,r)=>sum+(r.action==='Entrada'?r.qty:-r.qty),0)}
+function pending(rows){return rows.filter(r=>r.action==='Abrir ordem'&&!rows.some(x=>x.ref===r.ref&&x.action==='Concluir ordem'))}
+function evaluateEvent(rows,r){
+ check(r.code&&r.ref,'Informe o código e a referência.')
+ const positive=x=>Number.isFinite(x)&&x>=0.000001&&x<=1e9
+ if(r.mode==='minimum'){
+  check(Number.isSafeInteger(r.threshold)&&r.threshold>=0&&r.threshold<=1e9,'Informe um limite inteiro não negativo.')
+  return 'Mínimo '+r.threshold+' un.'
+ }
+ if(r.mode==='stop'){
+  check(r.cause&&r.job&&positive(r.duration)&&(r.cost===0||positive(r.cost)),'Revise a causa, a intervenção, o tempo e o custo.')
+  return r.cause+' · '+r.job+' · '+fmt(r.duration)+' min · R$ '+fmt(r.cost)
+ }
+ if(r.mode==='loss'){
+  check(positive(r.mass),'A massa deve ser positiva.')
+  return r.stage+' · '+r.cause+' · '+fmt(r.mass)+' kg'
+ }
+ if(r.mode==='piece'){
+  r.color=r.color.trim().toUpperCase()
+  check(r.color&&positive(r.width)&&positive(r.height),'Informe cor e medidas positivas.')
+  const spec=rows[0]
+  check(spec?r.stage!=='Especificação':r.stage==='Especificação','Cadastre uma única especificação por peça.')
+  if(spec)check(spec.ref===r.ref,'Referência diferente da ordem original.')
+  const problems=spec?['color','width','height'].filter(k=>r[k]!==spec[k]).map(k=>({color:'cor',width:'largura',height:'comprimento'})[k]):[]
+  r.matches=!problems.length
+  return r.stage+' · '+r.color+' · '+r.width+' × '+r.height+' mm · '+(!spec?'Padrão':r.matches?'Conferido':'Divergência em '+problems.join(', '))
+ }
+ if(r.mode==='inspect'){
+  check(r.revision,'Informe a revisão da ficha.')
+  return r.revision+' · '+r.zone+' · '+r.defect+(r.defect.startsWith('Sem ')?'':' · apresentar ao líder e à qualidade')
+ }
+ if(r.mode==='flow'){
+  check(r.place&&Number.isSafeInteger(r.qty)&&r.qty>0&&r.qty<=1e9,'Informe endereço e quantidade inteira positiva.')
+  return r.ref+' · '+r.stage+' · '+r.place+' · '+r.qty+' un.'
+ }
+ if(r.mode==='stock'){
+  check(Number.isSafeInteger(r.qty)&&r.qty>0&&r.qty<=1e9,'Use uma quantidade inteira entre 1 e 1 bilhão.')
+  const next=balance([...rows,r])
+  check(next>=0,'Saldo insuficiente. Movimento não registrado.')
+  return r.action+' · '+fmt(r.qty)+' un. · saldo '+fmt(next)
+ }
+ if(r.mode==='service'){
+  if(r.action==='Abrir ordem'){
+   check(!rows.some(x=>x.ref===r.ref),'Ordem já registrada. Use outra referência.')
+   check(r.job&&/^\d{4}-\d{2}-\d{2}$/.test(r.due),'Preencha serviço e data prevista.')
+   return r.job+' · prevista para '+r.due.split('-').reverse().join('/')
+  }
+  check(pending(rows).some(x=>x.ref===r.ref),'Ordem ausente ou já encerrada.')
+  return 'Ordem concluída'
+ }
+ check([r.low,r.high,r.value,r.margin].every(x=>Number.isFinite(x)&&Math.abs(x)<=1e9),'Preencha todas as medidas.')
+ check(r.low<r.high&&r.margin>=0,'Revise os limites e a incerteza.')
+ check(!rows.length||rows[0].unit===r.unit,'Use outro código para mudar a unidade.')
+ const min=r.value-r.margin,max=r.value+r.margin
+ const state=max<r.low||min>r.high?'Fora da faixa':min<r.low||max>r.high?'Inconclusivo':'Dentro da faixa'
+ return state+' · '+fmt(r.value)+' ± '+fmt(r.margin)+' '+r.unit+' · faixa '+fmt(r.low)+' a '+fmt(r.high)
+}
+function nowDay(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function scope(){return {mode:$('mode').value,code:$('code').value.trim().toUpperCase()}}
+function loadRows(){
+ const rows=JSON.parse(localStorage.getItem(storageKey)||'[]')
+ check(Array.isArray(rows),'Histórico indisponível.')
+ return rows
+}
+function filterRows(rows){const {code,mode}=scope();return rows.filter(x=>x.code===code&&x.mode===mode)}
+function render(){
+ $('historyList').replaceChildren()
+ $('feedback').textContent=''
+ $('export').disabled=true
+ try{
+  const rows=filterRows(loadRows()),{mode}=scope(),open=pending(rows)
+  $('summary').textContent=mode==='stock'?'Saldo · '+fmt(balance(rows))+' un.':mode==='service'?open.length+' abertas · '+open.filter(x=>x.due<nowDay()).length+' atrasadas':rows.length?'Última · '+rows.at(-1).result:'Sem leituras'
+  if(mode==='stock'){
+   const min=loadRows().filter(x=>x.code===scope().code&&x.mode==='minimum').at(-1)
+   if(min)$('summary').textContent+=' · mínimo '+min.threshold+(balance(rows)<=min.threshold?' · repor':' · acima do mínimo')
+  }
+  if(!['stock','service','read'].includes(mode))$('summary').textContent=rows.length?'Último registro · '+rows.at(-1).result:'Sem registros para este código'
+  if(mode==='loss'&&rows.length){
+   const totals=new Map()
+   for(const row of rows){const key=row.stage+' / '+row.cause;totals.set(key,(totals.get(key)||0)+row.mass)}
+   $('summary').textContent='Perda total '+fmt(rows.reduce((a,r)=>a+r.mass,0))+' kg'+[...totals].sort((a,b)=>b[1]-a[1]).map(([k,v])=>'\n'+k+' · '+fmt(v)+' kg').join('')
+  }
+  if(mode==='stop'&&rows.length)$('summary').textContent=rows.length+' intervenções · '+fmt(rows.reduce((a,r)=>a+r.duration,0))+' min · R$ '+fmt(rows.reduce((a,r)=>a+r.cost,0))
+  if(mode==='piece'&&rows.length)$('summary').textContent=rows[0].result+'\n'+(rows.length>1?rows.at(-1).result:'Aguardando conferência')
+  $('export').disabled=!rows.length
+  for(const row of rows.reverse()){
+   let item=document.createElement('p'),meta=document.createElement('small')
+   item.textContent=row.result;meta.textContent=row.ref+' · '+new Date(row.at).toLocaleString('pt-BR')
+   item.append(meta);$('historyList').append(item)
+  }
+ }catch{$('summary').textContent='Armazenamento local indisponível. Verifique as permissões.'}
+}
+function configure(){
+ const mode=$('mode').value
+ $('advice').textContent=guidance[mode]
+ $('controls').replaceChildren();$('ref').value=''
+ for(const [id,name,type] of fields[mode]){
+  const label=document.createElement('label'),el=document.createElement(Array.isArray(type)?'select':'input')
+  label.textContent=name;el.id=id;el.required=true
+  if(Array.isArray(type)){for(const choice of type)el.add(new Option(choice,choice))}
+  else{el.type=type;el.maxLength=90;if(type==='number')el.step='any'}
+  label.append(el);$('controls').append(label)
+  if(id==='zone'){
+   const grid=document.createElement('div');grid.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:4px'
+   for(const name of type){
+    const btn=document.createElement('button');btn.type='button';btn.textContent=name;btn.style.textAlign='center'
+    btn.onclick=()=>{el.value=name;el.onchange()};grid.append(btn)
+   }
+   el.onchange=()=>{for(const btn of grid.children){const chosen=btn.textContent===el.value;btn.className=chosen?'on':'';btn.setAttribute('aria-pressed',String(chosen))}}
+   $('controls').append(grid);el.onchange()
+  }
+ }
+ if(mode==='service')$('action').onchange=()=>{for(const id of ['due','job']){$(id).disabled=$('action').value==='Concluir ordem';$(id).parentElement.hidden=$(id).disabled}}
+ render()
+}
+$('event').onsubmit=e=>{
+ e.preventDefault()
+ try{
+  const rows=loadRows(),r={...scope(),at:new Date().toISOString(),ref:$('ref').value.trim().toUpperCase()}
+  for(const [id,,type] of fields[r.mode])if(!$(id).disabled)r[id]=type==='number'?$(id).valueAsNumber:$(id).value.trim()
+  r.result=evaluateEvent(filterRows(rows),r)
+  localStorage.setItem(storageKey,JSON.stringify([...rows,r]))
+  $('ref').value='';render();$('feedback').textContent='Salvo · '+r.result
+ }catch(error){$('feedback').textContent=error.name==='Error'?error.message:'Falha ao gravar. Verifique o armazenamento local.'}
+}
+$('export').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({simulation:true,...scope(),events:filterRows(loadRows())},null,2)],{type:'application/json'}))
+ a.download='diario-'+scope().mode+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('mode').onchange=configure;$('code').oninput=render
+window.addEventListener('storage',render)
+if(["stop", "service"].includes(location.hash.slice(1)))$('mode').value=location.hash.slice(1)
+configure()
+</script></body></html>
+

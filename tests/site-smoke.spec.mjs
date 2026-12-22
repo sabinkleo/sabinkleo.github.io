@@ -2095,3 +2095,19 @@ await page.goto(origin+'/studio/apps/1497/');
 await expect(page.locator('h1')).toContainText('Explorador de associação');
 await expect(page.locator('#summary')).toContainText('4 de 6 pares');
 });
+
+test('Studio: cinco estudos isolados por código e histórico', async({page})=>{
+ await page.setViewportSize({width:320,height:740});
+ for(const [n,fields,result] of [[113,{qty:14},'14 un.'],[128,{qty:12},'12 un.'],[691,{cause:'Rolamento',job:'Troca',duration:30,cost:120},'30 min'],[737,{cause:'Falha',job:'Revisão',duration:18,cost:45},'18 min'],[879,{mass:4},'4 kg']]){
+  await page.goto(origin+'/studio/casos/'+n+'/');
+  await page.getByRole('link',{name:'Abrir demonstração'}).click();
+  await page.fill('#code','SAME');await expect(page.locator('#historyList p')).toHaveCount(0);
+  for(const [k,v] of Object.entries(fields))await page.fill('#'+k,String(v));
+  await page.fill('#ref','L1');await page.click('#save');await page.reload();await page.fill('#code','SAME');
+  await expect(page.locator('#summary')).toContainText(result);
+  const download=page.waitForEvent('download');await page.click('#export');
+  const data=JSON.parse(readFileSync(await (await download).path(),'utf8'));
+  expect(data.events.map(x=>x.ref)).toEqual(['L1']);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+ }
+});
