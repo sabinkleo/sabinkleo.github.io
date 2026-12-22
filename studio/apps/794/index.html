@@ -1,0 +1,82 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2fc"><title>Fila da marcenaria · Vértice Studio 794</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f5f2fc;color:#2b2140}main{max-width:640px;margin:auto;padding:18px 16px 100px}h1{font-size:2.1rem;line-height:1.06;letter-spacing:-.055em;margin:10px 0}h2{font-size:1.25rem;margin:0 0 10px}h3{font-size:1rem;margin:14px 0 4px}.tag{font-size:.75rem;color:#6845aa;text-transform:uppercase;letter-spacing:.1em;font-weight:750}.badge{display:inline-block;background:#e9dcfa;color:#51318a;border-radius:100px;padding:6px 10px;font-size:.75rem;font-weight:750}.muted,small{color:#665875}.card{border-radius:22px;background:white;border:1px solid #ebe3f5;padding:18px;margin:14px 0;box-shadow:0 5px 20px #4828790a}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px;border-radius:14px;background:#f5f2fc;overflow-wrap:anywhere}.stat strong{font-size:1.75rem;display:block}.stat span{font-size:.8rem}.note,.error{padding:12px;border-radius:14px;font-size:.87rem;background:#eee6fa;border:1px solid #e3d6f7}.error{color:#812b43;background:#fce8ef}button,input,select{font:inherit;border-radius:12px;min-height:48px;width:100%;min-width:0;padding:10px 12px;border:1px solid #d3c4e7;color:inherit;background:white}button{background:#6241a6;color:white;border:0;font-weight:700;cursor:pointer;margin:10px 0 0}button.secondary{background:#eee7f8;color:#432974}button:disabled{opacity:.46;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9674c8;outline-offset:2px}label{font-size:.87rem;font-weight:650;display:block;margin:12px 0 5px}.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:10px 0;border-bottom:1px solid #eee8f5;overflow-wrap:anywhere;align-items:center}.row:last-child{border:0}.row strong{max-width:100%}.row span{font-size:.83rem}.row button{width:auto;min-width:48px;font-size:.8rem;margin:0;background:#eee7f8;color:#432974}.scroll{max-height:440px;overflow:auto}nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,640px);padding:8px 10px max(8px,env(safe-area-inset-bottom));border:1px solid #e6dfef;border-radius:20px 20px 0 0;background:white;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}nav button{margin:0;background:transparent;color:#5d526e;font-size:.85rem}nav button[aria-selected=true]{background:#eee5fb;color:#4e2b8a}[hidden]{display:none!important}</style><meta name="description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:title" content="Fila da marcenaria · Vértice Studio 794"><meta property="og:description" content="Demonstração industrial independente da Vértice Labs, com dados sintéticos."><meta property="og:url" content="https://verticelabs.me/studio/apps/794/"><meta property="og:type" content="website"><meta property="og:image" content="https://verticelabs.me/social/labs-pt.png"><link rel="canonical" href="https://verticelabs.me/studio/apps/794/"></head>
+<body><div style="max-width:720px;margin:8px auto;padding:0 16px;font:14px system-ui"><a href="/studio/casos/794/">← Conhecer o caso</a></div><main><header><span class="tag">Vértice Studio · SENAI #12113</span><h1>Fila menor.<br>Prazo mais claro.</h1><p class="muted">Planejamento fictício de pedidos de móveis</p><span class="badge">794 · SIMULAÇÃO FICTÍCIA</span></header>
+<p id="message" role="status" class="note">Exemplo fictício carregado. Não representa a fábrica.</p>
+<section class="card" id="view"><h2>Ordem de chegada × prazo mais próximo</h2><p id="window" class="muted"></p><div class="grid"><div class="stat"><strong id="ontimeA">—</strong><span>No prazo · FIFO</span></div><div class="stat"><strong id="ontimeB">—</strong><span>No prazo · EDD</span></div><div class="stat"><strong id="backA">—</strong><span>Pendentes · FIFO</span></div><div class="stat"><strong id="backB">—</strong><span>Pendentes · EDD</span></div></div><p class="note" id="contrast"></p><h3>Pedidos até o horizonte</h3><div id="metrics"></div><h3>Carga por etapa</h3><p class="muted" id="bottleneck"></p><div id="stages"></div><p class="muted">Fila indica próxima etapa; a carga restante inclui também pedidos ainda em etapas anteriores. A política não garante prazo.</p></section>
+<section class="card" id="setup" hidden><h2>Parâmetros fictícios</h2><form id="configForm"><label for="horizon">Horizonte em dias</label><input id="horizon" inputmode="numeric" required><label for="cut">Capacidade Corte (unidades/dia)</label><input id="cut" inputmode="numeric" required><label for="assembly">Capacidade Montagem (unidades/dia)</label><input id="assembly" inputmode="numeric" required><label for="finish">Capacidade Acabamento (unidades/dia)</label><input id="finish" inputmode="numeric" required><button>Simular parâmetros</button></form>
+<h3>Adicionar pedido fictício</h3><form id="orderForm"><label for="id">ID do pedido</label><input id="id" maxlength="40" placeholder="F" required><div class="grid"><div><label for="arrival">Dia de entrada</label><input id="arrival" inputmode="numeric" required></div><div><label for="due">Dia de prazo</label><input id="due" inputmode="numeric" required></div></div><label for="w1">Carga fictícia Corte</label><input id="w1" inputmode="numeric" required><label for="w2">Carga fictícia Montagem</label><input id="w2" inputmode="numeric" required><label for="w3">Carga fictícia Acabamento</label><input id="w3" inputmode="numeric" required><button>Adicionar</button></form><p class="muted">Unidade de trabalho abstrata: não é peça, hora, força ou configuração de equipamento.</p></section>
+<section class="card" id="data" hidden><h2>Rastreio de pedidos</h2><p class="muted">Dia de conclusão previsto dentro da janela; pedidos não concluídos não recebem promessa de data.</p><div id="orders" class="scroll"></div><button id="json" class="secondary">Exportar JSON completo</button><button id="csv" class="secondary">Exportar comparação CSV</button><button id="reset" class="secondary">Restaurar exemplo</button><p class="muted">Dados só nesta aba. Exporte antes de fechar.</p></section>
+<aside class="note"><strong>Créditos e limites</strong><br>LAB-794 da Astra compara 80/16 com 108/18: 5 → 6 peças boas/hora de equipe (+20%). Este incremento acompanha a fila por pedido fictício, carga e prazo, sem transformar esse índice em capacidade real. Não é ERP, cronograma de produção ou comando de máquina. Não inclui transporte, qualidade real, calendários ou custos.</aside></main>
+<nav role="tablist"><button role="tab" aria-selected="true" data-tab="view">Visão</button><button role="tab" aria-selected="false" data-tab="setup">Cenário</button><button role="tab" aria-selected="false" data-tab="data">Pedidos</button></nav>
+<script>
+'use strict';
+const STAGES=['Corte','Montagem','Acabamento'];
+const integer=(v,a,b)=>Number.isSafeInteger(v)&&v>=a&&v<=b;
+const check=(v,m)=>{if(!v)throw new TypeError(m)};
+function exact(obj,keys){return obj&&typeof obj==='object'&&!Array.isArray(obj)&&Reflect.ownKeys(obj).length===keys.length&&keys.every(k=>Object.hasOwn(obj,k)&&Object.hasOwn(Object.getOwnPropertyDescriptor(obj,k),'value'))}
+function validTriple(v){return Array.isArray(v)&&v.length===3&&[0,1,2].every(i=>integer(v[i],1,100000))}
+function simulate(orders,capacities,horizon,policy){
+ const jobs=orders.map((x,index)=>({id:x.id,arrivalDay:x.arrivalDay,dueDay:x.dueDay,remaining:[...x.work],index,stageIndex:0,completedDay:null}));
+ const used=[0,0,0],required=STAGES.map((_,i)=>orders.reduce((n,o)=>n+o.work[i],0));
+ const rank=(a,b)=>(policy==='EDD'?a.dueDay-b.dueDay:0)||a.arrivalDay-b.arrivalDay||a.index-b.index;
+ for(let day=1;day<=horizon;day++){
+  // Snapshot queues at day start, so completed work cannot enter next stage the same day.
+  const queues=STAGES.map((_,i)=>jobs.filter(j=>j.arrivalDay<=day&&j.stageIndex===i).sort(rank));
+  for(let i=0;i<3;i++){
+   let capacity=capacities[i];
+   for(const j of queues[i]){
+    if(capacity===0)break;
+    const work=Math.min(capacity,j.remaining[i]);j.remaining[i]-=work;capacity-=work;used[i]+=work;
+    if(j.remaining[i]===0){j.stageIndex++;if(j.stageIndex===3)j.completedDay=day;}
+   }
+  }
+ }
+ const output=jobs.map(j=>({id:j.id,arrivalDay:j.arrivalDay,dueDay:j.dueDay,completedDay:j.completedDay,remaining:j.remaining,stage:STAGES[j.stageIndex]??null,status:j.completedDay===null?(j.dueDay<=horizon?'overdue_open':'open_future'):j.completedDay<=j.dueDay?'on_time':'late'}));
+ const onTime=output.filter(j=>j.status==='on_time').length,lateCompleted=output.filter(j=>j.status==='late').length,overdueOpen=output.filter(j=>j.status==='overdue_open').length,openFuture=output.filter(j=>j.status==='open_future').length;
+ const stages=STAGES.map((name,i)=>({name,required:required[i],available:capacities[i]*horizon,used:used[i],remaining:required[i]-used[i],queueAtHorizon:jobs.filter(j=>j.stageIndex===i).map(j=>j.id)}));
+ // capacities differ; BigInt cross-multiplication avoids roundoff on equal ratios.
+ let max=stages[0];for(const s of stages.slice(1)){if(BigInt(s.required)*BigInt(max.available)>BigInt(max.required)*BigInt(s.available))max=s}
+ const bottlenecks=stages.filter(s=>BigInt(s.required)*BigInt(max.available)===BigInt(max.required)*BigInt(s.available)).map(s=>s.name);
+ return {policy,completed:onTime+lateCompleted,onTime,lateCompleted,overdueOpen,openFuture,backlog:overdueOpen+openFuture,stages,bottlenecks,orders:output}
+}
+function compare(orders,capacities,horizon){
+ check(integer(horizon,1,365),'Horizonte de 1 a 365 dias');
+ check(validTriple(capacities),'Capacidades inteiras positivas por etapa');
+ check(Array.isArray(orders)&&orders.length>=1&&orders.length<=2000,'Liste 1–2000 pedidos');
+ const seen=new Set();
+ for(const o of orders){
+  check(exact(o,['id','arrivalDay','dueDay','work'])&&typeof o.id==='string'&&o.id.length>=1&&o.id.length<=40&&!/[^A-Za-z0-9_-]/.test(o.id)&&integer(o.arrivalDay,1,horizon)&&integer(o.dueDay,o.arrivalDay,3660)&&validTriple(o.work),'Pedido inválido');
+  check(!seen.has(o.id),'ID de pedido duplicado');seen.add(o.id);
+ }
+ const baseline=simulate(orders,capacities,horizon,'FIFO'),prioritized=simulate(orders,capacities,horizon,'EDD');
+ return {horizon,baseline,prioritized,delta:{onTime:prioritized.onTime-baseline.onTime,completed:prioritized.completed-baseline.completed,overdueOpen:prioritized.overdueOpen-baseline.overdueOpen,backlog:prioritized.backlog-baseline.backlog}}
+}
+function demo(){return {horizon:7,capacities:[4,3,4],orders:[{id:'A',arrivalDay:1,dueDay:12,work:[4,3,4]},{id:'B',arrivalDay:1,dueDay:3,work:[4,3,4]},{id:'C',arrivalDay:2,dueDay:5,work:[4,6,4]},{id:'D',arrivalDay:4,dueDay:7,work:[4,3,4]},{id:'E',arrivalDay:5,dueDay:10,work:[4,6,4]}]}}
+if(typeof module==='object'&&module.exports)module.exports={compare,demo,STAGES};
+
+const $=id=>document.getElementById(id);let state=demo();
+function msg(text,error=false){$('message').textContent=text;$('message').className=error?'error':'note'}
+function row(parent,label,value){const d=document.createElement('div'),a=document.createElement('strong'),b=document.createElement('span');d.className='row';a.textContent=label;b.textContent=value;d.append(a,b);parent.append(d);return d}
+function result(){return compare(state.orders,state.capacities,state.horizon)}
+const names={on_time:'No prazo',late:'Concluído atrasado',overdue_open:'Aberto, prazo atingido ou vencido',open_future:'Aberto, prazo futuro'};
+function desc(p){return names[p.status]+' · '+(p.completedDay===null?'aguarda '+p.stage:'dia '+p.completedDay)}
+function render(){const r=result(),a=r.baseline,b=r.prioritized;
+$('window').textContent=r.horizon+' dias · '+state.orders.length+' pedidos · FIFO: ordem de chegada; EDD: menor prazo';
+$('ontimeA').textContent=a.onTime;$('ontimeB').textContent=b.onTime;$('backA').textContent=a.backlog;$('backB').textContent=b.backlog;
+$('contrast').textContent='Diferença EDD − FIFO: '+r.delta.onTime+' no prazo, '+r.delta.completed+' concluídos, '+r.delta.backlog+' pendentes. Ganho em prazo pode ter custo em volume concluído.';
+$('metrics').replaceChildren();$('stages').replaceChildren();$('orders').replaceChildren();
+for(const [k,t] of [['completed','Concluídos'],['lateCompleted','Concluídos atrasados'],['overdueOpen','Abertos com prazo atingido ou vencido'],['openFuture','Abertos, prazo futuro']])row($('metrics'),t,a[k]+' → '+b[k]);
+$('bottleneck').textContent='Maior pressão nominal de carga/capacidade: '+a.bottlenecks.join(', ')+'. Não equivale ao gargalo medido em fábrica.';
+for(let i=0;i<3;i++){const x=a.stages[i],y=b.stages[i];row($('stages'),x.name,x.required+'/'+x.available+' carga/capacidade');row($('stages'),'Carga restante FIFO → EDD',x.remaining+' → '+y.remaining);row($('stages'),'Fila imediata FIFO → EDD',x.queueAtHorizon.length+' → '+y.queueAtHorizon.length)}
+for(let i=0;i<a.orders.length;i++){const x=a.orders[i],y=b.orders[i],d=row($('orders'),x.id+' · prazo dia '+x.dueDay,'Entrada dia '+x.arrivalDay);row(d,'FIFO',desc(x));row(d,'EDD',desc(y));const button=document.createElement('button');button.textContent='Remover';button.disabled=state.orders.length===1;button.onclick=()=>{try{set({...state,orders:state.orders.filter(o=>o.id!==x.id)});msg('Pedido removido.')}catch(e){msg(e.message,true)}};d.append(button)}
+$('horizon').value=state.horizon;for(let i=0;i<3;i++)$(['cut','assembly','finish'][i]).value=state.capacities[i];
+}
+function set(next){compare(next.orders,next.capacities,next.horizon);state=next;render()}
+function number(id){if(!/^\d+$/.test($(id).value))throw Error('Informe número inteiro');return Number($(id).value)}
+$('configForm').onsubmit=e=>{e.preventDefault();try{set({...state,horizon:number('horizon'),capacities:['cut','assembly','finish'].map(number)});msg('Cenário atualizado.')}catch(error){msg(error.message,true)}};
+$('orderForm').onsubmit=e=>{e.preventDefault();try{const p={id:$('id').value,arrivalDay:number('arrival'),dueDay:number('due'),work:['w1','w2','w3'].map(number)};set({...state,orders:[...state.orders,p]});msg('Pedido fictício adicionado.')}catch(error){msg(error.message,true)}};
+function save(format){const r=result(),safe=id=>id.startsWith('-')?"'"+id:id;const content=format==='json'?JSON.stringify({synthetic:true,demand:12113,inputs:state,result:r},null,2):['synthetic,policy,id,arrival_day,due_day,completed_day,status,remaining_cut,remaining_assembly,remaining_finish',...[r.baseline,r.prioritized].flatMap(s=>s.orders.map(o=>[true,s.policy,safe(o.id),o.arrivalDay,o.dueDay,o.completedDay??'',o.status,...o.remaining].join(',')))].join('\r\n');const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type:format==='json'?'application/json':'text/csv;charset=utf-8'}));a.href=url;a.download='vertice-12113-simulacao.'+format;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Exportação '+format.toUpperCase()+' preparada.')}
+$('json').onclick=()=>save('json');$('csv').onclick=()=>save('csv');$('reset').onclick=()=>{if(confirm('Descartar cenário atual e restaurar demonstração?')){set(demo());msg('Exemplo restaurado.')}};
+for(const btn of document.querySelectorAll('nav button'))btn.onclick=()=>{for(const b of document.querySelectorAll('nav button')){b.setAttribute('aria-selected',String(b===btn));$(b.dataset.tab).hidden=b!==btn}window.scrollTo(0,0)};
+render();
+</script></body></html>

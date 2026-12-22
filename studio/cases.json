@@ -664,5 +664,140 @@
     ],
     "next": "Obter ICP, capacidade e restrições de orçamento antes de campanha autorizada.",
     "scope": "partial_prototype"
+  },
+  {
+    "n": 10,
+    "id": 13536,
+    "client": "SENAI · Metrologia",
+    "title": "Pesagem e incerteza",
+    "desc": "Balanço, dispersão e intervalo de erro.",
+    "problem": "Gecal busca precisão na pesagem de calcário e cal, balanço de massa e controle de custos. Recorte: leituras repetidas de uma referência declarada.",
+    "history": [
+      "Klein pediu reutilizar a Oficina.",
+      "Astra LAB-10 compara leitura e tolerância; o Diário já considera uma margem.",
+      "Tamá combina leituras únicas, erro assinado e absoluto, amplitude, balanço e classificação conservadora por intervalo."
+    ],
+    "proof": [
+      [
+        "7/7",
+        "motor independente"
+      ],
+      [
+        "19/19",
+        "interface independente"
+      ],
+      [
+        "517",
+        "motor autoral"
+      ]
+    ],
+    "example": "Quatro leituras: duas dentro da tolerância, uma fora, uma incerta; desvios absolutos 1.450 g; custo hipotético R$5,80.",
+    "limits": "Simulação responsiva ao recorte; referência e margem declaradas, sem padrão calibrado, tolerância normativa, controle de máquina ou economia real.",
+    "ideas": [
+      [
+        "Repetibilidade",
+        "Medir dispersão em amostra autorizada e comparar com referência rastreável."
+      ],
+      [
+        "Balanço de massa",
+        "Confrontar erro líquido e absoluto para evitar compensação."
+      ],
+      [
+        "Margem de incerteza",
+        "Comparar decisão ingênua e conservadora sem alegar norma."
+      ]
+    ],
+    "next": "Validar instrumento e plano de amostragem com profissional responsável.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 794,
+    "id": 12113,
+    "client": "SENAI · Marcenaria",
+    "title": "Fluxo de pedidos",
+    "desc": "Fila, prazo e capacidade em cenário fictício.",
+    "problem": "Excelência Planejados tem alta demanda e prazo de fabricação/entrega prolongado, com perda de vendas. Recorte simulado de fluxo de pedidos e atraso.",
+    "history": [
+      "Klein priorizou integração por demanda.",
+      "Astra LAB-794 comparou produtividade por hora de equipe (5→6 peças/h); não é capacidade por etapa. Romaneio e ciclo de qualidade já existem.",
+      "Tamá acrescentou pedidos individuais e simulou FIFO versus EDD, mesma capacidade/horizonte, sem confundir produtividade nominal com entrega."
+    ],
+    "proof": [
+      [
+        "9/9",
+        "motor independente"
+      ],
+      [
+        "17/17",
+        "interface independente"
+      ],
+      [
+        "3075",
+        "motor autoral"
+      ]
+    ],
+    "example": "Cinco pedidos em sete dias, capacidade 4/3/4: FIFO conclui quatro, dois no prazo; EDD conclui três, todos no prazo, com dois abertos. Montagem tem maior pressão nominal; tradeoff não garante melhora.",
+    "limits": "Simulação; não representa prazo real, ERP, custo de venda nem instalação física.",
+    "ideas": [
+      [
+        "Fila por etapa",
+        "Medir tempos de espera e processamento por pedido autorizado."
+      ],
+      [
+        "Restrição de capacidade",
+        "Comparar incremento de capacidade com redução de fila."
+      ],
+      [
+        "Prazo de entrega",
+        "Testar sensibilidade com variação de pedidos sem prometer venda."
+      ]
+    ],
+    "next": "Validar a sequência, disponibilidade e volumes com a marcenaria antes de piloto.",
+    "scope": "synthetic_prototype"
+  },
+  {
+    "n": 1578,
+    "id": 13559,
+    "client": "SENAI · Bem-estar",
+    "title": "Caminhos de acolhimento",
+    "desc": "Recursos de apoio, sem coleta de dados.",
+    "problem": "O brief pede apoio a jovens com desafios de saúde mental e acesso a profissionais e espaços seguros. Recorte: navegação de recursos públicos de acolhimento, não atendimento.",
+    "history": [
+      "Klein pediu uma ferramenta por necessidade com limites claros.",
+      "Astra recuperou o brief na Terra.",
+      "Tamá implementou navegação não clínica com informações verificadas de CVV, SUS, adulto de confiança e urgência, sem formulário pessoal, escore ou diagnóstico."
+    ],
+    "proof": [
+      [
+        "5/5",
+        "motor independente"
+      ],
+      [
+        "25/25",
+        "interface e privacidade"
+      ],
+      [
+        "0",
+        "dados pessoais solicitados"
+      ]
+    ],
+    "example": "Escolher informação sobre escuta, SUS, conversar com adulto de confiança ou urgência abre cartões de recursos; não classifica risco nem envia mensagens.",
+    "limits": "Atendimento parcial: informação e navegação, não serviço clínico, terapia, diagnóstico, resposta de crise ou garantia de privacidade em serviço externo.",
+    "ideas": [
+      [
+        "Clareza sem estigma",
+        "Testar compreensão do texto com revisão de profissionais qualificados."
+      ],
+      [
+        "Acessibilidade",
+        "Avaliar caminhos de navegação e legibilidade sem solicitar dados de saúde."
+      ],
+      [
+        "Atualização dos recursos",
+        "Rever periodicamente links oficiais, contatos e escopo."
+      ]
+    ],
+    "next": "Revisão especializada em saúde mental e proteção de jovens antes de qualquer piloto.",
+    "scope": "partial_prototype"
   }
 ]
