@@ -1,0 +1,47 @@
+{"seed":123456,"degrau_mm":40,"settle_s":1.005,"overshoot_pct":1.1700000000000088,"erro_final_mm":0.357,"perdas_pct":3.417}
+{"seed":42,"degrau_mm":40,"settle_s":0.945,"overshoot_pct":0.8150000000000013,"erro_final_mm":0.194,"perdas_pct":3.5}
+{"seed":7,"degrau_mm":40,"settle_s":0.975,"overshoot_pct":0.6799999999999962,"erro_final_mm":0.26,"perdas_pct":2.667}
+{"seed":123456,"lemniscata_amplitude_mm":35,"periodo_s":6,"rms_estacionario_mm":0.610296772070769,"rms_total_mm":0.783}
+{"seed":42,"lemniscata_amplitude_mm":35,"periodo_s":6,"rms_estacionario_mm":0.6393545073831196,"rms_total_mm":0.781}
+{"seed":7,"lemniscata_amplitude_mm":35,"periodo_s":6,"rms_estacionario_mm":0.5938604500778503,"rms_total_mm":0.764}
+✔ DARE real convergiu, ganhos positivos e equação Riccati independente (4.105191ms)
+✔ 200Hz fixed-step: partição temporal independente e 30ms de atraso (5.265635ms)
+✔ degrau 40mm: assentamento <2,5s, overshoot <10%, erro final <1mm; 3 seeds padrão (78.801911ms)
+✔ lemniscata a=35mm T=6s: RMS <4 mm inclusive transiente; 3 seeds (144.788446ms)
+✔ limites de placa, servo ±12° e 180°/s, toque, perturbação e perdas (25.555969ms)
+✔ contrato simulador connect/start/read/stop/reset; relógio inativo não avança (1.326762ms)
+✔ CSV cabeçalho, valores e escape (0.374467ms)
+✔ Aceite: 0 mL => pH 3.23 (1.60162ms)
+✔ Aceite: 2.5 mL => pH 4.76 (0.26947ms)
+✔ Aceite: 5 mL => pH 8.51 (0.203803ms)
+✔ Aceite: 10 mL => pH 12.22 (0.246376ms)
+✔ Equivalência estequiométrica 0,10M = 5mL (0.196332ms)
+✔ Balanço de cargas residual para faixa toda (4.781066ms)
+✔ Resolução geométrica de micromovimento (0.234649ms)
+✔ Fração indicador monotônica e saturada (0.25536ms)
+✔ Validação de entradas (9.938652ms)
+✔ Modelo: degraus discretos, limite seringa e reset (5.644168ms)
+✔ Pico da derivada mede equivalência nos extremos e no centro (9.186995ms)
+✔ Modo oculto não entrega concentração teórica nem V_eq (2.352307ms)
+✔ Ruído determinístico: limite de 0,10 pH e pico confirmado (2.716147ms)
+✔ Particionamento de tempo conserva número de micropassos (1.17095ms)
+✔ Área, limite de força e cinemática 4800 passos por mm (1.100956ms)
+✔ I a 555 nm é aproximadamente zero em 2,22 MPa (0.267467ms)
+✔ Theta 0 produz extinção em todos canais e tensões (0.240858ms)
+✔ Máximo 15 MPa: força, deformação e deslocamento (0.261669ms)
+✔ Compliance aumenta deslocamento aparente, correção recupera módulo (0.16792ms)
+✔ Espectro tem oito canais 415–680 nm; intensidade e RGB válidos (0.957714ms)
+✔ Rampa limitada a 15MPa; nunca excede 152,64N (5.418083ms)
+✔ E-STOP trava movimento até reset (0.858917ms)
+✔ Falha de célula e 900 N travam ensaio (0.520003ms)
+✔ Recusa dados não finitos e tensão fora do regime (0.696436ms)
+✔ Premissas editáveis E e |C| propagam-se ao modelo e não alteram carga limite (1.23141ms)
+✔ Estado inicial move com iniciar, reset retorna a zero com alvo padrão 5MPa (0.491891ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 399.210594

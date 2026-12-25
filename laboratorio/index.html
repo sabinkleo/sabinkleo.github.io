@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1018"><meta name="description" content="Laboratório didático virtual: ensaio elástico, titulação e controle de bola e placa.">
+<title>Laboratório Virtual · Vértice Labs</title>
+<link rel="canonical" href="https://verticelabs.me/laboratorio/">
+<meta property="og:title" content="Laboratório Virtual de Mecatrônica · Vértice Labs">
+<meta property="og:description" content="Três bancadas didáticas interativas: mini-UTM, titulação e controle bola e placa.">
+<meta property="og:url" content="https://verticelabs.me/laboratorio/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="./css/lab.css">
+<link rel="stylesheet" href="./js/ui/utm.css">
+<link rel="stylesheet" href="./js/ui/bola.css">
+</head>
+<body>
+<a class="skip-link" href="#laboratorio">Ir para bancada</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">V</span><div><strong>VÉRTICE <b>LABS</b></strong><small>Laboratório virtual · Mecatrônica</small></div></div>
+  <span class="sim-badge" role="status"><span aria-hidden="true"></span> SIMULAÇÃO</span>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="eyebrow">BANCADAS VIRTUAIS</div>
+    <nav aria-label="Bancadas do laboratório" class="nav-tabs">
+      <a href="#utm" data-tab="utm"><span class="nav-icon" aria-hidden="true">01</span><span><b>Mini-UTM</b><small>Tração e fotoelasticidade</small></span></a>
+      <a href="#titulacao" data-tab="titulacao"><span class="nav-icon" aria-hidden="true">02</span><span><b>Titulação</b><small>Química e controle volumétrico</small></span></a>
+      <a href="#bola" data-tab="bola"><span class="nav-icon" aria-hidden="true">03</span><span><b>Bola e placa</b><small>Controle em dois eixos</small></span></a>
+    </nav>
+    <div class="side-note"><div class="status-dot"></div><div><strong>Modo didático</strong><p>Dispositivo virtual conectado. Sem conexão física ou comandos a equipamentos.</p></div></div>
+    <div class="side-footer">SENAI · 1º semestre<br>Vértice Labs / 2027</div>
+  </aside>
+  <main id="laboratorio" tabindex="-1">
+    <h1 class="sr-only">Laboratório Virtual de Mecatrônica</h1>
+    <div class="page-kicker"><span>LAB / EXPERIMENTOS</span><span class="connection-indicator">● ONLINE · SIMULADOR</span></div>
+    <section id="bench" aria-label="Bancada virtual" aria-live="off"><p>Carregando bancada…</p></section>
+    <footer class="lab-footer"><strong>Vértice Labs</strong><span>Modelos educacionais · Não substituem calibração ou validação em bancada.</span></footer>
+  </main>
+</div>
+<script type="module" src="./js/app.mjs"></script>
+</body></html>
