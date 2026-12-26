@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const certified = 16038;
+const visited = 256513;
+const target = 521235;
+const format = (n: number) => n.toLocaleString('pt-BR');
+const progress = (visited / target * 100).toFixed(2).replace('.', ',');
+---
+<BaseLayout title="GHOTKA MAGNO | Vértice Labs" description="Experimento de otimização combinatória verificável: simulação, poda segura e fronteiras da evidência." canonical="/ghotka/" technical>
+  <main class="magno" id="conteudo" tabindex="-1">
+    <header class="intro">
+      <p class="kicker">VÉRTICE LABS / PESQUISA COMPUTACIONAL / 01</p>
+      <h1>GHOTKA <span>MAGNO</span></h1>
+      <p class="lede">Quantas possibilidades é preciso testar para demonstrar que uma solução é a melhor?</p>
+      <p class="note">Um estudo de otimização de configurações de um necromante em Diablo IV, usando um simulador próprio em Rust. Independente, não afiliado à Blizzard. Dados de simulação, não medições do jogo.</p>
+      <a class="action" href="#metodo">Entender a prova ↓</a><p><a href="https://github.com/sabinkleo/sabinkleo.github.io/pull/184">Relatório técnico, demonstração e proposta de contribuição ↗</a></p>
+    </header>
+    <section class="panel" aria-labelledby="estado">
+      <p class="kicker">ESTADO EXPERIMENTAL · 26/12/2026</p>
+      <h2 id="estado">Prova parcial, escopo explícito.</h2>
+      <div class="metrics">
+        <div><span class="label">Subdomínio certificado</span><strong>{format(certified)}</strong><small>Todos os candidatos desse recorte.</small></div>
+        <div><span class="label">Domínio ampliado</span><strong>{format(target)}</strong><small>Meta finita, não o espaço total do jogo.</small></div>
+        <div><span class="label">Último contador observado</span><strong>{format(visited)}</strong><small>Checkpoint parcial da execução reconstruída.</small></div>
+      </div>
+      <p id="progress-label" class="label">Último progresso observado: {progress}%</p>
+      <progress aria-labelledby="progress-label" value={visited} max={target}>{progress}%</progress>
+      <p class="note">A execução ampliada foi reconstruída após interrupção; este é um checkpoint parcial, não a confirmação de término. O primeiro recorte possui verificação de cobertura e testemunhos de poda; o replay reproduziu 16.038/16.038 candidatos semanticamente.</p>
+    </section>
+    <section class="panel" id="metodo" aria-labelledby="metodo-title">
+      <p class="kicker">MÉTODO</p>
+      <h2 id="metodo-title">Buscar o melhor sem inventar garantias.</h2>
+      <ol class="steps">
+        <li><strong>Fixar regras e objetivo.</strong><p>Apenas o jogo-base no modelo. O escopo ampliado mantém constantes a rota de excelência, as habilidades e parte dos equipamentos. Variam configurações permitidas de armas, anéis e Livro dos Mortos.</p></li>
+        <li><strong>Definir sobrevivência obrigatória.</strong><p>Doze cenários combinam três perfis de combate, duas sementes aleatórias e duas hipóteses de herança de atributos. Morrer em qualquer cenário torna o candidato inviável para esse objetivo.</p></li>
+        <li><strong>Maximizar o pior cenário.</strong><p>O escore é o menor DPS normalizado entre os cenários. Quanto maior, melhor, desde que todas as exigências de sobrevivência sejam atendidas.</p></li>
+        <li><strong>Podar com limite matemático.</strong><p>Uma avaliação adicional só pode manter ou reduzir o mínimo observado. Se esse mínimo já é inferior ao da melhor solução viável conhecida, não é necessário simular os cenários restantes. Um critério de desempate fixo torna o resultado reproduzível.</p></li>
+      </ol>
+      <div class="equation">
+        <p class="label">Limite superior admissível</p>
+        <p><code>min(r₁, …, rₙ) ≤ min(r₁, …, rₖ)</code></p>
+        <p class="note">Para k ≤ n e os mesmos valores observados. Não é um limite universal do dano real.</p>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="validacao">
+      <p class="kicker">VALIDAÇÃO E LIMITES</p>
+      <h2 id="validacao">A prova é sobre o modelo.</h2>
+      <div class="metrics small">
+        <div><span class="label">Propriedades do algoritmo</span><strong>2.000/2.000</strong><small>Casos sintéticos comparados à força bruta: poda e contagem.</small></div>
+        <div><span class="label">Teste de calibração estrutural</span><strong>−11,55%</strong><small>Uma rota com mais inteligência foi pior no escore robusto.</small></div>
+      </div>
+      <details><summary>Por que um proxy pode enganar?</summary><p>Maximizar inteligência por um solucionador de restrições produziu uma rota viável com mais atributo, mas o motor de combate apresentou escore inferior. Um proxy serve para gerar candidatos; não autoriza excluir uma configuração sem limite admissível.</p></details>
+      <details><summary>O que ainda não foi demonstrado?</summary><p>Equivalência com o comportamento real do jogo, cobertura integral das combinações de habilidades, árvores, gemas e aspectos, cadência exata de ataques e efeitos condicionais. Não há promessa de desempenho em uma dificuldade específica.</p></details>
+      <details><summary>Como retomar com rigor?</summary><p>Salvar checkpoints atômicos, domínio congelado, sementes, versões, contagem de candidatos e testemunhos de poda. Revalidar o manifesto e reconstruir o estado a partir do registro antes de retomar.</p></details>
+    </section>
+    <section class="panel" aria-labelledby="ferramentas">
+      <p class="kicker">FERRAMENTAS</p>
+      <h2 id="ferramentas">CPU primeiro. Evidência sempre.</h2><p>O relatório técnico organiza problema, objetivos, modelo formal, prova de poda, resultados, limitações e trabalhos futuros. Uma demonstração pública usa apenas dados sintéticos e confronta a poda com força bruta.</p>
+      <ul class="toolkit">
+        <li><a href="https://github.com/google/or-tools">OR-Tools</a><span>Restrições estruturais e busca de candidatos.</span></li>
+        <li><a href="https://github.com/duckdb/duckdb">DuckDB</a><span>Auditoria e análise de registros.</span></li>
+        <li><a href="https://github.com/HypothesisWorks/hypothesis">Hypothesis</a><span>Testes de propriedades automatizados.</span></li>
+        <li><a href="https://github.com/scipopt/vipr">VIPR</a><span>Referência para certificados verificáveis de programação inteira.</span></li>
+      </ul>
+      <p class="note">Resumo público: código do motor privado, dados pessoais e evidências brutas não foram incluídos. Os resultados são específicos à versão do experimento.</p>
+    </section>
+    <footer class="closing"><a href="/pt/">Voltar à oficina Vértice Labs ↗</a></footer>
+  </main>
+</BaseLayout>
+<style>
+.magno { max-width: 1050px; padding: clamp(1rem,4vw,3rem); margin-inline:auto; color:var(--vl-color-text,#241637); font-size:1rem; }
+.magno * { box-sizing:border-box; }
+.intro { padding: clamp(1.5rem,5vw,3.2rem) 0 2rem; border-bottom:1px solid var(--vl-color-line,#8c78a0); }
+.kicker,.label { color:var(--vl-color-muted,#5b496f); font-size:.76rem; font-family: "IBM Plex Mono",monospace; letter-spacing:.08em; text-transform:uppercase; margin:0 0 .5rem; }
+h1 { font-size:clamp(2.6rem,8.5vw,5.3rem); line-height:1.04; margin:.8rem 0; overflow-wrap:anywhere; }
+h1 span { color:var(--vl-color-accent,#622eb0); }
+h2 { font-size:clamp(1.7rem,4.8vw,2.6rem); line-height:1.1; margin:.5rem 0 1.1rem; }
+.lede { font-size:clamp(1.15rem,2.8vw,1.6rem); max-width:64ch; }
+.note { color:var(--vl-color-muted,#5b496f); line-height:1.6; font-size:.95rem; }
+.action { display:inline-block; color:var(--vl-color-on-accent,#fff); background:var(--vl-color-accent-fill,#622eb0); padding:.85rem 1.05rem; font-weight:bold; text-decoration:none; border-radius:4px; margin-top: .8rem; }
+.panel { padding:2rem 0; border-bottom:1px solid var(--vl-color-line,#8c78a0); }
+.metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:.75rem; margin:1rem 0; }
+.metrics > div { background:var(--vl-color-surface,#f5eeff); padding:1.15rem; border:1px solid var(--vl-color-line,#8c78a0); border-radius:4px; min-width:0; }
+.metrics strong { font-size:clamp(1.9rem,5.5vw,2.9rem); display:block; margin:.45rem 0; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.metrics small { display:block; color:var(--vl-color-muted,#5b496f); line-height:1.5; }
+progress { width:100%; height:1rem; accent-color:var(--vl-color-accent,#622eb0); }
+.steps { padding-left:1.5rem; display:grid; gap:.75rem; }
+.steps li p { margin:.35rem 0; line-height:1.6; max-width:76ch; }
+.equation { background:var(--vl-color-surface,#f5eeff); border:1px solid var(--vl-color-line,#8c78a0); padding:1rem; border-radius:4px; }
+.equation code { white-space:normal; overflow-wrap:anywhere; font-size:clamp(.85rem,2.5vw,1.15rem); }
+details { border-bottom:1px solid var(--vl-color-line,#8c78a0); padding:.9rem 0; }
+summary { cursor:pointer; font-weight:600; }
+details p { line-height:1.6; }
+.toolkit { list-style:none; padding:0; }
+.toolkit li { display:grid; grid-template-columns:minmax(0,12rem) minmax(0,1fr); gap:.8rem; border-bottom:1px solid var(--vl-color-line,#8c78a0); padding:.75rem 0; overflow-wrap:anywhere; }
+a:not(.action) { color:var(--vl-color-accent,#622eb0); text-decoration:underline; }
+a:focus-visible,summary:focus-visible { outline:2px solid var(--vl-color-accent,#622eb0); outline-offset:4px; }
+.closing { padding:1.6rem 0; }
+@media (max-width:480px) { .toolkit li { grid-template-columns:1fr; gap:.2rem; } }
+</style>
