@@ -87,6 +87,7 @@ test('rejects unexpected fields, unrecognized types and non-data accessors', () 
 
 test('rejects accessor and missing own slots without invoking getters and reports each index', () => {
   let reads = 0;
+  // atZero começa sem itens. Procure um push para descobrir como a lista cresce.
   const atZero = [];
   Object.defineProperty(atZero, '0', { get() { reads += 1; return q; } });
   atZero.length = 1;

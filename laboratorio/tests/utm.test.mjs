@@ -1,3 +1,4 @@
+// Aqui test vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {GEOMETRY,AREA_MM2,MAX_FORCE_N,FAULT_FORCE_N,STEPS_PER_MM,CHANNELS_NM,intensity,response,spectrum,fringeRGB,UTMModel} from '../js/physics/utm.mjs';

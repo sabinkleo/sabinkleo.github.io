@@ -8,6 +8,7 @@ test('prioriza a publicação runtime e mantém os downloads na mesma fonte', as
     assert.equal(url,'runtime/results/paper.json');
     return resultado;
   };
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a r.
   const r = await carregarPaper(ler,'runtime/','git/','local/');
   assert.equal(r.resultado,resultado);
   assert.equal(r.raizDados,'runtime/');

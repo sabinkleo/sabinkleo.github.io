@@ -1,3 +1,4 @@
+/* Antes das chaves fica o seletor. Dentro delas, cada propriedade descreve uma parte da aparência. */
 .bola-bench .bola-chip{font-size:.73rem;font-weight:750;letter-spacing:.11em;color:#b2f1df;background:#24433e;border:1px solid #447e72;border-radius:20px;padding:.28rem .6rem}
 .bola-bench .bola-plate-wrap{max-width:100%;margin:auto}.bola-bench .bola-plate{display:block;max-width:100%;width:100%;height:auto;min-height:215px;max-height:400px;user-select:none;touch-action:none}
 .bola-bench .bola-hint{font-size:.9rem;line-height:1.5;opacity:.83}.bola-bench .bola-plate rect[role="button"]{cursor:crosshair;outline:none}.bola-bench .bola-plate rect[role="button"]:focus-visible{stroke:#f9db8c;stroke-width:.9}

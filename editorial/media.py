@@ -34,6 +34,7 @@ def font(face: str, size: int):
 def block(draw, value, rect, *, face="Sans", size, minimum, fill, align="left"):
     """Wrap by measured glyph width, shrink to fit, then reject overflow."""
     x, y, right, bottom = rect
+    # words recebe uma lista de pedaços de value. Preveja quantos pedaços aparecem com um separador.
     words = value.split()
     if not words:
         raise ValueError("An editorial text block is empty")
@@ -57,6 +58,7 @@ def block(draw, value, rect, *, face="Sans", size, minimum, fill, align="left"):
 
 def comparison(draw, obj, top, height):
     gap, width = 16, 463
+    # Como ler (i, side)? enumerate entrega uma posição e o item que está nela.
     for i, side in enumerate(("left", "right")):
         x = 70 + i * (width + gap)
         draw.rectangle((x, top, x + width, top + height - 65),
@@ -176,6 +178,7 @@ def reel(record, work, dest):
             if src.getnchannels() != 1 or src.getsampwidth() != 2 or rate != 22050:
                 raise ValueError("Unexpected eSpeak PCM audio format")
             audio = src.readframes(src.getnframes())
+        # Que entrada faria not audio or not any(audio) ser verdadeiro? Nesse caso, raise interrompe o fluxo normal.
         if not audio or not any(audio):
             raise ValueError("Empty narration")
         frames = math.ceil((len(audio) / (2 * rate) + 0.35) * FPS)
@@ -186,6 +189,7 @@ def reel(record, work, dest):
     # on short scripts, and ask for shorter copy if it cannot fit 35 seconds.
     missing = max(0, 22 * FPS - sum(lengths))
     for index in range(missing):
+        # Antes do +=, anote lengths[index % len(lengths)]. Depois, confira o que mudou ao adicionar 1.
         lengths[index % len(lengths)] += 1
     if sum(lengths) > 35 * FPS:
         raise ValueError("Narration exceeds 35 seconds; shorten the script")

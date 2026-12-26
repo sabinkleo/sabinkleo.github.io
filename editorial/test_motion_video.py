@@ -1,3 +1,4 @@
+# A importação permite usar copy neste módulo. Procure a próxima referência a esse nome.
 import copy
 import json
 from pathlib import Path

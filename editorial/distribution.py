@@ -48,6 +48,7 @@ CHANNELS = {
 def article_url(record, channel):
     original = f"{BASE}{record['slug']}/"
     medium = CHANNELS[channel].medium
+    # Se medium for vazio ou falso, a função termina aqui.
     if not medium:
         return original
     query = urlencode({"utm_source": channel, "utm_medium": medium, "utm_campaign": record["slug"]})
@@ -97,6 +98,7 @@ def export(record, output: Path):
     destination = Path(output) / "canais"
     destination.mkdir(parents=True, exist_ok=True)
     canonical = article_url(record, "site")
+    # alt começa como um dicionário vazio. Procure onde aparece a primeira chave.
     alt = {}
     for group, paths in (("carousel", CAROUSEL), ("stories", STORIES)):
         for path, card in zip(paths, record["social_package"][group], strict=True):
@@ -107,6 +109,7 @@ def export(record, output: Path):
         for source in record["sources"]
     ])
     entries = {}
+    # A cada volta, (name, channel) recebe o próximo item de CHANNELS.items(). O bloco recuado usa esse valor.
     for name, channel in CHANNELS.items():
         url = article_url(record, name)
         path = destination / f"{name}.txt"

@@ -7,6 +7,7 @@ const mobile = {
   hasTouch: true,
 };
 const base = "http://127.0.0.1:4321";
+// Ao chamar download, o primeiro argumento chega como p. Siga esse nome até a próxima operação.
 async function download(p, id, file) {
   const event = p.waitForEvent("download");
   await p.click("#" + id);
@@ -29,6 +30,7 @@ async function object(p, i) {
 }
 test("edit and transfer a first-angle stepped bracket from a blank PT sheet", async ({}, info) => {
   test.setTimeout(65000);
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a browser.
   const browser = await chromium.launch(exe);
   try {
     const p = await browser.newPage(mobile);
@@ -53,6 +55,7 @@ test("edit and transfer a first-angle stepped bracket from a blank PT sheet", as
       await add(p, "line", v);
     await add(p, "arc", [60, 197, 20, 0, 180]);
     await add(p, "diameter", [49, 169, 20]);
+    // O filtro mantém em label os itens que passam pelo teste. O que acontece se nenhum passar?
     const label = p.locator("#paper text").filter({ hasText: /Ø/ });
     await expect(label).toHaveText("Ø20");
     const before = await label.boundingBox();

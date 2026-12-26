@@ -39,6 +39,7 @@
   let directoryRequest;
   let rankedSearch;
   let searchImport;
+  // pages começa sem itens. Procure um push para descobrir como a lista cresce.
   let pages = [];
   const fold = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
@@ -64,6 +65,7 @@
       .catch(() => { directoryRequest = null; });
   }
 
+  // Ao chamar copy, o primeiro argumento chega como value. Siga esse nome até a próxima operação.
   async function copy(value) {
     try {await navigator.clipboard.writeText(value);feedback.textContent=t('Copied','Copiado');}
     catch {feedback.textContent=t('Clipboard unavailable','Área de transferência indisponível');}
@@ -110,6 +112,7 @@
       const route=node('div','ai-entry');route.dataset.aiEntry='intent';
       import('/assets/ai-client.mjs').then(module=>module.mountEntry(route));
       dialog.append(header,label,list,feedback,route);document.body.append(dialog);
+      // Este trecho registra uma função. Ela será chamada quando ocorrer o evento close.
       dialog.addEventListener('close',()=>previous?.focus?.({preventScroll:true}));
       dialog.addEventListener('keydown',e=>{
         if(e.key==='Escape'){e.preventDefault();dialog.close();}

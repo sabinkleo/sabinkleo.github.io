@@ -7,6 +7,7 @@ const lanes=[
   {label:'TIMING',unit:'°',min:0,max:32,color:'#c4abfa'},
   {label:'KNOCK',unit:'°',min:0,max:6,color:'#ff9a77'},
 ];
+// Ao chamar sample, o primeiro argumento chega como rpm. Siga esse nome até a próxima operação.
 function sample(rpm:number, calibrated:boolean) {
   const spool=1/(1+Math.exp(-(rpm-3240)/340));
   const taper=Math.max(0,(rpm-5200)/2000);
@@ -30,6 +31,7 @@ function dyno(root:HTMLElement) {
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   let rpm=low, calibrated=false, playing=!motion.matches, visible=false, frame=0, last=0;
   function setCursors() {
+    // O for…of percorre os valores de charts. Em cada volta, chart representa um deles.
     for(const chart of charts) chart.setCursor({left:chart.valToPos(rpm,'x'),top:0},false);
   }
   function resizePlots() {

@@ -1,3 +1,4 @@
+// export torna a função disponível a outros módulos. A chamada é que executa o corpo entre chaves.
 // Synthetic and deterministic. No sensors, credentials, network calls, or live work orders.
 const register = [['AT-01','A1'],['AT-02','A2'],['AT-03','B1']];
 const readings = new Map([['AT-01','A1'],['AT-02','B2']]);

@@ -18,6 +18,7 @@ const target = (path) => {
 };
 
 test('a entrada publicada no build aponta para três rotas distintas e mostra os limites', async () => {
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a text.
   const text = await readFile(target(route), 'utf8');
   assert.match(text, /<h1[^>]*>Escolha uma demonstração<\/h1>/);
   assert.match(text, /dados sintéticos e não controlam equipamentos nem alteram estoque real/);
@@ -36,6 +37,7 @@ test('Chromium abre três escolhas com teclado e sem JS a 320/360 px', { timeout
     const context = await browser.newContext({ viewport: { width, height: 800 }, javaScriptEnabled: false, serviceWorkers: 'block' });
     try {
       let atIndex = false;
+      // external começa sem itens. Procure um push para descobrir como a lista cresce.
       const external = [];
       await context.route('**/*', async (request) => {
         const url = new URL(request.request().url());

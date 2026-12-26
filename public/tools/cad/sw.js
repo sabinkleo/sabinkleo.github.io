@@ -15,6 +15,7 @@ async function cached(request) {
     ignoreVary: true,
   });
 }
+// Este trecho registra uma função. Ela será chamada quando ocorrer o evento install.
 self.addEventListener("install", (event) =>
   event.waitUntil(self.skipWaiting()),
 );
@@ -38,6 +39,7 @@ async function refresh() {
   ])
     assets.add(new URL(path, root).href);
   const version = prefix + crypto.randomUUID();
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a cache.
   const cache = await caches.open(version);
   try {
     for (const url of assets) {

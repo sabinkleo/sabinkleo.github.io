@@ -33,6 +33,7 @@ HIGH_RISK = re.compile(r"\b(?:tribut[oa]s?|impostos?|fiscais|legisla[cç][aã]o|
 
 def _instant(value):
     result = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    # Este teste procura ausência de valor em result.tzinfo. Zero e None são diferentes.
     if result.tzinfo is None:
         raise ValueError("timestamp requires a UTC offset")
     return result.astimezone(timezone.utc)
@@ -67,6 +68,7 @@ def score(record):
     weights = CONFIG["weights"]
     if set(weights) != set(SCHEMA["properties"]["rubric"]["required"]) or any(type(w) is not int or w < 0 for w in weights.values()) or sum(weights.values()) != 100:
         raise ValueError("rubric weights must be nonnegative integers totaling 100")
+    # Se a chave 'rubric' faltar em record, values recebe {}. A consulta não cria a chave.
     values = record.get("rubric", {})
     if set(values) != set(weights) or any(type(v) is not int or not 0 <= v <= 5 for v in values.values()):
         raise ValueError("rubric needs five integer ratings from 0 to 5")
@@ -77,6 +79,7 @@ def _strings(value):
     if isinstance(value, str):
         yield value
     elif isinstance(value, dict):
+        # A cada volta, field recebe o próximo item de value.values(). O bloco recuado usa esse valor.
         for field in value.values():
             yield from _strings(field)
     elif isinstance(value, list):

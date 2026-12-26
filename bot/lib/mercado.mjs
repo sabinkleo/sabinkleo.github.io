@@ -33,6 +33,7 @@ export function coletor(cfg, requisitar = fetch) {
     url.search = new URLSearchParams(consulta);
     for (let i = 0; i < cfg.mercado.tentativas; i++) {
       try {
+        // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a r.
         const r = await requisitar(url, {signal:AbortSignal.timeout(cfg.mercado.timeout_ms)});
         if (!r.ok) throw Object.assign(Error('HTTP ' + r.status), {status:r.status});
         const j = await r.json();
@@ -68,6 +69,7 @@ export function coletor(cfg, requisitar = fetch) {
   return {
     async historico(par, fim) {
       const caminho = raiz + 'data/' + par + '-' + cfg.intervalo_minutos + 'm.csv';
+      // barras começa sem itens. Procure um push para descobrir como a lista cresce.
       let barras = [];
       if (existsSync(caminho)) {
         const [cab,...linhas] = readFileSync(caminho,'utf8').trimEnd().split('\n');
@@ -90,6 +92,7 @@ export function coletor(cfg, requisitar = fetch) {
         t = ate; mudou = true;
       }
       const ordenadas = [...cache.values()].sort((a,b) => a.t-b.t);
+      // O filtro mantém em janela os itens que passam pelo teste. O que acontece se nenhum passar?
       const janela = ordenadas.filter(b => b.t >= cfg.inicio && b.t < fim);
       validarJanela(janela,cfg.inicio,fim,cfg.passo);
       if (mudou) {

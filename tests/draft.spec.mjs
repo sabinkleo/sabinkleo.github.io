@@ -1,5 +1,6 @@
 import { test, expect, chromium } from "@playwright/test";
 test("touch drafting, pinch, native transfer and mouse editing", async () => {
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a browser.
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM,
   });

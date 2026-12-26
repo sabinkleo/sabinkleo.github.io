@@ -1,3 +1,4 @@
+/* Antes das chaves fica o seletor. Dentro delas, cada propriedade descreve uma parte da aparência. */
 .utm-kicker{font-size:.75rem;letter-spacing:.12em;font-weight:700;color:var(--accent,#0ea5e9)}
 .utm-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem}
 .utm-controls label{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;justify-content:space-between;min-width:0}

@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {runInNewContext} from 'node:vm';
 import test from 'node:test';
 
+// A execução deste trecho espera o resultado da promessa antes de atribuir um valor a html.
 const html=await readFile(new URL('../n1/index.html',import.meta.url),'utf8');
 const script=html.split('<script>')[1].split('</script>')[0];
 const {revisarAtivos,teste}=runInNewContext(script.slice(0,script.indexOf("if(location.protocol==="))+';({revisarAtivos,teste})',{window:{}});
@@ -35,6 +36,7 @@ test('N1.3 a 360 px | prévia, três passagens, recibo, recarga e movimento',asy
   t.after(()=>browser.close());
   const page=await browser.newPage({viewport:{width:360,height:800}});
   page.setDefaultTimeout(4000);
+  // errors começa sem itens. Procure um push para descobrir como a lista cresce.
   const errors=[];
   page.on('pageerror',err=>errors.push(err.message));
   const styles=new Map(await Promise.all(['site-shell','vl-nav','vl-tokens'].map(async name=>
@@ -87,6 +89,7 @@ test('N1.3 a 360 px | prévia, três passagens, recibo, recarga e movimento',asy
   for(const width of [360,320]){
     await page.setViewportSize({width,height:800});
     const report=await page.evaluate(()=>{
+      // O seletor procura o primeiro elemento compatível. Se ele faltar, label recebe null.
       const label=document.querySelector('label[for="imp"]');
       const table=document.querySelector('#previa .tw');
       const bounds=selector=>{const {left,right}=document.querySelector(selector).getBoundingClientRect();return {left,right}};

@@ -9,6 +9,7 @@ const {cfg:base,regras:padrao} = configuracao();
 const cfg = {...base,pares:['XUSDT'],inicio:0,saldo_inicial_usdt:100};
 const regras = {...padrao,ema_rapida:2,ema_lenta:3,rsi_periodo:2};
 const vela = (c,i,o=c) => ({t:i*cfg.passo,c,o,l:Math.min(c,o),h:Math.max(c,o),v:1,fonte:'v5'});
+// Leia a transformação de um único item dentro de map. O conjunto dos resultados forma serie.
 const serie = [5,4,3,2,5,8,9,2,1,7,8,9,7,2,1,5,9,8,2,5].map((c,i) => vela(c,i));
 
 // Mudar o futuro não pode afetar nenhum alvo, execução ou valor anterior ao corte.

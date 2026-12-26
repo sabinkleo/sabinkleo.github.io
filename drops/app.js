@@ -4,6 +4,7 @@ const el=id=>document.getElementById(id);
 const filters=document.querySelectorAll('button[data-filter]');
 const cats=new Set(['all','dev','education','cloud','ai']);
 let filter='all',items=[];
+// Ao chamar escapeHtml, o primeiro argumento chega como v. Siga esse nome até a próxima operação.
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','"':'&quot;',"'":'&#39;'}[c]));}
 function validHttps(v){try{const u=new URL(v);return u.protocol==='https:'?u.href:null;}catch{return null;}}
 function localDate(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -19,6 +20,7 @@ function renderCard(o,today){
 }
 function draw(){
  const today=localDate();
+ // O filtro mantém em active os itens que passam pelo teste. O que acontece se nenhum passar?
  const active=items.filter(o=>(!o.starts_at||o.starts_at<=today)&&(!o.expires_at||o.expires_at>=today));
  const selected=active.filter(o=>filter==='all'||o.category===filter);
  el('count').textContent=active.length+' BENEFÍCIOS NO CATÁLOGO';
@@ -31,6 +33,7 @@ async function start(){
  try{
   const res=await fetch('./offers.json',{cache:'no-store'});
   if(!res.ok)throw Error('Falha HTTP '+res.status);
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a payload.
   const payload=await res.json();
   if(payload.schema_version!==1||!Array.isArray(payload.offers))throw Error('Catálogo incompatível');
   const used=new Set();

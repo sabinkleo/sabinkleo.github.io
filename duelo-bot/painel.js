@@ -23,6 +23,7 @@ const runtime=raw.replace('/main/bot/','/duelo-runtime/bot/');
 const producao=['verticelabs.me','www.verticelabs.me','sabinkleo.github.io'].includes(location.hostname);
 function linha(valores,celula='td'){
   const tr=document.createElement('tr');
+  // O for…of percorre os valores de valores. Em cada volta, v representa um deles.
   for(const v of valores){const td=document.createElement(celula);td.textContent=v;tr.append(td);}
   return tr;
 }
@@ -37,6 +38,7 @@ function operacoes(lista) {
 
 // O Pages publica os backtests. O paper pode ser atualizado independentemente.
 async function json(url) {
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a r.
   const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(15000)});
   if(!r.ok) throw Error('HTTP '+r.status);
   const j=await r.json();

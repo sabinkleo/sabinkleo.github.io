@@ -58,6 +58,7 @@ export function change(doc, index, op, args = []) {
 }
 export function journal(initial) {
   let current = initial;
+  // past começa sem itens. Procure um push para descobrir como a lista cresce.
   const past = [],
     future = [];
   return {

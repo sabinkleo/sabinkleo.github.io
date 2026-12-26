@@ -1,3 +1,4 @@
+// Na função de seta, procure os parâmetros antes de => e a operação que usa esses valores depois.
 const passo = 3600000;
 Date.now = () => Number(process.env.PAPER_TEST_NOW);
 globalThis.fetch = async url => {

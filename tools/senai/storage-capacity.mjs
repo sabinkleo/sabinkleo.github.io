@@ -12,6 +12,7 @@ function readSlot(record) {
     throw new TypeError('Expected a closed slot record');
   }
   const slot = {};
+  // O for…of percorre os valores de FIELDS. Em cada volta, key representa um deles.
   for (const key of FIELDS) {
     const field = Object.getOwnPropertyDescriptor(record, key);
     if (!field || !Object.hasOwn(field, 'value')) throw new TypeError('Invalid slot field');
@@ -32,6 +33,7 @@ function readSlot(record) {
   return slot;
 }
 
+// Ao chamar bucketFor, o primeiro argumento chega como slot. Siga esse nome até a próxima operação.
 function bucketFor(slot) {
   if (slot.eligible === false) return 'ineligible';
   if (slot.eligible === null) return 'unknown';
@@ -55,6 +57,7 @@ export function classifyStorageCapacity(records) {
   const occupants = new Set();
   const reservations = new Set();
   const buckets = { ineligible: 0, blocked: 0, occupied: 0, reserved: 0, allocatable: 0, unknown: 0 };
+  // positions começa sem itens. Procure um push para descobrir como a lista cresce.
   const positions = [];
   let eligible = 0;
   let eligibilityUnknown = 0;

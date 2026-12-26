@@ -2,6 +2,7 @@
 // epoch minutes; duration outputs are minutes. This measures observed intervals,
 // not inferred causes. Call separately for each equipment.
 function union(intervals) {
+  // result começa sem itens. Procure um push para descobrir como a lista cresce.
   const result = [];
   for (const [start, end] of intervals.sort((a, b) => a[0] - b[0])) {
     const last = result.at(-1);
@@ -24,6 +25,7 @@ export function summarizeDowntime({
   if (!Array.isArray(stops)) throw new TypeError('Invalid stops');
 
   const planned = [], unplanned = [];
+  // O for…of percorre os valores de stops. Em cada volta, stop representa um deles.
   for (const stop of stops) {
     if (!stop || !['planned', 'unplanned'].includes(stop.kind)) {
       throw new TypeError('Invalid stop kind');

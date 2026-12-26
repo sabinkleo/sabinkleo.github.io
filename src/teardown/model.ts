@@ -47,6 +47,7 @@ export function readBrief(p: URLSearchParams): Brief {
     const value = clean(raw.slice(0, 256), 100);
     if (value) utms.set(key, value);
   }
+  // O filtro mantém em gaps os itens que passam pelo teste. O que acontece se nenhum passar?
   const gaps = (p.get('g') ?? '').slice(0, 256).split(',').map(s => s.trim())
     .filter(s => Object.hasOwn(tracks[vertical].gaps, s));
   return { company: clean((p.get('c') ?? '').slice(0, 256), 80) || defaultCompany, vertical,

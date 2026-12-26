@@ -72,6 +72,7 @@ test('interpretação identifica alta, baixa, lateralidade, extremos e volatilid
 });
 
 test('12 seleções ordenam candles, removem duplicados e descartam o candle aberto', () => {
+  // O for…of percorre os valores de PARES. Em cada volta, par representa um deles.
   for (const par of PARES) for (const periodo of Object.keys(PERIODOS)) {
     const h = historico(par, periodo);
     h.result.list.unshift([...h.result.list[0]]);
@@ -109,6 +110,7 @@ test('busca somente dois GET públicos com o contrato v5 e distingue preço, vol
     assert.equal(url.searchParams.get('interval'), '240'); assert.equal(url.searchParams.get('limit'), '300');
     return Response.json(historico('ETHUSDT', '240'));
   });
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a dados.
   const dados = await buscarMercado('ETHUSDT', '240');
   assert.equal(consultas.length, 2); assert.equal(dados.preco, 400.5); assert.equal(dados.variacao, 1.5);
   assert.equal(dados.volume24h, 50.4); assert.equal(dados.giro24h, 50000); assert.equal(dados.candles.at(-1).close, 399);
@@ -199,6 +201,7 @@ test('front-end configurado com o Worker percorre as duas rotas públicas de pon
 });
 
 test('cancelar a seleção interrompe as duas consultas anteriores', async t => {
+  // sinais começa sem itens. Procure um push para descobrir como a lista cresce.
   const sinais = [];
   t.mock.method(globalThis, 'fetch', (url, opcoes) => new Promise((resolve, reject) => {
     sinais.push(opcoes.signal);

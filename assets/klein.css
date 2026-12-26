@@ -1,3 +1,4 @@
+/* A propriedade --vl-accent guarda um valor reutilizável. Procure var(--vl-accent) para encontrar usos. */
 /* Leo Klein personal portfolio. Inspired by the archived Leo Klein theme:
    lime accent, mono/grotesk typography, hairline grid and fictitious CLI demo.
    All rules are scoped to .vl-klein or .vl-home .vt-founder. */

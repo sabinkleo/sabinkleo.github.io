@@ -32,6 +32,7 @@ def generated_paths(root):
 
 def check(base, review):
     delta = git("diff", "--no-renames", "--name-only", f"{base}...HEAD").splitlines()
+    # A cada volta, path recebe o próximo item de delta. O bloco recuado usa esse valor.
     for path in delta:
         if not (path.startswith("editorial/records/") and path.endswith(".json")):
             continue
@@ -45,6 +46,7 @@ def check(base, review):
         local = generated_paths(ROOT / "observatorio")
         expected = generated_paths(review / "site/observatorio")
         mismatch = sorted(p for p in local.keys() | expected.keys() if local.get(p) != expected.get(p))
+        # Que entrada faria mismatch ser verdadeiro? Nesse caso, raise interrompe o fluxo normal.
         if mismatch:
             raise ValueError("Public files differ from the validated build: " + ", ".join(mismatch))
     return reviewed

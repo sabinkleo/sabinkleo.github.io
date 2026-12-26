@@ -1,3 +1,4 @@
+/* A propriedade --bg guarda um valor reutilizável. Procure var(--bg) para encontrar usos. */
 /* Cores e tipografia do catálogo. O traço interrompido também identifica o hold sem depender da cor. */
 :root{color-scheme:dark;--bg:#090a09;--panel:#121411;--ink:#ecebe2;--muted:#a5aa9a;--line:#34392e;--lime:#d3fa43;--hold:#a8c8e5;--mono:'Cascadia Code','Courier New',monospace}
 *{box-sizing:border-box}

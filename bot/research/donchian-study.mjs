@@ -12,6 +12,7 @@ export function aggregateHourly(csv) {
   if (header !== 't,o,h,l,c,v,fonte') throw Error('Cabecalho de candles inesperado');
   const buckets = new Map();
   let last = null;
+  // O for…of percorre os valores de rows. Em cada volta, line representa um deles.
   for (const line of rows) {
     const columns = line.split(',');
     if (columns.length!==7) throw Error('Linha incompleta');
@@ -25,6 +26,7 @@ export function aggregateHourly(csv) {
     if(!buckets.has(d)) buckets.set(d,[]);
     buckets.get(d).push({t,o,h,l,c,v});
   }
+  // result começa sem itens. Procure um push para descobrir como a lista cresce.
   const result=[];
   for(const [t,arr] of buckets){
     // Ultimo dia incompleto nunca entra na avaliacao.

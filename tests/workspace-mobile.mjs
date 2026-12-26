@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { verifyDiscovery } from './discovery.mjs';
 
+// A execução deste trecho espera o resultado da promessa antes de atribuir um valor a browser.
 const browser = await chromium.launch();
 try {
   await verifyDiscovery(browser);

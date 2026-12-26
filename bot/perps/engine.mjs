@@ -29,6 +29,7 @@ const ema=(prices,period)=>{
 export function signalSeries(bars,strategy='donchian') {
   const signals=Array(bars.length).fill(0);
   if(strategy==='ema') {
+    // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma close.
     const close=bars.map(b=>b.c),fast=ema(close,20),slow=ema(close,50);
     for(let i=50;i<bars.length;i++)
       signals[i]=fast[i-1]>slow[i-1]?1:fast[i-1]<slow[i-1]?-1:0;
@@ -77,6 +78,7 @@ export function simulate(bars, options={}) {
   let cash=p.capital,pos=null,lastOpened=0,cooldownUntil=-1;
   let fees=0,funding=0,executions=0,closed=0,wins=0,losses=0,liquidations=0,stops=0,partialCount=0;
   let peak=p.capital,maxDD=0,exposureSum=0;
+  // events começa sem itens. Procure um push para descobrir como a lista cresce.
   const events=[],curve=[];
   const log=(t,kind,price,qty,details='')=>{
     if(events.length>250)events.shift();
@@ -105,6 +107,7 @@ export function simulate(bars, options={}) {
       cooldownUntil=t+p.cooldownHours*HOUR;
     } else if(reason==='parcial')partialCount++;
   }
+  // Ao chamar open, o primeiro argumento chega como side. Siga esse nome até a próxima operação.
   function open(side,price,t,scale=false) {
     const nowEquity=Math.max(0,equity(price));
     const stopFraction=p.stopPct/100;

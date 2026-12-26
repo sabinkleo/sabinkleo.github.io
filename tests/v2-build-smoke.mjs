@@ -32,6 +32,7 @@ for (const [html, observatoryRoute, catalogRoute] of [[en, '/en/observatory/', '
 }
 assert.ok(!read('dist/solucoes/index.html').includes('fonts.googleapis.com'), 'The solutions page must use local fonts');
 const astroHtml=read('dist/horoscopo/index.html');
+// Leia a transformação de um único item dentro de map. O conjunto dos resultados forma astroUrls.
 const astroUrls=[...astroHtml.matchAll(/https?:\/\/[^"'`\s]*astronomy-engine[^"'`\s]*/g)].map(match=>match[0]);
 assert.deepEqual(astroUrls,['https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/+esm'],'Astronomy Engine must load only from its pinned jsDelivr URL');
 for (const name of ['index.html', 'config.json', 'crm.mjs', 'transfer.mjs', 'style.css']) {

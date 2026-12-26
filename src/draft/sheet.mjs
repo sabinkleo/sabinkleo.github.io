@@ -28,6 +28,7 @@ export const blank = () => ({
   items: [],
 });
 export const page = (d) => (d.landscape ? [297, 210] : [210, 297]);
+// Ao chamar check, o primeiro argumento chega como ok. Siga esse nome até a próxima operação.
 function check(ok) {
   if (!ok) throw Error("Invalid drawing");
 }
@@ -79,6 +80,7 @@ export function parseDraft(d) {
       Array.isArray(d.items) &&
       d.items.length <= 10000,
   );
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma items.
   const items = d.items.map(
     ({
       kind,

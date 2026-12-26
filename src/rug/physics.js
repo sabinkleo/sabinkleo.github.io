@@ -1,6 +1,7 @@
 const { Engine, Bodies, Body, Composite, Events } = Matter;
 const origin = { x: 148, y: 315 },
   stepMs = 1000 / 120;
+// Ao chamar world, o primeiro argumento chega como level. Siga esse nome até a próxima operação.
 function world(level, impact) {
   const engine = Engine.create({ positionIterations: 9 });
   const add = (b) => (Composite.add(engine.world, b), b);
@@ -18,6 +19,7 @@ function world(level, impact) {
       { w, h },
     );
   box(['floor', 400, 440, 1800, 60]);
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma blocks.
   const blocks = levels[level].blocks.map(box),
     boss = blocks.find((b) => b.label === 'boss');
   const state = {

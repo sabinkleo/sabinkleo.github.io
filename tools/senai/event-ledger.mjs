@@ -3,6 +3,7 @@ const UTC = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 const FIELDS = ['scopeId', 'eventId', 'entityId', 'type', 'timestamp'];
 const ORDER = ['QUEUED', 'STARTED', 'FINISHED'];
 
+// Ao chamar checkId, o primeiro argumento chega como value. Siga esse nome até a próxima operação.
 function checkId(value, field) {
   if (typeof value !== 'string' || !ID.test(value)) {
     throw new TypeError('Invalid ' + field);
@@ -16,6 +17,7 @@ function normalize(row, expectedScope) {
     throw new TypeError('Expected a closed event record');
   }
   const e = {};
+  // O for…of percorre os valores de FIELDS. Em cada volta, field representa um deles.
   for (const field of FIELDS) {
     const descriptor = Object.getOwnPropertyDescriptor(row, field);
     if (!descriptor || !Object.hasOwn(descriptor, 'value')) {
@@ -90,6 +92,7 @@ export function summarizeEventLedger(scopeId, batch) {
     histories.get(e.entityId).push(e);
   }
 
+  // jobs começa sem itens. Procure um push para descobrir como a lista cresce.
   const jobs = [];
   const counts = { queued: 0, started: 0, finished: 0 };
   for (const id of [...histories.keys()].sort(byId)) {

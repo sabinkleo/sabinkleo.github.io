@@ -28,6 +28,7 @@ def load(path):
 
 
 def captions(path, duration):
+    # cues começa como uma lista vazia. Procure onde entra o primeiro item.
     cues = []
     for i, block in enumerate(path.read_text().strip().split("\n\n"), 1):
         number, times, body = block.split("\n", 2)
@@ -66,6 +67,7 @@ def verify(out):
             "h264",1080,1920,"30/1",str(plan["duration_frames"])]:
         raise ValueError(f"Unexpected video stream {stream}")
     has_audio = any(s["codec_type"] == "audio" for s in streams)
+    # Que entrada faria has_audio != bool(plan['audio']) ser verdadeiro? Nesse caso, raise interrompe o fluxo normal.
     if has_audio != bool(plan["audio"]):
         raise ValueError("Audio track mismatch")
     subprocess.run(["ffmpeg","-v","error","-xerror","-i",str(video),"-map","0","-f","null","-"],check=True)
@@ -92,6 +94,7 @@ def build(manifest, destination, audio, browser):
     destination.parent.mkdir(parents=True,exist_ok=True)
     if destination.exists():
         raise ValueError("Choose a new output directory")
+    # O with cuida da limpeza de temp ao sair do bloco, mesmo se ocorrer um erro.
     with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
         work = Path(temp)
         out = work/"bundle"
@@ -118,6 +121,7 @@ def build(manifest, destination, audio, browser):
         cues = captions(srt,frames/30)
         scenes = job["scenes"]
         previous = 0
+        # A cada volta, scene recebe o próximo item de scenes. O bloco recuado usa esse valor.
         for scene in scenes:
             if scene["start_frame"] != previous or scene["end_frame"] <= previous or scene["beat_frames"] < 1 or not scene["labels"]:
                 raise ValueError("Invalid scene sequence")

@@ -6,6 +6,7 @@ import { chromium } from 'playwright';
 const origin = process.env.SITE_TEST_ORIGIN || 'http://127.0.0.1:8765';
 
 function builtHtmlRoutes(directory = 'dist') {
+  // routes começa sem itens. Procure um push para descobrir como a lista cresce.
   const routes = [];
   for (const entry of readdirSync(directory, { withFileTypes:true })) {
     if (entry.name.startsWith('.')) continue;
@@ -30,6 +31,7 @@ function isMetaRefreshRoute(route) {
 
 const routes = builtHtmlRoutes();
 assert.ok(routes.length > 40, `Expected the complete built site, found ${routes.length} routes`);
+// A execução deste trecho espera o resultado da promessa antes de atribuir um valor a browser.
 const browser = await chromium.launch({ headless:true });
 const violations = [];
 const documentOverflows = [];
@@ -44,6 +46,7 @@ try {
     const page = await context.newPage();
 
     try {
+      // O for…of percorre os valores de routes. Em cada volta, route representa um deles.
       for (const route of routes) {
         const response = await page.goto(origin + route, { waitUntil:'domcontentloaded', timeout:45000 });
         assert.equal(response?.status(), 200, `${route} (${theme})`);

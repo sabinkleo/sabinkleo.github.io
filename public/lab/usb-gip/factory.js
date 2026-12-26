@@ -4,6 +4,7 @@ const Factory = (() => {
   const word = x => [x >>> 8 & 255, x & 255];
   // One count per edge, 25 cycles/mm. The counter starts at the simulated home.
   const gray=[0,1,3,2];
+  // Ao chamar decodeAB, o primeiro argumento chega como states. Siga esse nome até a próxima operação.
   function decodeAB(states) {
     let count=0;
     if (!states.length || !gray.includes(states[0])) return null;
@@ -26,6 +27,7 @@ const Factory = (() => {
   }
   function crc(bytes) {
     let value = 0xffff;
+    // O for…of percorre os valores de bytes. Em cada volta, byte representa um deles.
     for (const byte of bytes) {
       value ^= byte;
       for (let i=0;i<8;i++) value = (value >>> 1) ^ ((value & 1) ? 0xa001 : 0);

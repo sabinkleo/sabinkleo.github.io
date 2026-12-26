@@ -1,3 +1,4 @@
+// O primeiro nível está em levels[0]. Dentro dele, name[1] seleciona o título em português.
 // Coordinates in world pixels. Each row is [kind, centerX, centerY, width, height].
 const levels = [
   {

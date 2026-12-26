@@ -1,6 +1,7 @@
 import { whileVisible } from './visibility';
 function router(root: HTMLElement) {
   const names = ['Gemini', 'NVIDIA NIM', 'OpenRouter', 'FreeLLMAPI'];
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma until.
   const until = names.map(() => 0);
   const nodes = [...root.querySelectorAll<SVGGElement>('[data-provider]')];
   const paths = nodes.map(node => node.querySelector('path')!);
@@ -13,6 +14,7 @@ function router(root: HTMLElement) {
   let provider = -1, tokens = 0, sequence = 0, started = 0, duration = 0;
   let timer = 0, frame = 0;
   const history: string[] = [];
+  // Ao chamar log, o primeiro argumento chega como event. Siga esse nome até a próxima operação.
   function log(event: string, fields: object) {
     history.push(JSON.stringify({seq: ++sequence, event, ...fields}));
     if (history.length > 24) history.shift();

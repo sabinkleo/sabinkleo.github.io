@@ -12,6 +12,7 @@ export class ErroMercado extends Error {
   }
 }
 
+// Ao chamar esperaDoServidor, o primeiro argumento chega como headers. Siga esse nome até a próxima operação.
 function esperaDoServidor(headers) {
   const valor = headers.get('Retry-After');
   const segundos = valor && /^\d+(\.\d+)?$/.test(valor);
@@ -43,6 +44,7 @@ export function origemDaApi(proxy = '') {
 async function consultar(origem, recurso, parametros, signal) {
   const url = new URL('/v5/market/' + recurso, origem);
   url.search = new URLSearchParams(parametros);
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a resposta.
   const resposta = await fetch(url, { signal, credentials: 'omit', cache: 'no-store' });
   const espera = esperaDoServidor(resposta.headers);
   if (resposta.status === 403) throw new ErroMercado('A Bybit recusou o acesso a partir desta rede.', Math.max(600_000, espera));
@@ -92,6 +94,7 @@ export async function buscarMercado(par, periodo, { signal, proxy = '' } = {}) {
   const lote = new AbortController();
   const cancelar = () => lote.abort();
   if (signal?.aborted) cancelar();
+  // Este trecho registra uma função. Ela será chamada quando ocorrer o evento abort.
   signal?.addEventListener('abort', cancelar, { once: true });
   const prazo = setTimeout(cancelar, 12_000);
   const comum = { category: 'spot', symbol: par };

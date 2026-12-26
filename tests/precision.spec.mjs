@@ -29,6 +29,7 @@ async function point(p, x, y) {
         requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
       ),
   );
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a b.
   const b = await p
     .locator("#paper")
     .evaluate((svg) =>
@@ -42,6 +43,7 @@ async function point(p, x, y) {
     b.y + ((297 - y - v) * b.height) / 297,
   ];
 }
+// Ao chamar draw, o primeiro argumento chega como p. Siga esse nome até a próxima operação.
 async function draw(p, mobile) {
   expect(await state(p)).toBeNull();
   const confirm = () => (mobile ? p.tap(apply) : p.keyboard.press("Enter"));
@@ -101,6 +103,7 @@ async function resize(p, mobile, info) {
 test("blank mobile plate, validation, cold offline exports and fresh editable transfer", async ({}, info) => {
   const profile = info.outputPath("profile");
   let c;
+  // errors começa sem itens. Procure um push para descobrir como a lista cresce.
   const errors = [];
   try {
     c = await chromium.launchPersistentContext(profile, phone);

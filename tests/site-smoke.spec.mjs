@@ -19,6 +19,7 @@ const routes = [
 ];
 
 function builtHtmlRoutes(directory = 'dist') {
+  // result começa sem itens. Procure um push para descobrir como a lista cresce.
   const result = [];
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     if (entry.name.startsWith('.')) continue;
@@ -43,6 +44,7 @@ test('White and purple default under both OS schemes, including old dark prefere
   for (const scheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme: scheme });
 
+    // O for…of percorre os valores de themeRoutes. Em cada volta, route representa um deles.
     for (const route of themeRoutes) {
       const response = await page.goto(origin + route, { waitUntil: 'domcontentloaded' });
       expect(response?.status(), route + ' in ' + scheme).toBe(200);
@@ -62,6 +64,7 @@ for (const route of routes) {
   test('HTML and main heading load: ' + route, async ({ page }) => {
     const exceptions = [];
     page.on('pageerror', error => exceptions.push(error.message));
+    // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a response.
     const response = await page.goto(origin + route, {
       waitUntil: 'domcontentloaded',
       timeout: 45000

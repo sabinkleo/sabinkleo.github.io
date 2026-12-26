@@ -51,6 +51,7 @@ export function rsi(fechamentos, periodo = 14) {
 // A linha de sinal só é inicializada depois de nove valores válidos da linha MACD.
 export function macd(fechamentos, rapida = 12, lenta = 26, sinal = 9) {
   const curta = ema(fechamentos, rapida), longa = ema(fechamentos, lenta);
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma linha.
   const linha = longa.map((valor, i) => valor === null ? null : curta[i] - valor);
   const referencia = ema(linha, sinal);
   const histograma = referencia.map((valor, i) => valor === null ? null : linha[i] - valor);

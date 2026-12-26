@@ -1,3 +1,4 @@
+// Aqui readFileSync vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';

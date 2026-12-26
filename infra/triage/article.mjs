@@ -15,6 +15,7 @@ export async function articleAnswer(p,env,send=fetch) {
   if(!validArticle(p)) throw new TypeError('Invalid article request');
   let context;
   try {
+    // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a response.
     const response = await send('https://verticelabs.me/observatorio/'+p.slug+'/context.json',{
       redirect:'error',signal:AbortSignal.timeout(2500),headers:{Accept:'application/json'}
     });

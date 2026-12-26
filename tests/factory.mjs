@@ -1,3 +1,4 @@
+// Aqui assert vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';

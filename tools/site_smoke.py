@@ -40,6 +40,7 @@ class Document(HTMLParser):
         elif tag == "a" and a.get("href"):
             self.links.append(a["href"] or "")
         elif tag == "h1":
+            # Antes do +=, anote self.h1_count. Depois, confira o que mudou ao adicionar 1.
             self.h1_count += 1
 
     def handle_data(self, data: str) -> None:
@@ -70,6 +71,7 @@ def local_target(page: Path, href: str) -> Path | None:
     else:
         target = page.parent / path
     target = target.resolve()
+    # Que entrada faria not target.is_relative_to(ROOT.resolve()) ser verdadeiro? Nesse caso, raise interrompe o fluxo normal.
     if not target.is_relative_to(ROOT.resolve()):
         raise ValueError(f"Link escapes repository: {href}")
     if path.endswith("/") or not target.suffix:
@@ -95,6 +97,7 @@ def main() -> int:
     if len(pages) < 10:
         errors.append(f"Expected at least 10 HTML pages; found {len(pages)}")
 
+    # A cada volta, page recebe o próximo item de pages. O bloco recuado usa esse valor.
     for page in pages:
         rel = page.relative_to(ROOT)
         name = rel.as_posix()

@@ -13,6 +13,7 @@ const lab=JSON.parse(executado.stdout);
 const arred=(v,n=2)=>Number(v.toFixed(n));
 function drawdown(curva,capital) {
   let pico=capital,dd=0;
+  // O for…of percorre os valores de curva. Em cada volta, valor representa um deles.
   for(const valor of curva) {
     if(!Number.isFinite(valor) || valor<0) throw Error('Patrimônio inválido na curva');
     pico=Math.max(pico,valor);

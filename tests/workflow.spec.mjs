@@ -1,6 +1,7 @@
 import { test, expect, chromium } from "@playwright/test";
 import fs from "node:fs";
 test("two mobile projects, editable transfer and offline reload", async ({}, info) => {
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a browser.
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM,
   });
@@ -13,6 +14,7 @@ test("two mobile projects, editable transfer and offline reload", async ({}, inf
       viewport: { width: 360, height: 800 },
       offline: !!standalone,
     });
+    // errors começa sem itens. Procure um push para descobrir como a lista cresce.
     const errors = [];
     p.setDefaultTimeout(4000);
     p.on("pageerror", (e) => errors.push(e.message));

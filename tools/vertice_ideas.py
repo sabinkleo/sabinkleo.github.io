@@ -50,6 +50,7 @@ def propose(url, key, model, context, plain=False):
         raw = response['choices'][0]['message']['content'].strip()
         print('Resposta do modelo em caracteres', len(raw))
     if plain:
+        # data começa como um dicionário vazio. Procure onde aparece a primeira chave.
         data = {}
         for line in raw.splitlines():
             title, sep, value = line.replace('**','').partition(':')
@@ -62,6 +63,7 @@ def propose(url, key, model, context, plain=False):
 
 def format_idea(data, key=None):
     result = []
+    # A cada volta, field recebe o próximo item de FIELDS. O bloco recuado usa esse valor.
     for field in FIELDS:
         value = data[field]
         if isinstance(value, list) and all(isinstance(item, str) for item in value):
@@ -112,6 +114,7 @@ def main():
     Path('build').mkdir(exist_ok=True)
     Path('build/ideas.md').write_text(report+'\n')
     if env('GITHUB_STEP_SUMMARY'):
+        # O with cuida da limpeza de out ao sair do bloco, mesmo se ocorrer um erro.
         with open(env('GITHUB_STEP_SUMMARY'),'a') as out:
             print(report, file=out)
 

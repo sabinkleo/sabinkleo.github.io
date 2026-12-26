@@ -1,3 +1,4 @@
+/* A propriedade --paper guarda um valor reutilizável. Procure var(--paper) para encontrar usos. */
 * { box-sizing:border-box; }
 .edition { --paper:#f2efde; --ink:#19261e; --accent:#257465; --card:#fffcf0; color:var(--ink); background:var(--paper); font-family:'Bricolage Grotesque Variable',sans-serif; overflow:hidden; }
 .signal { --paper:#e3e8f1; --ink:#18213e; --accent:#3e51ad; --card:#f8f9ff; }

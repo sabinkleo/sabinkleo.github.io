@@ -1,3 +1,4 @@
+// Aqui readFileSync vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import { readFileSync, writeFileSync } from 'node:fs';
 const read = (f) => readFileSync('src/rug/' + f, 'utf8');
 export function html(pt = false) {

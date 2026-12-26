@@ -56,6 +56,7 @@ for(const status of [503]){
       await expect(page.locator('#hypotheses li')).toHaveCount(1);await expect(page.locator('#archive')).not.toHaveAttribute('open','');
       await page.locator('#generate-hook').click();await expect(page.locator('#ai-hypothesis')).toContainText('Cavalo de Troia');
       await expect(page.locator('#hook-wa')).toHaveAttribute('href',/wa.me.*text=/);expect(calls).toHaveLength(0);
+      // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a columns.
       const columns=await page.locator('.command-center').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);expect(columns).toBe(2);
     });
   });

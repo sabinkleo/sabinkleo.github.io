@@ -17,6 +17,7 @@ def make_track(output):
     def add(at, duration, sound):
         start = round(at * SAMPLE_RATE)
         for i in range(min(round(duration * SAMPLE_RATE), len(track) - start)):
+            # Antes do +=, anote track[start + i]. Depois, confira o que mudou ao adicionar sound(i / SAMPLE_RATE).
             track[start + i] += sound(i / SAMPLE_RATE)
 
     for beat in range(DURATION * 2):
@@ -29,6 +30,7 @@ def make_track(output):
         if beat % 2:
             add(at, .115, lambda t: .15*math.exp(-43*t)*noise.uniform(-1, 1))
         add(at + .25, .047, lambda t: .09*math.exp(-95*t)*noise.uniform(-1, 1))
+    # A cada volta, at recebe o próximo item de CUTS[1:]. O bloco recuado usa esse valor.
     for at in CUTS[1:]:
         add(at, .12, lambda t: .17*math.exp(-34*t) *
             math.sin(2*math.pi*(590*t-800*t*t)))

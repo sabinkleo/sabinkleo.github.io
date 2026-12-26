@@ -1,3 +1,4 @@
+/* Antes das chaves fica o seletor. Dentro delas, cada propriedade descreve uma parte da aparência. */
 @font-face{font-family:display;src:url(./instrument-serif-latin-400-normal.woff2)}
 @font-face{font-family:body;src:url(./space-grotesk-latin-wght-normal.woff2)}
 *{box-sizing:border-box}body{color:#241637;font:17px/1.45 body,Arial,sans-serif;margin:0 auto;padding:0 5vw 5rem;max-width:1340px}

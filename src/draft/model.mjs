@@ -1,3 +1,4 @@
+// Para achar o centro, some metade da largura à posição inicial. Com x = 10 e w = 6, o centro fica em 13.
 export function center({ x, y, w, h }) {
   return { x: x + w / 2, y: y + h / 2 };
 }

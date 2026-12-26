@@ -1,3 +1,4 @@
+// Aqui catalogs vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import {catalogs, extract, localResult, valid} from './ai-contract.mjs';
 export {extract};
 export async function ask(p,display){

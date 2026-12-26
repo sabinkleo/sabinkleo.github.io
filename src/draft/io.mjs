@@ -2,6 +2,7 @@
 // Versioned native JSON maps to validated mm geometry.
 // Used by both standalone and served worksheet.
 import { parseDraft, blank, page } from "./sheet.mjs";
+// Aqui scene vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import { scene, dash } from "./scene.mjs";
 const key = "vertice.draft.v3",
   limit = 4 * 1024 * 1024;

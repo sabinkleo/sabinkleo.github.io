@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const tags = window.vlRevenueCampaign(location.search);
+  // O ! inverte o teste de tags. Se o valor for falso, vazio ou ausente, o return encerra a função.
   if (!tags) return;
 
   for (const link of document.querySelectorAll('main a[href="/raio-x-vendas/"], main a[href^="https://wa.me/"]')) {

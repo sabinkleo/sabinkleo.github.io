@@ -1,3 +1,4 @@
+// export torna a função disponível a outros módulos. A chamada é que executa o corpo entre chaves.
 // A plate is one editable v3 item. Derived geometry never enters history.
 // v = [lower left X, Y, width, height, hole diameter, margin X, margin Y].
 export function validatePlate([x, y, w, h, d, mx, my]) {

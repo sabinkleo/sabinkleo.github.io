@@ -10,6 +10,7 @@ export const units = {
   6: ["m", 1000],
 };
 const supported = ["LINE", "CIRCLE", "ARC", "LWPOLYLINE"];
+// Ao chamar numeric, o primeiro argumento chega como s. Siga esse nome até a próxima operação.
 function numeric(s) {
   if (
     !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(s) ||
@@ -28,6 +29,7 @@ function scan(text) {
     expectUnits = false,
     ended = false,
     found = false;
+  // entities começa sem itens. Procure um push para descobrir como a lista cresce.
   const entities = [];
   for (let i = 0; i < lines.length; i += 2) {
     const code = numeric(lines[i].trim()),
@@ -107,6 +109,7 @@ function convert({ name, tags }, scale) {
 }
 function bounds(items) {
   const box = [Infinity, Infinity, -Infinity, -Infinity];
+  // O for…of percorre os valores de items. Em cada volta, item representa um deles.
   for (const item of items) {
     const [a] = primitives(item);
     const pts = [a.at(0), a.at(a.length)];

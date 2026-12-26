@@ -1,3 +1,4 @@
+// Ao chamar apiUrl, o primeiro argumento chega como base. Siga esse nome até a próxima operação.
 function apiUrl(base: string, path: string) {
   const url = new URL(base);
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
@@ -16,6 +17,7 @@ export async function hasOperatorSession(endpoint: string, project: string, team
     signal: AbortSignal.timeout(7000),
     redirect: 'error',
   };
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a account.
   const account = await fetch(apiUrl(endpoint, 'account'), options);
   if (!account.ok) return false;
 

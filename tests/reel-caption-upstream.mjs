@@ -1,3 +1,4 @@
+// Aqui assert vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import assert from 'node:assert/strict';
 import {flattenCaptionSegments,activeCue,cueOpacity} from '../editorial/motion/caption-upstream.mjs';
 const cue={start:1,end:2,text:'Example'};

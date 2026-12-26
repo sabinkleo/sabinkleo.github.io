@@ -31,6 +31,7 @@ def normalize(row):
     if not isinstance(row["month"], str) or not re.fullmatch(r"\d{4}-\d{2}", row["month"]):
         raise ValueError("Month must use YYYY-MM")
     date.fromisoformat(row["month"] + "-01")
+    # A cada volta, key recebe o próximo item de MEASURES. O bloco recuado usa esse valor.
     for key in MEASURES:
         value = row[key]
         if value is not None and (type(value) is not int or value < 0):
@@ -80,6 +81,7 @@ def next_experiment(row):
 
 
 def report(rows):
+    # Que entrada faria not isinstance(rows, list) or not rows ser verdadeiro? Nesse caso, raise interrompe o fluxo normal.
     if not isinstance(rows, list) or not rows:
         raise ValueError("Provide at least one aggregate cohort")
     validated = [normalize(row) for row in rows]

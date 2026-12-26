@@ -8,6 +8,7 @@ let doc = { version: 1, plate: null, hole: null },
   z = 2,
   ox = 0,
   oy = 0;
+// history começa sem itens. Procure um push para descobrir como a lista cresce.
 const history = [];
 const fmt = (n) => +n.toFixed(5);
 const screen = ({ x, y }) => [ox + x * z, oy - y * z];
@@ -35,6 +36,7 @@ function fill({ x, y, w, h, d }) {
   );
   render();
 }
+// Ao chamar select, o primeiro argumento chega como tool. Siga esse nome até a próxima operação.
 function select(tool) {
   mode = tool;
   const hole = mode === "hole";
@@ -131,6 +133,7 @@ $("#open").onclick = () => $("#file").click();
 $("#file").onchange = async (e) => {
   const file = e.target.files[0];
   e.target.value = "";
+  // O ! inverte o teste de file. Se o valor for falso, vazio ou ausente, o return encerra a função.
   if (!file) return;
   try {
     const next = JSON.parse(await file.text());

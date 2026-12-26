@@ -5,6 +5,7 @@ import { plateParts } from "./plate.mjs";
 import { turn, arcPath } from "./geometry.mjs";
 import { page } from "./sheet.mjs";
 export function scene(doc, pt, geometryOnly = false) {
+  // out começa sem itens. Procure um push para descobrir como a lista cresce.
   const out = [];
   let style = "solid";
   let id = -1,
@@ -21,6 +22,7 @@ export function scene(doc, pt, geometryOnly = false) {
       style,
     });
   const line = (x, y, a, b) => path([x, y], [a, b]);
+  // Ao chamar rect, o primeiro argumento chega como x. Siga esse nome até a próxima operação.
   function rect(x, y, w, h) {
     path([x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]);
   }

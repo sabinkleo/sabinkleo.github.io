@@ -11,6 +11,7 @@ function chart(canvas, points, key, options={}) {
     canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
   }
   const ctx=canvas.getContext('2d');
+  // O ! inverte o teste de ctx. Se o valor for falso, vazio ou ausente, o return encerra a função.
   if (!ctx) return;
   ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
   const l=48,r=w-13,t=12,b=h-36, yMin=options.yMin??0,yMax=options.yMax??14;
@@ -186,6 +187,7 @@ export default function mount(root) {
     q('reveal').disabled=s.equivalenceDetectedMl===null;
     if(s.done&&running){device.stop();running=false;status('Dosagem concluída: seringa no limite de micropassos.');controls();}
   }
+  // Ao chamar frame, o primeiro argumento chega como now. Siga esse nome até a próxima operação.
   function frame(now){
     if(disposed)return;
     if(running)device.tick(last?Math.min(.2,Math.max(0,(now-last)/1000)):0);

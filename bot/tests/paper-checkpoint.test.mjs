@@ -10,6 +10,7 @@ const cfg = { pares:['XUSDT'], inicio:0, passo:3600000, intervalo_minutos:60,
   saldo_inicial_usdt:100, taxa_por_execucao:0.001, slippage_por_execucao:0.0005, dias_por_ano:365 };
 const regras = { ema_rapida:2, ema_lenta:3, rsi_periodo:2,
   entrada:{cruzamento:'acima', rsi_minimo:50}, saida:{cruzamento:'abaixo'} };
+// Leia a transformação de um único item dentro de map. O conjunto dos resultados forma velas.
 const velas = [5,4,3,2,5,8,9,2,1].map((o,i) => ({o,c:o,t:i*cfg.passo,fonte:'v5'}));
 const rodar = (estado, i) =>
   atualizarPaper(estado,{XUSDT:velas.slice(0,i)},{XUSDT:velas[i]},velas[i].t,cfg,regras,'contrato');

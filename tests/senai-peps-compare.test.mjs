@@ -18,6 +18,7 @@ function scenario() {
     currentLotOrder: ['blocked', 'new', 'old', 'other', 'replenish'],
   };
 }
+// Ao chamar balances, o primeiro argumento chega como result. Siga esse nome até a próxima operação.
 function balances(result) {
   for (const run of [result.current, result.peps]) {
     assert.equal(run.allocated + run.remainingStock, result.cohort.stockUnits);
@@ -139,6 +140,7 @@ test('PEPS invariants hold for varied synthetic timelines and lot tie-breaks', (
       a.arrivedAt - b.arrivedAt || (a.id < b.id ? -1 : 1));
     const allocations = out.peps.demandBalances.flatMap(order => order.allocations.map(a => ({ ...order, ...a })))
       .sort((a, b) => a.at - b.at);
+    // O for…of percorre os valores de allocations. Em cada volta, a representa um deles.
     for (const a of allocations) {
       assert.ok(a.at >= a.requestedAt);
       const oldest = replay.find(lot => lot.sku === a.sku && !lot.blocked && lot.arrivedAt <= a.at &&

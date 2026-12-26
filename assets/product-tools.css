@@ -1,3 +1,4 @@
+/* A propriedade --vl-paper guarda um valor reutilizável. Procure var(--vl-paper) para encontrar usos. */
 /* Public tool frame only. Preserve specialized data colors, charts and internal controls. */
 body.vl-site {
   --vl-paper:var(--vl-color-text); --vl-muted:var(--vl-color-muted); --vl-accent:var(--vl-color-accent);

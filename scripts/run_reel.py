@@ -52,6 +52,7 @@ class Source(HTMLParser):
         attrs = dict(attrs)
         if tag == "html":
             self.language = attrs.get("lang", "")
+        # Leia tag in ('script', 'style') como “está presente?”.
         if tag in ("script", "style"):
             self.ignored += 1
         if tag == "article":
@@ -91,6 +92,7 @@ def md(value):
 
 
 def short(value, width):
+    # Comece pela condição len(value) <= width. Se for verdadeira, leia a opção à esquerda do if. Senão, leia após else.
     return value if len(value) <= width else value[:width - 1].rsplit(" ", 1)[0] + "…"
 
 
@@ -104,6 +106,7 @@ class Runner:
             stream.write(message + "\n")
 
     def step(self, name, action, retries=LIMIT):
+        # A cada volta, attempt recebe o próximo item de range(1, retries + 1). O bloco recuado usa esse valor.
         for attempt in range(1, retries + 1):
             self.note(f"{name}: attempt {attempt}/{retries}")
             try:
@@ -184,6 +187,7 @@ def scrape(url, snapshot, workspace, runner):
 
 def media_for(source, document, url, snapshot, workspace, browser, runner):
     videos = re.findall(r'https?://[^"\s<>]+?\.mp4(?:\?[^"\s<>]+)?', document, flags=re.I)
+    # Para montar images, siga o for até key e só então leia a expressão à esquerda.
     images = [source.meta.get(key) for key in ("og:image", "twitter:image")]
     candidates = list(dict.fromkeys(urljoin(url, unescape(item)) for item in [
         source.meta.get("og:video:secure_url"), source.meta.get("og:video"),
@@ -319,6 +323,7 @@ def main():
     out = Path(tempfile.mkdtemp(prefix="reel-", dir=args.out)).resolve()
     runner = Runner(out / "execution.log")
     runner.note(f"Source: {url}")
+    # O with cuida da limpeza de directory ao sair do bloco, mesmo se ocorrer um erro.
     with tempfile.TemporaryDirectory(prefix="reel-media-") as directory:
         workspace = Path(directory)
         source, doc, canonical, title, summary, company, date = scrape(url, args.snapshot, workspace, runner)

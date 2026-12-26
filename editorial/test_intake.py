@@ -59,6 +59,7 @@ class IntakeTests(unittest.TestCase):
         second = dict(self.feed, id="other-feed", url="https://developers.google.com/other-feed")
         self.state["validators"][second["url"]] = {"ETag": '"last-good"'}
         def get(feed, _validators):
+            # Comece pela condição feed == self.feed. Se for verdadeira, leia a opção à esquerda do if. Senão, leia após else.
             return (self.xml(), {"ETag": '"fresh"'}) if feed == self.feed else (b'<html/>', {"ETag": '"bad"'})
         failed = intake.collect(self.state, [self.feed, second], fetch=get)
         self.assertEqual(["other-feed"], failed)

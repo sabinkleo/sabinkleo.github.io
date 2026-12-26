@@ -15,6 +15,7 @@ function readRow(raw, fields) {
     throw new TypeError('Expected a closed record');
   }
   const row = {};
+  // O for…of percorre os valores de fields. Em cada volta, field representa um deles.
   for (const field of fields) {
     const descriptor = Object.getOwnPropertyDescriptor(raw, field);
     if (!descriptor || !Object.hasOwn(descriptor, 'value')) {
@@ -29,6 +30,7 @@ function readRow(raw, fields) {
   return row;
 }
 
+// Ao chamar plus, o primeiro argumento chega como a. Siga esse nome até a próxima operação.
 function plus(a, b) {
   const sum = a + b;
   if (!Number.isSafeInteger(sum)) throw new RangeError('Quantity overflow');
@@ -75,6 +77,7 @@ export function reconcileDispatch(orderId, plan, receipts) {
     checkedByComponent.set(componentId, plus(checkedByComponent.get(componentId) ?? 0, quantity));
     checkedUnits = plus(checkedUnits, quantity);
   }
+  // shortages começa sem itens. Procure um push para descobrir como a lista cresce.
   const shortages = [];
   const surpluses = [];
   const unknown = [];

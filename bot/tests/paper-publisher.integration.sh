@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# A opção -e encerra o script em muitas falhas. Testes condicionais, como if, têm regras próprias.
 set -euo pipefail
 sandbox=$(mktemp -d)
 trap 'rm -rf -- "$sandbox"' EXIT

@@ -2,6 +2,7 @@
 import {getLlama,LlamaChatSession} from 'node-llama-cpp';
 import {readFileSync,writeFileSync} from 'node:fs';
 const {context,fields}=JSON.parse(readFileSync('build/context.json','utf8'));
+// A execução deste trecho espera o resultado da promessa antes de atribuir um valor a llama.
 const llama=await getLlama({gpu:false,build:'never'});
 const model=await llama.loadModel({modelPath:process.argv[2]});
 const ctx=await model.createContext({contextSize:4096,threads:4});

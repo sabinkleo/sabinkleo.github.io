@@ -1,3 +1,4 @@
+// Na função de seta, procure os parâmetros antes de => e a operação que usa esses valores depois.
 // Contrato de dispositivo local. Implementações físicas futuras devem obedecer
 // connect/start/stop/read; nenhum transporte ESP32 é habilitado por esta versão.
 export class SimulatorDevice {

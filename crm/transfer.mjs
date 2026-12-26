@@ -5,6 +5,7 @@ export function encodeCsv(records) {
   return columns.join(',') + '\r\n' + Papa.unparse(records.map(record=>columns.map(key=>JSON.stringify(record[key]))),{quotes:true,newline:'\r\n',delimiter:',',escapeFormulae:true});
 }
 
+// Ao chamar decodeCsv, o primeiro argumento chega como source. Siga esse nome até a próxima operação.
 function decodeCsv(source) {
   const parsed=Papa.parse(source,{delimiter:',',skipEmptyLines:true,dynamicTyping:false});
   const [header,...rows]=parsed.data;
@@ -49,6 +50,7 @@ export function decode(source, filename) {
 }
 
 export async function rowId(sourceId) {
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a digest.
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(sourceId));
   return Array.from(new Uint8Array(digest).slice(0, 18), byte => byte.toString(16).padStart(2, '0')).join('');
 }

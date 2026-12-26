@@ -1,3 +1,4 @@
+// Aqui test vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {solvePH, KA, KW, equivalenceVolumeMl, MICROLITERS_PER_MICROSTEP, ML_PER_MICROSTEP, MM_PER_MICROSTEP, TitrationModel, concentrationFromEquivalence, indicatorFraction} from '../js/physics/titulacao.mjs';

@@ -12,6 +12,7 @@ function normalize(raw) {
     throw new TypeError('Expected a closed movement record');
   }
   const row = {};
+  // O for…of percorre os valores de KEYS. Em cada volta, key representa um deles.
   for (const key of KEYS) {
     const descriptor = Object.getOwnPropertyDescriptor(raw, key);
     if (!descriptor || !Object.hasOwn(descriptor, 'value')) {
@@ -29,6 +30,7 @@ function normalize(raw) {
   return row;
 }
 
+// Ao chamar reconstructOne, o primeiro argumento chega como assetId. Siga esse nome até a próxima operação.
 function reconstructOne(assetId, moves, idConflict) {
   const empty = { assetId, slot: null, sequence: null };
   const fail = (reason) => ({ ...empty, state: 'CONFLICT', reason });

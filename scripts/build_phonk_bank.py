@@ -23,6 +23,7 @@ TRACKS = (
 
 
 def add_melody(backing, pattern, wav_path):
+    # Para montar audio, siga o for até (sample,) e só então leia a expressão à esquerda.
     audio = [sample / 32768 for (sample,) in struct.iter_unpack("<h", backing)]
     seconds_per_beat = 60 / BPM
     for bar in range(DURATION * BPM // (60 * 4)):
@@ -34,6 +35,7 @@ def add_melody(backing, pattern, wav_path):
                 phase = math.tau * frequency * time
                 envelope = min(1, time / 0.003) * math.exp(-25 * time)
                 tone = math.sin(phase) + 0.45 * math.sin(phase * 1.48)
+                # Antes do +=, anote audio[start + offset]. Depois, confira o que mudou ao adicionar 0.23 * envelope * tone.
                 audio[start + offset] += 0.23 * envelope * tone
 
     with wave.open(str(wav_path), "wb") as output:
@@ -54,6 +56,7 @@ def build(output):
         with wave.open(str(wav_path), "rb") as original:
             backing = original.readframes(original.getnframes())
 
+        # A cada volta, (track_id, title, pattern) recebe o próximo item de TRACKS. O bloco recuado usa esse valor.
         for track_id, title, pattern in TRACKS:
             add_melody(backing, pattern, wav_path)
             filename = f"{track_id}.mp3"

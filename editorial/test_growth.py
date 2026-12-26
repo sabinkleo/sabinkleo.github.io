@@ -23,6 +23,7 @@ class DistributionTests(unittest.TestCase):
             index = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(set(index["canais"]), set(distribution.CHANNELS))
             self.assertEqual(len(json.loads((folder / "alt.json").read_text(encoding="utf-8"))), 9)
+            # A cada volta, (name, entry) recebe o próximo item de index['canais'].items(). O bloco recuado usa esse valor.
             for name, entry in index["canais"].items():
                 if entry["texto"] is None:
                     self.assertIn(name, ("hacker-news", "product-hunt"))

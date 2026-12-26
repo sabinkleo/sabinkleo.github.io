@@ -2,6 +2,7 @@
 import sys
 import fitz
 
+# A cada volta, name recebe o próximo item de sys.argv[1:]. O bloco recuado usa esse valor.
 for name in sys.argv[1:]:
     document = fitz.open(name)
     assert len(document) == 1

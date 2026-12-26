@@ -1,5 +1,6 @@
 ---
 import '../styles/lab.css';
+// Aqui PageHead vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import PageHead from '../components/PageHead.astro';
 
 const { canonical, title, description, home = false, technical = false, privateBrief = false, publicService = false, lang = "pt" } = Astro.props;

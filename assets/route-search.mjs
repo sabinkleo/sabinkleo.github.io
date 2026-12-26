@@ -5,6 +5,7 @@ const matcher = new uFuzzy({intraMode:1});
 const routeText = ([name,target]) => fold(name + ' ' + (typeof target === 'string' ? target : ''));
 export function searchRoutes(commands, pages, query, lang='en') {
   const needle=fold(query).trim().slice(0,100);
+  // O ! inverte o teste de needle. Se o valor for falso, vazio ou ausente, o return encerra a função.
   if (!needle) return commands.slice();
   const terms=needle.split(/\s+/);
   const entries=[...commands,...pages];

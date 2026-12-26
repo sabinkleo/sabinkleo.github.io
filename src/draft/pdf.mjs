@@ -37,6 +37,7 @@ export function pdf(doc, pt) {
     }
   }
   let file = "%PDF-1.4\n";
+  // offsets começa sem itens. Procure um push para descobrir como a lista cresce.
   const offsets = [];
   for (const body of [
     " /Type /Catalog /Pages 2 0 R",

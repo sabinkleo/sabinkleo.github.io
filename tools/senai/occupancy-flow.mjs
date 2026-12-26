@@ -13,6 +13,7 @@ function normalize(raw, scopeId) {
     throw new TypeError('Expected a closed observation');
   }
   const e = {};
+  // O for…of percorre os valores de FIELDS. Em cada volta, key representa um deles.
   for (const key of FIELDS) {
     const field = Object.getOwnPropertyDescriptor(raw, key);
     if (!field || !Object.hasOwn(field, 'value')) throw new TypeError('Invalid observation field');
@@ -57,6 +58,7 @@ export function summarizeOccupancyFlow(events, { scopeId, gapThresholdMs, openin
   }
 
   const sorted = [...unique.values()].sort((a, b) => a.ms - b.ms);
+  // gaps começa sem itens. Procure um push para descobrir como a lista cresce.
   const gaps = [];
   let arrivals = 0;
   let departures = 0;

@@ -1,3 +1,4 @@
+// export torna a função disponível a outros módulos. A chamada é que executa o corpo entre chaves.
 // Single-bit adaptation of CircuitVerse modules {And,Or,Xor,Nand,Nor,Xnor,Not}Gate.js
 // MIT, c7444b93971ccf2ceb2d2df20ede88afbf02b72e; see CircuitVerse-LICENSE.txt.
 // CircuitVerse's simulation queue and drawing infrastructure are not imported.

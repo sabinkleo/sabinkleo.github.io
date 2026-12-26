@@ -28,6 +28,7 @@ async function buildArticleContexts(dir) {
   }
 }
 
+// Ao chamar sharedHeader, o primeiro argumento chega como en. Siga esse nome até a próxima operação.
 function sharedHeader(en, html) {
   // Reuse real translations from the editorial build, including article slugs.
   const pairs = Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="(en|pt-BR)" href="https:\/\/verticelabs\.me(\/[^"]*)"/g)]
@@ -77,6 +78,7 @@ async function attachPublicHud(dir, prefix = '') {
     if (!entry.name.endsWith('.html')) continue;
     if (prefix.startsWith('studio/')) continue; // isolated mobile-first public demonstrations, own navigation
     if (['games/market-mayhem/', 'pt/games/market-mayhem/', 'games/rug-pull/', 'pt/games/rug-pull/'].includes(prefix)) continue; // self-contained Arcade games
+    // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a html.
     let html = await readFile(url, 'utf8');
     const en = /^en\//.test(prefix) || /<html\b[^>]*\blang=["']en(?:-[^"']+)?["']/i.test(html);
     html = html.replace(/<link\b[^>]*fonts\.googleapis\.com[^>]*>/gi, '').replace(/<link\b[^>]*fonts\.gstatic\.com[^>]*>/gi, '');
@@ -111,6 +113,7 @@ async function attachPublicHud(dir, prefix = '') {
         html = html.replace('<a class="secondary-link" id="contact-email" hidden>', '<a class="secondary-link" id="contact-email" href="mailto:' + encodeURIComponent(email).replace('%40','@') + '">');
       }
     }
+    // assets começa sem itens. Procure um push para descobrir como a lista cresce.
     const assets = [];
     if (!html.includes('property="og:image"') && html.includes('property="og:title"')) {
       const card = {'raio-x-vendas/':'sales-pt', 'solucoes/':'solutions-pt', 'pt/catalogo/':'catalog-pt', 'games/':'arcade-pt'}[prefix];

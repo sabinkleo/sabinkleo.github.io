@@ -7,6 +7,7 @@ const KLINE = '/v5/market/kline', TICKER = '/v5/market/tickers';
 const pendentes = new Map();
 let pausaAte = 0, statusPausa = 429;
 
+// Ao chamar erro, o primeiro argumento chega como status. Siga esse nome até a próxima operação.
 function erro(status, mensagem, segundos = 0) {
   const headers = { 'Cache-Control': 'no-store' };
   if (segundos) headers['Retry-After'] = String(segundos);
@@ -36,6 +37,7 @@ function pausar(status, headers) {
 
 async function consultar(alvo, chave, cache) {
   try {
+    // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a r.
     const r = await fetch(alvo, { headers: { Accept: 'application/json' }, redirect: 'error', signal: AbortSignal.timeout(9000) });
     if (r.status === 403 || r.status === 429) return pausar(r.status, r.headers);
     if (!r.ok) return erro(502, 'A Bybit está indisponível.');
@@ -71,6 +73,7 @@ export default {
     if (request.method === 'OPTIONS') return entregar(new Response(null, { status: 204 }));
     if (request.method !== 'GET') return entregar(erro(405, 'Use GET.'));
     const alvo = destino(url);
+    // O ! inverte o teste de alvo. Se o valor for falso, vazio ou ausente, o return encerra a função.
     if (!alvo) return entregar(erro(400, 'Par, período ou parâmetros inválidos.'));
     const chave = new Request(url.origin + alvo.pathname + alvo.search);
     const cache = caches.default;

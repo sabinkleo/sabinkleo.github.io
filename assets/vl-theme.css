@@ -1,3 +1,4 @@
+/* A propriedade --bg guarda um valor reutilizável. Procure var(--bg) para encontrar usos. */
 @import url("/assets/vl-tokens.css");
 
 :root {

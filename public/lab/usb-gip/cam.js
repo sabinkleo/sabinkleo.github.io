@@ -17,6 +17,7 @@ const Cam = (() => {
   }
   function parse(text){
     check(text.length<=262144&&!text.includes('\0'));
+    // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma lines.
     const lines=text.trim().split(/\r\n?|\n/).map(s=>s.trim());
     check(lines.length%2===0);
     const pairs=[];
@@ -30,6 +31,7 @@ const Cam = (() => {
     check(units>=0&&is(units+1,70,'4'));
     const section=pairs.findIndex((_,i)=>is(i,0,'SECTION')&&is(i+1,2,'ENTITIES'));
     check(section>=0&&pairs.filter(([k,v])=>k===2&&v==='ENTITIES').length===1);
+    // paths começa sem itens. Procure um push para descobrir como a lista cresce.
     const paths=[];
     let i=section+2, count=0;
     while(!is(i,0,'ENDSEC')){
@@ -59,6 +61,7 @@ const Cam = (() => {
     check(paths.length);
     return paths;
   }
+  // Ao chamar plan, o primeiro argumento chega como paths. Siga esse nome até a próxima operação.
   function plan(paths,feed){
     check(Number.isFinite(feed)&&feed>=60&&feed<=6000);
     const moves=[],code=['(SIMULACAO XY - SEM Z OU FUSO)','G21 G90'];

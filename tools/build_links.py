@@ -21,6 +21,7 @@ class BuildDocument(Document):
 
 def check(directory):
     pages = list(directory.rglob("*.html"))
+    # Se pages for vazio ou falso, o programa sinaliza um erro.
     if not pages:
         raise ValueError("Build the website before checking links")
     errors = []
@@ -31,6 +32,7 @@ def check(directory):
         document.feed(page.read_text())
         fragments[page] = document.fragments
         route = page.relative_to(directory).as_posix()
+        # A cada volta, href recebe o próximo item de document.links. O bloco recuado usa esse valor.
         for href in document.links:
             url = urlsplit(urljoin(ORIGIN + "/" + route, href))
             if url.scheme not in ("https", "http") or url.hostname != urlsplit(ORIGIN).hostname:

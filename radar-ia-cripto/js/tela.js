@@ -4,6 +4,7 @@ import { PERIODOS } from './mercado.js';
 
 const porId = id => document.getElementById(id);
 export const grafico = criarGrafico(porId('grafico'), porId('area-grafico'), porId('grafico-vazio'), porId('inspecao'));
+// Ao chamar tag, o primeiro argumento chega como nome. Siga esse nome até a próxima operação.
 function tag(nome, texto, classe) {
   const el = document.createElement(nome);
   el.textContent = texto;

@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 import test from 'node:test';
 
+// A execução deste trecho espera o resultado da promessa antes de atribuir um valor a html.
 const html = await readFile(new URL('../n1/visao/index.html', import.meta.url), 'utf8');
 const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
 function scriptRequests(search) {

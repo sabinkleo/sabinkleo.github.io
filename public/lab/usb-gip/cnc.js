@@ -12,6 +12,7 @@ function trial(rows,i,model,ms,load,estimate,contact){
   const delay=ms/1000;
   const lead=model.stoppingDistance(v,estimate,delay);
   const coast=Math.max(0,12-lead);
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma points.
   const points=model.trajectory(v,load,delay).map(p=>({
     t:coast/v+p.t,x:start+direction*(coast+p.x)
   }));

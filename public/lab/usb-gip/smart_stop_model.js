@@ -1,5 +1,6 @@
 // Educational simulation only. Not a machine safety controller.
 (function (root) {
+  // Ao chamar ema, o primeiro argumento chega como previous. Siga esse nome até a próxima operação.
   function ema(previous, sample, alpha) {
     if (!(alpha > 0 && alpha <= 1) || !Number.isFinite(sample)) throw new Error("invalid sample");
     return previous == null ? sample : alpha * sample + (1 - alpha) * previous;
@@ -19,6 +20,7 @@
   }
   function trajectory(speed, decel, latency) {
     const end = latency + speed / decel;
+    // points começa sem itens. Procure um push para descobrir como a lista cresce.
     const points = [];
     for (let i = 0; i <= 100; i++) {
       const t = end * i / 100;

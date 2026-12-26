@@ -16,6 +16,7 @@ class EditorialContractTests(unittest.TestCase):
     def test_example_score_and_contract(self):
         model.validate(self.r)
         self.assertEqual(model.score(self.r), 65)
+        # A cada volta, (value, expected) recebe o próximo item de ((0, 0), (5, 100)). O bloco recuado usa esse valor.
         for value, expected in ((0, 0), (5, 100)):
             self.r["rubric"] = dict.fromkeys(model.CONFIG["weights"], value)
             self.assertEqual(model.score(self.r), expected)

@@ -8,6 +8,7 @@ const RESULTS = new Set(['PASS', 'FAIL', 'UNKNOWN']);
 const ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 
+// Ao chamar fields, o primeiro argumento chega como value. Siga esse nome até a próxima operação.
 function fields(value, required, optional = []) {
   if (value === null || typeof value !== 'object' ||
       ![Object.prototype, null].includes(Object.getPrototypeOf(value)) ||
@@ -30,6 +31,7 @@ function token(value, label) {
 }
 function counts(states) {
   const totals = { total: 0, pass: 0, fail: 0, unknown: 0 };
+  // O for…of percorre os valores de states. Em cada volta, state representa um deles.
   for (const state of states) {
     totals.total += 1;
     totals[state.toLowerCase()] += 1;

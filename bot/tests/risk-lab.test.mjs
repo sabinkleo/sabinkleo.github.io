@@ -24,6 +24,7 @@ test('sem sinal, nao inventa operacoes nem custos',()=>{
   assert.equal(r.resultados.patrimonio,1000);
 });
 test('taxas, slippage e stop entram na contabilizacao',()=>{
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma b.
   const b=baseline.map(x=>({...x}));
   b[16]={...b[16],o:101,h:108,l:101,c:107};
   b[17]={...b[17],o:108,h:110,l:100,c:102};

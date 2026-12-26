@@ -9,6 +9,7 @@ export const exibirData = dia => dataBR.format(new Date(dia + 'T00:00:00Z'));
 export function validarEventos(lista, corte) {
   if (!Array.isArray(lista)) throw new Error('O arquivo deve conter uma lista.');
   const vistos = new Set();
+  // O for…of percorre os valores de lista. Em cada volta, e representa um deles.
   for (const e of lista) {
     if (!e || !['date', 'title', 'summary', 'source_name', 'source_url'].every(k => typeof e[k] === 'string' && e[k].trim())) {
       throw new Error('Evento ou fonte incompletos.');
@@ -52,6 +53,7 @@ export function iniciarEventos(aoFiltrar, aoEscolherDia) {
   const id = chave => document.getElementById(chave);
   const categoria = id('categoria'), impacto = id('impacto'), lista = id('eventos-lista');
   const estado = id('eventos-estado'), repetir = id('eventos-repetir');
+  // eventos começa sem itens. Procure um push para descobrir como a lista cresce.
   let eventos = [];
   function atualizar() {
     const visiveis = filtrarEventos(eventos, categoria.value, impacto.value);
@@ -89,6 +91,7 @@ export function iniciarEventos(aoFiltrar, aoEscolherDia) {
     estado.textContent = 'Carregando eventos…';
     const limite = new AbortController(), prazo = setTimeout(() => limite.abort(), 12_000);
     try {
+      // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a r.
       const r = await fetch(new URL('../events.json', import.meta.url), { cache: 'no-cache', signal: limite.signal });
       if (!r.ok) throw new Error('Falha de leitura.');
       eventos = validarEventos(await r.json(), id('corte-eventos').dateTime);

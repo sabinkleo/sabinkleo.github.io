@@ -1,3 +1,4 @@
+/* A propriedade --ground guarda um valor reutilizável. Procure var(--ground) para encontrar usos. */
 @import "tailwindcss";
 
 @import "./tokens.css";

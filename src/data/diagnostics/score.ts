@@ -1,3 +1,4 @@
+// Aqui Diagnostic vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import type { Diagnostic } from './types';
 
 export function assess(spec: Diagnostic, answers: number[]) {

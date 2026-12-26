@@ -24,6 +24,7 @@ const expiryExpected = compareFefo(expiryFixture);
 const pieceLabel = value => value + (value === 1 ? ' peça' : ' peças');
 
 test('built route shows the separate FEFO and entry-order counterfactual', async () => {
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a html.
   const html = await readFile(route, 'utf8');
   assert.deepEqual(expiryExpected.current, comparePeps(expiryFixture).peps);
   assert.deepEqual([expiryExpected.current.allocated, expiryExpected.current.unfilled], [1, 1]);
@@ -88,6 +89,7 @@ test('Chromium sees both states at 320/360 without JavaScript, overflow or exter
   const { chromium } = await import('@playwright/test');
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM });
   t.after(() => browser.close());
+  // external começa sem itens. Procure um push para descobrir como a lista cresce.
   const external = [];
   const origin = 'http://127.0.0.1';
   const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.woff2': 'font/woff2' };

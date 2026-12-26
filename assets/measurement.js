@@ -65,6 +65,7 @@
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
+  // Ao chamar flags, o primeiro argumento chega como analytics. Siga esse nome até a próxima operação.
   function flags(analytics, ads) {
     return {
       analytics_storage: analytics ? 'granted' : 'denied',
@@ -143,6 +144,7 @@
     applyConsent(readChoice(), false);
     if (consentUi) consentUi();
   }
+  // Este trecho registra uma função. Ela será chamada quando ocorrer o evento storage.
   window.addEventListener('storage', function (event) {
     if (event.key === STORAGE_KEY || event.key === null) syncChoice();
   });

@@ -11,6 +11,7 @@ from run_reel import COPY, Source, localized_source, write_outputs
 
 class ReelLanguageTests(unittest.TestCase):
     def test_english_labels(self):
+        # O with cuida da limpeza de folder ao sair do bloco, mesmo se ocorrer um erro.
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder)
             write_outputs(out, "Example", "Example announcement.", "Company", None,

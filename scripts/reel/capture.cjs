@@ -2,6 +2,7 @@ const {chromium} = require('playwright-core');
 
 async function capture() {
   const [url, output, browserPath] = process.argv.slice(2);
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a browser.
   const browser = await chromium.launch({executablePath: browserPath, args: ['--no-sandbox']});
   try {
     const page = await browser.newPage({viewport: {width: 1080, height: 1080}});

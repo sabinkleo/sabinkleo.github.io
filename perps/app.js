@@ -15,6 +15,7 @@ const axisDate=(t,mode)=>mode==='hora'?new Intl.DateTimeFormat('pt-BR',{hour:'2-
 const updateChart=equityChart($('chart'),$('chart-description'),{keys:['perp','hold'],labels:['Perps','Spot'],colors:['#ddff42','#58d9e2'],formatTime:axisDate,formatValue:USDT,describe:point=>fmtDate(point.t)+' · Perps '+USDT(point.perp)+' USDT · Spot '+USDT(point.hold)+' USDT · '+current.summary.hours.toLocaleString('pt-BR')+' candles simulados. Último candle histórico: '+fmtDate(current.summary.end-3600000)+'.'});
 function inputs(){
   const p={...defaults};
+  // O for…of percorre os valores de fields. Em cada volta, key representa um deles.
   for(const key of fields){
     const input=$(key);
     p[key]=key==='scaleIn'?input.checked:(range.includes(key)||key==='periodDays'?Number(input.value):input.value);
@@ -29,6 +30,7 @@ function updateLabels(){
 async function candles(pair){
   if(cache.has(pair))return cache.get(pair);
   const promise=(async()=>{
+    // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a response.
     const response=await fetch(dataFile(pair),{signal:AbortSignal.timeout(30000)});
     if(!response.ok)throw Error('CSV '+pair+' indisponível (HTTP '+response.status+')');
     const text=await response.text();

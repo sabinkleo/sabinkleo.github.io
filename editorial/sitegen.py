@@ -43,6 +43,7 @@ def safe_json(obj):
 
 
 def day(value):
+    # Leia 'T' in value como “está presente?”.
     if "T" in value:
         return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(ZONE).date()
     return date.fromisoformat(value)
@@ -176,6 +177,7 @@ def homepage(records):
 
 
 def article_page(r):
+    # sources começa como uma lista vazia. Procure onde entra o primeiro item.
     sources = []
     for source in r["sources"]:
         if urlsplit(source["url"]).scheme != "https":
@@ -237,6 +239,7 @@ def feeds(records):
     ET.SubElement(entry, "loc").text = BASE
     if records:
         ET.SubElement(entry, "lastmod").text = max(day(r["updated_at"]) for r in records).isoformat()
+    # A cada volta, r recebe o próximo item de records. O bloco recuado usa esse valor.
     for r in records:
         url = canonical(r)
         entry = ET.SubElement(sitemap, "url")

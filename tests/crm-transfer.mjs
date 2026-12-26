@@ -1,3 +1,4 @@
+// Aqui assert vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import assert from 'node:assert/strict';
 import {decode,encodeCsv,rowId} from '../crm/transfer.mjs';
 const records=[{lead:{id:'demo-1',name:'Clínica "Teste", Ltda.',city:'São Paulo',evidence:[{text:'Linha 1\nLinha 2; com vírgula, e aspas ".'}]},state:{received:97,history:[{at:'2026-12-04',text:'Retorno\nconfirmado'}]}},{lead:{id:'demo-2',name:'=HYPERLINK("example")'},state:{}}];

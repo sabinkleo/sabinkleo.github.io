@@ -17,6 +17,7 @@ const expectedCases = {
 const rateLabel = (rate) => rate === null ? 'Sem base para taxa' : new Intl.NumberFormat('pt-BR', { style: 'percent' }).format(rate);
 
 test('HTML construído mostra triagem por tipo, denominador e taxa desconhecida distintos', async () => {
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a html.
   const html = await readFile(route, 'utf8');
   assert.deepEqual(expectedCases.complete.map(x => [x.checkId, x.pass, x.fail, x.unknown, x.determinate, x.determinateFailureRate]),
     [['etiqueta', 0, 1, 0, 1, 1], ['dimensao', 1, 0, 0, 1, 0]]);
@@ -82,6 +83,7 @@ test('Chromium a 320/360 px mostra os estados sem overflow e sem requisições e
   t.after(() => browser.close());
   const origin = 'http://127.0.0.1';
   const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'application/javascript', '.woff2': 'font/woff2', '.json': 'application/json' };
+  // external começa sem itens. Procure um push para descobrir como a lista cresce.
   const external = [];
   for (const width of [320, 360]) {
     const context = await browser.newContext({
@@ -111,6 +113,7 @@ test('Chromium a 320/360 px mostra os estados sem overflow e sem requisições e
         assert.ok(await card.getByRole('heading', { name: 'Verificações por tipo' }).isVisible());
         assert.deepEqual(await card.locator('[data-check]').evaluateAll(rows => rows.map(row => row.getAttribute('data-check'))),
           expected.map(check => check.checkId));
+        // O for…of percorre os valores de expected. Em cada volta, check representa um deles.
         for (const check of expected) {
           const row = card.locator(`[data-check="${check.checkId}"]`);
           assert.ok(await row.getByText(check.checkId === 'dimensao' ? 'Dimensão' : 'Etiqueta', { exact: true }).isVisible());

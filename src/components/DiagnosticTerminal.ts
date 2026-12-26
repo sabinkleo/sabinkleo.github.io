@@ -12,6 +12,7 @@ function DiagnosticTerminal(root: HTMLElement, { spec }: { spec: Diagnostic }) {
   let answers: number[] = [];
   let generation = 0;
   submit.disabled = false;
+  // Este trecho registra uma função. Ela será chamada quando ocorrer o evento change.
   form.addEventListener('change', () => {
     generation++;
     output.hidden = true;
@@ -52,6 +53,7 @@ function DiagnosticTerminal(root: HTMLElement, { spec }: { spec: Diagnostic }) {
     status.textContent = 'Preparing review note…';
     let note = assess(spec, answers).priorities[0].fix;
     try {
+      // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a response.
       const response = await fetch(import.meta.env.PUBLIC_TRIAGE_ENDPOINT || (['verticelabs.me', 'www.verticelabs.me'].includes(location.hostname) ? 'https://vertice-technical-triage-pages.sabino-fabio.workers.dev/api/triage' : '/api/triage'), { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ vertical: spec.slug, answers }), signal: AbortSignal.timeout(5000) });
       if (response.ok) {

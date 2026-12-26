@@ -168,6 +168,7 @@ export function menus({
     if (cut) run("trim", () => stage("trim"));
     if (offset) run("offset", () => stage("offset"));
     if (source) {
+      // seeds começa sem itens. Procure um push para descobrir como a lista cresce.
       const seeds = [];
       doc.items.forEach((obj, i) =>
         expand(obj).forEach((e, k) => {
@@ -189,6 +190,7 @@ export function menus({
       );
       for (const op of ["delta", "pattern"])
         run(op, () => {
+          // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma group.
           const group = seeds.filter(([, box]) => box.checked).map(([e]) => e);
           if (!group.length) throw Error();
           startPattern(op, group, [

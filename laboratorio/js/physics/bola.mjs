@@ -12,6 +12,7 @@ const trans=M=>M[0].map((_,i)=>M.map(r=>r[i]));
 // P = Q + AᵀPA - AᵀPB(R+BᵀPB)⁻¹BᵀPA; K = (R+BᵀPB)⁻¹ BᵀPA.
 export function discreteLQR(qPos=1,qVel=.035,r=50000) {
  const Q=[[qPos,0],[0,qVel]], Bt=[B], Bc=B.map(v=>[v]), At=trans(A);
+ // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma P.
  let P=Q.map(r=>r.slice()), iter=0, residual=Infinity, K=[0,0];
  for(;iter<100000;iter++){
   const APA=mm(mm(At,P),A), BP=mm(Bt,P), d=r+mm(BP,Bc)[0][0], BPA=mm(BP,A)[0];
@@ -33,6 +34,7 @@ function kalmanPredict(k,angle){
  const qAccel=120**2, g=[.5*STEP**2,STEP], pp=mm(mm(A,k.P),trans(A));
  k.P=pp.map((row,i)=>row.map((v,j)=>v+qAccel*g[i]*g[j]+(i===j?1e-10:0)));
 }
+// Ao chamar kalmanUpdate, o primeiro argumento chega como k. Siga esse nome até a próxima operação.
 function kalmanUpdate(k,z,sigma){
  const r=Math.max(.03,sigma)**2, P=k.P, s=P[0][0]+r, gain=[P[0][0]/s,P[1][0]/s], e=z-k.x[0];
  k.x=k.x.map((v,i)=>v+gain[i]*e);
@@ -66,6 +68,7 @@ export class BolaModel {
  fixedStep(){
   const o=this.options, ref=this.reference(), delayN=Math.round(o.delayMs/1000/STEP);
   this.lastDrop=this.rng()<o.lossPct/100;this.samples++;if(this.lastDrop)this.dropCount++;
+  // commands começa sem itens. Procure um push para descobrir como a lista cresce.
   let commands=[];
   for(let i=0;i<2;i++){
    const ball=this.ball[i],k=this.kalman[i], q=this.delayQueue[i];

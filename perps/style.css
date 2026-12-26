@@ -1,3 +1,4 @@
+/* A propriedade --bg guarda um valor reutilizável. Procure var(--bg) para encontrar usos. */
 :root{color-scheme:dark;--bg:#070b0c;--panel:#101718;--panel2:#121d1f;--line:#2b3738;--text:#ecf7f0;--muted:#91a49f;--acid:#ddff42;--cyan:#58d9e2;--red:#ff7b79;--green:#98efc0;font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#203329 0,transparent 54%),var(--bg);color:var(--text)}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
 .wrap{max-width:1380px;margin:auto;padding:0 24px}

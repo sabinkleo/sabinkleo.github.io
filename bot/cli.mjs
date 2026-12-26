@@ -6,6 +6,7 @@ import { backtest, iso } from './lib/motor.mjs';
 import { assinatura, atualizarPaper, painelPaper } from './lib/paper.mjs';
 import { csvPaper, verificarEstado } from './lib/paper-checkpoint.mjs';
 
+// Ao chamar publicarPaper, o primeiro argumento chega como estado. Siga esse nome até a próxima operação.
 function publicarPaper(estado,cfg) {
   // O JSON de estado é a fonte de verdade. Uma repetição também reconstitui os dois arquivos derivados.
   gravar(raiz+'state/trades.csv',csvPaper(estado));
@@ -57,6 +58,7 @@ async function rodar(modo) {
 
 // O bloqueio entre processos é liberado na saída e expira após interrupções abruptas.
 try {
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a liberar.
   const liberar = await lockfile.lock(raiz,{retries:{retries:20,minTimeout:250,maxTimeout:1000}});
   try { await rodar(process.argv[2]); } finally { await liberar(); }
 } catch (erro) {

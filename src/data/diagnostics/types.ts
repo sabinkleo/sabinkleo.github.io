@@ -1,3 +1,4 @@
+// A interface descreve o formato esperado. title é um texto e lines é uma lista de textos.
 export interface Diagnostic {
   slug: string;
   title: string;

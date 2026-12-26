@@ -14,6 +14,7 @@ export function equityChart(host,readout,{keys,labels,colors,formatTime,formatVa
   function cursor() {
     if(chart&&points.length)chart.setCursor({left:chart.valToPos(points[selected].t,'x'),top:0},false);
   }
+  // Este trecho registra uma função. Ela será chamada quando ocorrer o evento keydown.
   host.addEventListener('keydown',event=>{
     if(!points.length||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
     event.preventDefault();

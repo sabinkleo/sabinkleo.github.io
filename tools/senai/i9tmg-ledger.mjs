@@ -1,5 +1,6 @@
 const names = Object.freeze(['input', 'useful', 'reusable', 'loss']);
 
+// Ao chamar fail, o primeiro argumento chega como index. Siga esse nome até a próxima operação.
 function fail(index, reason) {
   throw new TypeError(`events[${index}]: ${reason}`);
 }
@@ -18,6 +19,7 @@ function normalize(raw, index) {
     ? ['eventId', 'lotId', 'type', ...names]
     : ['eventId', 'lotId', 'type'];
   const ownKeys = Reflect.ownKeys(raw);
+  // O for…of percorre os valores de ownKeys. Em cada volta, key representa um deles.
   for (const key of ownKeys) {
     if (typeof key !== 'string' || !required.includes(key)) fail(index, 'unexpected field');
   }
@@ -39,6 +41,7 @@ function normalize(raw, index) {
   for (const [key, value] of Object.entries({ eventId, lotId })) {
     if (typeof value !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(value)) fail(index, `invalid ${key}`);
   }
+  // measure começa sem itens. Procure um push para descobrir como a lista cresce.
   const measure = [];
   if (type === 'measure') {
     for (const name of names) {

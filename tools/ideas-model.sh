@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# A opção -e encerra o script em muitas falhas. Testes condicionais, como if, têm regras próprias.
 set -euo pipefail
 case "$1" in
   3b)

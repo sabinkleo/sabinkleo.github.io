@@ -28,6 +28,7 @@
   // Build contextual article navigation from the published sections, without
   // sending article contents or visitor input to a remote service.
   const article = document.querySelector("main article");
+  // O seletor procura o primeiro elemento compatível. Se ele faltar, sidebar recebe null.
   const sidebar = article?.querySelector(".file");
   const sections = [...(article?.querySelectorAll(".prose > section") || [])];
   if (sidebar && sections.length) {
@@ -82,6 +83,7 @@
       ["risks",tr("What are the limitations?","Quais são as limitações?")],
       ["actions",tr("What should I do next?","O que fazer agora?")]
     ];
+    // Ao chamar ask, o primeiro argumento chega como mode. Siga esse nome até a próxima operação.
     function ask(mode, button) {
       for (const b of actions.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === button));
       output.hidden = false;

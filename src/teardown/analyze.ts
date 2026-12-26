@@ -10,6 +10,7 @@ const numeric = (v: unknown) => typeof v === 'number' || (typeof v === 'string' 
 function csv(text: string): string[][] {
   const first = text.split('\n', 1)[0];
   const delimiter = first.includes('\t') ? '\t' : first.includes(';') ? ';' : ',';
+  // records começa sem itens. Procure um push para descobrir como a lista cresce.
   const records: string[][] = [];
   let row: string[] = [], field = '', quoted = false;
   function finishRow() {
@@ -33,6 +34,7 @@ function csv(text: string): string[][] {
   finishRow();
   return records;
 }
+// Ao chamar rows, o primeiro argumento chega como text. Siga esse nome até a próxima operação.
 function rows(text: string): Row[] {
   if (/^[{\[]/.test(text)) {
     let parsed;
@@ -46,6 +48,7 @@ function rows(text: string): Row[] {
   }
   const [header, ...data] = csv(text);
   if (!header || !data.length) throw Error('Include a header and at least one data row.');
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma keys.
   const keys = header.map(key);
   if (new Set(keys).size !== keys.length) throw Error('Use distinct column names.');
   return data.map(row => {

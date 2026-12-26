@@ -1,6 +1,7 @@
 import { test, expect, chromium } from "@playwright/test";
 import fs from "node:fs";
 test("first angle through controls and file transfer", async ({}, info) => {
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a browser.
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM,
   });
@@ -19,6 +20,7 @@ test("first angle through controls and file transfer", async ({}, info) => {
     const fill = async (v) => {
       for (const [i, n] of v.entries()) await fields.nth(i).fill(String(n));
     };
+    // Ao chamar add, o primeiro argumento chega como kind. Siga esse nome até a próxima operação.
     async function add(kind, v, style = "solid") {
       await p.selectOption("#tool", kind);
       await p.selectOption("#style", style);
@@ -157,6 +159,7 @@ test("first angle through controls and file transfer", async ({}, info) => {
     });
     await expect(p.locator("#paper path")).toHaveCount(1005);
     await touch("touchStart", 110, 250);
+    // timings começa sem itens. Procure um push para descobrir como a lista cresce.
     const timings = [];
     for (let i = 1; i <= 15; i++) {
       const start = Date.now();

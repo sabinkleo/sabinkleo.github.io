@@ -16,6 +16,7 @@ test('dados horarios so geram dias completos com OHLC coerentes',()=>{
   assert.throws(()=>aggregateHourly(lines.join('\n').replace('3600000,','3600001,')),/invalido/i);
 });
 test('mercado plano nao e rompimento; estado nao antecipa o futuro',()=>{
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma input.
   const input=flat.map(v=>({...v}));
   const s=donchianSignals(input,20);
   assert.equal(s.reduce((a,b)=>a+b,0),0);

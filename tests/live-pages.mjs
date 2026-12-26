@@ -3,6 +3,7 @@ import { chromium } from 'playwright';
 
 const site = 'https://verticelabs.me';
 const worker = 'https://vertice-technical-triage-pages.sabino-fabio.workers.dev';
+// A execução deste trecho espera o resultado da promessa antes de atribuir um valor a browser.
 const browser = await chromium.launch({channel: 'chrome'});
 try {
   const page = await browser.newPage({viewport: {width: 360, height: 800}});
@@ -33,6 +34,7 @@ try {
     await page.locator('a[href="/studio/oficina/diario/#transfer"]').waitFor();
     console.log(route,200);
   }
+  // obsoleteRequests começa sem itens. Procure um push para descobrir como a lista cresce.
   const obsoleteRequests = [];
   page.on('request', req => { if(new URL(req.url()).pathname === '/api/ai') obsoleteRequests.push(req.url()); });
   for (const route of ['/', '/pt/', '/pt/catalogo/', '/en/', '/en/lab', '/en/teardown', '/crm/']) {
@@ -96,6 +98,7 @@ try {
     }
     return results;
   }, {worker});
+  // O for…of percorre os valores de responses. Em cada volta, result representa um deles.
   for (const result of responses) console.log(result.path, result.status || 'browser fetch failed', result.body?.source || '');
   assert.equal(responses[0].status, 200);
   assert.equal(responses[0].body.score, 0);

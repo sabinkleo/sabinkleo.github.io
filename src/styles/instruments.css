@@ -1,3 +1,4 @@
+/* Antes das chaves fica o seletor. Dentro delas, cada propriedade descreve uma parte da aparência. */
 .instruments {padding-bottom:4rem}
 .instrument-head {padding:clamp(2.8rem,6vw,6rem) 0 2.5rem;max-width:58rem}
 .instrument-head h1 {font-size:clamp(3.1rem,8vw,7rem);font-weight:740;letter-spacing:-.08em;line-height:.96}

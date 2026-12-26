@@ -1,5 +1,6 @@
 (() => {
   const root = document.documentElement;
+  // O seletor procura o primeiro elemento compatível. Se ele faltar, dialog recebe null.
   const dialog = document.querySelector('[data-menu-sheet]');
   const openButton = document.querySelector('[data-menu-open]');
   if (!dialog || !openButton) return;

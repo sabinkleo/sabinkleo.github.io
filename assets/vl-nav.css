@@ -1,3 +1,4 @@
+/* A propriedade --vl-grid-tint guarda um valor reutilizável. Procure var(--vl-grid-tint) para encontrar usos. */
 @import url("/assets/vl-tokens.css");
 
 :root{--vl-grid-tint:color-mix(in srgb,var(--vl-color-line) 16%,transparent)}

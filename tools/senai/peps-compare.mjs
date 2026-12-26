@@ -9,6 +9,7 @@ const id = val => typeof val === 'string' && val.length > 0 && val.trim() === va
 const int = (val, min = 0) => Number.isSafeInteger(val) && val >= min;
 const record = val => val !== null && typeof val === 'object' && !Array.isArray(val);
 
+// Ao chamar add, o primeiro argumento chega como a. Siga esse nome até a próxima operação.
 function add(a, b) {
   const result = a + b;
   if (!Number.isSafeInteger(result)) throw new RangeError('total excede inteiro seguro');
@@ -26,6 +27,7 @@ function prepare(input) {
       !Array.isArray(input.currentLotOrder) || !int(input.until)) throw new TypeError('cenário inválido');
 
   const { until, currentLotOrder } = input;
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma lots.
   const lots = input.lots.map(row => {
     if (!record(row)) throw new TypeError('lote inválido');
     const { id: lotId, sku, qty, arrivedAt, expiresAt = null, blocked = false } = row;

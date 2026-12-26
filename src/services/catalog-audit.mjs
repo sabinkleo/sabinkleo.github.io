@@ -6,6 +6,7 @@ const products = [
 export const sampleCatalog = () => products.map(row => ({...row,sizes:[...row.sizes]}));
 export function inspectCatalog(catalog) {
   return catalog.map(({sku,brand,sizes,stock})=>{
+    // issues começa sem itens. Procure um push para descobrir como a lista cresce.
     const issues=[];
     if (typeof brand !== 'string' || !brand.trim()) issues.push('brand');
     if (!Array.isArray(sizes) || !sizes.length || sizes.some(size=>typeof size!=='string'||!/^[A-Z0-9]+$/.test(size)||size==='LARGE')) issues.push('size');

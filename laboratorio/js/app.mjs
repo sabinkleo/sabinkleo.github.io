@@ -1,5 +1,6 @@
 const loaders={utm:()=>import('./ui/utm.mjs'),titulacao:()=>import('./ui/titulacao.mjs'),bola:()=>import('./ui/bola.mjs')};
 const titles={utm:'Mini-UTM',titulacao:'Titulação',bola:'Bola e placa'};
+// O seletor procura o primeiro elemento compatível. Se ele faltar, root recebe null.
 const root=document.querySelector('#bench');let dispose=null,revision=0;
 async function show(){
   let key=location.hash.slice(1);

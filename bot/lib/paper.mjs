@@ -1,3 +1,4 @@
+// Aqui createHash vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import { createHash } from 'node:crypto';
 import { estrategia, marcar, negociar, novoDuelo, passarIntervalo, resumo, veredito } from './motor.mjs';
 

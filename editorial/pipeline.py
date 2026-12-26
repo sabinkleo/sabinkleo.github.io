@@ -33,6 +33,7 @@ def fingerprint(record):
 
 
 def fallback(records):
+    # Se records for vazio ou falso, a função termina aqui.
     if not records:
         return "Nenhuma edição validada disponível para preparar um guia educativo.\n"
     r = max(records, key=lambda x: (x["verified_at"], x["id"]))
@@ -53,6 +54,7 @@ def run(directory, output, force_media=False):
     policy = read_json(ROOT / "editorial/config.json")
     last_path = ROOT / "observatorio" / MANIFEST
     last = read_json(last_path) if last_path.exists() else {}
+    # evidence começa como um dicionário vazio. Procure onde aparece a primeira chave.
     evidence = {}
     eligible = []
     for record in records:
@@ -76,6 +78,7 @@ def run(directory, output, force_media=False):
         stage = Path(tmp) / "review"
         site = stage / "site/observatorio"
         site.mkdir(parents=True)
+        # A cada volta, r recebe o próximo item de eligible. O bloco recuado usa esse valor.
         for r in eligible:
             slug = r["slug"]
             if slug in changed or force_media:

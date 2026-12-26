@@ -79,6 +79,7 @@ def add_languages(html, pt, en, language):
     tags = (f'<link rel="alternate" hreflang="pt-BR" href="{pt}">\n'
             f'<link rel="alternate" hreflang="en" href="{en}">\n'
             f'<link rel="alternate" hreflang="x-default" href="{en}">\n')
+    # Leia tags not in html como “está ausente?”.
     if tags not in html:
         html = html.replace("</head>", tags + "</head>", 1)
     if '/assets/vl-nav.css' not in html:
@@ -123,6 +124,7 @@ def translated(record, entry):
     r = copy.deepcopy(record)
     if entry.get("revision") != r["updated_at"]:
         return None
+    # A cada volta, key recebe o próximo item de TEXT_FIELDS. O bloco recuado usa esse valor.
     for key in TEXT_FIELDS:
         r[key] = entry[key]
         if not r[key]:
@@ -144,6 +146,7 @@ def build(output):
         raise ValueError("Portuguese editorial output missing")
     manifest = json.loads((pt / "edicoes.json").read_text(encoding="utf-8"))
     translations = json.loads(TRANSLATIONS.read_text(encoding="utf-8"))
+    # records começa como uma lista vazia. Procure onde entra o primeiro item.
     records = []
     for slug in sorted(manifest):
         if not sitegen.SLUG.fullmatch(slug):
@@ -215,6 +218,7 @@ def build(output):
         assert f'rel="canonical" href="{PT}{suffix}"' in b
         assert f'hreflang="en" href="{EN}{suffix}"' in b
         assert f'hreflang="pt-BR" href="{PT}{suffix}"' in a
+        # O teste exige que '<html lang="en">' in a seja verdadeiro. Que valor faria essa verificação falhar?
         assert '<html lang="en">' in a
     print(f"English Observatory: {len(records)} published translations; {len(manifest)-len(records)} pending.")
 
@@ -225,6 +229,7 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     if args.check:
+        # O with cuida da limpeza de directory ao sair do bloco, mesmo se ocorrer um erro.
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory)
             shutil.copytree(ROOT / "observatorio", out / "observatorio")

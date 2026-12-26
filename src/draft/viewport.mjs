@@ -13,6 +13,7 @@ export function viewport(svg, get, tap, hover) {
     e.clientX - svg.getBoundingClientRect().left,
     e.clientY - svg.getBoundingClientRect().top,
   ];
+  // Ao chamar draw, o primeiro argumento chega como marker. Siga esse nome até a próxima operação.
   function draw(marker, locked) {
     const { doc, pt, selected, grid, snap, guides, preview } = get();
     const [w, h] = page(doc);
@@ -302,6 +303,7 @@ export function viewport(svg, get, tap, hover) {
     // Keep the camera still across tray changes. Reframe for rotation or keyboard.
     const resized =
       width !== svg.clientWidth || Math.abs(svg.clientHeight - height) > 100;
+    // O ! inverte o teste de resized. Se o valor for falso, vazio ou ausente, o return encerra a função.
     if (!resized) return;
     const { preview, doc, selected } = get();
     const plate = preview?.items[0] || doc.items[selected];

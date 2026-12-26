@@ -26,6 +26,7 @@ async function start(mobile = true, offline = false, dir = profile) {
 const tap = (id) => p[m ? "tap" : "click"]("#" + id),
   apply = () => tap("entry button"),
   paper = () => p.locator("#paper");
+// Ao chamar add, o primeiro argumento chega como kind. Siga esse nome até a próxima operação.
 async function add(kind, v) {
   await p.selectOption("#tool", kind);
   for (const [i, n] of v.entries())
@@ -81,6 +82,7 @@ if (!process.env.DRAFT_FILE) {
     ]);
   }
   await expect(p.locator("#deskReady")).toHaveText("✓");
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a plate.
   const plate = await json("Plate");
   expect(plate.items.map((i) => i.v)).toEqual([
     [20, 40, 100, 75],

@@ -1,4 +1,5 @@
 ---
+// Astro.props traz os dados enviados ao componente. Veja quais nomes são usados no HTML abaixo.
 const { href, primary = false } = Astro.props;
 ---
 <a class:list={['button', { primary }]} {href} data-attribution><slot /></a>

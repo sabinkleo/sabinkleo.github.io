@@ -9,6 +9,7 @@ path = Path(sys.argv[1])
 drawing = ezdxf.readfile(path)
 assert drawing.header["$INSUNITS"] == 4 and drawing.header["$MEASUREMENT"] == 1
 audit = drawing.audit()
+# O teste exige que not audit.errors and (not audit.fixes) seja verdadeiro. Que valor faria essa verificação falhar?
 assert not audit.errors and not audit.fixes
 model = drawing.modelspace()
 assert len(model) == 5
@@ -28,6 +29,7 @@ assert abs(page.rect.width-210*scale)<.01 and abs(page.rect.height-297*scale)<.0
 assert not page.get_images()
 box = page.rect + (10*scale, 10*scale, -10*scale, -10*scale)
 spans = [s for b in page.get_text("dict")["blocks"] for l in b["lines"] for s in l["spans"]]
+# Para montar labels, siga o for até s e só então leia a expressão à esquerda.
 labels = [s["text"] for s in spans]
 assert all(t in labels for t in ("120","75","4 × Ø12")) and labels.count("15")==2
 for i, s in enumerate(spans):

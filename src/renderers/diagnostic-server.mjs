@@ -1,3 +1,4 @@
+// export default define o valor principal deste módulo. Quem importa pode escolher o nome local.
 export default {
   check: component => component?.nativeDiagnostic === true,
   // client:visible observes direct children. Give the slot a measurable box.

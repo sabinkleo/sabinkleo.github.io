@@ -9,6 +9,7 @@ const formats: Record<Vertical, string> = {
   'auto-telemetry': 'CSV · RPM, AFR, target_AFR, boost_kPa, target_boost_kPa, knock_count. Pressure is gauge kPa. Include matching targets for deviation checks.',
 };
 
+// Ao chamar mount, o primeiro argumento chega como root. Siga esse nome até a próxima operação.
 function mount(root: HTMLElement) {
   const get = <T extends HTMLElement = HTMLElement>(id: string) => root.querySelector<T>('#' + id)!;
   const input = (id: string) => get<HTMLInputElement>(id);
@@ -63,6 +64,7 @@ function mount(root: HTMLElement) {
   let auditTicket=0, remix=0;
   const deep=get<HTMLButtonElement>('deep-audit'), again=get<HTMLButtonElement>('audit-remix');
   function audit(){
+    // O ! inverte o teste de report. Se o valor for falso, vazio ou ausente, o return encerra a função.
     if(!report) return;
     const ticket=++auditTicket;
     void ask({action:'teardown_audit',lang:'en',vertical:brief.vertical,entities:[],findings:report.findings.map(f=>f.gap),checks:report.checks,mode:get<HTMLSelectElement>('audit-mode').value,remix},(v:any)=>{
@@ -147,6 +149,7 @@ function mount(root: HTMLElement) {
       put('status','Choose one text file up to 512 KiB.'); return;
     }
     try {
+      // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a text.
       const text = await files[0].text();
       if (ticket !== revision) return;
       raw.value = text;

@@ -12,6 +12,7 @@ const mod = (a, n) => ((a % n) + n) % n;
 const normal = ([x, y]) => [-y, x];
 const clean = (p) => p.map((n) => +n.toFixed(11));
 
+// Ao chamar segment, o primeiro argumento chega como p. Siga esse nome até a próxima operação.
 function segment(p, q) {
   const length = norm(sub(q, p)),
     dir = sub(q, p).map((n) => n / length);
@@ -122,6 +123,7 @@ export function trimEntity(target, items, point, tolerance = 0) {
   let where = a.param(point);
   if (!a.inside(where)) throw Error("target");
   const cuts = [];
+  // O for…of percorre os valores de items. Em cada volta, item representa um deles.
   for (const item of items) {
     if (item === target) continue;
     for (const b of primitives(item))
@@ -169,6 +171,7 @@ export function trimEntity(target, items, point, tolerance = 0) {
 export function snapPoint(items, p, z, modes) {
   let best = 16 / z,
     result;
+  // candidates começa sem itens. Procure um push para descobrir como a lista cresce.
   const candidates = [];
   function offer(point, type) {
     if (!modes[type]) return;

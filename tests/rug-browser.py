@@ -9,6 +9,7 @@ with sync_playwright() as pw:
     mobile=width==360
     ctx=browser.new_context(viewport=dict(width=width,height=height),has_touch=mobile,is_mobile=mobile,offline=True,reduced_motion='reduce' if 'pt/' in path else 'no-preference')
     a=ctx.new_page()
+    # errors começa como uma lista vazia. Procure onde entra o primeiro item.
     errors=[]
     a.on('pageerror',lambda e:errors.append(str(e)))
     a.on('request',lambda r:errors.append(r.url) if not r.url.startswith('file:') else None)
@@ -21,6 +22,7 @@ with sync_playwright() as pw:
     def click(name):
         a.locator('#'+name).evaluate('el=>el.scrollIntoView({block:"nearest"})')
         box=a.locator('#'+name).bounding_box()
+        # O teste exige que box seja verdadeiro. Que valor faria essa verificação falhar?
         assert box,name
         a.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
     def advance(ms):
@@ -68,6 +70,7 @@ with sync_playwright() as pw:
     a.keyboard.press('ArrowLeft');assert ev('dx===100')
     a.keyboard.press('ArrowRight');a.keyboard.press('Space');advance(3300)
     assert ev("result==='win'&&data.stock===2")
+    # A cada volta, (i, dx, dy) recebe o próximo item de [(1, 112, 16), (2, 124, -12)]. O bloco recuado usa esse valor.
     for i,dx,dy in [(1,112,16),(2,124,-12)]:
         click('next');advance(32);shoot(dx,dy);advance(608)
         print('trigger',i,ev('[sim.age,kind,dx,dy]'),flush=True)

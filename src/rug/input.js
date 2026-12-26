@@ -16,6 +16,7 @@ function unlock() {
     audio.resume();
   }
 }
+// Ao chamar beep, o primeiro argumento chega como hz. Siga esse nome até a próxima operação.
 function beep(hz) {
   if (!audio || data.mute) return;
   const o = audio.createOscillator(),
@@ -256,6 +257,7 @@ function frame(now) {
     while (acc >= stepMs) {
       sim.tick();
       acc -= stepMs;
+      // O for…of percorre os valores de sparks. Em cada volta, p representa um deles.
       for (const p of sparks) {
         p.x += p.vx * 0.5;
         p.y += p.vy * 0.5;

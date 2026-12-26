@@ -1,3 +1,4 @@
+/* A propriedade --vl-lime guarda um valor reutilizável. Procure var(--vl-lime) para encontrar usos. */
 .vl-consent {
   --vl-lime: var(--vl-color-accent);
   color-scheme: light dark;

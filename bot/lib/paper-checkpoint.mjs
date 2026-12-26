@@ -8,6 +8,7 @@ export const arquivosPaper = ['state/paper_state.json', 'state/trades.csv', 'res
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
 export function csvPaper(estado) {
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma linhas.
   const linhas = estado.trades.map(op =>
     [iso(op.t), op.lado, op.par, op.acao, op.quantidade, op.preco, op.taxa].join(','));
   return ['abertura_utc,carteira,par,acao,quantidade,preco_usdt,taxa_usdt', ...linhas].join('\n') + '\n';

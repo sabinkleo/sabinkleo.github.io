@@ -2,6 +2,7 @@ import { pathToFileURL } from 'node:url';
 
 function checkIds(ids, label) {
   if (!Array.isArray(ids)) throw new TypeError(`${label}: esperado vetor de IDs`);
+  // O for…of percorre os valores de ids. Em cada volta, id representa um deles.
   for (const id of ids) {
     if (typeof id !== 'string' || !id || id.trim() !== id) {
       throw new TypeError(`${label}: ID vazio ou inválido`);

@@ -176,6 +176,7 @@ test("model exchange flattens only the DXF with explicit mm and metric tags", ()
 });
 
 import { previewDXF } from "../src/draft/import-dxf.mjs";
+// Ao chamar fixture, o primeiro argumento chega como code. Siga esse nome até a próxima operação.
 function fixture(code) {
   return [
     0,
@@ -309,6 +310,7 @@ test("model-space ASCII import converts known units, bounds arcs and reports ski
 });
 import { connected, offsetRun } from "../src/draft/precision.mjs";
 test("mitered open and closed polyline offsets preserve vertex continuity", () => {
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma edges.
   const edges = [
     [0, 0, 10, 0],
     [10, 0, 10, 20],

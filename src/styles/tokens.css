@@ -1,3 +1,4 @@
+/* A propriedade --lab-ground guarda um valor reutilizável. Procure var(--lab-ground) para encontrar usos. */
 @import "../../assets/vl-tokens.css";
 
 :root {

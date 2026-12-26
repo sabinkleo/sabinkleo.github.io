@@ -1,3 +1,4 @@
+/* Antes das chaves fica o seletor. Dentro delas, cada propriedade descreve uma parte da aparência. */
 .vl-key,.vl-command{font:13px/1.5 var(--vl-font-mono);color:var(--vl-color-text)}
 button.vl-key{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:2px 10px;border:1px solid var(--vl-color-line);border-radius:0;color:var(--vl-color-accent);background:var(--vl-color-surface);cursor:pointer;letter-spacing:.04em}
 .vl-key.vl-floating{position:fixed;right:14px;bottom:14px;z-index:90}

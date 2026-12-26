@@ -11,6 +11,7 @@ export function solve(topology,voltage,resistances) {
     case 'mixed2':{eq=parallel(a+b,c);const i=voltage/(a+b);currents=[i,i,voltage/c];break;}
     default:throw Error('Topologia desconhecida.');
   }
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma drops.
   const drops=currents.map((i,j)=>i*resistances[j]);
   const power=currents.map((i,j)=>i*drops[j]);
   return {eq,total:voltage/eq,currents,drops,power,totalPower:voltage*voltage/eq};

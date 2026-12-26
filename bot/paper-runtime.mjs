@@ -36,6 +36,7 @@ export function registrarCache(runtime, arquivo, anterior, atual) {
 }
 
 function copiarPaper(origem, destino) {
+  // O for…of percorre os valores de arquivosPaper. Em cada volta, arquivo representa um deles.
   for (const arquivo of arquivosPaper) {
     const caminho = join(destino, arquivo);
     mkdirSync(dirname(caminho), {recursive:true});
@@ -52,6 +53,7 @@ function gravarManifesto(runtime, bot, origem, cfg, contrato) {
   }, null, 2) + '\n');
 }
 
+// Ao chamar executar, o primeiro argumento chega como modo. Siga esse nome até a próxima operação.
 async function executar(modo, runtime, origem) {
   const { configuracao } = await import('./lib/arquivos.mjs');
   const {cfg,regras} = configuracao();

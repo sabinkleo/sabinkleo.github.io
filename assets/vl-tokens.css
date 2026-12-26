@@ -1,3 +1,4 @@
+/* A propriedade --vl-color-ground guarda um valor reutilizável. Procure var(--vl-color-ground) para encontrar usos. */
 :root {
   color-scheme: light;
   --vl-color-ground: #FFFFFF;

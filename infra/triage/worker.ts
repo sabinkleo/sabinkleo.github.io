@@ -23,6 +23,7 @@ async function readPayload(request: Request, limit: number) {
   const decoder = new TextDecoder();
   let text = '';
   while (true) {
+    // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a chunk.
     const chunk = await reader.read();
     if (chunk.done) break;
     bytes += chunk.value.length;
@@ -35,6 +36,7 @@ async function readPayload(request: Request, limit: number) {
   return JSON.parse(text + decoder.decode());
 }
 
+// Ao chamar dispatch, o primeiro argumento chega como request. Siga esse nome até a próxima operação.
 async function dispatch(request: Request, env: Env) {
     const path = new URL(request.url).pathname;
     if (!['/api/triage','/api/ai'].includes(path)) return reply({ error: 'Unknown route' }, 404);
@@ -63,6 +65,7 @@ async function dispatch(request: Request, env: Env) {
       return reply(output);
     }
     const spec = verticals.find(v => v.slug === payload?.vertical);
+    // O ! inverte o teste de spec. Se o valor for falso, vazio ou ausente, o return encerra a função.
     if (!spec) return reply({ error: 'Unknown vertical' }, 400);
     let result;
     try { result = assess(spec, payload.answers); }

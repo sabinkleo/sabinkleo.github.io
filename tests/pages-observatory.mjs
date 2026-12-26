@@ -9,6 +9,7 @@ export function verifyObservatory(root) {
   const read = (name) => readFileSync(join(root, name), 'utf8');
   const slugs = Object.keys(JSON.parse(read('observatorio/edicoes.json')));
   assert.ok(slugs.length, 'Missing published Observatory editions');
+  // O for…of percorre os valores de slugs. Em cada volta, slug representa um deles.
   for (const slug of slugs) assert.match(slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 
   for (const slug of ['', ...slugs]) {

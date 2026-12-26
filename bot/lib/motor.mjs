@@ -2,6 +2,7 @@ import { ema, rsi } from '../../radar-ia-cripto/js/indicadores.js';
 
 // O mesmo cálculo do Radar usa apenas valores passados. Cada alvo pertence ao FECHAMENTO indicado.
 export function serieDeAlvos(candlesAteT, regras) {
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma fechamentos.
   const fechamentos = candlesAteT.map(b => b.c);
   const rapida = ema(fechamentos,regras.ema_rapida);
   const lenta = ema(fechamentos,regras.ema_lenta);
@@ -71,6 +72,7 @@ export function metricas(duelo,cfg) {
   const res = {};
   for (const lado of lados) {
     let pico = cfg.saldo_inicial_usdt, anterior = pico, dd = 0;
+    // retornos começa sem itens. Procure um push para descobrir como a lista cresce.
     const retornos = [];
     for (const [i,p] of duelo.curva.entries()) {
       pico = Math.max(pico,p[lado]);

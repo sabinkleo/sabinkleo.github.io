@@ -64,6 +64,7 @@ test('stop, tomada parcial e liquidacao ficam registraveis',()=>{
 });
 test('sem lookahead em simulacoes com mesmo passado',()=>{
   const original=make(2200,i=>100+Math.sin(i/10)*5+i*.01);
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma altered.
   const altered=original.map((x,i)=>i<1900?x:{...x,o:x.o*1.05,c:x.c*1.05,h:x.h*1.06,l:x.l*1.04});
   const a=simulate(original,{...cfg,periodDays:20}),b=simulate(altered,{...cfg,periodDays:20});
   // A janela efetiva muda com o tamanho de entrada, portanto compare mesmo total.

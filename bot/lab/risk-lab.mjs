@@ -46,6 +46,7 @@ export function simularComRisco(dados, cfg, estrategia, parametros, inicio, fim,
   if (pares.some(par => !Array.isArray(sinais[par]) || sinais[par].length !== n)) throw Error('Sinais inválidos');
   const vol = Object.fromEntries(pares.map(par => [par, atrSerie(dados[par], p.atr_periodo)]));
   const curva = [{t: dados[pares[0]][inicio].t, patrimonio: cfg.capital}];
+  // operacoes começa sem itens. Procure um push para descobrir como a lista cresce.
   const operacoes = [];
 
   function transacionar(e, par, tipo, quantidade, preco, t, motivo) {
@@ -75,6 +76,7 @@ export function simularComRisco(dados, cfg, estrategia, parametros, inicio, fim,
 
   const passo=dados[pares[0]][1].t-dados[pares[0]][0].t;
   for (let i=inicio;i<fim;i++) {
+    // O for…of percorre os valores de pares. Em cada volta, par representa um deles.
     for (const par of pares) {
       const b=dados[par][i], e=estados[par], anterior=sinais[par][i-1]===1;
       const a=vol[par][i-1]; // ATR conhecido somente até o fechamento anterior.

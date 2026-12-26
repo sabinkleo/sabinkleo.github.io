@@ -9,6 +9,7 @@ export function activeCue(cues, time) {
 // Adapted from ahgsql/remotion-subtitles FadeCaption.js at d8ad50fd5bc94b5ec3e5388a2b535fa85553fd43 (MIT).
 // Keep the cue readable throughout its existing time window; limit the fade to 2 frames.
 export function cueOpacity(cue, time, fps = 30) {
+  // O ! inverte o teste de cue. Se o valor for falso, vazio ou ausente, o return encerra a função.
   if (!cue) return 0;
   const edge = Math.min(2/fps, (cue.end-cue.start)/2);
   if (edge <= 0) return 1;

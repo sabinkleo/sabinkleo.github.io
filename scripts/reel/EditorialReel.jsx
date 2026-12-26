@@ -1,3 +1,4 @@
+// Aqui React vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import React from 'react';
 import {
   AbsoluteFill, Audio, Composition, Img, interpolate, OffthreadVideo,

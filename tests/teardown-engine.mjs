@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
 const base = 'http://127.0.0.1:8766';
+// A execução deste trecho espera o resultado da promessa antes de atribuir um valor a browser.
 const browser = await chromium.launch(process.env.CHROMIUM_PATH
   ? { executablePath: process.env.CHROMIUM_PATH } : { channel: 'chrome' });
 try {

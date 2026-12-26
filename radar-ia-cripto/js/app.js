@@ -15,6 +15,7 @@ const registros = new Map();
 let par, periodo, registro, temporizador, ativa;
 let ultimoInicio = 0, pausaAte = 0, motivoPausa = '';
 
+// Ao chamar agendar, o primeiro argumento chega como instante. Siga esse nome até a próxima operação.
 function agendar(instante) {
   clearTimeout(temporizador);
   if (!document.hidden) temporizador = setTimeout(atualizar, Math.min(2_147_483_647, Math.max(0, instante - Date.now())));
@@ -42,6 +43,7 @@ async function atualizar() {
   estado(registro.leitura ? 'Atualizando mercado' : 'Carregando mercado',
     registro.leitura ? 'Exibindo a última consulta válida.' : 'Consultando candles e cotação.', 'carregando');
   try {
+    // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a dados.
     const dados = await buscarMercado(par, periodo, { signal: pedido.signal, proxy });
     if (ativa !== pedido) return;
     const ind = calcularIndicadores(dados.candles);
@@ -79,6 +81,7 @@ function selecionar() {
   agendar(Date.now() + 220);
 }
 function trocarMercado() { grafico.focarDia(null); selecionar(); }
+// Este trecho registra uma função. Ela será chamada quando ocorrer o evento change.
 parControle.addEventListener('change', trocarMercado);
 radios.forEach(radio => radio.addEventListener('change', trocarMercado));
 document.addEventListener('visibilitychange', selecionar);

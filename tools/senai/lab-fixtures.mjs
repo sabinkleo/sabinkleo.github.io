@@ -1,3 +1,4 @@
+// export torna a função disponível a outros módulos. A chamada é que executa o corpo entre chaves.
 // A fictional day, not an export or reconstruction of any company.
 export function labFixtures(variant = 'divergent') {
   if (!['divergent', 'matched'].includes(variant)) throw new TypeError('Unknown synthetic scenario');

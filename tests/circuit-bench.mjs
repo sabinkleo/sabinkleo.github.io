@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {gate,gates,truthTable,halfAdder} from '../estudos/mecatronica/circuitos/logic.mjs';
 import {solve} from '../estudos/mecatronica/circuitos/resistors.mjs';
 const expected={AND:[0,0,0,1],OR:[0,1,1,1],XOR:[0,1,1,0],NAND:[1,1,1,0],NOR:[1,0,0,0],XNOR:[1,0,0,1],NOT:[1,0]};
+// O for…of percorre os valores de gates. Em cada volta, name representa um deles.
 for(const name of gates)assert.deepEqual(truthTable(name).map(row=>row.y),expected[name]);
 assert.deepEqual(halfAdder(1,1),{sum:0,carry:1});
 assert.throws(()=>gate('AND',2,1));

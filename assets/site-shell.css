@@ -1,3 +1,4 @@
+/* A propriedade --vl-paper guarda um valor reutilizável. Procure var(--vl-paper) para encontrar usos. */
 @import url("./vl-tokens.css");
 .vl-site {
   --vl-paper: var(--vl-color-text);

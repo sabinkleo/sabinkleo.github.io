@@ -27,6 +27,7 @@ function parseRecords(csv) {
     fail(1, 'SIZE_LIMIT', 'arquivo ultrapassa 1 MiB em UTF-8');
   }
 
+  // rows começa sem itens. Procure um push para descobrir como a lista cresce.
   const rows = [];
   let line = 1;
   let lineStart = 1;
@@ -118,6 +119,7 @@ const REASONS = new Map([
 /** Read a closed, bounded event CSV and validate the entire batch once. */
 export function summarizeEventCsv(scopeId, csv) {
   const rows = parseRecords(csv);
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma batch.
   const batch = rows.map(({ fields }) => Object.fromEntries(HEADER.map((key, i) => [key, fields[i]])));
   try {
     return summarizeEventLedger(scopeId, batch);

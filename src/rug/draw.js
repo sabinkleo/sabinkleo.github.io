@@ -5,6 +5,7 @@ const ink = '#29183e',
   gold = '#ffcb43',
   mint = '#64ebbd',
   white = '#fff';
+// Ao chamar rect, o primeiro argumento chega como x. Siga esse nome até a próxima operação.
 function rect(x, y, w, h, color, r = 0, line = 0) {
   g.beginPath();
   g.roundRect(x, y, w, h, r);
@@ -164,5 +165,6 @@ function draw() {
   for (const p of sim.trail) dot(p.x, p.y, 3, purple);
   for (const b of sim.balls)
     at(b.position.x, b.position.y, b.angle, () => coin(b.kind, b.circleRadius));
+  // O for…of percorre os valores de sparks. Em cada volta, p representa um deles.
   for (const p of sparks) dot(p.x, p.y, 3, gold);
 }

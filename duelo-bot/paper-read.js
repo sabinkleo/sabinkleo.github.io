@@ -6,6 +6,7 @@ export async function carregarPaper(ler, runtime, legado, local) {
   ]) {
     const url = raizDados + 'results/paper.json';
     try {
+      // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a resultado.
       const resultado = await ler(url);
       if (resultado.versao !== 1 || !Number.isFinite(resultado.fim) || !resultado.curva?.length
         || !resultado.metricas?.bot || !resultado.metricas?.hold) throw Error('Resultado paper incompleto');

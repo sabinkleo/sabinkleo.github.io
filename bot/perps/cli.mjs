@@ -14,6 +14,7 @@ const variants=[
   {...defaults,strategy:'ema',direction:'both',leverage:2,periodDays:180},
   {...defaults,strategy:'donchian',direction:'both',leverage:5,periodDays:180}
 ];
+// O for…of percorre os valores de variants. Em cada volta, v representa um deles.
 for(const v of variants){
   const r=simulate(bars,v);
   if(!Number.isFinite(r.summary.patrimonio)||

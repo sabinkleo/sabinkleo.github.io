@@ -18,6 +18,7 @@ test("EN upgrade leaves PT intact and failed refresh preserves the working shell
         res.end();
         return;
       }
+      // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a src.
       const src = await fetch("http://127.0.0.1:4321" + path);
       res.writeHead(src.status, {
         "Content-Type":
@@ -42,6 +43,7 @@ test("EN upgrade leaves PT intact and failed refresh preserves the working shell
   });
   try {
     const ctx = await browser.newContext();
+    // Ao chamar open, o primeiro argumento chega como prefix. Siga esse nome até a próxima operação.
     async function open(prefix, expected, offline = false) {
       const p = await ctx.newPage();
       const response = await p.goto(

@@ -1,4 +1,5 @@
 ---
+// Astro.props traz os dados enviados ao componente. Veja quais nomes são usados no HTML abaixo.
 const { id, title } = Astro.props;
 ---
 <section {id} class="lab-section" aria-labelledby={id + '-title'}><h2 id={id + '-title'}>{title}</h2><slot /></section>

@@ -35,6 +35,7 @@ const optionIds = new Set(OPTIONS.map(option => option.id));
  * Ignora outras fontes de valor e não soma atendimento + espera em dinheiro.
  * Para o replay em sombra o ponto de equilíbrio direto não se aplica.
  */
+// Ao chamar budget, o primeiro argumento chega como inputs. Siga esse nome até a próxima operação.
 function budget(inputs) {
   if (inputs === undefined) return { periods: null, hypotheticalValueCentsPerUnitMinute: null, costs: new Map() };
   if (!obj(inputs) || !integer(inputs.periods) || inputs.periods === 0 ||

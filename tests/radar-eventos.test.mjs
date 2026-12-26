@@ -12,6 +12,7 @@ const todos = validarEventos(dados, corte);
 test('curadoria tem sete campos, resumos curtos, fontes HTTPS e datas dentro da cobertura', () => {
   const campos = ['date', 'category', 'title', 'summary', 'impact', 'source_name', 'source_url'];
   const frases = new Intl.Segmenter('pt-BR', { granularity: 'sentence' });
+  // O for…of percorre os valores de todos. Em cada volta, e representa um deles.
   for (const e of todos) {
     assert.deepEqual(Object.keys(e).sort(), [...campos].sort());
     assert.ok([...frases.segment(e.summary)].length <= 2, e.title);

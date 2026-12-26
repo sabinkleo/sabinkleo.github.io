@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# A opção -e encerra o script em muitas falhas. Testes condicionais, como if, têm regras próprias.
 set -euo pipefail
 ref=${1:?Pass the full runtime ref}
 dest=${2:?Pass an empty directory for the recovery bundles}

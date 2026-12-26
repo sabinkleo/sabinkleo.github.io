@@ -6,6 +6,7 @@ const base={lang:'en',vertical:'ai-ops',entities:['429']};
 for(const action of ['intent','intake','crm_hypothesis','teardown_audit']){
   test(action+' accepts structured gateway output and works offline',async()=>{
     const p={...base,action,...(action==='teardown_audit'?{entities:[],findings:['no-cache'],checks:3}:{})};
+    // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a local.
     const local=await generate(p,{});
     assert.equal(local.source,'local');
     const response=await generate(p,{GEMINI_API_KEY:'fixture'},async()=>Response.json({choices:[{message:{content:JSON.stringify(local.result)}}]}));
@@ -73,6 +74,7 @@ test('article AI accepts only fixed public context, fails closed and calls a rea
   const p={action:'article',slug:'google-workspace-mcp-cli',mode:'risks',lang:'en'};
   assert.ok(validArticle(p));
   for(const bad of [{...p,slug:'../crm'},{...p,text:'private'},{...p,mode:'arbitrary'},{...p,slug:'https://example.com'}])assert.ok(!validArticle(bad));
+  // seen começa sem itens. Procure um push para descobrir como a lista cresce.
   const seen=[];
   const context={slug:p.slug,summary:'Published evidence',sources:[],updated_at:'2026-11-25'};
   const send=async(url,options)=>{

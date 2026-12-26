@@ -24,6 +24,7 @@ CONFIG={
  'titulacao': dict(start='[data-x=start]',pause='[data-x=pause]',reset='[data-x=reset]',csv='[data-x=csv]',metric='[data-x=volume]',graph='[data-x=ph-chart]',anim='[data-x=plunger]',attr='transform',reset_value='0,000 mL'),
  'bola': dict(start='[data-action=run]',pause='[data-action=pause]',reset='[data-action=reset]',csv='[data-action=csv]',metric='#bola-time',graph='#bola-chart',anim='#bola-ball',attr='cx',reset_value='0,0'),
 }
+# RESULTS começa como uma lista vazia. Procure onde entra o primeiro item.
 RESULTS=[]
 def txt(page,sel): return page.locator(sel).inner_text().strip()
 def digest(page,sel): return sha256(page.locator(sel).evaluate('(el)=>el.toDataURL()').encode()).hexdigest()
@@ -34,6 +35,7 @@ def assert_layout(p):
 def run(p,key,mode):
     c=CONFIG[key]
     response=p.goto(BASE+'#'+key, wait_until='domcontentloaded')
+    # O teste exige que response and response.status == 200 seja verdadeiro. Que valor faria essa verificação falhar?
     assert response and response.status==200
     p.locator(c['start']).wait_for(state='visible',timeout=9000)
     assert p.locator('[data-tab='+key+']').get_attribute('aria-current')=='page'
@@ -94,6 +96,7 @@ def run(p,key,mode):
 try:
   with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=os.environ.get('LAB_CHROMIUM','/usr/bin/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+    # A cada volta, key recebe o próximo item de CONFIG. O bloco recuado usa esse valor.
     for key in CONFIG:
       for mode,size in [('desktop',{'width':1440,'height':900}),('mobile',{'width':360,'height':800})]:
         context=browser.new_context(viewport=size,device_scale_factor=1,has_touch=mode=='mobile',is_mobile=mode=='mobile',accept_downloads=True)

@@ -5,6 +5,7 @@
 // There is no interpolation or inference of resource savings.
 const CANONICAL_UTC_MS = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
 
+// Ao chamar msOf, o primeiro argumento chega como value. Siga esse nome até a próxima operação.
 function msOf(value, name) {
   const ms = typeof value === 'string' && CANONICAL_UTC_MS.test(value)
     ? Date.parse(value)
@@ -25,6 +26,7 @@ function tag(value, name) {
 function normalize(readings, scope, unit) {
   if (!Array.isArray(readings)) throw new TypeError('readings must be an array');
   const unique = new Map();
+  // O for…of percorre os valores de readings. Em cada volta, reading representa um deles.
   for (const reading of readings) {
     if (!reading || typeof reading !== 'object' || Array.isArray(reading)) {
       throw new TypeError('reading must be an object');

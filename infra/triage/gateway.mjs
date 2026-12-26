@@ -18,6 +18,7 @@ export async function generate(p,env,send=fetch) {
   for(const [key,url,model] of providers){
     if(!key || !url?.startsWith('https://')) continue;
     try {
+      // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a response.
       const response=await send(url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(2200),
         headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},
         body:JSON.stringify({model,temperature:p.mode===modes[3]?0.9:0.75,max_tokens:1300,
@@ -43,6 +44,7 @@ export function eventStream(reply) {
   const words=reply.result.quick_reply.split(/(?<=\s)/u);
   return new Response(new ReadableStream({
     start(controller){
+      // O for…of percorre os valores de words. Em cada volta, word representa um deles.
       for(const word of words)controller.enqueue(encoder.encode(JSON.stringify({text:word})+'\n'));
       controller.close();
     }

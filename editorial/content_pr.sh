@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# A opção -e encerra o script em muitas falhas. Testes condicionais, como if, têm regras próprias.
 # Runs only on the trusted default branch after QA. The bot never updates an existing ref.
 set -euo pipefail
 : "${BASE_BRANCH:?}" "${GITHUB_REPOSITORY:?}" "${GH_TOKEN:?}"

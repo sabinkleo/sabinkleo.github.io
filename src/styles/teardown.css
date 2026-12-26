@@ -1,3 +1,4 @@
+/* A propriedade --accent guarda um valor reutilizável. Procure var(--accent) para encontrar usos. */
 .teardown { padding-block: 2rem 4rem; }
 .teardown [hidden] { display: none !important; }
 .brief-bar,.section-heading,.brief-end,.actions { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; }

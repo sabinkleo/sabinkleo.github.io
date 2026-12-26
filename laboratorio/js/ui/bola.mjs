@@ -4,6 +4,7 @@ import {exportCSV} from './common.mjs';
 
 const fmt=(v,n=2)=>Number(v).toLocaleString('pt-BR',{maximumFractionDigits:n,minimumFractionDigits:n});
 const makeMetric=(id,label,unit='')=>`<div class="metric"><span>${label}</span><strong id="${id}">0</strong><small>${unit}</small></div>`;
+// Ao chamar svgPath, o primeiro argumento chega como points. Siga esse nome até a próxima operação.
 function svgPath(points,fx,fy){return points.map((p,i)=>`${i?'L':'M'} ${fx(p).toFixed(1)} ${fy(p).toFixed(1)}`).join(' ');}
 export default function mount(root){
  const model=new BolaModel(),device=new SimulatorDevice(model);
@@ -65,6 +66,7 @@ export default function mount(root){
   ctx.font='11px system-ui';ctx.strokeStyle='#35465b';ctx.fillStyle='#a6bacf';ctx.lineWidth=.65;
   [-80,-40,0,40,80].forEach(v=>{let y=fy(v);ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(String(v),3,y+4);});
   for(let i=0;i<=5;i++){let t=tmin+2*i,x=fx(t);ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,h-pad.b);ctx.stroke();ctx.fillText(t.toFixed(0)+'s',x-10,h-8);}
+  // O filtro mantém em series os itens que passam pelo teste. O que acontece se nenhum passar?
   const series=samples.filter(s=>s.t>=tmin);
   const lines=[['targetX','#79b8ff',[4,4]],['targetY','#6bd6c4',[4,4]],['estimatedX','#bf99ed',[2,3]],['estimatedY','#bf99ed',[2,3]],['x','#79b8ff',[]],['y','#6bd6c4',[]]];
   for(const [key,color,dash] of lines){

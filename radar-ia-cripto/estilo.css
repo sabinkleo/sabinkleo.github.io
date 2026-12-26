@@ -1,3 +1,4 @@
+/* A propriedade --bg guarda um valor reutilizável. Procure var(--bg) para encontrar usos. */
 /* A paleta, a faixa industrial e o título condensado seguem o catálogo principal. */
 :root {
   color-scheme: dark;

@@ -13,6 +13,7 @@ const clip = (a, b) => ({
   endMinute: Math.min(a.endMinute, b.endMinute),
 });
 
+// Ao chamar interval, o primeiro argumento chega como record. Siga esse nome até a próxima operação.
 function interval(record, label) {
   const { startMinute, endMinute } = record ?? {};
   if (![startMinute, endMinute, endMinute - startMinute].every(Number.isSafeInteger) ||
@@ -25,6 +26,7 @@ function coveredSpans(observation, window) {
     .filter(row => intersects(row, window)).map(row => clip(row, window))
     .sort((a, b) => a.startMinute - b.startMinute);
   const merged = [];
+  // O for…of percorre os valores de sorted. Em cada volta, span representa um deles.
   for (const span of sorted) {
     const last = merged.at(-1);
     if (last && last.endMinute >= span.startMinute) last.endMinute = Math.max(last.endMinute, span.endMinute);

@@ -15,6 +15,7 @@ const specs=[
 ['Pain|Mechanism|Proof|Offer','Dor|Mecanismo|Prova|Oferta',/lost|pain|perdeu|dor|problem/i,/method|system|método|sistema/i,/try|buy|price|preço|compre|teste por|\?/i]]
 function score(text){
  const idx=mode.selectedIndex%4, spec=specs[idx],labels=spec[+pt].split('|')
+ // O filtro mantém em para os itens que passam pelo teste. O que acontece se nenhum passar?
  const para=text.trim().split(/\n\s*\n/).filter(s=>/[\p{L}\d]/u.test(s))
  const count=s=>(s.match(/[\p{L}\d]+(?:[-’'][\p{L}\d]+)*/gu)||[]).length
  const total=count(text),target=total<180?1:[475,425,275,250][idx],groups=[]
@@ -91,6 +92,7 @@ $('files').onchange=async e=>{
  if(files.length>1)mode.value='triage'
  render()
 }
+// Ao chamar save, o primeiro argumento chega como name. Siga esse nome até a próxima operação.
 function save(name,blob){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='xray-'+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }

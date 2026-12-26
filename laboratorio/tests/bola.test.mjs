@@ -21,6 +21,7 @@ test('200Hz fixed-step: partição temporal independente e 30ms de atraso',()=>{
  for(let i=0;i<100;i++)a.step(STEP);for(let i=0;i<20;i++)b.step(5*STEP);assert.deepEqual(a.snapshot(),b.snapshot());
 });
 test('degrau 40mm: assentamento <2,5s, overshoot <10%, erro final <1mm; 3 seeds padrão',()=>{
+ // O for…of percorre os valores de trials. Em cada volta, seed representa um deles.
  for(const seed of trials){const m=new BolaModel({seed});m.setTarget(40,0);const rows=[];
  for(let i=0;i<1200;i++)rows.push(m.step(STEP));
  let settle=rows.find(s=>s.t>0&&rows.slice(rows.indexOf(s)).every(s=>s.errorMm<1));

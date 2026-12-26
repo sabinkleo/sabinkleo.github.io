@@ -19,6 +19,7 @@ class PublicPage(Document):
 
 
 def write_directory(output):
+    # routes começa como uma lista vazia. Procure onde entra o primeiro item.
     routes = []
     for page in sorted(output.rglob("index.html")):
         path = "/" + page.relative_to(output).as_posix().removesuffix("index.html")
@@ -37,6 +38,7 @@ def write_directory(output):
     # The two editorial feeds own their own canonical URLs and lastmod dates.
     namespace = "http://www.sitemaps.org/schemas/sitemap/0.9"
     sitemap = ET.Element("urlset", xmlns=namespace)
+    # A cada volta, route recebe o próximo item de routes. O bloco recuado usa esse valor.
     for route in routes:
         if not route["path"].startswith(("/observatorio/", "/en/observatory/")):
             ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = ORIGIN + route["path"]

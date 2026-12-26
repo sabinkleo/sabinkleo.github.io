@@ -5,6 +5,7 @@ import { chromium } from 'playwright';
 const origin = process.env.SITE_TEST_ORIGIN || 'http://127.0.0.1:8765';
 const out = 'docs/design';
 await mkdir(out, { recursive: true });
+// A execução deste trecho espera o resultado da promessa antes de atribuir um valor a browser.
 const browser = await chromium.launch({ headless:true });
 
 try {

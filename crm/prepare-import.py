@@ -9,6 +9,7 @@ from zipfile import ZipFile
 
 def phone(value):
     digits = re.sub(r"\D", "", value or "")
+    # Leia len(digits) in (10, 11) como “está presente?”.
     if len(digits) in (10, 11):
         digits = "55" + digits
     return digits if re.fullmatch(r"55[1-9]\d{9,10}", digits) else ""
@@ -20,6 +21,7 @@ def convert(archive, queue_archive=None):
         reviews = json.loads(source.read("crm-reviewed-20.json"))
         with ZipFile(BytesIO(source.read("original/KLEIN_LEADS_MEGA_PACK.zip"))) as original:
             historical = json.loads(original.read("KLEIN_LEADS_MASTER.json"))
+    # queue começa como um dicionário vazio. Procure onde aparece a primeira chave.
     queue = {}
     if queue_archive:
         with ZipFile(queue_archive) as source:
@@ -34,6 +36,7 @@ def convert(archive, queue_archive=None):
         raise ValueError("Reviewed IDs do not match the identity map")
 
     results = []
+    # A cada volta, original recebe o próximo item de historical. O bloco recuado usa esse valor.
     for original in historical:
         source_id = original["ID origem"]
         identity = by_id[source_id]

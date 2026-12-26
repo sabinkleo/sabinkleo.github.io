@@ -24,6 +24,7 @@ export default {
   if(req.method==="OPTIONS")return allowed?new Response(null,{status:204,headers:cors}):response({error:"Origem não autorizada"},403);
   if(url.pathname!=="/verify")return response({error:"Rota inexistente"},404);
   if(req.method!=="POST")return response({error:"Use POST"},405,allowed);
+  // O ! inverte o teste de allowed. Se o valor for falso, vazio ou ausente, o return encerra a função.
   if(!allowed)return response({error:"Origem não autorizada"},403);
   if(!env.GEMINI_API_KEY||!env.OPERATOR_TOKEN)return response({error:"Backend não configurado"},503,true);
   if(req.headers.get("Authorization")!=="Bearer "+env.OPERATOR_TOKEN)return response({error:"Token inválido"},401,true);
@@ -45,6 +46,7 @@ export default {
   const ctrl=new AbortController();
   const timeout=setTimeout(()=>ctrl.abort(),18000);
   try{
+   // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a result.
    const result=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+MODEL+":generateContent",{
     method:"POST",signal:ctrl.signal,headers:{"Content-Type":"application/json","x-goog-api-key":env.GEMINI_API_KEY},
     body:JSON.stringify({

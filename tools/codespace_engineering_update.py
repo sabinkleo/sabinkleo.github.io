@@ -19,6 +19,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("build/engineering/lab-guides.json"))
     args = parser.parse_args()
     paths = {"tools/engineering_update.py", "src/data/lab-guides.json"}
+    # A cada volta, project recebe o próximo item de update.PROJECTS.values(). O bloco recuado usa esse valor.
     for project in update.PROJECTS.values():
         paths.update(project[1:])
     archive = io.BytesIO()

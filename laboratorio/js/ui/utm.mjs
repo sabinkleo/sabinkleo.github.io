@@ -4,6 +4,7 @@ import {exportCSV} from './common.mjs';
 const fmt=(v,d=2)=>v===null||!Number.isFinite(v)?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const $=(r,s)=>r.querySelector(s);
 const rgb=a=>`rgb(${a.join(',')})`;
+// Ao chamar plot, o primeiro argumento chega como canvas. Siga esse nome até a próxima operação.
 function plot(canvas,history,compliance,modulusMPa){
   const width=Math.max(260,canvas.clientWidth||330),height=208,dpr=Math.min(2,devicePixelRatio||1);
   if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr)}
@@ -82,6 +83,7 @@ export default function mount(root){
     if(oldAngle!==s.angle||oldC!==s.stressOpticPaInv){[...strip.children].forEach((el,i)=>el.style.background=rgb(fringeRGB(15*i/60,s.angle,s.stressOpticPaInv)));oldAngle=s.angle;oldC=s.stressOpticPaInv}
     plot(canvas,model.history,s.compliance,s.modulusMPa);
   }
+  // Este trecho registra uma função. Ela será chamada quando ocorrer o evento click.
   q('start').addEventListener('click',()=>{config();device.start();render()});
   q('stop').addEventListener('click',()=>{device.stop();render()});
   q('reset').addEventListener('click',()=>{device.stop();device.reset();q('target').value=5;config();render()});

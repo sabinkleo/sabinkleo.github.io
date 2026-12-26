@@ -1,3 +1,4 @@
+// export torna a função disponível a outros módulos. A chamada é que executa o corpo entre chaves.
 // A didactic quantity calculation, not instructions for operating equipment.
 export function calculateLots(units, lotSize) {
   if (!Number.isSafeInteger(units) || units < 0) {

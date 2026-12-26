@@ -8,6 +8,7 @@ const dist = resolve(fileURLToPath(new URL('../dist/', import.meta.url)));
 const file = resolve(dist, 'n1/recursos/index.html');
 
 test('HTML construído explicita unidade, janela e diferença só com cobertura igual', async () => {
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a html.
   const html = await readFile(file, 'utf8');
   assert.match(html, /<h1[^>]*>Lacuna não é zero<\/h1>/);
   assert.match(html, /2026-01-01T12:00:00\.000Z/);
@@ -31,6 +32,7 @@ test('Chromium mostra ambas as coberturas em 320/360 px; sem JS ou dependências
   const origin = 'http://127.0.0.1';
   const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'application/javascript', '.woff2': 'font/woff2', '.json': 'application/json' };
   for (const width of [320, 360]) {
+    // external começa sem itens. Procure um push para descobrir como a lista cresce.
     const external = [];
     const context = await browser.newContext({
       viewport: { width, height: 800 }, javaScriptEnabled: width === 360, serviceWorkers: 'block',

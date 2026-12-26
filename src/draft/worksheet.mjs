@@ -55,6 +55,7 @@ function clearPreview() {
   $("#whole").hidden = true;
   if (operation) form.querySelector("button").disabled = true;
 }
+// Ao chamar startPattern, o primeiro argumento chega como op. Siga esse nome até a próxima operação.
 function startPattern(op, seeds, [dx, dy]) {
   form.classList.remove("driving");
   operation = op;
@@ -423,6 +424,7 @@ function hover(point, z) {
     (!operation && (tool.value === "plate" || selected >= 0))
   )
     return;
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma p.
   const p = point.map((n, i) => n - doc.origin[i]);
   if (operation) {
     if (["trim", "offset"].includes(operation)) previewEdit(p, z);

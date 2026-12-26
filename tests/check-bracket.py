@@ -8,6 +8,7 @@ import fitz
 
 folder = Path(sys.argv[1]).parent
 drawing = ezdxf.readfile(folder / "Suporte.dxf")
+# O teste exige que drawing.units == 4 seja verdadeiro. Que valor faria essa verificação falhar?
 assert drawing.units == 4
 audit = drawing.audit()
 assert not audit.errors and not audit.fixes

@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+// A execução deste trecho espera o resultado da promessa antes de atribuir um valor a html.
 const html = await readFile(new URL('../n1/visao/index.html', import.meta.url));
 const styles = new Map(await Promise.all(['site-shell.css', 'vl-nav.css', 'vl-tokens.css'].map(async (name) => [
   '/assets/' + name,
@@ -44,6 +45,7 @@ test('treino N1 roda sem requisitar CDN e exporta as duas conferências', async 
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM, timeout: 12000 });
   const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
   page.setDefaultTimeout(5000);
+  // external começa sem itens. Procure um push para descobrir como a lista cresce.
   const external = [];
   await page.route('**/*', (route) => {
     const url = route.request().url();

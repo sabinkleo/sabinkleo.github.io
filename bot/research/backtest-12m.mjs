@@ -1,6 +1,7 @@
 // Novo backtest historico de 12 meses para o Duelo Spot.
 // Le CSVs versionados, NUNCA altera bot/config.yaml, paper_state.json ou paper.json.
 import {readFileSync,writeFileSync} from 'node:fs';
+// Aqui fileURLToPath vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import {fileURLToPath} from 'node:url';
 import {configuracao} from '../lib/arquivos.mjs';
 import {backtest,iso} from '../lib/motor.mjs';

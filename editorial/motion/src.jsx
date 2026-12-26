@@ -9,6 +9,7 @@ import {Audio, staticFile} from 'remotion';
 const formatDate = (date) => date.split('-').reverse().join('/');
 const ease = Easing.bezier(.2, .75, .24, 1);
 
+// Ao chamar enter, o primeiro argumento chega como frame. Siga esse nome até a próxima operação.
 function enter(frame, delay = 0) {
   return interpolate(frame, [delay, delay + 20], [0, 1], {
     easing: ease, extrapolateLeft: 'clamp', extrapolateRight: 'clamp',

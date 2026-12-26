@@ -5,6 +5,7 @@ export function csvString(rows,columns){
  const arrays=rows.length>0&&Array.isArray(rows[0]);
  const keys=columns??(arrays?null:Object.keys(rows[0]??{}));
  const lines=[];if(keys?.length)lines.push(keys.map(cell).join(','));
+ // O for…of percorre os valores de rows. Em cada volta, row representa um deles.
  for(const row of rows){const vals=arrays?row:(keys??[]).map(k=>row[k]);lines.push(vals.map(cell).join(','))}
  return lines.join('\r\n')+'\r\n';
 }

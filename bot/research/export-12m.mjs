@@ -32,6 +32,7 @@ const manifest={
   pares:{},
   observacao:'Dados históricos de mercado, sem chave, ordens ou saldo real. Fonte registrada em cada linha.'
 };
+// O for…of percorre os valores de pairs. Em cada volta, pair representa um deles.
 for(const pair of pairs){
   console.log('COLETANDO',pair,expected,'candles');
   const arr=await market.historico(pair,end);

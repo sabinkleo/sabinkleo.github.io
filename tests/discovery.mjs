@@ -21,6 +21,7 @@ async function inspectBuild(browser) {
     return response;
   };
   const robots = await (await get('/robots.txt')).text();
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma maps.
   const maps = [...robots.matchAll(/^Sitemap: (\S+)/gm)].map(m => publicPath(m[1]));
   assert.deepEqual(maps.sort(), ['/en/observatory/sitemap.xml','/observatorio/sitemap.xml','/sitemap.xml']);
   const routes = new Map(), images = new Set();
@@ -66,6 +67,7 @@ async function inspectBuild(browser) {
       routes.set(path,doc);
     }
   }
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a directory.
   const directory = await (await get('/assets/public-routes.json')).json();
   assert.equal(directory.length,routes.size);
   for (const {path,title} of directory) assert.equal(routes.get(path)?.title,title,path);
@@ -100,6 +102,7 @@ async function journey(browser, home, width, lavender) {
   const viewport = { width, height:phone ? 800 : 900 };
   const page = await browser.newPage({viewport,hasTouch:phone,isMobile:phone,
     reducedMotion:'reduce',colorScheme:lavender ? 'dark' : 'light'});
+  // errors começa sem itens. Procure um push para descobrir como a lista cresce.
   const errors = [];
   page.on('pageerror',e => errors.push(e.message));
   await page.route('**/*', route => route.request().url().startsWith(origin+'/') ? route.continue() : route.abort());

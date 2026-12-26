@@ -31,6 +31,7 @@ for slug in ("ai-ops", "linux-security", "auto-telemetry"):
 def evidence(project):
     title, component, page = PROJECTS[project]
     ui = (ROOT / page).read_text(encoding="utf-8")
+    # Leia project in ('routing', 'dyno') como “está presente?”.
     if project in ("routing", "dyno"):
         start = ui.index('<section aria-labelledby="' + ("routing-title" if project == "routing" else "dyno-title") + '"')
         snippet = ui[start:ui.index("</section>", start)]
@@ -51,6 +52,7 @@ def read_guides():
 def validate(obj):
     if not isinstance(obj, dict) or set(obj) != set(FIELDS):
         raise ValueError("Expected question, action and observe")
+    # A cada volta, field recebe o próximo item de FIELDS. O bloco recuado usa esse valor.
     for field in FIELDS:
         if not isinstance(obj[field], str) or not 8 <= len(obj[field].strip()) <= 420:
             raise ValueError("Invalid guide field: " + field)
@@ -116,6 +118,7 @@ def main():
         return
     if args.level == 1:
         for project in chosen:
+            # Se a chave project faltar em guides, guide recebe {}. A consulta não cria a chave.
             guide = guides.get(project,{})
             validate({k:guide.get(k) for k in FIELDS})
             if guide.get("source_sha256") != evidence(project)[2]:

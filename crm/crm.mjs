@@ -11,6 +11,7 @@ for (const option of $('pipeline').elements.namedItem('stage').options) {
 let config, rows = [], activeId, editingId, busy = false;
 
 async function api(path, method = 'GET', body) {
+  // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a response.
   const response = await fetch(config.endpoint + path, {
     method, credentials: 'include', cache: 'no-store', redirect: 'error',
     headers: {'X-Appwrite-Project': config.project, 'Content-Type': 'application/json'},
@@ -39,6 +40,7 @@ function displayList() {
   const stage = $('stage-filter').value;
   const receivedCents = rows.reduce((total, {state}) => total + Math.round((state.received ?? 0) * 100), 0);
   $('revenue').textContent = 'Total recebido: ' + currency.format(receivedCents / 100);
+  // O filtro mantém em records os itens que passam pelo teste. O que acontece se nenhum passar?
   const records = rows.filter(({lead, state}) => {
     const currentStage = state.stage || 'Prospecção';
     return (!stage || stage === currentStage) &&
@@ -143,6 +145,7 @@ function openProfile(id, focus = true) {
 }
 
 async function refresh() {
+  // next começa sem itens. Procure um push para descobrir como a lista cresce.
   const next = [];
   const limit = JSON.stringify({method: 'limit', values: [100]});
   let cursor;

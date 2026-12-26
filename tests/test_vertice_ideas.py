@@ -1,3 +1,4 @@
+# A importação permite usar io neste módulo. Procure a próxima referência a esse nome.
 import io
 import json
 import unittest

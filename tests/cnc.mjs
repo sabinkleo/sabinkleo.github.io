@@ -16,6 +16,7 @@ for(let n=0;n<=10000;n+=17){
 }
 for(const sign of [-1,1]){
  const sim=f.run(Array.from({length:32},(_,i)=>({t:i*4,x:sign*26000,issues:[]})),'ok',25);
+ // O for…of percorre os valores de sim. Em cada volta, r representa um deles.
  for(const r of sim)assert.equal(r.counter,r.regs[1]);
  const stop=(ms,a=800,est=800,nc='ok')=>trial(sim,12,model,ms,a,est,nc);
  const fast=stop(1),slow=stop(45);

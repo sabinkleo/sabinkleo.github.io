@@ -14,6 +14,7 @@ export function reconcileLocation(observations, { asOfMs, maxAgeMs } = {}) {
   let newest = -1;
   const slots = new Set();
 
+  // O for…of percorre os valores de observations. Em cada volta, record representa um deles.
   for (const record of observations) {
     const { slot, observedAtMs } = record ?? {};
     if (typeof slot !== 'string' || !slot.trim() || !isTime(observedAtMs) || observedAtMs > asOfMs) {

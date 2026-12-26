@@ -84,6 +84,7 @@ test('the shared policy comparison rejects a missing lot or demand beyond the de
 });
 
 test('unobserved accessible stock leaves coverage unconfirmed rather than borrowing free rack slots', () => {
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma manifest.
   const manifest = slots.map(row => ['P-OLD', 'P-NEW'].includes(row.slotId) ? { ...row, eligible: null } : row);
   const { capacity, scenario } = syntheticScenario(manifest);
   const out = comparePeps(scenario);

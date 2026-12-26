@@ -32,6 +32,7 @@ def public_text(value, max_len=240):
 
 
 def public_url(url):
+    # Que entrada faria not isinstance(url, str) or len(url) > 2048 ser verdadeiro? Nesse caso, raise interrompe o fluxo normal.
     if not isinstance(url, str) or len(url) > 2048:
         raise ValueError("invalid source URL")
     normalized = model.normalized_url(url)
@@ -52,6 +53,7 @@ def make_item(title, sources, event_date, country, category, sector, origin):
         raise ValueError("supply 1–12 source links")
     event_date = iso_day(event_date).isoformat()
     today = datetime.now(timezone.utc).date().isoformat()
+    # clean começa como uma lista vazia. Procure onde entra o primeiro item.
     clean = []
     for source in sources:
         url = public_url(source["url"])
@@ -83,6 +85,7 @@ def radar_entries(raw):
     if not rows or len(rows) > 100:
         raise ValueError("export must contain 1–100 objects")
     items = []
+    # A cada volta, row recebe o próximo item de rows. O bloco recuado usa esse valor.
     for row in rows:
         if not isinstance(row, dict):
             raise ValueError("each export record must be an object")

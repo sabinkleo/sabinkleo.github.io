@@ -43,6 +43,7 @@ def edition_date(value):
 
 def default_direction(record):
     comparison = record["social_package"].get("comparison")
+    # result começa como uma lista vazia. Procure onde entra o primeiro item.
     result = []
     for i, scene in enumerate(record["social_package"]["reel"]):
         visual = ("comparison" if i < 2 and comparison else
@@ -53,6 +54,7 @@ def default_direction(record):
 
 def plan_record(record):
     model.validate(record)
+    # Leia record['content_status'] not in model.PUBLIC como “está ausente?”.
     if record["content_status"] not in model.PUBLIC:
         raise ValueError("Motion review requires an approved record")
 
@@ -76,6 +78,7 @@ def plan_record(record):
         "practical_test": ["social_package.reel", "how_to_adapt"],
         "source_credit": ["social_package.reel", "sources", "published_at", "how_to_adapt"],
     }
+    # A cada volta, (seconds, purpose, draft) recebe o próximo item de zip(lengths, PURPOSES, drafts, strict=True). O bloco recuado usa esse valor.
     for seconds, purpose, draft in zip(lengths, PURPOSES, drafts, strict=True):
         title, text, visual, labels = draft
         end = start + seconds * FPS
@@ -123,6 +126,7 @@ def write_text_bundle(plan, stage):
         blocks = ["\n".join(lines[i:i + 2]) for i in range(0, len(lines), 2)]
         weight, elapsed, cue_start = sum(map(len, blocks)), 0, start
         for block in blocks:
+            # Antes do +=, anote elapsed. Depois, confira o que mudou ao adicionar len(block).
             elapsed += len(block)
             cue_end = start + round((end - start) * elapsed / weight)
             cues.append(f"{len(cues) + 1}\n{srt_clock(cue_start)} --> {srt_clock(cue_end)}\n{block}\n")

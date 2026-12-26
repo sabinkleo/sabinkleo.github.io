@@ -1,3 +1,4 @@
+// Aqui pathToFileURL vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import { pathToFileURL } from 'node:url';
 
 import { reconcileDispatch } from './dispatch-reconcile.mjs';

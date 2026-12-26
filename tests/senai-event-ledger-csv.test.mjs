@@ -12,6 +12,7 @@ const s = 'LAB,e2,JOB,STARTED,' + t2;
 const f = 'LAB,e3,JOB,FINISHED,' + t3;
 const analyze = (content) => summarizeEventCsv('LAB', content);
 const input = (...lines) => [header, ...lines].join('\n');
+// Ao chamar rejects, o primeiro argumento chega como text. Siga esse nome até a próxima operação.
 function rejects(text, code, line, message) {
   assert.throws(() => analyze(text), (error) => {
     assert.ok(error instanceof EventCsvError);
@@ -27,6 +28,7 @@ function rejects(text, code, line, message) {
 test('accepts BOM, CRLF, quoted columns and final terminator', () => {
   const quoted = '"LAB","e2","JOB","STARTED","' + t2 + '"';
   const text = '\ufeff' + [header, f, quoted, q, s, ''].join('\r\n');
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma docs.
   const docs = [f, s, q, s].map((row) =>
     Object.fromEntries(header.split(',').map((key, i) => [key, row.split(',')[i]])));
   assert.deepEqual(analyze(text), summarizeEventLedger('LAB', docs));

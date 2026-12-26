@@ -1,3 +1,4 @@
+// Aqui summarizeEventLedger vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import { summarizeEventLedger } from './event-ledger.mjs';
 
 const scopeId = 'LAB-SINTETICO';

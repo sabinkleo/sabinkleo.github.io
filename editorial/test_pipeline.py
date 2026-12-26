@@ -15,6 +15,7 @@ class PipelineTests(unittest.TestCase):
     def test_correction_keeps_an_append_only_history(self):
         old = json.loads(DEMO.read_text(encoding="utf-8"))
         changed = copy.deepcopy(old)
+        # Antes do +=, anote changed['title']. Depois, confira o que mudou ao adicionar '?'.
         changed["title"] += "?"
         with self.assertRaisesRegex(ValueError, "history"):
             pr_guard.verify_revision(old, changed)
@@ -34,6 +35,7 @@ class PipelineTests(unittest.TestCase):
             self.assertFalse(dest.exists())
 
     def test_empty_news_day_and_unrelated_files(self):
+        # O with cuida da limpeza de tmp ao sair do bloco, mesmo se ocorrer um erro.
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             empty = root / "records"

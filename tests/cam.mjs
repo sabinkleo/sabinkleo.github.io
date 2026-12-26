@@ -1,3 +1,4 @@
+// Aqui assert vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import assert from 'node:assert/strict';
 import cam from '../public/lab/usb-gip/cam.js';
 import f from '../public/lab/usb-gip/factory.js';

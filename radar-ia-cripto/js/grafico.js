@@ -3,6 +3,7 @@ import { diaUTC, exibirData } from './eventos.js';
 
 // SVG nativo mantém o gráfico nítido em telas de diferentes densidades, sem CDN.
 const NS = 'http://www.w3.org/2000/svg';
+// Ao chamar elemento, o primeiro argumento chega como nome. Siga esse nome até a próxima operação.
 function elemento(nome, atributos, texto) {
   const el = document.createElementNS(NS, nome);
   for (const [chave, valor] of Object.entries(atributos)) el.setAttribute(chave, valor);
@@ -26,6 +27,7 @@ export function criarGrafico(svg, area, vazio, inspecao) {
     const diarioBTC = mercado?.par === 'BTCUSDT' && mercado.periodo === 'D';
     legenda.hidden = !diarioBTC || !dias.size;
     janela.hidden = !diarioBTC || !diaAlvo;
+    // O ! inverte o teste de mercado. Se o valor for falso, vazio ou ausente, o return encerra a função.
     if (!mercado) return;
     const w = svg.clientWidth, h = svg.clientHeight;
     if (!w || !h) return;

@@ -16,6 +16,7 @@ export const ML_PER_MICROSTEP = MICROLITERS_PER_MICROSTEP / 1000;
 const MAX_STEPS = Math.floor(SYRINGE_CAPACITY_ML / ML_PER_MICROSTEP);
 const SAMPLE_STEPS = Math.round(0.025 / ML_PER_MICROSTEP);
 
+// Ao chamar finiteBetween, o primeiro argumento chega como x. Siga esse nome até a próxima operação.
 function finiteBetween(x, lo, hi, label) {
   if (!Number.isFinite(x) || x < lo || x > hi) throw new RangeError(label);
   return x;
@@ -59,6 +60,7 @@ export function concentrationFromEquivalence(volumeMl) {
  * A estimativa é atribuída ao volume central, não ao instante de chegada.
  */
 export function centralDerivatives(points) {
+  // result começa sem itens. Procure um push para descobrir como a lista cresce.
   const result = [];
   for (let i = 2; i + 2 < points.length; i++) {
     const a = points[i - 2], b = points[i + 2];

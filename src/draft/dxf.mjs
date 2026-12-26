@@ -2,6 +2,7 @@
 // The Files menu shows omissions before offering the download.
 import { expand } from "./plate.mjs";
 import { turn } from "./geometry.mjs";
+// Ao chamar exchangeParts, o primeiro argumento chega como item. Siga esse nome até a próxima operação.
 function exchangeParts(item) {
   if (item.kind !== "slot") return expand(item);
   const [x, y, w, h] = item.v,
@@ -32,6 +33,7 @@ export function dxf(doc, pt) {
   const end = () => put(0, "ENDSEC");
   let handle = 256;
   const next = () => (handle++).toString(16).toUpperCase();
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma layers.
   const layers = doc.layers.map(
     ({ name }, i) =>
       "L" +

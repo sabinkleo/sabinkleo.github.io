@@ -57,6 +57,7 @@ export function anchors({ kind, v: [x, y, a, b, c], angle = 0 }) {
 }
 export function hit(items, point, z) {
   if (items.some((e) => e?.kind === "plate")) {
+    // ids começa sem itens. Procure um push para descobrir como a lista cresce.
     const ids = [],
       parts = [];
     items.forEach((item, i) => {
@@ -70,6 +71,7 @@ export function hit(items, point, z) {
   let best = 15 / z,
     chosen = -1;
   items.forEach((item, i) => {
+    // O ! inverte o teste de item. Se o valor for falso, vazio ou ausente, o return encerra a função.
     if (!item) return;
     const {
       kind,

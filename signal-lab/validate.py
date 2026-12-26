@@ -40,6 +40,7 @@ def test() -> int:
     if 'url=/drops/' not in page or 'noindex' not in page:
         errors.append("Old Signal Lab route must redirect to Drops and noindex")
     home = (ROOT / "index.html").read_text(encoding="utf-8")
+    # Leia 'href="/drops/"' not in home como “está ausente?”.
     if 'href="/drops/"' not in home:
         errors.append("Homepage must link to public Drops")
     p = Parser()
@@ -53,6 +54,7 @@ def test() -> int:
             errors.append(f"Missing #{need}")
     try:
         data = json.loads((DROP / "offers.json").read_text(encoding="utf-8"))
+        # O teste exige que data.get('schema_version') == 1 seja verdadeiro. Que valor faria essa verificação falhar?
         assert data.get("schema_version") == 1
         assert isinstance(data.get("offers"), list)
         ids: set[str] = set()
@@ -71,6 +73,7 @@ def test() -> int:
                 errors.append(f"Offer {i} invalid type")
             if o["coupon_code"] is not None:
                 errors.append(f"Offer {i} has unverified coupon code")
+            # A cada volta, key recebe o próximo item de ('url', 'source_url'). O bloco recuado usa esse valor.
             for key in ("url", "source_url"):
                 parsed = urlparse(str(o[key]))
                 if parsed.scheme != "https" or not parsed.netloc:

@@ -21,6 +21,7 @@ def load(path):
 
 def reactions(assets, clips):
     catalog = load(assets / "memes" / "catalog.json")
+    # selected começa como uma lista vazia. Procure onde entra o primeiro item.
     selected = []
     for clip in clips:
         sha = digest(clip)
@@ -36,6 +37,7 @@ def reactions(assets, clips):
 
 def reject_reuse(history, selected):
     recent = [clip for export in history[-5:] for clip in export["reactions"]]
+    # A cada volta, key recebe o próximo item de ('source_id', 'sha256'). O bloco recuado usa esse valor.
     for key in ("source_id", "sha256"):
         forbidden = {clip[key] for clip in recent}
         seen = set()
@@ -83,6 +85,7 @@ def main():
             export_sha = digest(args.export)
             previous = next((item for item in history if item["sha256"] == export_sha), None)
             if previous is not None:
+                # Que entrada faria previous['reactions'] != selected ser verdadeiro? Nesse caso, raise interrompe o fluxo normal.
                 if previous["reactions"] != selected:
                     raise ValueError("This export was already approved with a different reaction list")
                 return

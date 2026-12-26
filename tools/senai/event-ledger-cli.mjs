@@ -15,6 +15,7 @@ class InputError extends Error {}
 const csvError = (code, description) => new EventCsvError(1, code, description);
 const sizeError = () => csvError('SIZE_LIMIT', 'arquivo ultrapassa 1 MiB em UTF-8');
 
+// Ao chamar parseArgs, o primeiro argumento chega como args. Siga esse nome até a próxima operação.
 function parseArgs(args) {
   if (args.length === 1 && ['--help', '-h'].includes(args[0])) return { help: true };
   if (args.length === 1 && args[0] === '--demo') return { scope: 'LAB', file: fileURLToPath(DEMO) };
@@ -29,6 +30,7 @@ function parseArgs(args) {
 async function readStream(stream) {
   const chunks = [];
   let bytes = 0;
+  // O for…of percorre os valores de stream. Em cada volta, chunk representa um deles.
   for await (const chunk of stream) {
     bytes += chunk.byteLength;
     if (bytes > EVENT_CSV_LIMITS.bytes) throw sizeError();
@@ -44,6 +46,7 @@ async function readStream(stream) {
 async function readInput(file) {
   try {
     if (file === '-') return await readStream(process.stdin);
+    // A execução deste trecho espera o resultado da promessa antes de atribuir um valor a handle.
     const handle = await open(file, constants.O_RDONLY | constants.O_NONBLOCK);
     try {
       const stat = await handle.stat();

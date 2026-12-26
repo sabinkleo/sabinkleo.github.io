@@ -66,6 +66,7 @@ function reveal() {
 function openCapsule(choice) {
   if (timer) return;
   ticket = pull(data, Math.random, choice);
+  // O ! inverte o teste de ticket. Se o valor for falso, vazio ou ausente, o return encerra a função.
   if (!ticket) return;
   save();
   ui();

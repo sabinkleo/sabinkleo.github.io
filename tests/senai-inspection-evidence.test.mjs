@@ -120,6 +120,7 @@ test('multiple reports neither multiply planned checks nor hide a supported fail
 });
 
 test('per-check triage distinguishes concentrated failures despite identical global totals', () => {
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma input.
   const input = ['I1', 'I2', 'I3'].map(itemId => ({ itemId, requiredChecks: ['MARK', 'SURFACE'] }));
   const before = structuredClone(input);
   function fixture(failed) {

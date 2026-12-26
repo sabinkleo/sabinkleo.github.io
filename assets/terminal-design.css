@@ -1,3 +1,4 @@
+/* A propriedade --vt-void guarda um valor reutilizável. Procure var(--vt-void) para encontrar usos. */
 @import url("/src/styles/tokens.css");
 
 /* Vértice Labs / Terminal industrial — scoped marketing surfaces only.

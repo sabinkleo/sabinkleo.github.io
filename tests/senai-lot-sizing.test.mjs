@@ -1,3 +1,4 @@
+// Aqui assert vem de outro módulo. Procure onde esse nome aparece de novo para ver seu papel.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { calculateLots } from '../tools/senai/lot-sizing.mjs';

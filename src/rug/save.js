@@ -28,6 +28,7 @@ function save() {
     volatile = true;
   }
 }
+// Ao chamar award, o primeiro argumento chega como s. Siga esse nome até a próxima operação.
 function award(s, level, shots, direct) {
   let earned = 0;
   for (const [idx, met] of [true, shots === 1, !direct].entries()) {

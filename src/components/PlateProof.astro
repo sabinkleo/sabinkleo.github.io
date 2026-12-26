@@ -6,6 +6,7 @@ const h = 75, margin = 15, diameter = 10;
 // Parallel projection of the editable outline. The side faces illustrate depth only.
 const dx = 2.75, dy = 1.55, angle = Math.atan2(dy, dx) * 180 / Math.PI;
 const length = Math.hypot(dx, dy);
+// Leia a transformação de um único item dentro de map. O conjunto dos resultados forma views.
 const views = widths.map(w => {
   const v = [0, 0, w, h, diameter, margin, margin];
   validatePlate(v);

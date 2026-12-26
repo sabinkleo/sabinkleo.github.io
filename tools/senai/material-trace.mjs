@@ -14,6 +14,7 @@ function read(raw) {
     throw new TypeError('Expected closed movement observation');
   }
   const record = {};
+  // O for…of percorre os valores de FIELDS. Em cada volta, key representa um deles.
   for (const key of FIELDS) {
     const field = Object.getOwnPropertyDescriptor(raw, key);
     if (!field || !Object.hasOwn(field, 'value')) throw new TypeError('Invalid movement field');
@@ -29,6 +30,7 @@ function read(raw) {
   return record;
 }
 
+// Ao chamar byMovement, o primeiro argumento chega como records. Siga esse nome até a próxima operação.
 function byMovement(records) {
   if (!Array.isArray(records)) throw new TypeError('Expected movement observation array');
   const byObservation = new Map();

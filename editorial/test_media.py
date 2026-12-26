@@ -40,6 +40,7 @@ class MediaTests(unittest.TestCase):
 
     def test_demo_fits_each_layout_with_and_without_comparison(self):
         item = copy.deepcopy(self.record)
+        # A cada volta, with_comparison recebe o próximo item de (True, False). O bloco recuado usa esse valor.
         for with_comparison in (True, False):
             if not with_comparison:
                 item["social_package"].pop("comparison", None)

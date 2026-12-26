@@ -1,3 +1,4 @@
+// Na função de seta, procure os parâmetros antes de => e a operação que usa esses valores depois.
 'use strict';
 // Run from the repository root: node tests/embercrown.cjs
 const fs = require('node:fs');

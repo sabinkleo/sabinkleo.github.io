@@ -12,6 +12,7 @@ const dataHora = new Intl.DateTimeFormat('pt-BR', {
 });
 export const horarioUTC = ms => dataHora.format(ms) + ' UTC';
 
+// Ao chamar mediana, o primeiro argumento chega como valores. Siga esse nome até a próxima operação.
 function mediana(valores) {
   const lista = [...valores].sort((a, b) => a - b);
   const meio = Math.floor(lista.length / 2);
@@ -39,6 +40,7 @@ export function interpretar(candles, ind) {
 
   // Normalizar pelo fechamento permite comparar a faixa atual com o histórico do próprio par.
   const atrPct = 100 * ind.atr[fim] / ultimo.close;
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma ultimos50.
   const ultimos50 = ind.atr.slice(fim - 50, fim).map((v, i) => 100 * v / candles[fim - 50 + i].close);
   const habitual = mediana(ultimos50);
   let volatilidade = 'Habitual';

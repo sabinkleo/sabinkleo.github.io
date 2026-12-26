@@ -10,6 +10,7 @@ const events = ['quota','outage','knock'];
 export const modes = ['Cirúrgico','Cavalo de Troia','Contra-Intuitivo','Modo Caos Controlado'];
 export function extract(text, preset) {
   const words = text.toLowerCase().split(/[^\p{L}\p{N}]+/u);
+  // Leia a transformação de um único item dentro de map. O conjunto dos resultados forma found.
   const found = Object.entries(catalogs).map(([v, terms]) => [v, terms.filter(t => words.includes(t.toLowerCase()))]);
   const vertical = preset || [...found].sort((a,b)=>b[1].length-a[1].length).find(x=>x[1].length)?.[0] || 'ai-ops';
   const year = words.find(w=>/^(?:19[6-9]\d|20[0-3]\d)$/.test(w));
@@ -95,6 +96,7 @@ export function localResult(p) {
 const ban=/simplifica o primeiro contato|otimizar presença|peça focada|impacto desconhecido/i;
 export function accepted(p,v) {
   const shape=localResult(p);
+  // Ao chamar check, o primeiro argumento chega como a. Siga esse nome até a próxima operação.
   function check(a,b){
     if(Array.isArray(a)) return Array.isArray(b) && b.length===a.length && b.every((x,i)=>check(a[i],x));
     if(a && typeof a==='object') return b && typeof b==='object' && Object.keys(a).length===Object.keys(b).length && Object.keys(a).every(k=>Object.hasOwn(b,k)&&check(a[k],b[k]));

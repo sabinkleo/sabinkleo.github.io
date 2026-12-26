@@ -1,3 +1,4 @@
+// export torna a função disponível a outros módulos. A chamada é que executa o corpo entre chaves.
 // Unidades SI na óptica; N, mm e MPa na mecânica.
 export const GEOMETRY = Object.freeze({ widthMm:3.18, thicknessMm:3.2, lengthMm:25.4, modulusMPa:2300, stressOpticPaInv:78e-12 });
 export const AREA_MM2=GEOMETRY.widthMm*GEOMETRY.thicknessMm;
