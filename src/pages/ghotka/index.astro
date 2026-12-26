@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 const certified = 16038;
-const visited = 247273;
+const visited = 256513;
 const target = 521235;
 const format = (n: number) => n.toLocaleString('pt-BR');
 const progress = (visited / target * 100).toFixed(2).replace('.', ',');
@@ -13,7 +13,7 @@ const progress = (visited / target * 100).toFixed(2).replace('.', ',');
       <h1>GHOTKA <span>MAGNO</span></h1>
       <p class="lede">Quantas possibilidades é preciso testar para demonstrar que uma solução é a melhor?</p>
       <p class="note">Um estudo de otimização de configurações de um necromante em Diablo IV, usando um simulador próprio em Rust. Independente, não afiliado à Blizzard. Dados de simulação, não medições do jogo.</p>
-      <a class="action" href="#metodo">Entender a prova ↓</a>
+      <a class="action" href="#metodo">Entender a prova ↓</a><p><a href="https://github.com/sabinkleo/sabinkleo.github.io/pull/184">Relatório técnico, demonstração e proposta de contribuição ↗</a></p>
     </header>
     <section class="panel" aria-labelledby="estado">
       <p class="kicker">ESTADO EXPERIMENTAL · 26/12/2026</p>
@@ -21,11 +21,11 @@ const progress = (visited / target * 100).toFixed(2).replace('.', ',');
       <div class="metrics">
         <div><span class="label">Subdomínio certificado</span><strong>{format(certified)}</strong><small>Todos os candidatos desse recorte.</small></div>
         <div><span class="label">Domínio ampliado</span><strong>{format(target)}</strong><small>Meta finita, não o espaço total do jogo.</small></div>
-        <div><span class="label">Último contador observado</span><strong>{format(visited)}</strong><small>Checkpoint não recuperado após interrupção.</small></div>
+        <div><span class="label">Último contador observado</span><strong>{format(visited)}</strong><small>Checkpoint parcial da execução reconstruída.</small></div>
       </div>
       <p id="progress-label" class="label">Último progresso observado: {progress}%</p>
       <progress aria-labelledby="progress-label" value={visited} max={target}>{progress}%</progress>
-      <p class="note">A execução ampliada foi interrompida antes da confirmação de término. O contador não equivale a uma certificação completa do domínio ampliado. O recorte já certificado possui verificação de cobertura e testemunhos de poda.</p>
+      <p class="note">A execução ampliada foi reconstruída após interrupção; este é um checkpoint parcial, não a confirmação de término. O primeiro recorte possui verificação de cobertura e testemunhos de poda; o replay reproduziu 16.038/16.038 candidatos semanticamente.</p>
     </section>
     <section class="panel" id="metodo" aria-labelledby="metodo-title">
       <p class="kicker">MÉTODO</p>
@@ -55,14 +55,14 @@ const progress = (visited / target * 100).toFixed(2).replace('.', ',');
     </section>
     <section class="panel" aria-labelledby="ferramentas">
       <p class="kicker">FERRAMENTAS</p>
-      <h2 id="ferramentas">CPU primeiro. Evidência sempre.</h2>
+      <h2 id="ferramentas">CPU primeiro. Evidência sempre.</h2><p>O relatório técnico organiza problema, objetivos, modelo formal, prova de poda, resultados, limitações e trabalhos futuros. Uma demonstração pública usa apenas dados sintéticos e confronta a poda com força bruta.</p>
       <ul class="toolkit">
         <li><a href="https://github.com/google/or-tools">OR-Tools</a><span>Restrições estruturais e busca de candidatos.</span></li>
         <li><a href="https://github.com/duckdb/duckdb">DuckDB</a><span>Auditoria e análise de registros.</span></li>
         <li><a href="https://github.com/HypothesisWorks/hypothesis">Hypothesis</a><span>Testes de propriedades automatizados.</span></li>
         <li><a href="https://github.com/scipopt/vipr">VIPR</a><span>Referência para certificados verificáveis de programação inteira.</span></li>
       </ul>
-      <p class="note">Resumo público: código, dados pessoais e evidências brutas não foram incluídos. Os resultados são específicos à versão do experimento.</p>
+      <p class="note">Resumo público: código do motor privado, dados pessoais e evidências brutas não foram incluídos. Os resultados são específicos à versão do experimento.</p>
     </section>
     <footer class="closing"><a href="/pt/">Voltar à oficina Vértice Labs ↗</a></footer>
   </main>
