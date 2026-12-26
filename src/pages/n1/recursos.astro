@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { compareResourceIntervals } from '../../../tools/senai/resource-intervals.mjs';
+import { compareResourceIntensity } from '../../../tools/senai/resource-intervals.mjs';
 
 const minute = 60_000;
 const opening = Date.UTC(2026, 0, 1, 12);
@@ -16,6 +16,8 @@ const reference = {
   ...params,
   readings: [sample(0, 100), sample(10, 103), sample(20, 106), sample(30, 109), sample(40, 112)],
 };
+// Contagens hipotéticas da mesma janela das leituras sintéticas.
+const output = quantity => ({ scope: params.scope, unit: 'piece', window: params.window, quantity });
 const cases = [
   {
     id: 'complete',
@@ -29,9 +31,14 @@ const cases = [
     description: 'O registro intermediário ficou ausente e o contador foi reiniciado. Só o trecho depois do reset tem as duas pontas observadas.',
     readings: [sample(0, 40), sample(10, null), sample(20, 45), sample(30, 1, true), sample(40, 4)],
   },
-].map(({ readings, ...item }) => ({
-  ...item, result: compareResourceIntervals(reference, { ...params, readings }),
-}));
+].map(({ readings, ...item }) => {
+  const candidate = { ...params, readings };
+  const intensity = compareResourceIntensity(reference, candidate, output(12), output(5));
+  const missingOutput = item.id === 'complete'
+    ? compareResourceIntensity(reference, candidate, output(12), output(null))
+    : null;
+  return { ...item, result: intensity.resourceComparison, intensity, missingOutput };
+});
 const decimal = new Intl.NumberFormat('pt-BR');
 const signed = new Intl.NumberFormat('pt-BR', { signDisplay: 'exceptZero' });
 const utcTime = new Intl.DateTimeFormat('pt-BR', {
@@ -57,7 +64,7 @@ const displayDelta = (value, unit) => value === null ? 'Sem evidência' : decima
         01/01/2026 · {params.scope} · Intervalo máximo entre leituras: {params.maxGapMs / minute} min.
       </p>
       <div class="scenarios">
-        {cases.map(({ id, title, description, result }) => (
+        {cases.map(({ id, title, description, result, intensity, missingOutput }) => (
           <article class="case" data-case={id} aria-labelledby={'title-' + id}>
             <p class="label">CENÁRIO {id === 'complete' ? '01 / COBERTURA COMPLETA' : '02 / COBERTURA PARCIAL'}</p>
             <h3 id={'title-' + id}>{title}</h3>
@@ -74,6 +81,18 @@ const displayDelta = (value, unit) => value === null ? 'Sem evidência' : decima
                 <span>Diferença observada: {signed.format(result.observedDifference)} {result.candidate.unit} (cenário menos referência).</span> :
                 <span>Sem diferença calculada: {result.candidate.unknownMsByReason.missing_reading / minute} min sem leitura e {result.candidate.unknownMsByReason.reset / minute} min excluídos por reset.</span>}
             </p>
+            <section class="intensity" aria-labelledby={'intensity-' + id} data-intensity-comparison={intensity.comparable ? 'comparable' : intensity.reason}>
+              <h4 id={'intensity-' + id}>Consumo por peça</h4>
+              <dl class="metrics">
+                <div><dt>Produção hipotética de referência</dt><dd data-output="baseline" data-value={intensity.baselineQuantity}>{intensity.baselineQuantity} peças</dd></div>
+                <div><dt>Produção hipotética do cenário</dt><dd data-output="candidate" data-value={intensity.candidateQuantity}>{intensity.candidateQuantity} peças</dd></div>
+                <div><dt>Referência por peça</dt><dd data-intensity="baseline" data-value={intensity.baselineIntensity ?? 'unknown'}>{displayDelta(intensity.baselineIntensity, 'kWh/peça')}</dd></div>
+                <div><dt>Cenário por peça</dt><dd data-intensity="candidate" data-value={intensity.candidateIntensity ?? 'unknown'}>{displayDelta(intensity.candidateIntensity, 'kWh/peça')}</dd></div>
+                <div><dt>Diferença por peça</dt><dd data-intensity="difference" data-value={intensity.observedIntensityDifference ?? 'unknown'}>{intensity.observedIntensityDifference === null ? 'Sem evidência' : signed.format(intensity.observedIntensityDifference) + ' kWh/peça'}</dd></div>
+              </dl>
+              {!intensity.comparable && <p>Sem cobertura completa do consumo: não há comparação por peça, mesmo com produção informada.</p>}
+              {missingOutput && <p class="note" data-output-case="missing" data-intensity-reason={missingOutput.reason}>Sem produção registrada: {missingOutput.observedIntensityDifference === null ? 'sem taxa calculada' : signed.format(missingOutput.observedIntensityDifference) + ' kWh/peça'}.</p>}
+            </section>
           </article>
         ))}
       </div>
@@ -82,6 +101,7 @@ const displayDelta = (value, unit) => value === null ? 'Sem evidência' : decima
     <section class="section limits" aria-labelledby="titulo-limites">
       <h2 id="titulo-limites">O que o número diz</h2>
       <p>O total observado soma apenas trechos válidos. Não preenchemos medições ausentes nem interpretamos um reset como consumo negativo. Uma diferença medida, por si só, não demonstra causa.</p>
+      <p>Consumir menos no total não significa consumir menos por peça. As contagens de produção são hipotéticas, correspondem à mesma janela de 40 minutos e não comprovam ganhos em uma fábrica.</p>
       <p>Todos os dados são sintéticos. Esta página não representa medições de uma instalação e não controla equipamentos.</p>
     </section>
   </main>
@@ -112,5 +132,7 @@ const displayDelta = (value, unit) => value === null ? 'Sem evidência' : decima
   .result strong, .result span { display: block; }
   .result span { margin-block-start: .2rem; }
   .result strong { color: var(--vl-color-accent); }
+  .intensity { border-block-start: 1px solid var(--vl-color-line); margin-block-start: .75rem; padding-block-start: .75rem; }
+  .intensity h4 { margin: 0; font-size: 1.05rem; font-weight: 650; }
   @media (min-width: 42rem) { .scenarios { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
