@@ -1,0 +1,82 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "editor.wordWrap": "on",
+    "editor.lineHeight": 25,
+    "editor.minimap.enabled": false,
+    "editor.tokenColorCustomizations": {
+      "comments": "#218648",
+      "textMateRules": [
+        {
+          "scope": [
+            "comment",
+            "punctuation.definition.comment"
+          ],
+          "settings": {
+            "foreground": "#218648"
+          }
+        }
+      ],
+      "[Default Dark Modern]": {
+        "comments": "#8DE6A4",
+        "textMateRules": [
+          {
+            "scope": [
+              "comment",
+              "punctuation.definition.comment"
+            ],
+            "settings": {
+              "foreground": "#8DE6A4"
+            }
+          }
+        ]
+      },
+      "[Default Dark+]": {
+        "comments": "#8DE6A4",
+        "textMateRules": [
+          {
+            "scope": [
+              "comment",
+              "punctuation.definition.comment"
+            ],
+            "settings": {
+              "foreground": "#8DE6A4"
+            }
+          }
+        ]
+      },
+      "[Default Light Modern]": {
+        "comments": "#126534",
+        "textMateRules": [
+          {
+            "scope": [
+              "comment",
+              "punctuation.definition.comment"
+            ],
+            "settings": {
+              "foreground": "#126534"
+            }
+          }
+        ]
+      },
+      "[Default Light+]": {
+        "comments": "#126534",
+        "textMateRules": [
+          {
+            "scope": [
+              "comment",
+              "punctuation.definition.comment"
+            ],
+            "settings": {
+              "foreground": "#126534"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -18,3 +18,9 @@
 Anote uma linha com o nome `center`, o último valor que entendeu e a próxima operação. Mude um único dado e refaça a previsão.
 
 Para ver os comentários em verde, baixe o [leitor local](https://github.com/sabinkleo/focus-ai/blob/estudo/logica-pt/leitor.html) e abra o HTML no navegador. Use **Abrir código** para selecionar o arquivo que baixou desta branch. O leitor mostra 12 linhas por vez.
+
+## Comentários verdes no VS Code
+
+Abra [Aulas.code-workspace](Aulas.code-workspace) pelo menu **Arquivo → Abrir Workspace do Arquivo**. A cor, a quebra de linha e o espaçamento só valem nessa janela. O GitHub usa as cores do próprio site.
+
+Para retomar, pressione **Ctrl+G** e informe a linha onde parou. Leia o comentário anterior e tente completar a frase “o valor entrou como ___ e saiu como ___”.
