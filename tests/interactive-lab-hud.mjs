@@ -49,7 +49,10 @@ try {
     await page.goto(base+path);
     await page.keyboard.press('Control+k');
     const input=page.getByRole('dialog').getByRole('combobox');
-    await input.fill(locale==='pt'?'grade':'grid');await input.press('Enter');
+    const command=locale==='pt'?'Alternar grade de telemetria':'Toggle telemetry grid';
+    await input.fill(command);
+    assert.ok((await page.getByRole('dialog').getByRole('listbox').getByRole('option').first().innerText()).startsWith(command));
+    await input.press('Enter');
     assert.notEqual(await page.evaluate(()=>localStorage.getItem('vertice.telemetry-grid')),null);
     await input.press('Escape');await page.getByRole('dialog').waitFor({state:'hidden'});
   }
