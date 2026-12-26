@@ -24,3 +24,44 @@ Para ver os comentários em verde, baixe o [leitor local](https://github.com/sab
 Abra [Aulas.code-workspace](Aulas.code-workspace) pelo menu **Arquivo → Abrir Workspace do Arquivo**. A cor, a quebra de linha e o espaçamento só valem nessa janela. O GitHub usa as cores do próprio site.
 
 Para retomar, pressione **Ctrl+G** e informe a linha onde parou. Leia o comentário anterior e tente completar a frase “o valor entrou como ___ e saiu como ___”.
+
+## Laboratório de bolso · 07/15
+
+Encontre o centro Leia primeiro os comentários. Cubra a última linha e tente prever o que o programa vai mostrar.
+
+```javascript
+// JavaScript usa const para
+// dar nome a um valor fixo.
+const x = 10;
+const largura = 6;
+// A divisão acontece primeiro.
+const centro = x + largura / 2;
+console.log(centro);
+```
+
+<details>
+<summary>Seguir um valor por vez</summary>
+
+- **Linha 3** · `x = 10` — Marque a borda esquerda em 10.
+- **Linha 4** · `largura = 6` — O lado direito termina em 16.
+- **Linha 6** · `10 + 3 = 13` — A divisão tem prioridade. Some só a metade da largura.
+- **Linha 7** · `13` — A resposta está a três unidades de cada borda.
+
+</details>
+
+### Troque os dados
+
+Uma caixa começa em x = 4 e tem largura 8. Qual é o x do centro?
+
+- **A** · `4`
+- **B** · `8`
+- **C** · `12`
+
+<details>
+<summary>Conferir a resposta</summary>
+
+**B** · Metade da largura é 8 ÷ 2 = 4. Avance 4 a partir do início e chegue a 4 + 4 = 8.
+
+</details>
+
+**Para retomar** · Localize primeiro a borda esquerda.
