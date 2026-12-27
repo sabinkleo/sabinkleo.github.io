@@ -9,3 +9,7 @@ __pycache__/
 !.env.example
 /scripts/reel/node_modules
 /scripts/reel/.cache/
+
+# Reproducible public maintenance artifacts
+/_site/
+/_preview_publico/

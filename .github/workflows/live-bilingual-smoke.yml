@@ -1,13 +1,10 @@
-name: Live bilingual smoke
+name: Live maintenance smoke
 
 on:
   schedule:
     # 09:47 Brasília (UTC-3). Scheduled runs may start later.
     - cron: '47 12 * * *'
   workflow_dispatch:
-  pull_request:
-    paths:
-      - .github/workflows/live-bilingual-smoke.yml
 
 permissions: {}
 
@@ -20,30 +17,84 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Check public homepages without credentials
+      - name: Check the maintenance publication without credentials or following gateways
         shell: bash
         run: |
-          set -euo pipefail
-          scratch=$(mktemp -d)
-          trap 'rm -rf "$scratch"' EXIT
-          failed=0
-          check() {
-            local route="$1" lang="$2" status state=PASS
-            status=$(curl --silent --show-error --proto '=https' \
-              --connect-timeout 5 --max-time 12 --retry 1 --retry-max-time 15 \
-              --output "$scratch/body" --write-out '%{http_code}' \
-              "https://verticelabs.me$route") || status=transport-error
-            if [[ "$status" != 200 ]]; then
-              state=FAIL
-            elif ! grep -qiE "<html[[:space:]]([^>]*[[:space:]])?lang=[\"']$lang[\"']" "$scratch/body"; then
-              state=wrong-language
-            fi
-            printf '| %s | %s | %s | %s |\n' "$route" "$lang" "$status" "$state" | tee -a "$GITHUB_STEP_SUMMARY"
-            if [[ "$state" != PASS ]]; then
-              failed=1
-            fi
-          }
-          printf '| Route | Expected language | HTTP | Result |\n|---|---|---|---|\n' >> "$GITHUB_STEP_SUMMARY"
-          check / en
-          check /pt/ pt-BR
-          exit "$failed"
+          python3 - <<'PYTHON'
+          from concurrent.futures import ThreadPoolExecutor
+          from hashlib import sha256
+          from html.parser import HTMLParser
+          from urllib.error import HTTPError, URLError
+          from urllib.request import build_opener, HTTPRedirectHandler, Request
+          from pathlib import Path
+          import os, socket, time
+
+          # This is a production-contract check, not the bilingual local Astro preview.
+          # Read the three gateway landing files exactly as served. Never follow redirects,
+          # submit credentials, request external destinations, or print their URLs.
+          ORIGIN = "https://verticelabs.me"
+          LINUX = "0d8c0022bc63f23c627e499b3e0135ffb9a7e592ca75f3a0cdecd4ff72ca9a19"
+          POSITIVO = "7341c018cc2783bbe20d776180cc071029fb2832d3b7ffb7217cdb9208b0a5cd"
+          CASES = [
+              ("/", 200, "Site em manutenção"),
+              ("/404.html", 200, "Página não encontrada"),
+              ("/vertice-release-check-missing/", 404, "Página não encontrada"),
+              ("/pt/", 404, "Página não encontrada"),
+              ("/Linux/", 200, LINUX), ("/linux/", 200, LINUX),
+              ("/positivo/", 200, POSITIVO), ("/robots.txt", 200, "robots"),
+          ]
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args): return None
+
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.lang = ""; self.robots = ""; self.headings = []
+                  self.in_h1 = False; self.links = []; self.refresh = False
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "html": self.lang = a.get("lang", "")
+                  elif tag == "meta":
+                      if a.get("name", "").lower() == "robots": self.robots = a.get("content", "")
+                      if a.get("http-equiv", "").lower() == "refresh": self.refresh = True
+                  elif tag == "h1": self.in_h1 = True; self.headings.append("")
+                  elif tag == "a": self.links.append(a.get("href", ""))
+              def handle_endtag(self, tag):
+                  if tag == "h1": self.in_h1 = False
+              def handle_data(self, data):
+                  if self.in_h1: self.headings[-1] += data
+
+          def valid(body, kind):
+              if kind in (LINUX, POSITIVO): return sha256(body).hexdigest() == kind
+              if kind == "robots": return body == b"User-agent: *\nDisallow: /\n"
+              page = Page(); page.feed(body.decode("utf-8"))
+              links = ["/"] if kind == "Página não encontrada" else []
+              return (page.lang == "pt-BR" and "noindex" in page.robots.lower()
+                      and page.headings == [kind] and page.links == links and not page.refresh)
+
+          def fetch(case):
+              path, status, kind = case
+              for attempt in range(2):
+                  try:
+                      try:
+                          response = build_opener(NoRedirect()).open(Request(ORIGIN + path), timeout=7)
+                      except HTTPError as exc: response = exc
+                      with response:
+                          actual = response.getcode(); body = response.read(8193)
+                      if actual in (502, 503, 504) and not attempt:
+                          time.sleep(1); continue
+                      ok = actual == status and len(body) <= 8192 and valid(body, kind)
+                      return path, status, str(actual), ("PASS" if ok else "CONTENT/STATUS")
+                  except (URLError, socket.timeout, OSError, UnicodeError) as exc:
+                      if not attempt: time.sleep(1); continue
+                      return path, status, "unavailable", "TRANSPORT/ENCODING"
+          def main():
+              with ThreadPoolExecutor(max_workers=4) as pool: results = list(pool.map(fetch, CASES))
+              lines = ["| Rota | Esperado | HTTP | Contrato |","|---|---:|---:|---|"]
+              lines += ["| %s | %s | %s | %s |" % row for row in results]
+              summary = "\n".join(lines); print(summary)
+              if "GITHUB_STEP_SUMMARY" in os.environ:
+                  with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as f: print(summary, file=f)
+              return int(any(row[3] != "PASS" for row in results))
+          if __name__ == "__main__": raise SystemExit(main())
+          PYTHON

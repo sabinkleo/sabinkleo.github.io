@@ -11,6 +11,13 @@ const title = en ? 'Browser CAD, practical tools and research | Vértice Labs' :
 const description = en
   ? 'Draw a dimensioned plate in Vértice Draft, check inventory with sample data or read the sources behind our technology reporting.'
   : 'Desenhe uma placa cotada no Vértice Draft, confira um estoque de exemplo ou consulte as fontes das matérias do Observatório.';
+
+// Paths already available in the full workbench; the maintenance artifact is built separately.
+const benches = [
+  {url:cad+'guide/', no:'01', kind:en?'CAD / GEOMETRY':'CAD / GEOMETRIA', name:'Vértice Draft', note:en?'Draw a four-hole plate and check its dimensions.':'Desenhe uma placa de quatro furos e confira as cotas.', action:en?'Follow the plate exercise':'Seguir o exercício da placa', path:'M7 27V13l9-8h20v22H7z M13 21h2m14-9h2m-2 9h2 M8 33h28m-25-3-3 6m28-6-3 6'},
+  {url:'/n1/',no:'02',kind:en?'INVENTORY / PT':'ESTOQUE / INVENTÁRIO',name:en?'Inventory N1':'Estoque N1',note:en?'Count a sample stockroom, then reconcile the differences. In Portuguese.':'Conte um almoxarifado de exemplo e concilie as divergências.',action:en?'Check stock':'Conferir estoque',path:'M5 6h32v25H5z M5 18h32 M21 7v24 M11 11h5v4h-5z M25 22h7v6h-7z M11 32v3m20-3v3'},
+  {url:'/laboratorio/#bola',no:'03',kind:en?'LAB / PT':'LAB / SIMULAÇÃO',name:en?'Virtual laboratory':'Laboratório virtual',note:en?'Balance a ball on a plate and watch its response. A simulation in Portuguese.':'Equilibre uma esfera sobre a placa e observe a resposta na simulação.',action:en?'Run a simulation':'Simular na bancada',path:'m5 24 19-8 13 4-19 8z M19 28v6m-9 0h20 M10 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'}
+];
 const sections = [
   {
     heading: en ? 'Tools' : 'Ferramentas',
@@ -59,6 +66,12 @@ const sections = [
       <PlateProof en={en}/>
     </section>
     <section id="tools" aria-label={en ? 'Explore Vértice Labs' : 'Explore a Vértice Labs'}>
+      <div class="bench-intro"><p class="label">{en ? 'Portfolio / hands-on' : 'Portfólio / na prática'}</p><h2>{en ? 'Choose a workbench.' : 'Escolha uma bancada.'}</h2></div>
+      <div class="benches">
+        {benches.map(({url,no,kind,name,note,action,path})=>(
+          <article class="bench"><div class="bench-code"><span>{no} / {kind}</span><svg viewBox="0 0 42 40" aria-hidden="true"><path d={path}/></svg></div><h3>{name}</h3><p>{note}</p><a href={url}>{action}<span aria-hidden="true">↗</span></a></article>
+        ))}
+      </div>
       {sections.map(({heading,note,links,icon}) => (
         <article class="workshop-row">
           <h2><svg viewBox="0 0 32 32" aria-hidden="true"><path d={icon}/></svg>{heading}</h2>
@@ -98,6 +111,13 @@ const sections = [
   .actions .launch{background:var(--vl-color-accent);color:var(--vl-color-on-accent);min-height:54px;padding:0 21px;gap:18px;border-radius:var(--vl-radius-panel)}
   .actions .launch:hover{background:var(--vl-color-text);text-decoration:none}
   .launch svg{width:21px;height:21px}
+  .bench-intro{padding-top:38px;border-top:1px solid var(--rule)}.bench-intro h2{font:400 clamp(36px,5vw,68px)/1.1 var(--vl-font-display);letter-spacing:-.035em;margin:12px 0 25px}
+  .benches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);margin-bottom:30px}
+  .bench{display:flex;flex-flow:column;padding:20px clamp(14px,2.3vw,32px) 5px 0;min-width:0}.bench+.bench{padding-left:clamp(14px,2.3vw,32px);border-left:1px solid var(--rule)}
+  .bench-code{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--vl-color-accent);font:500 11px/1.4 var(--vl-font-mono);letter-spacing:.07em}
+  .bench-code svg{width:38px;height:38px}.bench h3{font:400 clamp(27px,3.1vw,43px)/1.1 var(--vl-font-display);letter-spacing:-.02em;margin:15px 0 8px}
+  .bench p{font-size:16px;line-height:1.5;color:var(--vl-color-muted);max-width:34ch;margin-bottom:8px}.bench a{margin-top:auto;align-self:start}.bench a span{margin-left:3px}
+  @media(max-width:700px){.benches{grid-template-columns:1fr}.bench,.bench+.bench{border:0;border-bottom:1px solid var(--rule);padding:18px 0 10px}.bench h3{margin:4px 0}.bench-code svg{width:31px;height:31px}}
   .workshop-row{display:grid;align-items:center;grid-template-columns:27% 38% 1fr;gap:3%;border-top:1px solid var(--rule);padding:30px 0}
   .workshop-row h2{display:flex;gap:18px;align-items:center;font:400 clamp(32px,3vw,46px)/1.1 var(--vl-font-display);letter-spacing:-.02em}
   .workshop-row h2 svg{color:var(--vl-color-accent);width:32px;height:32px;stroke-width:1.65}

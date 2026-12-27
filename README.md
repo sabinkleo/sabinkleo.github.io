@@ -1,18 +1,36 @@
 # Vértice Labs
 
-Static GitHub Pages site for `https://verticelabs.me/`.
+**Oficina digital de mecatrônica** · CAD no navegador, inventário local e bancadas simuladas. O código do portfólio e o site em produção **não são a mesma entrega**.
 
-## Routes
+| O que você quer ver? | Onde começar |
+| --- | --- |
+| Estado público do laboratório | [verticelabs.me](https://verticelabs.me/) · atualmente em manutenção |
+| Experimentar o portfólio completo | Prévia local abaixo, em português em `/pt/` |
+| Conferir o que o Pages publica | [Montagem da versão mínima](scripts/build-release.mjs) e [teste de contrato](tests/maintenance-release.test.mjs) |
+
+### Duas entregas independentes
+
+**Produção:** o workflow [Publish Vértice Pages](.github/workflows/pages.yml) envia somente o aviso de manutenção, a página 404, os atalhos de acesso já existentes e os metadados do domínio. Não expõe o catálogo. Uma nova seção no Astro não reaparece automaticamente em produção. Para reproduzir, use Node 22 ou superior e um diretório de saída que ainda não exista:
+
+```sh
+node --test tests/maintenance-release.test.mjs
+node scripts/build-release.mjs _preview_publico
+python -m http.server 8000 --bind 127.0.0.1 --directory _preview_publico
+```
+
+**Portfólio em desenvolvimento:** `npm ci`, `npm run build`, `npm run preview`. Abra `/pt/` para escolher uma das três bancadas: desenhar a placa no CAD, conferir um estoque ou simular a resposta da esfera. O resultado fica em `dist/`; não o use no lugar do artefato mínimo sem revisar a política de publicação.
+
+## Rotas no código-fonte (prévia local; não são um índice de produção)
 
 - `/` and `/pt/` — English and Portuguese workbenches. See [routes and checks](docs/handoff/bench.md).
 - `/tools/cad/` and `/pt/tools/cad/` — direct editor links. Append `guide/` for the plate exercise.
 - `/n1/` — local inventory, movements and reconciliation across five stockroom profiles. The page includes a downloadable offline HTML and two demonstration rounds.
-- [Guia da equipe N1](https://verticelabs.me/n1/equipe/) — Portuguese instructions, two independent practice tasks with CSV handoffs, and a guide to working on the same stockroom dataset.
-- [N1 Visão](https://verticelabs.me/n1/visao/) — QR shelf checks and an optional [on-device photo comparison](https://verticelabs.me/n1/visao/fotos/). Photo comparison downloads TensorFlow.js and MobileNet V1 on demand and runs inference on the browser's CPU backend.
+- [Guia da equipe N1](n1/equipe/) — Portuguese instructions, two independent practice tasks with CSV handoffs, and a guide to working on the same stockroom dataset.
+- [N1 Visão](n1/visao/) — QR shelf checks and an optional [on-device photo comparison](n1/visao/fotos/). Photo comparison downloads TensorFlow.js and MobileNet V1 on demand and runs inference on the browser's CPU backend.
 - `/tuning/` — automotive pre-dyno intake tool.
 - `/tunning/` — compatibility redirect to `/tuning/`.
 
-The site preserves `CNAME` for `verticelabs.me` and overlays the Astro build on the Jekyll output. The inventory core is self-contained. The tuning module keeps its configured WhatsApp
+The public release preserves the `CNAME` for `verticelabs.me`. The local preview combines Astro and static modules. The inventory core is self-contained. The tuning module keeps its configured WhatsApp
 destination, performs all assessment locally in the browser, and does not
 claim that a WhatsApp click is a confirmed sale or qualified lead.
 
@@ -32,7 +50,7 @@ approval.
 
 ## Vértice Intelligence
 
-[`/observatorio/`](https://verticelabs.me/observatorio/) reúne guias e matérias com fontes, histórico editorial e ferramentas relacionadas. A [operação editorial](editorial/README.md) descreve a entrada do radar, a geração local, as verificações e a revisão dos pacotes de mídia.
+[`/observatorio/`](observatorio/) reúne guias e matérias com fontes, histórico editorial e ferramentas relacionadas. A [operação editorial](editorial/README.md) descreve a entrada do radar, a geração local, as verificações e a revisão dos pacotes de mídia.
 
 ## Mensuração opcional
 
@@ -42,9 +60,7 @@ O [guia de configuração e teste](ops/MEASUREMENT_SETUP.md) descreve o contêin
 
 Para conferir o site localmente, use `npm ci`, `npm run build` e `npm run preview`.
 Abra a URL local exibida pelo preview. A pasta `dist/` combina a nova home
-Astro/Tailwind com as páginas e os arquivos estáticos existentes. A home HTML
-da raiz continua sendo a entrada usada pelo fluxo legado do GitHub Pages.
-Esta branch não configura publicação.
+Astro/Tailwind com as páginas e os arquivos estáticos existentes. O workflow de publicação monta sua página inicial separadamente e não copia essa prévia.
 
 Para verificar a integração opcional em `/control/`, copie `.env.example`
 para `.env` antes de executar o build. O acesso requer uma sessão existente
