@@ -170,6 +170,10 @@ export default defineConfig({
           new URL(path, import.meta.url), new URL(path, dir),
           { recursive: true, filter: (source) => !source.endsWith('/vision-worker') },
         )));
+        // Full local Astro preview only: do not copy fixture logs, screenshots or README.
+        // The minimal production artifact uses a separate builder and never sees this list.
+        await Promise.all(['laboratorio/index.html','laboratorio/css','laboratorio/js'].map(path =>
+          cp(new URL(path, import.meta.url), new URL(path, dir), { recursive: true })));
         await cp(new URL('index.html', import.meta.url), new URL('pt/catalogo/index.html', dir), { recursive: true });
         // The shared consent UI ships outside Vite's asset pipeline.
         const consent = new URL('assets/measurement.js', dir);

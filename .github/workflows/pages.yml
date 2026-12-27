@@ -13,16 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare maintenance page and authenticated access shortcuts
+      - name: Verify release contract and prepare maintenance artifact
         run: |
-          mkdir _site
-          echo '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Vértice Labs</title><h1>Site temporariamente indisponível</h1></html>' > _site/index.html
-          cp _site/index.html _site/404.html
-          mkdir -p _site/Linux _site/linux _site/positivo
-          cp Linux/index.html _site/Linux/index.html
-          cp Linux/index.html _site/linux/index.html
-          cp public/positivo/index.html _site/positivo/index.html
-          test -s _site/positivo/index.html
+          node --test tests/maintenance-release.test.mjs
+          node scripts/build-release.mjs _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
