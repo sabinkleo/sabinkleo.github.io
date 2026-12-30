@@ -16,59 +16,51 @@
   "sources": [
     {
       "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing",
-      "title": "WhatsApp Business Platform: tabela e regras de cobrança",
+      "title": "WhatsApp Platform: tarifas e atualização vigente",
       "publisher": "Meta",
-      "date": "2026-12-30",
+      "date": "2026-10-01",
       "kind": "primary",
       "anchor": "Rate cards effective January 1, 2027"
     },
     {
-      "url": "https://whatsappbusiness.com/products/business-app/",
-      "title": "WhatsApp Business App: visão geral",
-      "publisher": "WhatsApp",
-      "date": "2026-12-30",
+      "url": "https://about.fb.com/news/2025/09/bringing-new-tools-to-help-businesses-boost-engagement-customer-support-and-discoverability/",
+      "title": "Meta: aplicativo e plataforma WhatsApp",
+      "publisher": "Meta",
+      "date": "2025-09-18",
       "kind": "primary",
-      "anchor": "The WhatsApp Business app is built with the small business owner in mind"
+      "anchor": "enable automation they can use the WhatsApp Business Platform"
     },
     {
-      "url": "https://support.google.com/google-ads/answer/2471185",
-      "title": "Google Ads: Dynamic Search Ads e migração",
+      "url": "https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/",
+      "title": "Google Ads: migração DSA, atualização de 11/06/2026",
       "publisher": "Google",
-      "date": "2026-12-30",
+      "date": "2026-06-11",
       "kind": "primary",
-      "anchor": "starting in February 2027"
+      "anchor": "Dynamic Search Ads sunset and auto-upgrade, which will begin in February 2027"
     },
     {
-      "url": "https://support.google.com/google-ads/answer/16619010",
-      "title": "Google Ads: como migrar anúncios só de chamada",
+      "url": "https://support.google.com/google-ads/answer/16598240",
+      "title": "Google Ads: comunicado sobre anúncios só de chamada",
       "publisher": "Google",
-      "date": "2026-12-30",
+      "date": "2025-10-03",
       "kind": "primary",
       "anchor": "All existing call-only ads will stop receiving impressions"
     },
     {
       "url": "https://developers.facebook.com/docs/graph-api/changelog/versions/",
-      "title": "Meta: versões Graph API e Marketing API",
+      "title": "Meta: versões Graph API e Marketing API; lançamento v21",
       "publisher": "Meta",
-      "date": "2026-12-30",
+      "date": "2024-10-02",
       "kind": "primary",
       "anchor": "v21.0 October 2, 2024 January 21, 2027"
     },
     {
       "url": "https://business.facebook.com/business/agencies/agency-program-evolution/",
-      "title": "Meta: evolução do programa de agências",
+      "title": "Meta: programa de agências, vigência de benefícios",
       "publisher": "Meta",
-      "date": "2026-12-30",
+      "date": "2026-10-01",
       "kind": "primary",
-      "anchor": "The legacy Meta Business Partners badge for agency partners is being deprecated"
-    },
-    {
-      "url": "https://business-auth.facebook.com/business/learn/certification",
-      "title": "Meta: certificações profissionais e individuais",
-      "publisher": "Meta",
-      "date": "2026-12-30",
-      "kind": "primary",
-      "anchor": "Role-based certifications are designed to validate the expertise"
+      "anchor": "The Meta Business Partners badge for agency partners is being deprecated December 31, 2026"
     }
   ],
   "evidence_level": "high",
@@ -80,7 +72,7 @@
     "Google Ads: peça ao administrador um inventário de DSA e anúncios exclusivos de chamada; compare regras de URL, destinos e chamadas. Teste a alternativa com orçamento e acesso autorizados, registre a linha de base e não desative o anúncio antigo antes de validar o novo.",
     "Meta: peça ao fornecedor a versão da Graph API efetivamente usada e um teste de compatibilidade antes do prazo. Confira credenciais e status de agência no canal oficial; retire o selo legado quando aplicável, sem substituir por um selo não verificado."
   ],
-  "limitations": "Calendário de prazos anunciados, conferido em 30/12/2026; a data junto às fontes é a de consulta às páginas de documentação, não a data original dos anúncios. Não medimos desempenho, gastos ou acessos de nenhuma conta. As plataformas podem revisar datas e recursos; consulte as fontes antes de alterar qualquer configuração. A nota não garante vendas, leads, ranking ou retorno.",
+  "limitations": "Calendário de prazos anunciados, conferido em 30/12/2026; as datas junto às fontes são datas documentadas (publicação, atualização, vigência ou lançamento da versão conforme o título), não anúncios novos de dezembro. Não medimos desempenho, gastos ou acessos de nenhuma conta. As plataformas podem revisar datas e recursos; consulte as fontes antes de alterar qualquer configuração. A nota não garante vendas, leads, ranking ou retorno.",
   "business_opportunity": "Diagnóstico curto de continuidade: verificar formatos de anúncios, versão de integrações, contatos e cobranças. Se não houver recurso afetado, não há motivo para vender uma migração. Mudanças exigem aprovação e um teste com critério de aceite.",
   "opportunity_status": "hypothesis",
   "related_tool": "/solucoes/",
@@ -101,7 +93,7 @@
     {
       "status": "verified",
       "at": "2026-12-30T05:53:12+00:00",
-      "note": "Sete páginas primárias verificadas; distinguimos datas de vigência, versão Graph e Marketing, aplicativo e API, selo e credencial."
+      "note": "Seis páginas primárias verificadas; distinguimos datas de vigência, versão Graph e Marketing, aplicativo e API, selo e credencial."
     },
     {
       "status": "draft",

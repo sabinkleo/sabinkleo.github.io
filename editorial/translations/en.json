@@ -176,20 +176,19 @@
       "Meta: ask the vendor which Graph API version is actually used and request compatibility testing before the deadline. Verify agency status and credentials through official channels; remove the legacy badge when applicable, without substituting an unverified badge."
     ],
     "brazil_note": "The dates come from the vendors. January’s WhatsApp rate cards include BRL, but no account-specific prices were verified. Meta also announces June 30, 2027 as the BRL migration deadline for eligible Brazilian billing accounts, with delivery disruption planned from July 1 for eligible accounts that do not migrate. Verify eligibility with your provider. We do not assume every business uses the affected integrations or formats.",
-    "limitations": "Announced deadlines checked on December 30, 2026; dates beside sources represent consultation of living documentation, not original announcement dates. No account access, performance or spending was measured. Vendors can revise dates and features. Recheck official sources before changes. No lead, ranking, sales or return guarantee.",
+    "limitations": "Announced deadlines checked on December 30, 2026; dates beside sources are documented dates (publication, update, effective date or version release as indicated in the title), not new December announcements. No account access, performance or spending was measured. Vendors can revise dates and features. Recheck official sources before changes. No lead, ranking, sales or return guarantee.",
     "business_opportunity": "A short continuity audit of ad formats, integration versions, contact routes and charges. If there is no affected feature, there is no reason to sell a migration. Changes require approval and a test with acceptance criteria.",
     "source_titles": [
-      "WhatsApp Business Platform: tabela e regras de cobrança",
-      "WhatsApp Business App: visão geral",
-      "Google Ads: Dynamic Search Ads e migração",
-      "Google Ads: como migrar anúncios só de chamada",
-      "Meta: versões Graph API e Marketing API",
-      "Meta: evolução do programa de agências",
-      "Meta: certificações profissionais e individuais"
+      "WhatsApp Platform: tarifas e atualização vigente",
+      "Meta: aplicativo e plataforma WhatsApp",
+      "Google Ads: migração DSA, atualização de 11/06/2026",
+      "Google Ads: comunicado sobre anúncios só de chamada",
+      "Meta: versões Graph API e Marketing API; lançamento v21",
+      "Meta: programa de agências, vigência de benefícios"
     ],
     "history_notes": [
       "Owner requested a change calendar.",
-      "Seven primary documentation pages checked; dates, Graph versus Marketing API, app versus API and badges versus credentials distinguished.",
+      "Six primary documentation pages checked; dates, Graph versus Marketing API, app versus API and badges versus credentials distinguished.",
       "Original educational note, account-level limitations and practical steps reviewed.",
       "Prepared for publication after QA; no client data or outcome claims."
     ]

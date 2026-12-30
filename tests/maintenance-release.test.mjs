@@ -73,7 +73,7 @@ test('public artifact contains only storefront, services, Academy, simulator, ed
   assert.match(calendar,/01\/01\/2027/);assert.match(calendar,/21\/01\/2027/);assert.match(calendar,/Fevereiro\/2027/);
   assert.match(calendar,/31\/12\/2026/);assert.match(calendar,/não indica aumento geral para brasileiros/);
   assert.match(calendar,/v21.0 já expirou em 2025/);
-  assert.match(calendar,/data junto às fontes é a de consulta/);
+  assert.match(calendar,/datas junto às fontes são datas documentadas/);
   assert.match(archive,/observatorio-dezembro-2026/);
   assert.match(article,/Seis mudanças de dezembro/);
   assert.match(article,/EUA/);assert.match(article,/Austrália/);assert.match(article,/beta público/);

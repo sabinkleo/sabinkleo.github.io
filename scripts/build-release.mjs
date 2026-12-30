@@ -105,7 +105,7 @@ await put('404.html',missing);
 // The repository's editorial queue, manifest, media packages and other routes stay excluded.
 const articles = ['agentic-commerce-walmart-meta','frete-search-console','github-cli-eventos-pr','google-workspace-mcp-cli','shirudo-protecao-linux','observatorio-dezembro-2026','calendario-marketing-2027-q1'];
 const editorialAssets = ['index.html','feed.xml','sitemap.xml','assets/site.css','assets/site.js','assets/compartilhar.png',...articles.map(slug=>slug+'/index.html')];
-const editorialSources = new Set(['about.fb.com','corporate.walmart.com','developers.google.com','github.blog','openai.com','workspace.google.com','business.google.com','changelog.shopify.com','blog.n8n.io','developers.facebook.com','business.facebook.com','business-auth.facebook.com','whatsappbusiness.com','support.google.com']);
+const editorialSources = new Set(['about.fb.com','corporate.walmart.com','developers.google.com','github.blog','openai.com','workspace.google.com','business.google.com','changelog.shopify.com','blog.n8n.io','developers.facebook.com','business.facebook.com','support.google.com','blog.google']);
 for (const file of editorialAssets) {
   if (file.endsWith('.html')) {
     const source = await readFile(join(root,'observatorio',file),'utf8');
