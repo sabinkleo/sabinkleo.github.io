@@ -1,3 +1,4 @@
+import { allowedEditorialQuery } from './editorial-source-query.mjs';
 // Explicit public release: public homepage, services, Academy, local diagnostic, reviewed editorial archive; no full Astro dist.
 import { mkdir, copyFile, readFile, writeFile } from 'node:fs/promises';
 import { resolve, join, dirname } from 'node:path';
@@ -103,9 +104,9 @@ await put('raio-x-vendas/index.html',simulator);
 await put('404.html',missing);
 // Publish only reviewed static editorial pages and their tightly scoped assets.
 // The repository's editorial queue, manifest, media packages and other routes stay excluded.
-const articles = ['agentic-commerce-walmart-meta','frete-search-console','github-cli-eventos-pr','google-workspace-mcp-cli','shirudo-protecao-linux','observatorio-dezembro-2026'];
+const articles = ['agentic-commerce-walmart-meta','frete-search-console','github-cli-eventos-pr','google-workspace-mcp-cli','shirudo-protecao-linux','observatorio-dezembro-2026','calendario-marketing-2027-q1'];
 const editorialAssets = ['index.html','feed.xml','sitemap.xml','assets/site.css','assets/site.js','assets/compartilhar.png',...articles.map(slug=>slug+'/index.html')];
-const editorialSources = new Set(['about.fb.com','corporate.walmart.com','developers.google.com','github.blog','openai.com','workspace.google.com','business.google.com','changelog.shopify.com','blog.n8n.io']);
+const editorialSources = new Set(['about.fb.com','corporate.walmart.com','developers.google.com','github.blog','openai.com','workspace.google.com','business.google.com','changelog.shopify.com','blog.n8n.io','developers.facebook.com','business.facebook.com','support.google.com','blog.google']);
 for (const file of editorialAssets) {
   if (file.endsWith('.html')) {
     const source = await readFile(join(root,'observatorio',file),'utf8');
@@ -115,7 +116,7 @@ for (const file of editorialAssets) {
       if (target.origin === 'https://verticelabs.me') {
         if (!(routes.has(target.pathname)||files.has(target.pathname)||target.pathname==='/observatorio'||editorialAssets.some(path=>target.pathname==='/observatorio/'+path)||articles.some(slug=>target.pathname==='/observatorio/'+slug+'/'))) throw Error('Unpublished editorial link: '+url);
       } else {
-        if (target.protocol!=='https:' || !editorialSources.has(target.hostname) || target.username || target.password || target.searchParams.size) throw Error('Unexpected editorial source: '+url);
+        if (target.protocol!=='https:' || !editorialSources.has(target.hostname) || target.username || target.password || !allowedEditorialQuery(target)) throw Error('Unexpected editorial source: '+url);
         if (attr==='src') throw Error('Remote editorial asset: '+url);
       }
     }

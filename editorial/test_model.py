@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
+from email.message import Message
 
 from editorial import model
 
@@ -113,6 +114,35 @@ class EditorialContractTests(unittest.TestCase):
         for text in (date, anchor):
             with patch.object(model, "_source_text", return_value=model.SourceDocument(text, ())), self.assertRaises(ValueError):
                 model.check_sources(self.r)
+
+    def test_markdown_source_preserves_all_evidence_gates(self):
+        source = self.source
+        anchor = source["anchor"]
+        doc = f"# Public documentation\n\n12 de novembro de 2025. {anchor}.".encode()
+        for kind in ("text/markdown", "application/json"):
+            response = MagicMock()
+            response.status = 200
+            response.geturl.return_value = source["url"]
+            response.headers = Message()
+            response.headers["Content-Type"] = kind + "; charset=utf-8"
+            response.read.return_value = doc
+            opener = MagicMock()
+            opener.open.return_value.__enter__.return_value = response
+            with patch.object(model, "build_opener", return_value=opener):
+                if kind == "text/markdown":
+                    self.assertEqual(len(model.check_sources(self.r)), 1)
+                    response.read.return_value = b"# Missing date and anchor"
+                    with self.assertRaisesRegex(ValueError, "source date"):
+                        model.check_sources(self.r)
+                    response.read.return_value = b"12 de novembro de 2025."
+                    with self.assertRaisesRegex(ValueError, "declared evidence"):
+                        model.check_sources(self.r)
+                    response.read.return_value = b"x" * (model.MAX_SOURCE_BYTES + 1)
+                    with self.assertRaisesRegex(ValueError, "download budget"):
+                        model.check_sources(self.r)
+                else:
+                    with self.assertRaisesRegex(ValueError, "text document"):
+                        model.check_sources(self.r)
 
     def test_extracts_visible_evidence_only(self):
         parser = model._PublicText()

@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "id": "calendario-marketing-2027-q1",
+  "slug": "calendario-marketing-2027-q1",
+  "title": "Quatro prazos para revisar seu marketing antes de março de 2027",
+  "event_date": "2026-12-30",
+  "published_at": "2026-12-30T05:53:12+00:00",
+  "verified_at": "2026-12-30T05:53:12+00:00",
+  "updated_at": "2026-12-30T05:53:12+00:00",
+  "event_type": "educational",
+  "category": "Calendário de mudanças",
+  "sector": "Marketing e operações",
+  "country": "Global — contas e mercados específicos",
+  "brazil_status": "unconfirmed",
+  "brazil_note": "As datas são as informadas pelos fornecedores. A tabela WhatsApp de janeiro inclui BRL, mas não verificamos os preços da sua conta. A Meta prevê ainda 30/06/2027 como prazo de migração para BRL de contas elegíveis com localização de cobrança brasileira, seguido de interrupção prevista em 01/07 para contas elegíveis não migradas; confirme elegibilidade com seu fornecedor. Não presumimos que toda PME use as integrações ou formatos mencionados.",
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing",
+      "title": "WhatsApp Platform: tarifas e atualização vigente",
+      "publisher": "Meta",
+      "date": "2026-10-01",
+      "kind": "primary",
+      "anchor": "Rate cards effective January 1, 2027"
+    },
+    {
+      "url": "https://about.fb.com/news/2025/09/bringing-new-tools-to-help-businesses-boost-engagement-customer-support-and-discoverability/",
+      "title": "Meta: aplicativo e plataforma WhatsApp",
+      "publisher": "Meta",
+      "date": "2025-09-18",
+      "kind": "primary",
+      "anchor": "enable automation they can use the WhatsApp Business Platform"
+    },
+    {
+      "url": "https://blog.google/products/ads-commerce/dsa-upgrade-to-ai-max-2026/",
+      "title": "Google Ads: migração DSA, atualização de 11/06/2026",
+      "publisher": "Google",
+      "date": "2026-06-11",
+      "kind": "primary",
+      "anchor": "Dynamic Search Ads sunset and auto-upgrade, which will begin in February 2027"
+    },
+    {
+      "url": "https://support.google.com/google-ads/answer/16598240",
+      "title": "Google Ads: comunicado sobre anúncios só de chamada",
+      "publisher": "Google",
+      "date": "2025-10-03",
+      "kind": "primary",
+      "anchor": "All existing call-only ads will stop receiving impressions"
+    },
+    {
+      "url": "https://developers.facebook.com/docs/graph-api/changelog/versions?locale=en_US",
+      "title": "Meta: versões Graph API e Marketing API; lançamento v21",
+      "publisher": "Meta",
+      "date": "2024-10-02",
+      "kind": "primary",
+      "anchor": "v21.0 October 2, 2024 January 21, 2027"
+    },
+    {
+      "url": "https://business.facebook.com/business/agencies/agency-program-evolution/?locale=en_GB",
+      "title": "Meta: programa de agências, vigência de benefícios",
+      "publisher": "Meta",
+      "date": "2026-10-01",
+      "kind": "primary",
+      "anchor": "The legacy Meta Business Partners badge for agency partners is being deprecated"
+    }
+  ],
+  "evidence_level": "high",
+  "summary": "WhatsApp, Google Ads e Meta têm mudanças anunciadas para o início de 2027. Veja quais contas podem ser afetadas, o que conferir e o que não precisa mudar.",
+  "what_changed": "31/12/2026 · Selo de agência. O antigo selo Meta Business Partner para agências será descontinuado; a Meta pede sua retirada dos materiais até o fim do ano. Certificações individuais e status Meta Certified Company são caminhos distintos. Um certificado pessoal não prova certificação ou parceria da empresa.\n\n01/01/2027 · WhatsApp. Novas tabelas de tarifas da Business Platform (API) entram em vigor no fuso da conta. A cobrança varia pela categoria, destino e moeda. A atualização lista mudanças específicas de Índia, Indonésia e Colômbia e de tabelas em diferentes moedas; não indica aumento geral para brasileiros. Desde 01/10/2026, a documentação técnica estabelece franquia mensal de 1.000 mensagens de serviço entregues por número comercial, com cobrança após a franquia para contas regulares. Não confunda essa regra da API com o aplicativo WhatsApp Business.\n\n21/01/2027 · Integrações. A versão 21.0 da Graph API da Meta expira nessa data. A tabela da Marketing API é separada; sua v21.0 já expirou em 2025. Integrações devem verificar endpoint, versão efetivamente utilizada e permissões em ambiente de teste.\n\nFevereiro/2027 · Google Ads. Campanhas com anúncios dinâmicos de pesquisa (DSA) começam a migrar automaticamente para AI Max. Anúncios antigos exclusivos de chamada deixam de receber impressões no mesmo mês; a alternativa indicada é o anúncio responsivo de pesquisa com recurso de chamada. São dois processos distintos.",
+  "who_is_affected": "Empresas que já usam WhatsApp integrado a um sistema, campanhas Google Ads com esses formatos, fornecedores de integrações Meta ou agências que exibem o selo legado. Quem usa apenas o aplicativo WhatsApp Business e não tem uma API ou campanha nesses formatos não deve comprar uma migração por padrão.",
+  "how_to_adapt": [
+    "WhatsApp: identifique se usa aplicativo ou API, moeda de cobrança, categoria e volume dos últimos 30 dias. Consulte a tabela da sua conta e o fornecedor antes de estimar gastos; confira se há meio de pagamento para continuidade.",
+    "Google Ads: peça ao administrador um inventário de DSA e anúncios exclusivos de chamada; compare regras de URL, destinos e chamadas. Teste a alternativa com orçamento e acesso autorizados, registre a linha de base e não desative o anúncio antigo antes de validar o novo.",
+    "Meta: peça ao fornecedor a versão da Graph API efetivamente usada e um teste de compatibilidade antes do prazo. Confira credenciais e status de agência no canal oficial; retire o selo legado quando aplicável, sem substituir por um selo não verificado."
+  ],
+  "limitations": "Calendário de prazos anunciados, conferido em 30/12/2026; as datas junto às fontes são datas documentadas (publicação, atualização, vigência ou lançamento da versão conforme o título), não anúncios novos de dezembro. Não medimos desempenho, gastos ou acessos de nenhuma conta. As plataformas podem revisar datas e recursos; consulte as fontes antes de alterar qualquer configuração. A nota não garante vendas, leads, ranking ou retorno.",
+  "business_opportunity": "Diagnóstico curto de continuidade: verificar formatos de anúncios, versão de integrações, contatos e cobranças. Se não houver recurso afetado, não há motivo para vender uma migração. Mudanças exigem aprovação e um teste com critério de aceite.",
+  "opportunity_status": "hypothesis",
+  "related_tool": "/solucoes/",
+  "risk": "standard",
+  "review": {
+    "by": "Revisão editorial para PR · Vértice Intelligence",
+    "claim": true,
+    "privacy": true,
+    "rights": true
+  },
+  "content_status": "approved",
+  "history": [
+    {
+      "status": "candidate",
+      "at": "2026-12-30T05:53:12+00:00",
+      "note": "Pauta de calendário de mudanças solicitada pelo proprietário."
+    },
+    {
+      "status": "verified",
+      "at": "2026-12-30T05:53:12+00:00",
+      "note": "Seis páginas primárias verificadas; distinguimos datas de vigência, versão Graph e Marketing, aplicativo e API, selo e credencial."
+    },
+    {
+      "status": "draft",
+      "at": "2026-12-30T05:53:12+00:00",
+      "note": "Nota educativa original, escopo por conta e ação prática revisados."
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-30T05:53:12+00:00",
+      "note": "Material preparado para publicação após os gates; sem dados de clientes nem alegação de resultado."
+    }
+  ],
+  "rubric": {
+    "relevance": 5,
+    "adaptation": 5,
+    "urgency": 5,
+    "evidence": 5,
+    "novelty": 4
+  },
+  "social_package": {
+    "reel": [
+      {
+        "title": "Selo legado",
+        "voice": "31/12: confira se sua agência ainda usa o antigo selo."
+      },
+      {
+        "title": "WhatsApp API",
+        "voice": "01/01: consulte sua tabela de tarifas, não a de outro mercado."
+      },
+      {
+        "title": "Graph API",
+        "voice": "21/01: confirme se sua integração ainda usa a versão 21.0."
+      },
+      {
+        "title": "Google Ads DSA",
+        "voice": "Fevereiro: começa a migração automática para AI Max."
+      },
+      {
+        "title": "Anúncios só de chamada",
+        "voice": "Fevereiro: o formato antigo deixa de receber impressões."
+      }
+    ],
+    "carousel": [
+      {
+        "title": "Selo legado",
+        "body": "31/12: confira se sua agência ainda usa o antigo selo.",
+        "alt": "Selo legado: 31/12: confira se sua agência ainda usa o antigo selo."
+      },
+      {
+        "title": "WhatsApp API",
+        "body": "01/01: consulte sua tabela de tarifas, não a de outro mercado.",
+        "alt": "WhatsApp API: 01/01: consulte sua tabela de tarifas, não a de outro mercado."
+      },
+      {
+        "title": "Graph API",
+        "body": "21/01: confirme se sua integração ainda usa a versão 21.0.",
+        "alt": "Graph API: 21/01: confirme se sua integração ainda usa a versão 21.0."
+      },
+      {
+        "title": "Google Ads DSA",
+        "body": "Fevereiro: começa a migração automática para AI Max.",
+        "alt": "Google Ads DSA: Fevereiro: começa a migração automática para AI Max."
+      },
+      {
+        "title": "Anúncios só de chamada",
+        "body": "Fevereiro: o formato antigo deixa de receber impressões.",
+        "alt": "Anúncios só de chamada: Fevereiro: o formato antigo deixa de receber impressões."
+      },
+      {
+        "title": "Primeiro, confira",
+        "body": "Nem toda pequena empresa precisa migrar.",
+        "alt": "Primeiro, confira: Nem toda pequena empresa precisa migrar."
+      }
+    ],
+    "stories": [
+      {
+        "title": "WhatsApp API",
+        "body": "01/01: consulte sua tabela de tarifas, não a de outro mercado.",
+        "alt": "WhatsApp API: 01/01: consulte sua tabela de tarifas, não a de outro mercado."
+      },
+      {
+        "title": "Google Ads DSA",
+        "body": "Fevereiro: começa a migração automática para AI Max.",
+        "alt": "Google Ads DSA: Fevereiro: começa a migração automática para AI Max."
+      },
+      {
+        "title": "Primeiro, confira",
+        "body": "Nem toda pequena empresa precisa migrar.",
+        "alt": "Primeiro, confira: Nem toda pequena empresa precisa migrar."
+      }
+    ],
+    "captions": {
+      "instagram": "Calendário do início de 2027: confira sua conta antes de adquirir uma migração. Consulte as fontes oficiais no Observatório Vértice.",
+      "linkedin": "Calendário do início de 2027: confira sua conta antes de adquirir uma migração. Consulte as fontes oficiais no Observatório Vértice.",
+      "shorts": "Calendário do início de 2027: confira sua conta antes de adquirir uma migração. Consulte as fontes oficiais no Observatório Vértice.",
+      "whatsapp": "Calendário do início de 2027: confira sua conta antes de adquirir uma migração. Consulte as fontes oficiais no Observatório Vértice."
+    },
+    "rss": {
+      "title": "Quatro prazos para revisar seu marketing antes de março de 2027",
+      "summary": "WhatsApp, Google Ads e Meta têm mudanças anunciadas para o início de 2027. Veja quais contas podem ser afetadas, o que conferir e o que não precisa mudar."
+    }
+  }
+}

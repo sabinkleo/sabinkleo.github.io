@@ -258,13 +258,15 @@ def _source_text(url):
     with build_opener(_SourceRedirect()).open(req, timeout=20) as response:
         source_owner(response.geturl())
         kind = response.headers.get_content_type()
-        if response.status != 200 or kind not in {"text/html", "application/xhtml+xml", "text/plain"}:
+        if response.status != 200 or kind not in {"text/html", "application/xhtml+xml", "text/plain", "text/markdown"}:
             raise ValueError("source did not return a text document and HTTP 200")
         data = response.read(MAX_SOURCE_BYTES + 1)
         if len(data) > MAX_SOURCE_BYTES:
             raise ValueError("source exceeds download budget")
         content = data.decode(response.headers.get_content_charset("utf-8"))
-    if kind == "text/plain":
+    # Some official documentation servers now provide Markdown as the HTTP representation.
+    # Apply the same URL, owner, size, date and evidence-anchor controls as plain text.
+    if kind in {"text/plain", "text/markdown"}:
         return SourceDocument(content, ())
     parser = _PublicText()
     parser.feed(content)
