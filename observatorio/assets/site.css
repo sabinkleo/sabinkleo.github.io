@@ -174,3 +174,11 @@ body { line-height:1.65; }
 .article-answer { white-space:pre-wrap; overflow-wrap:anywhere; margin:1.1rem 0 0; padding:1rem 0 0; border-top:1px solid var(--line); font:1rem/1.75 var(--sans); }
 .article-answer[data-source=loading],.article-answer[data-source=editorial] { color:var(--muted); }
 @media(max-width:480px) { .article-questions { display:grid; grid-template-columns:1fr; } }
+
+/* Reading surface follows the shared white/lavender tokens. */
+:root {color-scheme:light;--bg:var(--vl-color-ground);--panel:var(--vl-color-surface);--paper:var(--vl-color-text);--muted:var(--vl-color-muted);--lime:var(--vl-color-accent);--line:var(--vl-color-line);}
+.prose p{white-space:pre-line;overflow-wrap:anywhere}
+.read,.tool,#limpar{color:var(--vl-color-on-accent);background:var(--vl-color-accent)}
+.read:hover,.tool:hover,#limpar:hover{color:var(--vl-color-on-accent);background:var(--vl-color-accent)}
+.save,.tag,.action-box,#filtros input[type=search],#filtros select{border-color:var(--line)}
+.save:hover{background:var(--panel);color:var(--lime)}

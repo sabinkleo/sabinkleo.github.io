@@ -24,7 +24,11 @@
     "openai.com": "OpenAI",
     "verticelabs.me": "Vértice Labs",
     "corporate.walmart.com": "Walmart",
-    "about.fb.com": "Meta"
+    "about.fb.com": "Meta",
+    "business.google.com": "Google",
+    "changelog.shopify.com": "Shopify",
+    "blog.n8n.io": "n8n",
+    "blog.cloudflare.com": "Cloudflare"
   },
   "related_tools": [
     "/raio-x-vendas/",

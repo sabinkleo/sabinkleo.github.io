@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "id": "observatorio-dezembro-2026",
+  "slug": "observatorio-dezembro-2026",
+  "title": "Seis mudanças de dezembro que ajudam empresas a preparar 2027",
+  "event_date": "2026-12-29",
+  "published_at": "2026-12-30T04:14:29+00:00",
+  "verified_at": "2026-12-30T04:14:29+00:00",
+  "updated_at": "2026-12-30T04:14:29+00:00",
+  "event_type": "educational",
+  "category": "Retrospectiva mensal",
+  "sector": "Vendas, varejo e operações",
+  "country": "Global — mercados específicos",
+  "brazil_status": "unconfirmed",
+  "brazil_note": "As ferramentas e os planos mudam por mercado e por conta. Checkout em TV foi confirmado nos EUA e Muse Small Business foi anunciado na Austrália. Não há comprovação de disponibilidade desses dois recursos no Brasil. As ações de preparação aqui não dependem de acesso antecipado.",
+  "sources": [
+    {
+      "url": "https://business.google.com/us/accelerate/announcements/",
+      "title": "Google Ads: calendário de anúncios de dezembro",
+      "publisher": "Google",
+      "date": "2026-12-29",
+      "kind": "primary",
+      "anchor": "10 search moves to make in 2027"
+    },
+    {
+      "url": "https://business.google.com/us/accelerate/announcements/10-search-moves-to-make-in-2027/",
+      "title": "10 search moves to make in 2027",
+      "publisher": "Google",
+      "date": "2026-12-10",
+      "kind": "primary",
+      "anchor": "Audit your landing pages and make sure they’re accurate, organized, and clear about what you offer"
+    },
+    {
+      "url": "https://changelog.shopify.com/posts/see-how-shoppers-interact-with-each-product-in-shopify-analytics",
+      "title": "See how shoppers interact with each product in Shopify Analytics",
+      "publisher": "Shopify",
+      "date": "2026-12-22",
+      "kind": "primary",
+      "anchor": "See how shoppers interact with each product in Shopify Analytics"
+    },
+    {
+      "url": "https://business.google.com/us/accelerate/announcements/multi-format-ads-on-google-youtube-creative-drop-3/",
+      "title": "Creative Drop #3: Get ready for 2027",
+      "publisher": "Google",
+      "date": "2026-12-21",
+      "kind": "primary",
+      "anchor": "Asset variety (horizontal, vertical, and square videos and images) is critical to maximize performance"
+    },
+    {
+      "url": "https://blog.n8n.io/n8n-assistant-for-enterprise-more-builders-same-governance-2/",
+      "title": "n8n Assistant for Enterprise: more builders, same governance",
+      "publisher": "n8n",
+      "date": "2026-12-16",
+      "kind": "primary",
+      "anchor": "public beta for self-hosted Enterprise and Business plans"
+    },
+    {
+      "url": "https://business.google.com/us/accelerate/announcements/buy-with-google-pay-on-youtube-connected-tv-is-now-available/",
+      "title": "Buy with Google Pay now available for YouTube ads on connected TV",
+      "publisher": "Google",
+      "date": "2026-12-10",
+      "kind": "primary",
+      "anchor": "Available now across the United States"
+    },
+    {
+      "url": "https://about.fb.com/news/2026/12/muse-for-small-business-launches-in-australia/",
+      "title": "Muse for Small Business launches in Australia",
+      "publisher": "Meta",
+      "date": "2026-12-10",
+      "kind": "primary",
+      "anchor": "Feature and connector availability varies by market and account"
+    }
+  ],
+  "evidence_level": "high",
+  "summary": "Retrospectiva de seis publicações oficiais de dezembro de 2026: anúncios de busca, análise de produto, criativos, automação, comércio conversacional e rotinas de negócios locais. Para cada tema, separamos o fato confirmado de uma oportunidade prática e de baixo risco.",
+  "what_changed": "29/12 · Pesquisa e intenção. O calendário do Google lista o guia de 2027 nesta data. Ele orienta melhorar a descrição dos serviços e regras de URL, pois AI Max usa o conteúdo do site para interpretar buscas e personalizar anúncios. A página do guia tem metadado datado de 10/12: ambos são registros de dezembro, não anúncio de uma nova função em 29/12.\n\n22/12 · Análise de produto. O changelog Shopify publicou relatórios por produto que distinguem sessões de visualização, carrinho, checkout e compra. Um varejista pode investigar onde o fluxo perde continuidade antes de alterar mídia.\n\n16/12 · Criativos. O calendário do Google lista o Creative Drop #3 nesta data; os metadados da página marcam 21/12. A orientação documenta edição e adaptação de imagens e vídeos em formatos distintos. Para negócios visuais, vale testar recortes de imagens reais e autorizadas.\n\n16/12 · Automação. n8n Assistant iniciou beta público nos planos Enterprise e Business self-hosted. A IA auxilia na construção e teste de workflows editáveis, com governança. Enterprise Cloud foi previsto para 2027; modelos externos podem gerar custos.\n\n10/12 · Checkout em TV. Google publicou disponibilidade nos EUA de compra via Google Pay em anúncios elegíveis do YouTube em TVs conectadas, baseada no Universal Commerce Protocol. Exige feed Merchant Center, integração UCP e produto físico avulso elegível.\n\n10/12 · Pequenos negócios. Meta anunciou Muse for Small Business na Austrália, integrando contas de anúncios e ferramentas de operação. O anúncio descreve aprovação humana antes de envio, publicação ou gasto; cada integração depende do mercado e conta.",
+  "who_is_affected": "Prestadores locais com campanhas de busca e WhatsApp; lojas com catálogo próprio; oficinas e estúdios com acervo visual; distribuidores, pequenas indústrias e empresas com rotinas administrativas manuais. O interesse internacional não demonstra que a ferramenta seja adequada a todo negócio brasileiro.",
+  "how_to_adapt": [
+    "Para serviços já anunciados: revise textos de serviço, cidade, página de destino e CTA. Escolha uma rota de orçamento e uma métrica de contato qualificado, sem alterar campanhas antes de obter autorização.",
+    "Para lojas: audite dez produtos e compare dados de catálogo, disponibilidade, preço, entrega e etapas do funil. Use somente imagens reais/autorizadas e teste formatos com a mesma oferta.",
+    "Para operações: desenhe um fluxo simples em dados sintéticos com fila, confirmação humana e registro de falhas. Só conecte sistemas do cliente após verificar permissões, licença, custos e retorno esperado."
+  ],
+  "limitations": "Esta é uma síntese educativa do mês, não uma notícia de lançamento simultâneo. O Google tem diferenças entre datas do calendário e metadados de duas páginas; elas foram mencionadas. O beta n8n não é capacidade gratuita universal. Acesso brasileiro a recursos regionais, desempenho, preço local, ganhos de conversão e demanda de serviços não foram demonstrados. A hipótese comercial é refutada se não houver gargalo mensurável ou o custo do teste superar seu valor. Nenhuma promessa de ranking, ROI, venda ou disponibilidade.",
+  "business_opportunity": "Hipóteses para três diagnósticos: para prestadores, alinhamento de página e contato; para lojistas, diagnóstico de produto e prontidão do catálogo/checkout; para negócios operacionais, revisão de um fluxo repetitivo. Começar com evidência pública e um piloto pequeno. Só propor intervenção maior depois de medir o estado inicial. Nenhuma demanda pagante foi comprovada por esta retrospectiva.",
+  "opportunity_status": "hypothesis",
+  "related_tool": "/solucoes/",
+  "risk": "standard",
+  "review": {
+    "by": "Revisão editorial para PR · Vértice Intelligence",
+    "claim": true,
+    "privacy": true,
+    "rights": true
+  },
+  "content_status": "approved",
+  "history": [
+    {
+      "status": "candidate",
+      "at": "2026-12-30T04:14:29+00:00",
+      "note": "Pauta de retrospectiva de dezembro solicitada pelo proprietário."
+    },
+    {
+      "status": "verified",
+      "at": "2026-12-30T04:14:29+00:00",
+      "note": "Anúncios e páginas primárias inspecionados; datas de calendário e metadados discrepantes explicitadas."
+    },
+    {
+      "status": "draft",
+      "at": "2026-12-30T04:14:29+00:00",
+      "note": "Análise autoral com limites geográficos, passos práticos e hipóteses comerciais."
+    },
+    {
+      "status": "approved",
+      "at": "2026-12-30T04:14:29+00:00",
+      "note": "Material preparado para revisão de publicação; não é aprovação de campanha nem alegação de resultado."
+    }
+  ],
+  "rubric": {
+    "relevance": 5,
+    "adaptation": 5,
+    "urgency": 3,
+    "evidence": 4,
+    "novelty": 4
+  },
+  "social_package": {
+    "reel": [
+      {
+        "title": "Pesquisa e site",
+        "voice": "O Google recomenda páginas claras e destinos de anúncio revisados."
+      },
+      {
+        "title": "Análise por produto",
+        "voice": "Shopify detalha a jornada da vitrine até a compra."
+      },
+      {
+        "title": "Criativos",
+        "voice": "Google documenta adaptação de ativos em vários formatos."
+      },
+      {
+        "title": "Automação auditável",
+        "voice": "n8n Assistant empresarial self-hosted em beta."
+      },
+      {
+        "title": "Comércio em novas telas",
+        "voice": "Google Pay no YouTube TV elegível nos EUA."
+      }
+    ],
+    "carousel": [
+      {
+        "title": "Pesquisa e site",
+        "body": "O Google recomenda páginas claras e destinos de anúncio revisados.",
+        "alt": "Pesquisa e site: O Google recomenda páginas claras e destinos de anúncio revisados."
+      },
+      {
+        "title": "Análise por produto",
+        "body": "Shopify detalha a jornada da vitrine até a compra.",
+        "alt": "Análise por produto: Shopify detalha a jornada da vitrine até a compra."
+      },
+      {
+        "title": "Criativos",
+        "body": "Google documenta adaptação de ativos em vários formatos.",
+        "alt": "Criativos: Google documenta adaptação de ativos em vários formatos."
+      },
+      {
+        "title": "Automação auditável",
+        "body": "n8n Assistant empresarial self-hosted em beta.",
+        "alt": "Automação auditável: n8n Assistant empresarial self-hosted em beta."
+      },
+      {
+        "title": "Comércio em novas telas",
+        "body": "Google Pay no YouTube TV elegível nos EUA.",
+        "alt": "Comércio em novas telas: Google Pay no YouTube TV elegível nos EUA."
+      },
+      {
+        "title": "Pequenas empresas",
+        "body": "Muse anuncia conectores e lançamento na Austrália.",
+        "alt": "Pequenas empresas: Muse anuncia conectores e lançamento na Austrália."
+      }
+    ],
+    "stories": [
+      {
+        "title": "Pesquisa e site",
+        "body": "O Google recomenda páginas claras e destinos de anúncio revisados.",
+        "alt": "Pesquisa e site: O Google recomenda páginas claras e destinos de anúncio revisados."
+      },
+      {
+        "title": "Automação auditável",
+        "body": "n8n Assistant empresarial self-hosted em beta.",
+        "alt": "Automação auditável: n8n Assistant empresarial self-hosted em beta."
+      },
+      {
+        "title": "Pequenas empresas",
+        "body": "Muse anuncia conectores e lançamento na Austrália.",
+        "alt": "Pequenas empresas: Muse anuncia conectores e lançamento na Austrália."
+      }
+    ],
+    "captions": {
+      "instagram": "Retrospectiva de dezembro: seis novidades de mídia, varejo e IA, com ações práticas e limites de mercado. Veja as fontes no Observatório Vértice.",
+      "linkedin": "Retrospectiva de dezembro: seis novidades de mídia, varejo e IA, com ações práticas e limites de mercado. Veja as fontes no Observatório Vértice.",
+      "shorts": "Retrospectiva de dezembro: seis novidades de mídia, varejo e IA, com ações práticas e limites de mercado. Veja as fontes no Observatório Vértice.",
+      "whatsapp": "Retrospectiva de dezembro: seis novidades de mídia, varejo e IA, com ações práticas e limites de mercado. Veja as fontes no Observatório Vértice."
+    },
+    "rss": {
+      "title": "Seis mudanças de dezembro que ajudam empresas a preparar 2027",
+      "summary": "Notícias, aplicações práticas e limites de mercado para prestadores, varejo e operações."
+    }
+  }
+}
