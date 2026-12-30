@@ -14,7 +14,7 @@ const extra = [
   'solucoes/media/raio-x.webp','solucoes/media/mini-utm.webp',
   'solucoes/media/sites-illustration.webp','solucoes/media/marketing-illustration.webp','solucoes/media/automation-illustration.webp'
 ];
-const editor=['observatorio/index.html','observatorio/feed.xml','observatorio/sitemap.xml','observatorio/assets/site.css','observatorio/assets/site.js','observatorio/assets/compartilhar.png',...['agentic-commerce-walmart-meta','frete-search-console','github-cli-eventos-pr','google-workspace-mcp-cli','shirudo-protecao-linux','observatorio-dezembro-2026'].map(s=>'observatorio/'+s+'/index.html')];
+const editor=['observatorio/index.html','observatorio/feed.xml','observatorio/sitemap.xml','observatorio/assets/site.css','observatorio/assets/site.js','observatorio/assets/compartilhar.png',...['agentic-commerce-walmart-meta','frete-search-console','github-cli-eventos-pr','google-workspace-mcp-cli','shirudo-protecao-linux','observatorio-dezembro-2026','calendario-marketing-2027-q1'].map(s=>'observatorio/'+s+'/index.html')];
 const academy=['academy/index.html','academy/ferramentas/index.html','academy/assets/public.css','academy/assets/tools.mjs','academy/assets/learning-illustration.webp',...['anuncio-e-pagina','caminhos-de-contato','contatos-e-vendas','descoberta-local-e-ia','escolher-o-canal','teste-de-criativos'].map(s=>'academy/guia/'+s+'/index.html')];
 test('public artifact contains only storefront, services, Academy, simulator, editorial archive and unchanged access shortcuts',async(t)=>{
   const tmp=await mkdtemp(join(tmpdir(),'vertice-release-'));t.after(()=>rm(tmp,{recursive:true,force:true}));
@@ -67,7 +67,13 @@ test('public artifact contains only storefront, services, Academy, simulator, ed
   assert.match(tools,/id="check-form"/);assert.match(tools,/id="cost-form"/);
   const archive = await readFile(join(out,'observatorio/index.html'),'utf8');
   const article=await readFile(join(out,'observatorio/observatorio-dezembro-2026/index.html'),'utf8');
-  assert.match(archive,/6 matérias/);
+  assert.match(archive,/7 matérias/);
+  assert.match(archive,/calendario-marketing-2027-q1/);
+  const calendar=await readFile(join(out,'observatorio/calendario-marketing-2027-q1/index.html'),'utf8');
+  assert.match(calendar,/01\/01\/2027/);assert.match(calendar,/21\/01\/2027/);assert.match(calendar,/Fevereiro\/2027/);
+  assert.match(calendar,/31\/12\/2026/);assert.match(calendar,/não indica aumento geral para brasileiros/);
+  assert.match(calendar,/v21.0 já expirou em 2025/);
+  assert.match(calendar,/data junto às fontes é a de consulta/);
   assert.match(archive,/observatorio-dezembro-2026/);
   assert.match(article,/Seis mudanças de dezembro/);
   assert.match(article,/EUA/);assert.match(article,/Austrália/);assert.match(article,/beta público/);

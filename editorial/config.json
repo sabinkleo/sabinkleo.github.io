@@ -28,7 +28,11 @@
     "business.google.com": "Google",
     "changelog.shopify.com": "Shopify",
     "blog.n8n.io": "n8n",
-    "blog.cloudflare.com": "Cloudflare"
+    "blog.cloudflare.com": "Cloudflare",
+    "developers.facebook.com": "Meta",
+    "business.facebook.com": "Meta",
+    "business-auth.facebook.com": "Meta",
+    "whatsappbusiness.com": "WhatsApp"
   },
   "related_tools": [
     "/raio-x-vendas/",

@@ -37,13 +37,20 @@ try{
     await page.screenshot({path:join(process.cwd(),'vitrine-'+width+'.png')});
     await page.locator('header').getByRole('link',{name:'Observatório'}).click();
     await page.waitForURL(origin+'/observatorio/');
-    assert.equal(await page.locator('.card').count(),6);
-    for(const route of ['/observatorio/','/observatorio/observatorio-dezembro-2026/']){
+    assert.equal(await page.locator('.card').count(),7);
+    for(const route of ['/observatorio/','/observatorio/observatorio-dezembro-2026/','/observatorio/calendario-marketing-2027-q1/']){
       r=await page.goto(origin+route);assert.equal(r.status(),200);
       assert.equal(await page.locator('h1').count(),1);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'overflow: '+width+' '+route);
       assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(255, 255, 255)');
     }
+    await page.goto(origin+'/observatorio/');
+    await page.locator('input[name=busca]').fill('prazos para revisar');
+    assert.equal(await page.locator('.card:visible').count(),1);
+    await page.locator('.card:visible .read').click();
+    await page.waitForURL(origin+'/observatorio/calendario-marketing-2027-q1/');
+    assert.equal(await page.locator('#fontes li').count(),7);
+    assert.ok(await page.getByText('31/12/2026',{exact:false}).isVisible());
     await page.goto(origin+'/observatorio/');
     await page.locator('input[name=busca]').fill('retrospectiva');
     assert.equal(await page.locator('.card:visible').count(),1);
