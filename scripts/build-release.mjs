@@ -61,11 +61,12 @@ const assets = [
   'assets/fonts/ibm-plex-mono-latin-500-normal.woff2',
   'assets/fonts/OFL-Instrument-Serif.txt','assets/fonts/OFL-Space-Grotesk.txt','assets/fonts/OFL-IBM-Plex-Mono.txt',
   'assets/revenue-campaign.js','assets/revenue-pilot.js',
-  'solucoes/media/raio-x.webp','solucoes/media/mini-utm.webp'
+  'solucoes/media/raio-x.webp','solucoes/media/mini-utm.webp',
+  'solucoes/media/sites-illustration.webp','solucoes/media/marketing-illustration.webp','solucoes/media/automation-illustration.webp'
 ];
 const academySlugs=['anuncio-e-pagina','caminhos-de-contato','teste-de-criativos','contatos-e-vendas','descoberta-local-e-ia','escolher-o-canal'];
 const academyPages=['academy/index.html','academy/ferramentas/index.html',...academySlugs.map(slug=>'academy/guia/'+slug+'/index.html')];
-const academyAssets=['academy/assets/public.css','academy/assets/tools.mjs'];
+const academyAssets=['academy/assets/public.css','academy/assets/tools.mjs','academy/assets/learning-illustration.webp'];
 const routes=new Set(['/','/solucoes/','/raio-x-vendas/','/observatorio/',...academyPages.map(path=>'/'+path.replace(/index\.html$/,''))]);
 const home=await readFile(join(root,'releases/home/index.html'),'utf8');
 const files=new Set([...assets,...academyAssets].map(x=>'/'+x));

@@ -66,8 +66,23 @@ try{
       assert.ok(await page.getByRole('heading',{name:'Fontes oficiais'}).isVisible());
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'guide overflow '+width);
     }
+    await page.goto(origin+'/solucoes/');
+    const pictures=page.locator('#servicos figure.service-visual img');
+    assert.equal(await pictures.count(),3);
+    assert.equal(await page.getByText('Ilustração gerada por IA',{exact:true}).count(),3);
+    await pictures.evaluateAll(async images=>{for(const img of images){if(img.loading!=='lazy'||!img.alt||img.getAttribute('width')!=='1152'||img.getAttribute('height')!=='864')throw Error('Invalid image semantics');img.loading='eager';await img.decode();if(img.naturalWidth!==1152||img.naturalHeight!==864)throw Error('Invalid source image');}});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'services overflow '+width);
+    await pictures.first().scrollIntoViewIfNeeded();
+    await page.screenshot({path:join(process.cwd(),'vitrine-services-'+width+'.png')});
     await page.goto(origin+'/academy/');
+    const learning=page.locator('.learning-visual img');
+    assert.equal(await learning.count(),1);
+    assert.equal(await page.getByText('Ilustração gerada por IA',{exact:true}).count(),1);
+    await learning.evaluate(async img=>{if(img.loading!=='lazy'||!img.alt)throw Error('Invalid learning image semantics');img.loading='eager';await img.decode();if(img.naturalWidth!==1152||img.naturalHeight!==864)throw Error('Invalid learning image dimensions');});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'academy overflow '+width);
     await page.screenshot({path:join(process.cwd(),'academy-'+width+'.png')});
+    await learning.scrollIntoViewIfNeeded();
+    await page.screenshot({path:join(process.cwd(),'academy-learning-'+width+'.png')});
     await page.getByText('Abrir ferramentas',{exact:false}).click();
     await page.waitForURL(origin+'/academy/ferramentas/');
     assert.equal(await page.locator('#check-fields select').count(),6);
