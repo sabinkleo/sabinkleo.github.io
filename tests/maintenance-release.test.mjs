@@ -11,10 +11,11 @@ const extra = [
   'assets/fonts/ibm-plex-mono-latin-400-normal.woff2','assets/fonts/ibm-plex-mono-latin-500-normal.woff2',
   'assets/fonts/OFL-Instrument-Serif.txt','assets/fonts/OFL-Space-Grotesk.txt','assets/fonts/OFL-IBM-Plex-Mono.txt',
   'assets/revenue-campaign.js','assets/revenue-pilot.js',
-  'solucoes/media/raio-x.webp','solucoes/media/mini-utm.webp'
+  'solucoes/media/raio-x.webp','solucoes/media/mini-utm.webp',
+  'solucoes/media/sites-illustration.webp','solucoes/media/marketing-illustration.webp','solucoes/media/automation-illustration.webp'
 ];
 const editor=['observatorio/index.html','observatorio/feed.xml','observatorio/sitemap.xml','observatorio/assets/site.css','observatorio/assets/site.js','observatorio/assets/compartilhar.png',...['agentic-commerce-walmart-meta','frete-search-console','github-cli-eventos-pr','google-workspace-mcp-cli','shirudo-protecao-linux','observatorio-dezembro-2026'].map(s=>'observatorio/'+s+'/index.html')];
-const academy=['academy/index.html','academy/ferramentas/index.html','academy/assets/public.css','academy/assets/tools.mjs',...['anuncio-e-pagina','caminhos-de-contato','contatos-e-vendas','descoberta-local-e-ia','escolher-o-canal','teste-de-criativos'].map(s=>'academy/guia/'+s+'/index.html')];
+const academy=['academy/index.html','academy/ferramentas/index.html','academy/assets/public.css','academy/assets/tools.mjs','academy/assets/learning-illustration.webp',...['anuncio-e-pagina','caminhos-de-contato','contatos-e-vendas','descoberta-local-e-ia','escolher-o-canal','teste-de-criativos'].map(s=>'academy/guia/'+s+'/index.html')];
 test('public artifact contains only storefront, services, Academy, simulator, editorial archive and unchanged access shortcuts',async(t)=>{
   const tmp=await mkdtemp(join(tmpdir(),'vertice-release-'));t.after(()=>rm(tmp,{recursive:true,force:true}));
   const out=join(tmp,'release');const build=()=>execFileSync(process.execPath,['scripts/build-release.mjs',out],{cwd:root,stdio:'pipe'});build();
@@ -32,6 +33,9 @@ test('public artifact contains only storefront, services, Academy, simulator, ed
   assert.equal(home,await readFile(new URL('releases/home/index.html',root),'utf8'));
   const landing=await readFile(join(out,'solucoes/index.html'),'utf8');
   assert.notEqual(landing,home);
+  assert.equal((landing.match(/class="service-visual"/g)||[]).length,3);
+  assert.equal((landing.match(/<figcaption>Ilustração gerada por IA<\/figcaption>/g)||[]).length,3);
+  assert.doesNotMatch(home,/illustration\.webp/);
   assert.match(home,/Conversar grátis pelo WhatsApp/);assert.match(home,/15–30 min/);assert.match(home,/href="\/academy\/"/);
   assert.equal((home.match(/<article class="card">/g)||[]).length,3);
   assert.match(landing,/<html lang="pt-BR">/);
@@ -56,6 +60,9 @@ test('public artifact contains only storefront, services, Academy, simulator, ed
   for(const path of academy) {
     assert.deepEqual(await readFile(join(out,path)),await readFile(new URL(path,root)));
   }
+  const academyHome=await readFile(join(out,'academy/index.html'),'utf8');
+  assert.match(academyHome,/<img src="\/academy\/assets\/learning-illustration.webp" width="1152" height="864" loading="lazy" decoding="async" alt="[^"]+">/);
+  assert.match(academyHome,/<figcaption>Ilustração gerada por IA<\/figcaption>/);
   const tools=await readFile(join(out,'academy/ferramentas/index.html'),'utf8');
   assert.match(tools,/id="check-form"/);assert.match(tools,/id="cost-form"/);
   const archive = await readFile(join(out,'observatorio/index.html'),'utf8');
