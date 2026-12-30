@@ -1,3 +1,4 @@
+import { allowedEditorialQuery } from './editorial-source-query.mjs';
 // Explicit public release: public homepage, services, Academy, local diagnostic, reviewed editorial archive; no full Astro dist.
 import { mkdir, copyFile, readFile, writeFile } from 'node:fs/promises';
 import { resolve, join, dirname } from 'node:path';
@@ -115,7 +116,7 @@ for (const file of editorialAssets) {
       if (target.origin === 'https://verticelabs.me') {
         if (!(routes.has(target.pathname)||files.has(target.pathname)||target.pathname==='/observatorio'||editorialAssets.some(path=>target.pathname==='/observatorio/'+path)||articles.some(slug=>target.pathname==='/observatorio/'+slug+'/'))) throw Error('Unpublished editorial link: '+url);
       } else {
-        if (target.protocol!=='https:' || !editorialSources.has(target.hostname) || target.username || target.password || target.searchParams.size) throw Error('Unexpected editorial source: '+url);
+        if (target.protocol!=='https:' || !editorialSources.has(target.hostname) || target.username || target.password || !allowedEditorialQuery(target)) throw Error('Unexpected editorial source: '+url);
         if (attr==='src') throw Error('Remote editorial asset: '+url);
       }
     }

@@ -47,7 +47,7 @@
       "anchor": "All existing call-only ads will stop receiving impressions"
     },
     {
-      "url": "https://developers.facebook.com/docs/graph-api/changelog/versions/",
+      "url": "https://developers.facebook.com/docs/graph-api/changelog/versions?locale=en_US",
       "title": "Meta: versões Graph API e Marketing API; lançamento v21",
       "publisher": "Meta",
       "date": "2024-10-02",
@@ -55,12 +55,12 @@
       "anchor": "v21.0 October 2, 2024 January 21, 2027"
     },
     {
-      "url": "https://business.facebook.com/business/agencies/agency-program-evolution/",
+      "url": "https://business.facebook.com/business/agencies/agency-program-evolution/?locale=en_GB",
       "title": "Meta: programa de agências, vigência de benefícios",
       "publisher": "Meta",
       "date": "2026-10-01",
       "kind": "primary",
-      "anchor": "The Meta Business Partners badge for agency partners is being deprecated December 31, 2026"
+      "anchor": "The legacy Meta Business Partners badge for agency partners is being deprecated"
     }
   ],
   "evidence_level": "high",

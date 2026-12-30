@@ -1,3 +1,4 @@
+import { allowedEditorialQuery } from '../scripts/editorial-source-query.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile, readdir, writeFile, rm } from 'node:fs/promises';
@@ -84,4 +85,19 @@ test('public artifact contains only storefront, services, Academy, simulator, ed
   assert.ok(Buffer.byteLength(missing)<8192);
   // Never clean or overwrite an existing destination.
   await writeFile(join(out,'sentinel'),'keep');assert.throws(build);assert.equal(await readFile(join(out,'sentinel'),'utf8'),'keep');
+});
+
+test('editorial source locale exceptions are exact and do not admit credentials',()=>{
+  for(const url of [
+    'https://developers.facebook.com/docs/graph-api/changelog/versions?locale=en_US',
+    'https://business.facebook.com/business/agencies/agency-program-evolution/?locale=en_GB',
+    'https://support.google.com/google-ads/answer/16598240'
+  ]) assert.equal(allowedEditorialQuery(new URL(url)),true);
+  for(const url of [
+    'https://developers.facebook.com/docs/graph-api/changelog/versions?locale=en_US&token=secret',
+    'https://developers.facebook.com/docs/graph-api/changelog/versions?locale=fr_FR',
+    'https://business.facebook.com/business/agencies/agency-program-evolution/?locale=en_GB&next=bad',
+    'https://business.facebook.com/other/?locale=en_GB',
+    'https://example.org/?locale=en_US'
+  ]) assert.equal(allowedEditorialQuery(new URL(url)),false);
 });
