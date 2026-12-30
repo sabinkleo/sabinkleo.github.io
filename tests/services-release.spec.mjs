@@ -62,9 +62,15 @@ test('Minimal commercial release: real mobile and desktop navigation, no tracker
       await page.getByRole('link',{name:'Voltar aos serviços'}).first().click();
       await expect(page).toHaveURL(base+'/solucoes/');
     }
-    for (const closed of ['/crm/','/n1/','/pt/','/klein/','/studio/','/observatorio/']) {
+    for (const closed of ['/crm/','/n1/','/pt/','/klein/','/studio/','/en/']) {
       expect((await request.get(base+closed)).status()).toBe(404);
     }
+    const editorial=await request.get(base+'/observatorio/');
+    expect(editorial.status()).toBe(200);
+    expect(await editorial.text()).toContain('Vértice Intelligence');
+    const issue=await request.get(base+'/observatorio/observatorio-dezembro-2026/');
+    expect(issue.status()).toBe(200);
+    expect(await issue.text()).toContain('Seis mudanças de dezembro');
     expect(outbound).toEqual([]);
     expect(errors).toEqual([]);
   } finally {

@@ -129,5 +129,37 @@
       "Article and practical analysis prepared, separating the U.S. rollout from unconfirmed availability in Brazil.",
       "Bilingual edition prepared for publication review."
     ]
+  },
+  "observatorio-dezembro-2026": {
+    "revision": "2026-12-30T04:14:29+00:00",
+    "title": "Six December developments to help businesses prepare for 2027",
+    "category": "Monthly retrospective",
+    "sector": "Sales, retail and operations",
+    "summary": "A retrospective of six December 2026 updates: search ads, product analytics, creative assets, automation, conversational commerce and local business operations. We separate confirmed facts from practical, low-risk opportunities.",
+    "what_changed": "December 29 · Search intent. Google’s calendar lists its 2027 guide on this date. It recommends clearer service descriptions and URL rules as AI Max uses website content to interpret searches and personalize ads. The guide page metadata is dated December 10: both are December records, not a new feature launch on the 29th.\n\nDecember 22 · Product analytics. Shopify’s changelog announced reporting by product across view, cart, checkout and purchase sessions. Retailers can investigate where the journey loses continuity before changing advertising.\n\nDecember 16 · Creative assets. Google’s calendar lists Creative Drop #3 on this date; page metadata is dated December 21. It documents editing and adapting images and video into various formats. Businesses with visual offers can test excerpts of owned and authorized assets.\n\nDecember 16 · Automation. n8n Assistant entered public beta for self-hosted Enterprise and Business. AI helps build and test editable workflows with governance. Enterprise Cloud was planned for 2027; external models may incur costs.\n\nDecember 10 · TV checkout. Google announced US availability of Google Pay purchases from eligible YouTube ads on connected TVs, powered by Universal Commerce Protocol. An active Merchant Center feed, UCP integration and eligible standalone physical products are required.\n\nDecember 10 · Small businesses. Meta announced Muse for Small Business in Australia, with ad account and operations tool connections. Approval is described before sending, publishing or spending; integration availability depends on market and account.",
+    "who_is_affected": "Local advertisers using Search and WhatsApp, merchants with their own catalog, visual businesses that have creative assets, distributors, small manufacturers and companies with manual administrative routines. International availability does not demonstrate suitability for every Brazilian business.",
+    "how_to_adapt": [
+      "For advertised services, review service copy, service area, destinations and calls to action. Pick one inquiry path and a qualified-contact metric; obtain permission before changing campaigns.",
+      "For stores, audit ten products and compare catalog data, availability, price, delivery and funnel stages. Use actual authorized images and test formats with the same offer.",
+      "For operations, design a simple workflow with synthetic data, a queue, human confirmation and failure logs. Connect customer systems only after reviewing permissions, license, cost and expected value."
+    ],
+    "brazil_note": "Tools and plans vary by market and account. TV checkout was announced in the US and Muse for Small Business in Australia. Availability of these two features in Brazil has not been demonstrated. Readiness actions do not require early access.",
+    "limitations": "This is an educational month-in-review, not a simultaneous launch announcement. Differences between Google calendar dates and page metadata for two articles are noted. The n8n beta is not universally free. Brazilian access to regional features, results, local price, conversion lifts and actual service demand have not been established. A commercial hypothesis is rejected if there is no measurable bottleneck or the test costs more than its expected value. No ranking, ROI, sales or availability guarantee.",
+    "business_opportunity": "Three potential diagnostic services: for service businesses, align landing page and contact path; for retailers, review products and catalog/checkout readiness; for operations teams, review one repetitive workflow. Start with public evidence and a small pilot. Propose larger changes only after measuring the baseline; this retrospective has not demonstrated paying demand.",
+    "source_titles": [
+      "Google Ads: calendário de anúncios de dezembro",
+      "10 search moves to make in 2027",
+      "See how shoppers interact with each product in Shopify Analytics",
+      "Creative Drop #3: Get ready for 2027",
+      "n8n Assistant for Enterprise: more builders, same governance",
+      "Buy with Google Pay now available for YouTube ads on connected TV",
+      "Muse for Small Business launches in Australia"
+    ],
+    "history_notes": [
+      "Owner requested a December retrospective.",
+      "Primary announcements and pages checked; conflicting calendar and metadata dates noted.",
+      "Original analysis with market limitations, actionable steps and business hypotheses.",
+      "Prepared for publication review; no campaign or outcome approved."
+    ]
   }
 }

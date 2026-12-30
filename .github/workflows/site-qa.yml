@@ -71,3 +71,20 @@ jobs:
           name: final-home-screenshots
           path: docs/design/home-*.png
           if-no-files-found: error
+  public-editorial-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: node --test tests/maintenance-release.test.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/editorial-release-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: observatorio-release-screenshots
+          path: observatorio-*.png
+          if-no-files-found: warn
