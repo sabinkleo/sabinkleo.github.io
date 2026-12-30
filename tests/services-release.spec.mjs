@@ -43,12 +43,19 @@ test('Minimal commercial release: real mobile and desktop navigation, no tracker
     for (const [width,height] of [[320,800],[360,800],[1440,900]]) {
       await page.setViewportSize({width,height});
       await page.goto(base+'/');
+      await expect(page.getByRole('heading',{level:1})).toContainText('Seu site e seu WhatsApp prontos para receber clientes.');
+      const primary=page.getByRole('link',{name:'Conversar grátis pelo WhatsApp',exact:false});
+      await expect(primary).toHaveAttribute('href',/^https:\/\/wa\.me\/5541997857043/);
+      const box=await primary.boundingBox();expect(box.y+box.height).toBeLessThanOrEqual(height);
+      await expect(page.getByRole('link',{name:'Explorar Academy',exact:false})).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      await page.screenshot({path:'docs/design/home-vitrine-release-'+width+'x'+height+'.png',fullPage:true,animations:'disabled'});
+      await page.getByText('Ver todos os serviços', {exact:false}).click();
+      await expect(page).toHaveURL(base+'/solucoes/');
       await expect(page.getByRole('heading',{level:1})).toContainText('Você já investe em anúncios');
-      await expect(page.getByRole('link',{name:'Solicitar diagnóstico gratuito'})).toHaveAttribute('href',/^https:\/\/wa\.me\/5541997857043/);
       await expect(page.getByText('Outras ferramentas do laboratório e o portfólio completo: temporariamente em manutenção.')).toBeVisible();
       await page.evaluate(async () => { await Promise.all(Array.from(document.images, img => {img.loading='eager';return img.decode()})); await document.fonts.ready; });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-      await page.screenshot({path:'docs/design/home-vitrine-release-'+width+'x'+height+'.png',fullPage:true,animations:'disabled'});
       await page.getByRole('link',{name:'Fazer diagnóstico gratuito'}).click();
       await expect(page).toHaveURL(base+'/raio-x-vendas/');
       await expect(page.locator('#potential')).toContainText('2.880');

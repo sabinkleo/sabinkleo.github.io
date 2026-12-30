@@ -1,4 +1,4 @@
-// Explicit public release: services, local diagnostic, reviewed editorial archive; no full Astro dist.
+// Explicit public release: public homepage, services, Academy, local diagnostic, reviewed editorial archive; no full Astro dist.
 import { mkdir, copyFile, readFile, writeFile } from 'node:fs/promises';
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,12 +25,12 @@ function publicPage(html, nav, styles) {
   html=checked(html, '</style>', styles+'</style>');
   return html;
 }
-const landingNav='<header><nav class="wrap nav" aria-label="Navegação da vitrine"><a class="logo" href="/solucoes/">Vértice Labs</a><div class="nav-links"><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#como">Como funciona</a><a href="/observatorio/">Observatório</a></div><a class="button" href="#diagnostico">Contato</a></nav></header>';
+const landingNav='<header><nav class="wrap nav" aria-label="Navegação da vitrine"><a class="logo" href="/solucoes/">Vértice Labs</a><div class="nav-links"><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#como">Como funciona</a><a href="/academy/">Academy</a><a href="/observatorio/">Observatório</a></div><a class="button" href="#diagnostico">Contato</a></nav></header>';
 const landingStyles='.nav-links a{color:var(--ink)}.nav{gap:12px}.nav .button{flex-shrink:0}.nav .logo{font-size:19px}@media(max-width:720px){.nav{min-height:69px}}';
 let landing=publicPage(await readFile(join(root,'solucoes/index.html'),'utf8'),landingNav,landingStyles);
 landing=checked(landing,'<a href="/n1/">Explorar também o protótipo de inventário N1 →</a>','<span class="scope">Demonstração completa em manutenção</span>');
 landing=checked(landing,'<a href="/klein/" style="color:var(--teal);font-weight:750">Conheça Leo Klein e o portfólio →</a>','<span class="scope" id="laboratorio-status">Outras ferramentas do laboratório e o portfólio completo: temporariamente em manutenção.</span>');
-landing=checked(landing,'<a href="/pt/">Laboratório</a><a href="/klein/">Portfólio</a>','<a href="/observatorio/">Observatório</a><a href="#laboratorio-status">Estado do laboratório</a>');
+landing=checked(landing,'<a href="/pt/">Laboratório</a><a href="/klein/">Portfólio</a>','<a href="/academy/">Academy</a><a href="/observatorio/">Observatório</a><a href="#laboratorio-status">Estado do laboratório</a>');
 landing=checked(landing,'<a href="/raio-x-vendas/">Rota da ferramenta no laboratório →</a>','<a href="/raio-x-vendas/">Abrir simulador gratuito →</a>');
 landing=checked(landing,'O laboratório público pode ficar em manutenção.','Outros módulos do laboratório seguem em manutenção.');
 landing=checked(landing,'Sem compromisso de contratação. Começamos com informações agregadas, não com dados de clientes.</p>', 'Sem compromisso de contratação. Começamos com informações agregadas, não com dados de clientes.</p><p class="hero-note"><a href="/observatorio/">Ler o Observatório de negócios →</a></p>');
@@ -40,14 +40,15 @@ let simulator=publicPage(await readFile(join(root,'raio-x-vendas/index.html'),'u
 simulator=checked(simulator,'<link rel="stylesheet" href="/assets/site-shell.css">','<link rel="stylesheet" href="/assets/vl-tokens.css"><link rel="stylesheet" href="/assets/fonts.css">');
 simulator=checked(simulator,'<meta name="theme-color" content="#090a09">','<meta name="theme-color" content="#FFFFFF">');
 simulator=checked(simulator,'Métricas opcionais apenas com consentimento. <a href="/politica-de-privacidade/">Privacidade</a>. <a href="/">Ver outros módulos</a>.','O cálculo fica neste navegador. Não carregamos rastreadores neste release. Ao abrir o WhatsApp, você escolhe se envia o resumo. <a href="/solucoes/">Voltar aos serviços</a>.');
-function verifyPage(html, files, anchors) {
+function verifyPage(html, files, anchors, canonicalRoot=false) {
   if (/measurement\.js|googletagmanager|data-hud-trigger|https?:\/\/(?!verticelabs\.me\/|wa\.me\/)/i.test(html)) throw Error('Unexpected external or tracking dependency');
   for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
     if(url.startsWith('#')){
       if(!html.includes('id="'+url.slice(1)+'"')) throw Error('Broken anchor: '+url);
     }else if(url.startsWith('/')){
-      if(!files.has(url)&&!anchors.has(url)) throw Error('Unpublished destination: '+url);
-    }else if(!/^https:\/\/(?:wa\.me\/5541997857043(?:\?|$)|verticelabs\.me\/(?:solucoes|raio-x-vendas)\/$)/.test(url)){
+      const path=new URL(url,'https://verticelabs.me').pathname;
+      if(!files.has(path)&&!anchors.has(path)) throw Error('Unpublished destination: '+url);
+    }else if(!(canonicalRoot && url==='https://verticelabs.me/')&&!/^https:\/\/(?:wa\.me\/5541997857043(?:\?|$)|verticelabs\.me\/(?:solucoes|raio-x-vendas)\/$)/.test(url)){
       throw Error('Unexpected URL: '+url);
     }
   }
@@ -62,8 +63,13 @@ const assets = [
   'assets/revenue-campaign.js','assets/revenue-pilot.js',
   'solucoes/media/raio-x.webp','solucoes/media/mini-utm.webp'
 ];
-const routes=new Set(['/','/solucoes/','/raio-x-vendas/','/observatorio/']);
-const files=new Set(assets.map(x=>'/'+x));
+const academySlugs=['anuncio-e-pagina','caminhos-de-contato','teste-de-criativos','contatos-e-vendas','descoberta-local-e-ia','escolher-o-canal'];
+const academyPages=['academy/index.html','academy/ferramentas/index.html',...academySlugs.map(slug=>'academy/guia/'+slug+'/index.html')];
+const academyAssets=['academy/assets/public.css','academy/assets/tools.mjs'];
+const routes=new Set(['/','/solucoes/','/raio-x-vendas/','/observatorio/',...academyPages.map(path=>'/'+path.replace(/index\.html$/,''))]);
+const home=await readFile(join(root,'releases/home/index.html'),'utf8');
+const files=new Set([...assets,...academyAssets].map(x=>'/'+x));
+verifyPage(home,files,routes,true);
 verifyPage(landing,files,routes);
 verifyPage(simulator,files,routes);
 const template=await readFile(join(root,'releases/maintenance/template.html'),'utf8');
@@ -71,7 +77,26 @@ const values={title:'Página não encontrada',eyebrow:'ERRO 404',description:'Es
 const missing=template.replace(/{{(title|eyebrow|description|action)}}/g,(_,key)=>values[key]);
 // Output must be new: an obsolete artifact can expose old content.
 await mkdir(dest,{recursive:false});
-await put('index.html',landing);
+await put('index.html',home);
+const academySources=new Set(['support.google.com','business-auth.facebook.com','about.ads.microsoft.com','adstransparency.google.com','www.facebook.com','whatsappbusiness.com','developers.google.com','www.w3.org','secure.facebook.com','business.facebook.com','developers.facebook.com','training.marketing.linkedin.com','blog.google','advertising.amazon.com','business.linkedin.com','ads.tiktok.com']);
+for (const file of academyPages) {
+  const source=await readFile(join(root,file),'utf8');
+  if (!source.includes('<meta name="referrer" content="no-referrer">') || /measurement\.js|googletagmanager|data-hud-trigger|<iframe|<form[^>]*(?:action|method)=/i.test(source)) throw Error('Unexpected academy dependency: '+file);
+  for (const [,attr,url] of source.matchAll(/(href|src)="([^"]+)"/g)) {
+    if(url.startsWith('#')) {
+      if(!source.includes('id="'+url.slice(1)+'"'))throw Error('Broken academy anchor: '+url);
+      continue;
+    }
+    const target=new URL(url,'https://verticelabs.me/'+file);
+    if (target.origin==='https://verticelabs.me') {
+      if (!routes.has(target.pathname)&&!files.has(target.pathname))throw Error('Unpublished academy link: '+url);
+    } else {
+      if(target.protocol!=='https:'||attr==='src'||!academySources.has(target.hostname)||target.username||target.password||[...target.searchParams.keys()].some(key=>/token|key|secret|auth|email/i.test(key)))throw Error('Unexpected academy reference: '+url);
+    }
+  }
+  await put(file,source);
+}
+for (const file of academyAssets) await copy(file);
 await put('solucoes/index.html',landing);
 await put('raio-x-vendas/index.html',simulator);
 await put('404.html',missing);
@@ -97,7 +122,7 @@ for (const file of editorialAssets) {
   } else await copy('observatorio/'+file);
 }
 await copy('CNAME');
-await put('robots.txt','User-agent: *\nDisallow: /\nAllow: /$\nAllow: /solucoes/\nAllow: /raio-x-vendas/\nAllow: /observatorio/\nAllow: /assets/site-shell.css\nAllow: /assets/vl-tokens.css\nAllow: /assets/fonts.css\nAllow: /assets/fonts/\nAllow: /assets/revenue-campaign.js\nAllow: /assets/revenue-pilot.js\n');
+await put('robots.txt','User-agent: *\nDisallow: /\nAllow: /$\nAllow: /solucoes/\nAllow: /raio-x-vendas/\nAllow: /observatorio/\nAllow: /academy/\nAllow: /assets/site-shell.css\nAllow: /assets/vl-tokens.css\nAllow: /assets/fonts.css\nAllow: /assets/fonts/\nAllow: /assets/revenue-campaign.js\nAllow: /assets/revenue-pilot.js\n');
 // Existing access shortcuts are copied exactly and never advertised in storefront.
 for (const [route,source] of [['Linux','Linux/index.html'],['linux','Linux/index.html'],['positivo','public/positivo/index.html']]) await copy(source,route+'/index.html');
 for (const asset of assets) await copy(asset);
