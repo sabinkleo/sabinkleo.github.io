@@ -79,12 +79,15 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
-      - run: node --test tests/maintenance-release.test.mjs
+      - run: node --test tests/maintenance-release.test.mjs tests/academy-tools.test.mjs
       - run: npx playwright install --with-deps chromium
       - run: node tests/editorial-release-smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: observatorio-release-screenshots
-          path: observatorio-*.png
+          path: |
+            observatorio-*.png
+            academy-*.png
+            vitrine-*.png
           if-no-files-found: warn

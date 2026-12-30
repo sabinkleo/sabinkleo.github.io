@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 const tmp = await mkdtemp(join(tmpdir(),'vertice-observatorio-'));
 const root = join(tmp,'release');
 execFileSync(process.execPath,['scripts/build-release.mjs',root]);
-const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.xml':'application/xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2'};
+const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.xml':'application/xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2'};
 const server=createServer(async(req,res)=>{
   try {
     const path=new URL(req.url,'http://localhost').pathname;
@@ -24,13 +24,18 @@ const origin='http://127.0.0.1:'+server.address().port;
 let browser;
 try{
   browser=await chromium.launch({headless:true});
-  for(const width of [320,360,1440]){
-    const page=await browser.newPage({viewport:{width,height:900}});
+  for(const [width,height] of [[320,568],[360,800],[390,844],[768,1024],[1366,900]]){
+    const page=await browser.newPage({viewport:{width,height}});
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
     let r=await page.goto(origin+'/');assert.equal(r.status(),200);
-    await page.getByText('Ler o Observatório de negócios').click();
+    const action=page.getByRole('link',{name:'Conversar grátis pelo WhatsApp',exact:false});
+    const box=await action.boundingBox();assert.ok(box&&box.y+box.height<=height,'primary CTA below initial viewport '+width);
+    assert.equal(await page.locator('#servicos .card').count(),3);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    await page.screenshot({path:join(process.cwd(),'vitrine-'+width+'.png')});
+    await page.locator('header').getByRole('link',{name:'Observatório'}).click();
     await page.waitForURL(origin+'/observatorio/');
     assert.equal(await page.locator('.card').count(),6);
     for(const route of ['/observatorio/','/observatorio/observatorio-dezembro-2026/']){
@@ -50,6 +55,37 @@ try{
     assert.equal(errors.length,0,errors.join('\n'));
     await page.screenshot({path:join(process.cwd(),'observatorio-'+width+'.png')});
     console.log('PASS',width,'px storefront → search → favorite → edition (7 sources)');
+    await page.goto(origin+'/');
+    await page.locator('header').getByRole('link',{name:'Academy'}).click();
+    await page.waitForURL(origin+'/academy/');
+    assert.equal(await page.locator('.guide-card').count(),6);
+    const guideLinks=await page.locator('.guide-card a').evaluateAll(els=>els.map(a=>a.href));
+    for(const link of guideLinks) {
+      r=await page.goto(link);assert.equal(r.status(),200);
+      assert.equal(await page.locator('h1').count(),1);
+      assert.ok(await page.getByRole('heading',{name:'Fontes oficiais'}).isVisible());
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'guide overflow '+width);
+    }
+    await page.goto(origin+'/academy/');
+    await page.screenshot({path:join(process.cwd(),'academy-'+width+'.png')});
+    await page.getByText('Abrir ferramentas',{exact:false}).click();
+    await page.waitForURL(origin+'/academy/ferramentas/');
+    assert.equal(await page.locator('#check-fields select').count(),6);
+    await page.locator('#answer-0').selectOption('yes');
+    await page.locator('#answer-1').selectOption('no');
+    await page.locator('#answer-2').selectOption('na');
+    await page.getByRole('button',{name:'Ver próximos passos'}).click();
+    assert.match(await page.locator('#check-result').innerText(),/1 de 5/);
+    assert.match(await page.locator('#check-result').innerText(),/Falta verificar/);
+    await page.getByRole('button',{name:'Exemplo fictício'}).click();
+    const cost=await page.locator('#cost-result').innerText();
+    assert.match(cost,/R\$\s*25,00/);assert.match(cost,/R\$\s*50,00/);assert.match(cost,/R\$\s*150,00/);assert.match(cost,/3×/);
+    await page.locator('#contacts').fill('1');
+    await page.getByRole('button',{name:'Calcular'}).click();
+    assert.match(await page.locator('#cost-result').innerText(),/mesma coorte/);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'tools overflow '+width);
+    assert.equal(errors.length,0,errors.join('\n'));
+    console.log('PASS',width,'px homepage → Academy → six guide pages → working checklist/calculator');
     await page.close();
   }
 }finally{

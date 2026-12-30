@@ -14,11 +14,12 @@ const extra = [
   'solucoes/media/raio-x.webp','solucoes/media/mini-utm.webp'
 ];
 const editor=['observatorio/index.html','observatorio/feed.xml','observatorio/sitemap.xml','observatorio/assets/site.css','observatorio/assets/site.js','observatorio/assets/compartilhar.png',...['agentic-commerce-walmart-meta','frete-search-console','github-cli-eventos-pr','google-workspace-mcp-cli','shirudo-protecao-linux','observatorio-dezembro-2026'].map(s=>'observatorio/'+s+'/index.html')];
-test('public artifact contains only commercial storefront, simulator, editorial archive and unchanged access shortcuts',async(t)=>{
+const academy=['academy/index.html','academy/ferramentas/index.html','academy/assets/public.css','academy/assets/tools.mjs',...['anuncio-e-pagina','caminhos-de-contato','contatos-e-vendas','descoberta-local-e-ia','escolher-o-canal','teste-de-criativos'].map(s=>'academy/guia/'+s+'/index.html')];
+test('public artifact contains only storefront, services, Academy, simulator, editorial archive and unchanged access shortcuts',async(t)=>{
   const tmp=await mkdtemp(join(tmpdir(),'vertice-release-'));t.after(()=>rm(tmp,{recursive:true,force:true}));
   const out=join(tmp,'release');const build=()=>execFileSync(process.execPath,['scripts/build-release.mjs',out],{cwd:root,stdio:'pipe'});build();
   async function inventory(dir){const result=[];for(const e of await readdir(dir,{withFileTypes:true})){if(e.isDirectory()){for(const name of await inventory(join(dir,e.name)))result.push(e.name+'/'+name)}else result.push(e.name)}return result.sort()}
-  assert.deepEqual(await inventory(out),['404.html','CNAME','Linux/index.html','index.html','linux/index.html','positivo/index.html','robots.txt','solucoes/index.html','raio-x-vendas/index.html',...extra,...editor].sort());
+  assert.deepEqual(await inventory(out),['404.html','CNAME','Linux/index.html','index.html','linux/index.html','positivo/index.html','robots.txt','solucoes/index.html','raio-x-vendas/index.html',...extra,...editor,...academy].sort());
   for(const [route,source] of [['Linux','Linux/index.html'],['linux','Linux/index.html'],['positivo','public/positivo/index.html']]){
     assert.deepEqual(await readFile(join(out,route,'index.html')),await readFile(new URL(source,root)));
   }
@@ -27,15 +28,19 @@ test('public artifact contains only commercial storefront, simulator, editorial 
   const robots=await readFile(join(out,'robots.txt'),'utf8');
   assert.match(robots,/Disallow: \/\nAllow: \/\$\nAllow: \/solucoes\/\nAllow: \/raio-x-vendas\//);
   assert.doesNotMatch(robots,/Allow: \/(?:Linux|linux|positivo|pt|en|crm|n1)/i);
-  const landing=await readFile(join(out,'index.html'),'utf8');
-  assert.equal(landing,await readFile(join(out,'solucoes/index.html'),'utf8'));
+  const home=await readFile(join(out,'index.html'),'utf8');
+  assert.equal(home,await readFile(new URL('releases/home/index.html',root),'utf8'));
+  const landing=await readFile(join(out,'solucoes/index.html'),'utf8');
+  assert.notEqual(landing,home);
+  assert.match(home,/Conversar grátis pelo WhatsApp/);assert.match(home,/15–30 min/);assert.match(home,/href="\/academy\/"/);
+  assert.equal((home.match(/<article class="card">/g)||[]).length,3);
   assert.match(landing,/<html lang="pt-BR">/);
   assert.match(landing,/<meta name="viewport"/);
   assert.match(landing,/R\$ 1\.497/);assert.match(landing,/R\$ 197/);
   assert.match(landing,/href="\/raio-x-vendas\/"/);assert.match(landing,/href="\/observatorio\/"/);assert.match(landing,/laboratório completo|portfólio completo: temporariamente em manutenção/i);
   const calc=await readFile(join(out,'raio-x-vendas/index.html'),'utf8');
   assert.match(calc,/id="leads"/);assert.match(calc,/id="potential"/);assert.match(calc,/window\.open\('https:\/\/wa\.me\/'\+WA/);
-  for (const body of [landing,calc]){
+  for (const body of [home,landing,calc]){
     assert.doesNotMatch(body,/measurement\.js|googletagmanager|data-hud-trigger|href="\/(?:pt|en|crm|n1|klein|Linux|linux|positivo)\//i);
     assert.match(body,/<meta name="referrer" content="no-referrer">/);
   }
@@ -47,6 +52,12 @@ test('public artifact contains only commercial storefront, simulator, editorial 
       assert.doesNotMatch(buf.toString(),/measurement\.js|googletagmanager|href="\/(?:crm|n1|linux|positivo|pt|en)\//i);
     } else assert.deepEqual(buf,source);
   }
+  assert.match(robots,/Allow: \/academy\//);
+  for(const path of academy) {
+    assert.deepEqual(await readFile(join(out,path)),await readFile(new URL(path,root)));
+  }
+  const tools=await readFile(join(out,'academy/ferramentas/index.html'),'utf8');
+  assert.match(tools,/id="check-form"/);assert.match(tools,/id="cost-form"/);
   const archive = await readFile(join(out,'observatorio/index.html'),'utf8');
   const article=await readFile(join(out,'observatorio/observatorio-dezembro-2026/index.html'),'utf8');
   assert.match(archive,/6 matérias/);

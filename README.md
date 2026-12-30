@@ -4,16 +4,16 @@
 
 | O que você quer ver? | Onde começar |
 | --- | --- |
-| Vitrine pública | [verticelabs.me](https://verticelabs.me/) · serviços e diagnóstico Raio-X; demais ferramentas em manutenção |
+| Vitrine pública | [verticelabs.me](https://verticelabs.me/) · serviços, Raio-X, Academy e Observatório; demais ferramentas em manutenção |
 | Experimentar o portfólio completo | Prévia local abaixo, em português em `/pt/` |
 | Conferir o que o Pages publica | [Montagem da versão mínima](scripts/build-release.mjs) e [teste de contrato](tests/maintenance-release.test.mjs) |
 
 ### Duas entregas independentes
 
-**Produção:** o workflow [Publish Vértice Pages](.github/workflows/pages.yml) monta apenas a vitrine comercial na raiz e `/solucoes/`, o simulador local `/raio-x-vendas/`, dependências visuais e de cálculo explicitamente autorizadas, a página 404, os atalhos de acesso já existentes (byte a byte) e o domínio. Nenhum outro módulo, catálogo, aplicativo privado, telemetria ou rastreador é incluído. A versão reduzida não publica o Astro dist; links para demonstrações fechadas são substituídos pelo aviso de manutenção. A aprovação e publicação deste contrato são independentes do preview de desenvolvimento. Para reproduzir, use Node 22 ou superior e um diretório de saída que ainda não exista:
+**Produção:** o workflow [Publish Vértice Pages](.github/workflows/pages.yml) monta apenas a vitrine comercial resumida na raiz, os serviços e condições em `/solucoes/`, o simulador local `/raio-x-vendas/`, os guias e calculadoras locais da `/academy/`, o `/observatorio/` editorial revisado, dependências visuais e de cálculo explicitamente autorizadas, a página 404, os atalhos de acesso já existentes (byte a byte) e o domínio. Nenhum outro módulo, catálogo, aplicativo privado, telemetria ou rastreador é incluído. A versão reduzida não publica o Astro dist; links para demonstrações fechadas são substituídos pelo aviso de manutenção. A aprovação e publicação deste contrato são independentes do preview de desenvolvimento. Para reproduzir, use Node 22 ou superior e um diretório de saída que ainda não exista:
 
 ```sh
-node --test tests/maintenance-release.test.mjs
+node --test tests/maintenance-release.test.mjs tests/academy-tools.test.mjs
 node scripts/build-release.mjs _preview_publico
 python -m http.server 8000 --bind 127.0.0.1 --directory _preview_publico
 ```
@@ -51,6 +51,10 @@ approval.
 ## Vértice Intelligence
 
 [`/observatorio/`](observatorio/) reúne guias e matérias com fontes, histórico editorial e ferramentas relacionadas. A [operação editorial](editorial/README.md) descreve a entrada do radar, a geração local, as verificações e a revisão dos pacotes de mídia.
+
+## Vértice Academy
+
+[`/academy/`](academy/) é um centro educativo público e gratuito com seis guias e duas ferramentas locais: checklist de página/contato e calculadora de custos por oportunidade/cliente. Exemplos fictícios, links oficiais e limitações explícitas; não transmite as entradas nem exige conta. Não confundir com o portfólio interno.
 
 ## Mensuração opcional
 
