@@ -4,13 +4,13 @@
 
 | O que você quer ver? | Onde começar |
 | --- | --- |
-| Estado público do laboratório | [verticelabs.me](https://verticelabs.me/) · atualmente em manutenção |
+| Vitrine pública | [verticelabs.me](https://verticelabs.me/) · serviços e diagnóstico Raio-X; demais ferramentas em manutenção |
 | Experimentar o portfólio completo | Prévia local abaixo, em português em `/pt/` |
 | Conferir o que o Pages publica | [Montagem da versão mínima](scripts/build-release.mjs) e [teste de contrato](tests/maintenance-release.test.mjs) |
 
 ### Duas entregas independentes
 
-**Produção:** o workflow [Publish Vértice Pages](.github/workflows/pages.yml) envia somente o aviso de manutenção, a página 404, os atalhos de acesso já existentes e os metadados do domínio. Não expõe o catálogo. Uma nova seção no Astro não reaparece automaticamente em produção. Para reproduzir, use Node 22 ou superior e um diretório de saída que ainda não exista:
+**Produção:** o workflow [Publish Vértice Pages](.github/workflows/pages.yml) monta apenas a vitrine comercial na raiz e `/solucoes/`, o simulador local `/raio-x-vendas/`, dependências visuais e de cálculo explicitamente autorizadas, a página 404, os atalhos de acesso já existentes (byte a byte) e o domínio. Nenhum outro módulo, catálogo, aplicativo privado, telemetria ou rastreador é incluído. A versão reduzida não publica o Astro dist; links para demonstrações fechadas são substituídos pelo aviso de manutenção. A aprovação e publicação deste contrato são independentes do preview de desenvolvimento. Para reproduzir, use Node 22 ou superior e um diretório de saída que ainda não exista:
 
 ```sh
 node --test tests/maintenance-release.test.mjs
