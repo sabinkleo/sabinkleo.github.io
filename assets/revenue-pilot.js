@@ -3,7 +3,7 @@
   const tags = window.vlRevenueCampaign(location.search);
   if (!tags) return;
 
-  for (const link of document.querySelectorAll('main a[href="/raio-x-vendas/"], main a[href^="https://wa.me/"]')) {
+  for (const link of document.querySelectorAll('main a[href="/raio-x-vendas/"], main a[href^="https://wa.me/"], .mobile-cta a[href^="https://wa.me/"]')) {
     const destination = new URL(link.href);
     if (destination.origin === location.origin) {
       for (const [name, value] of Object.entries(tags)) {

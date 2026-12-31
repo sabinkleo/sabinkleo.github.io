@@ -34,6 +34,16 @@ try{
     const box=await action.boundingBox();assert.ok(box&&box.y+box.height<=height,'primary CTA below initial viewport '+width);
     assert.equal(await page.locator('#servicos .card').count(),3);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    const destinations = await page.locator('#servicos .card a').evaluateAll(links=>links.map(a=>a.hash));
+    assert.deepEqual(destinations, ['#sites','#criativos','#atendimento']);
+    await page.goto(origin+'/solucoes/?utm_source=indicacao&utm_medium=referral&utm_campaign=revenue-os-piloto-cwb');
+    assert.equal(await page.locator('header .logo').getAttribute('href'), '/');
+    for (const id of destinations) assert.equal(await page.locator('#servicos article'+id).count(),1);
+    const links = await page.locator('#contact, .mobile-cta a').evaluateAll(els=>els.map(a=>a.href));
+    assert.equal(links.length,2);
+    assert.equal(links[0],links[1]);
+    assert.match(new URL(links[1]).searchParams.get('text'), /Origem da campanha: indicacao/);
+    await page.goto(origin+'/');
     await page.screenshot({path:join(process.cwd(),'vitrine-'+width+'.png')});
     await page.locator('header').getByRole('link',{name:'Observatório'}).click();
     await page.waitForURL(origin+'/observatorio/');
@@ -44,6 +54,20 @@ try{
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'overflow: '+width+' '+route);
       assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgb(255, 255, 255)');
     }
+    await page.goto(origin+'/observatorio/');
+    await page.locator('input[name=busca]').fill('março');
+    assert.ok(await page.locator('.card:visible').count());
+    await page.locator('#limpar').click();
+    assert.equal(await page.locator('.card:visible').count(),7);
+    assert.equal(await page.locator('#limpar').isVisible(),false);
+    const save=page.locator('[data-save]').first();
+    await page.evaluate(()=>{ Storage.prototype.setItem=()=>{throw new Error('storage disabled')}; });
+    await save.click();
+    assert.equal(await save.getAttribute('aria-pressed'),'false');
+    assert.ok(await page.getByText('Não foi possível atualizar os favoritos.',{exact:false}).isVisible());
+    await page.reload();
+    await page.goto(origin+'/observatorio/calendario-marketing-2027-q1/?utm_source=linkedin&utm_source=whatsapp&utm_medium=organic_social&utm_campaign=calendario-marketing-2027-q1');
+    assert.equal(new URL(await page.locator('[data-campaign]').evaluate(a=>a.href)).searchParams.get('utm_source'),'observatorio');
     await page.goto(origin+'/observatorio/');
     await page.locator('input[name=busca]').fill('prazos para revisar');
     assert.equal(await page.locator('.card:visible').count(),1);

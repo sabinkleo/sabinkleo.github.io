@@ -26,8 +26,8 @@ function publicPage(html, nav, styles) {
   html=checked(html, '</style>', styles+'</style>');
   return html;
 }
-const landingNav='<header><nav class="wrap nav" aria-label="Navegação da vitrine"><a class="logo" href="/solucoes/">Vértice Labs</a><div class="nav-links"><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#como">Como funciona</a><a href="/academy/">Academy</a><a href="/observatorio/">Observatório</a></div><a class="button" href="#diagnostico">Contato</a></nav></header>';
-const landingStyles='.nav-links a{color:var(--ink)}.nav{gap:12px}.nav .button{flex-shrink:0}.nav .logo{font-size:19px}@media(max-width:720px){.nav{min-height:69px}}';
+const landingNav='<header><nav class="wrap nav" aria-label="Navegação da vitrine"><a class="logo" href="/">Vértice Labs</a><div class="nav-links"><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#como">Como funciona</a><a href="/academy/">Academy</a><a href="/observatorio/">Observatório</a></div><a class="button" href="#diagnostico">Contato</a></nav></header>';
+const landingStyles='#servicos article:target{outline:2px solid var(--ink);outline-offset:3px;scroll-margin-block:24px}.nav-links{flex-wrap:wrap}.nav-links a{color:var(--ink)}.nav{gap:12px}.nav .button{flex-shrink:0}.nav .logo{font-size:19px}@media(max-width:720px){.nav{min-height:69px}}';
 let landing=publicPage(await readFile(join(root,'solucoes/index.html'),'utf8'),landingNav,landingStyles);
 landing=checked(landing,'<a href="/n1/">Explorar também o protótipo de inventário N1 →</a>','<span class="scope">Demonstração completa em manutenção</span>');
 landing=checked(landing,'<a href="/klein/" style="color:var(--teal);font-weight:750">Conheça Leo Klein e o portfólio →</a>','<span class="scope" id="laboratorio-status">Outras ferramentas do laboratório e o portfólio completo: temporariamente em manutenção.</span>');
@@ -72,6 +72,9 @@ const routes=new Set(['/','/solucoes/','/raio-x-vendas/','/observatorio/',...aca
 const home=await readFile(join(root,'releases/home/index.html'),'utf8');
 const files=new Set([...assets,...academyAssets].map(x=>'/'+x));
 verifyPage(home,files,routes,true);
+for (const [,fragment] of home.matchAll(/href="\/solucoes\/#([^"]+)"/g)) {
+  if (!landing.includes('id="'+fragment+'"')) throw Error('Missing service target: '+fragment);
+}
 verifyPage(landing,files,routes);
 verifyPage(simulator,files,routes);
 const template=await readFile(join(root,'releases/maintenance/template.html'),'utf8');
