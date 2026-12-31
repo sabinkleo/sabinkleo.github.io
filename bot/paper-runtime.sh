@@ -33,11 +33,19 @@ else
 fi
 
 export DUELO_REQUIRE_STATE=1
-time npm --prefix bot run paper
-node bot/paper-runtime.mjs record "$GIT_WORK_TREE"
+codigo=0
+time npm --prefix bot run paper || codigo=$?
+if ((codigo == 0)); then
+  node bot/paper-runtime.mjs record "$GIT_WORK_TREE"
+elif ((codigo != 75)); then
+  exit "$codigo"
+fi
+# Em falha de cotação, o checkpoint e o cache permanecem intactos.
+node bot/paper-runtime.mjs status "$GIT_WORK_TREE"
 tree=$(stage_tree)
-if [[ "$tree" == "$(git rev-parse "$parent^{tree}")" ]]; then exit 0; fi
-commit=$(git commit-tree "$tree" -p "$parent" -m 'Atualiza carteiras simuladas da Bybit')
+if [[ "$tree" == "$(git rev-parse "$parent^{tree}")" ]]; then exit "$codigo"; fi
+commit=$(git commit-tree "$tree" -p "$parent" -m 'Atualiza estado do duelo simulado')
 # Uma mudança concorrente mantém o checkpoint anterior; nenhum rebase automático do estado.
 [[ "$(read_tip)" == "$parent" ]] || { echo 'Runtime avançou durante a execução; tente novamente.' >&2; exit 1; }
 git push origin "$commit:$branch"
+exit "$codigo"

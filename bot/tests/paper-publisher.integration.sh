@@ -42,11 +42,27 @@ NODE_OPTIONS="--import=$sandbox/clock.mjs" bash bot/paper-runtime.sh
 [[ "$(tip)" == "$latest" ]]
 for archive in bot/data/*.csv; do cmp "$archive" "$source_dir/$archive"; done
 
-# A normal run with one unavailable pair must preserve its durable checkpoint.
+# A failed quote publishes only status, preserving every book and cache byte.
 export PAPER_TEST_NOW=$(node -p "require('./bot/state/paper_state.json').ultima_abertura + 3600000")
 fixture="--import=$source_dir/bot/tests/fixtures/paper-bybit.mjs"
-if NODE_OPTIONS="$fixture" PAPER_TEST_OUTAGE=1 bash bot/paper-runtime.sh; then exit 1; fi
-[[ "$(tip)" == "$latest" ]]
+codigo=0
+NODE_OPTIONS="$fixture" PAPER_TEST_OUTAGE=1 bash bot/paper-runtime.sh || codigo=$?
+[[ "$codigo" == 75 ]]
+falha=$(tip)
+[[ "$falha" != "$latest" ]]
+[[ "$(git --git-dir="$sandbox/origin" rev-parse "$falha^")" == "$latest" ]]
+[[ "$(git --git-dir="$sandbox/origin" diff --name-only "$latest" "$falha")" == bot/results/paper-status.json ]]
+git --git-dir="$sandbox/origin" show "$falha:bot/results/paper-status.json" > "$sandbox/status.json"
+git --git-dir="$sandbox/origin" show "$falha:checkpoint.json" > "$sandbox/checkpoint.json"
+node -e '
+  const assert = require("node:assert/strict");
+  const [s,c] = process.argv.slice(1).map(require);
+  assert.equal(s.estado, "degradado");
+  assert.equal(s.motivo, "cotacao_indisponivel");
+  assert.equal(s.ultima_abertura, c.abertura);
+  assert.equal(s.verificado_em, Number(process.env.PAPER_TEST_NOW));
+' "$sandbox/status.json" "$sandbox/checkpoint.json"
+latest=$falha
 
 # Two runners with the same opening may race, but publish only one successor.
 git clone --quiet --branch main "$sandbox/origin" "$sandbox/racer"
@@ -66,15 +82,18 @@ successor=$(tip)
 [[ "$(git --git-dir="$sandbox/origin" rev-parse "$successor^")" == "$latest" ]]
 git --git-dir="$sandbox/origin" show "$successor:bot/state/paper_state.json" > "$sandbox/next.json"
 git --git-dir="$sandbox/origin" show "$latest:bot/state/paper_state.json" > "$sandbox/previous.json"
+git --git-dir="$sandbox/origin" show "$successor:bot/results/paper-status.json" > "$sandbox/status.json"
 node -e '
   const assert = require("node:assert/strict");
-  const [previous, next] = process.argv.slice(1).map(require);
+  const [previous, next, status] = process.argv.slice(1).map(require);
   assert.equal(next.ultima_abertura, Number(process.env.PAPER_TEST_NOW));
   assert.equal(next.intervalos, previous.intervalos + 1);
   assert.equal(next.contrato, previous.contrato);
   assert.deepEqual(next.estrategia, previous.estrategia);
   assert.deepEqual(next.trades.slice(0,previous.trades.length), previous.trades);
-' "$sandbox/previous.json" "$sandbox/next.json"
+  assert.equal(status.estado, "atualizado");
+  assert.equal(status.ultima_abertura, next.ultima_abertura);
+' "$sandbox/previous.json" "$sandbox/next.json" "$sandbox/status.json"
 latest=$successor
 # Restore the advanced checkpoint before trying another seed against the rejected remote.
 NODE_OPTIONS="$fixture" bash bot/paper-runtime.sh

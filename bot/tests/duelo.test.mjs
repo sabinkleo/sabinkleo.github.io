@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { configuracao } from '../lib/arquivos.mjs';
 import { backtest, estrategia, executar, serieDeAlvos, simular } from '../lib/motor.mjs';
 import { atualizarPaper } from '../lib/paper.mjs';
-import { coletor } from '../lib/mercado.mjs';
+import { coletor, CotacaoIndisponivel } from '../lib/mercado.mjs';
 
 const {cfg:base,regras:padrao} = configuracao();
 const cfg = {...base,pares:['XUSDT'],inicio:0,saldo_inicial_usdt:100};
@@ -79,4 +79,40 @@ test('consulta paginável usa contrato v5 público spot e lê só abertura do ca
     return Response.json({retCode:0,result:{category:'spot',symbol:'XUSDT',list:[[0,10,90,1,2,3,30]]}});
   };
   assert.deepEqual(await coletor(cfg,fake).abertura('XUSDT',0),{t:0,o:10,fonte:'v5'});
+});
+
+test('403 nas duas fontes públicas encerra a coleta sem fabricar cotação',async () => {
+  const chamadas = [];
+  const mercado = coletor(cfg,async url => {
+    chamadas.push(url.pathname);
+    return new Response(null,{status:403});
+  });
+  await assert.rejects(mercado.abertura('XUSDT',0),erro =>
+    erro instanceof CotacaoIndisponivel && erro.cause.status === 403);
+  assert.deepEqual(chamadas,['/v5/market/kline','/spot/api/quote/v2/klines']);
+});
+
+test('fallback já configurado aceita apenas candle spot válido do par solicitado',async () => {
+  const chamadas = [];
+  const mercado = coletor(cfg,async url => {
+    chamadas.push(url.pathname);
+    if (url.pathname === '/v5/market/kline') return new Response(null,{status:403});
+    return Response.json({ret_code:0,result:[{s:'XUSDT',t:0,o:10,h:11,l:9,c:10,v:1}]});
+  });
+  assert.deepEqual(await mercado.abertura('XUSDT',0),{t:0,o:10,fonte:'grafico_spot'});
+  assert.deepEqual(chamadas,['/v5/market/kline','/spot/api/quote/v2/klines']);
+  const invalido = coletor({...cfg,mercado:{...cfg.mercado,tentativas:1}},async url =>
+    url.pathname === '/v5/market/kline' ? new Response(null,{status:403})
+      : Response.json({ret_code:0,result:[{s:'OUTRO',t:0,o:10,h:11,l:9,c:10,v:1}]}));
+  await assert.rejects(invalido.abertura('XUSDT',0),CotacaoIndisponivel);
+});
+
+test('abertura inválida não altera a carteira anterior',() => {
+  const inicial = atualizarPaper(null,{XUSDT:serie.slice(0,5)},{XUSDT:serie[5]},5*cfg.passo,cfg,regras,'teste');
+  const copia = structuredClone(inicial);
+  for (const abertura of [undefined,{...serie[6],o:NaN},{...serie[6],o:0},{...serie[6],fonte:'estimativa'}]) {
+    assert.throws(() => atualizarPaper(inicial,{XUSDT:serie.slice(0,6)},{XUSDT:abertura},
+      6*cfg.passo,cfg,regras,'teste'),/abertura válida/);
+    assert.deepEqual(inicial,copia);
+  }
 });

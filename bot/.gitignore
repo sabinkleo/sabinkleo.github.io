@@ -1,3 +1,4 @@
 node_modules/
 *.lock/
 *.tmp
+results/paper-status.json

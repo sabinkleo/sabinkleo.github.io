@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assinatura } from './lib/paper.mjs';
@@ -77,7 +77,20 @@ async function executar(modo, runtime, origem) {
   }
   if (modo === 'restore') {
     copiarPaper(bot, trabalho);
+    const status = 'results/paper-status.json';
+    if (existsSync(join(bot,status))) salvar(join(trabalho,status),ler(join(bot,status)));
+    else rmSync(join(trabalho,status),{force:true});
     for (const arquivo of arquivos) restaurarCache(runtime,cache,arquivo);
+    return;
+  }
+  if (modo === 'status') {
+    const status = 'results/paper-status.json';
+    const texto = ler(join(trabalho,status)), s = JSON.parse(texto);
+    if (s.versao !== 1 || !['atualizado','degradado'].includes(s.estado)
+      || s.ultima_abertura !== estado.ultima_abertura || !Number.isSafeInteger(s.verificado_em)) {
+      throw Error('Status paper incompatível com o checkpoint.');
+    }
+    salvar(join(bot,status),texto);
     return;
   }
   if (modo !== 'record') throw Error('Modo runtime desconhecido');
