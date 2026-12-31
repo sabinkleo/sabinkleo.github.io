@@ -1,10 +1,16 @@
-name: Live maintenance smoke
+name: Live publication smoke
 
 on:
   schedule:
     # 09:47 Brasília (UTC-3). Scheduled runs may start later.
     - cron: '47 12 * * *'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Expected release (defaults to the scheduled mode)
+        type: choice
+        options: [configured, public, maintenance]
+        default: configured
 
 permissions: {}
 
@@ -17,7 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Check the maintenance publication without credentials or following gateways
+      - name: Check the expected publication without credentials or following gateways
+        env:
+          RELEASE_MODE: ${{ inputs.mode != 'configured' && inputs.mode || vars.SITE_RELEASE_MODE || 'public' }}
         shell: bash
         run: |
           python3 - <<'PYTHON'
@@ -26,7 +34,7 @@ jobs:
           from html.parser import HTMLParser
           from urllib.error import HTTPError, URLError
           from urllib.request import build_opener, HTTPRedirectHandler, Request
-          from pathlib import Path
+          from xml.etree import ElementTree as ET
           import os, socket, time
 
           # This is a production-contract check, not the bilingual local Astro preview.
@@ -35,8 +43,12 @@ jobs:
           ORIGIN = "https://verticelabs.me"
           LINUX = "0d8c0022bc63f23c627e499b3e0135ffb9a7e592ca75f3a0cdecd4ff72ca9a19"
           POSITIVO = "7341c018cc2783bbe20d776180cc071029fb2832d3b7ffb7217cdb9208b0a5cd"
+          MODE = os.environ.get("RELEASE_MODE", "public")
+          if MODE not in ("public", "maintenance"):
+              raise SystemExit("Invalid release mode")
+          PUBLIC_ROBOTS = b"User-agent: *\nDisallow: /\nAllow: /$\nAllow: /solucoes/\nAllow: /raio-x-vendas/\nAllow: /observatorio/\nAllow: /academy/\nAllow: /assets/site-shell.css\nAllow: /assets/vl-tokens.css\nAllow: /assets/fonts.css\nAllow: /assets/fonts/\nAllow: /assets/revenue-campaign.js\nAllow: /assets/revenue-pilot.js\n"
           CASES = [
-              ("/", 200, "Site em manutenção"),
+              ("/", 200, "home" if MODE == "public" else "Site em manutenção"),
               ("/404.html", 200, "Página não encontrada"),
               ("/vertice-release-check-missing/", 404, "Página não encontrada"),
               ("/pt/", 404, "Página não encontrada"),
@@ -44,19 +56,24 @@ jobs:
               ("/positivo/", 200, POSITIVO), ("/robots.txt", 200, "robots"),
           ]
 
+          if MODE == "public":
+              CASES.append(("/observatorio/sitemap.xml", 200, "sitemap"))
+
           class NoRedirect(HTTPRedirectHandler):
               def redirect_request(self, *args): return None
 
           class Page(HTMLParser):
               def __init__(self):
                   super().__init__(); self.lang = ""; self.robots = ""; self.headings = []
-                  self.in_h1 = False; self.links = []; self.refresh = False
+                  self.in_h1 = False; self.links = []; self.refresh = False; self.canonicals = []
               def handle_starttag(self, tag, attrs):
                   a = dict(attrs)
                   if tag == "html": self.lang = a.get("lang", "")
                   elif tag == "meta":
                       if a.get("name", "").lower() == "robots": self.robots = a.get("content", "")
                       if a.get("http-equiv", "").lower() == "refresh": self.refresh = True
+                  elif tag == "link" and a.get("rel") == "canonical":
+                      self.canonicals.append(a.get("href"))
                   elif tag == "h1": self.in_h1 = True; self.headings.append("")
                   elif tag == "a": self.links.append(a.get("href", ""))
               def handle_endtag(self, tag):
@@ -66,8 +83,22 @@ jobs:
 
           def valid(body, kind):
               if kind in (LINUX, POSITIVO): return sha256(body).hexdigest() == kind
-              if kind == "robots": return body == b"User-agent: *\nDisallow: /\n"
+              if kind == "robots":
+                  return body == (PUBLIC_ROBOTS if MODE == "public" else b"User-agent: *\nDisallow: /\n")
+              if kind == "sitemap":
+                  if b"<!DOCTYPE" in body.upper(): return False
+                  try: root = ET.fromstring(body)
+                  except (ET.ParseError, ValueError, LookupError): return False
+                  ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+                  base = ORIGIN + "/observatorio/"
+                  urls = [node.findtext(ns + "loc") or "" for node in root.findall(ns + "url")]
+                  return root.tag == ns + "urlset" and base in urls and all(u.startswith(base) for u in urls)
               page = Page(); page.feed(body.decode("utf-8"))
+              if kind == "home":
+                  return (page.lang == "pt-BR" and not page.refresh
+                          and page.canonicals == [ORIGIN + "/"] and "noindex" not in page.robots.lower()
+                          and page.headings == ["Seu site e seu WhatsApp prontos para receber clientes."]
+                          and {"/solucoes/", "/academy/", "/observatorio/"}.issubset(page.links))
               links = ["/"] if kind == "Página não encontrada" else []
               return (page.lang == "pt-BR" and "noindex" in page.robots.lower()
                       and page.headings == [kind] and page.links == links and not page.refresh)
@@ -80,10 +111,11 @@ jobs:
                           response = build_opener(NoRedirect()).open(Request(ORIGIN + path), timeout=7)
                       except HTTPError as exc: response = exc
                       with response:
-                          actual = response.getcode(); body = response.read(8193)
+                          limit = 262144 if kind == "sitemap" else 8192
+                          actual = response.getcode(); body = response.read(limit + 1)
                       if actual in (502, 503, 504) and not attempt:
                           time.sleep(1); continue
-                      ok = actual == status and len(body) <= 8192 and valid(body, kind)
+                      ok = actual == status and len(body) <= limit and valid(body, kind)
                       return path, status, str(actual), ("PASS" if ok else "CONTENT/STATUS")
                   except (URLError, socket.timeout, OSError, UnicodeError) as exc:
                       if not attempt: time.sleep(1); continue
@@ -92,7 +124,7 @@ jobs:
               with ThreadPoolExecutor(max_workers=4) as pool: results = list(pool.map(fetch, CASES))
               lines = ["| Rota | Esperado | HTTP | Contrato |","|---|---:|---:|---|"]
               lines += ["| %s | %s | %s | %s |" % row for row in results]
-              summary = "\n".join(lines); print(summary)
+              summary = f"Modo esperado: {MODE}\n\n" + "\n".join(lines); print(summary)
               if "GITHUB_STEP_SUMMARY" in os.environ:
                   with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as f: print(summary, file=f)
               return int(any(row[3] != "PASS" for row in results))
