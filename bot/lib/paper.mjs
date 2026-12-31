@@ -22,11 +22,15 @@ export function atualizarPaper(anterior, dados, aberturas, agora, cfg, regras, c
     const i = (t-cfg.inicio)/cfg.passo, precos = {}, sinais = {}, fontes = {};
     for (const par of cfg.pares) {
       const vela = t === agora ? aberturas[par] : dados[par][i];
-      if (vela?.t !== t || dados[par][i-1]?.t !== t-cfg.passo) throw Error('Falta a abertura ou seu candle anterior em ' + par);
+      const anterior = dados[par][i-1];
+      if (vela?.t !== t || !Number.isFinite(vela.o) || vela.o <= 0
+        || !['v5','grafico_spot'].includes(vela.fonte)
+        || anterior?.t !== t-cfg.passo || !Number.isFinite(anterior.c) || anterior.c <= 0)
+        throw Error('Falta a abertura válida ou seu candle anterior em ' + par);
       precos[par] = vela.o;
-      sinais[par] = alvo(dados[par].slice(0,i));
       fontes[par] = vela.fonte;
     }
+    for (const par of cfg.pares) sinais[par] = alvo(dados[par].slice(0,i));
     if (estado.ultima_abertura !== undefined) passarIntervalo(estado,cfg);
     negociar(estado,cfg,t,precos,sinais);
     marcar(estado,cfg,t,precos);

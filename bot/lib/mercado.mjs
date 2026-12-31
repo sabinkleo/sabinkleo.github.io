@@ -4,6 +4,14 @@ import { gravar, raiz } from './arquivos.mjs';
 
 const campos = ['t','o','h','l','c','v','fonte'];
 
+// Falha de obtenção ou validação dos dados públicos necessários à execução.
+export class CotacaoIndisponivel extends Error {
+  constructor(par, causa) {
+    super('Cotação indisponível para ' + par + ': ' + causa.message, {cause:causa});
+    this.name = 'CotacaoIndisponivel';
+  }
+}
+
 function verificarVela(b, passo) {
   if (!Number.isSafeInteger(b.t) || b.t % passo || ![b.o,b.h,b.l,b.c,b.v].every(Number.isFinite)
       || b.l <= 0 || b.l > Math.min(b.o,b.c) || b.h < Math.max(b.o,b.c) || b.v < 0
@@ -58,12 +66,13 @@ export function coletor(cfg, requisitar = fetch) {
     if (!v5Indisponivel) {
       try { return await pagina('v5',par,inicio,fim); }
       catch (erro) {
-        if (!cfg.mercado.grafico_spot) throw erro;
+        if (!cfg.mercado.grafico_spot) throw new CotacaoIndisponivel(par,erro);
         if (erro.status === 403) v5Indisponivel = true;
         console.warn('Bybit v5, ' + par + ': ' + erro.message + '. Consultando o gráfico spot oficial.');
       }
     }
-    return pagina('grafico_spot',par,inicio,fim);
+    try { return await pagina('grafico_spot',par,inicio,fim); }
+    catch (erro) { throw new CotacaoIndisponivel(par,erro); }
   }
   return {
     async historico(par, fim) {

@@ -1,4 +1,4 @@
-import { carregarPaper } from './paper-read.js';
+import { carregarPaper, carregarStatusPaper, avisoAtualizacao } from './paper-read.js?v=3';
 import { grafico } from './grafico.js';
 const el=id=>document.getElementById(id);
 const numero=(v,casas=2)=>v==null?'—':v.toLocaleString('pt-BR',{minimumFractionDigits:casas,maximumFractionDigits:casas});
@@ -58,6 +58,8 @@ async function mostrar() {
     if(id!==pedido) return;
     const r=papel?j:j[fase];
     if(!r.curva?.length || !r.metricas?.bot || !r.metricas?.hold) throw Error('Resultado incompleto');
+    const status=papel?await carregarStatusPaper(json,raizDados):null;
+    if(id!==pedido) return;
     el('titulo').textContent=papel?'Simulação ao vivo':fase==='teste'?(modo==='backtest12m'?'Teste reservado · 12 meses':'Teste reservado'):(modo==='backtest12m'?'Treino · 12 meses':'Treino da estratégia');
     el('periodo').textContent=horario(r.inicio)+' — '+horario(r.fim)+' (Brasília)';
     for(const lado of ['bot','hold']) {
@@ -71,7 +73,7 @@ async function mostrar() {
     const origem=[...new Set(fontes)].map(x=>x==='v5'?'Bybit v5':'gráfico spot público da Bybit').join(' e ');
     const descricao=papel?'Patrimônio marcado na abertura.':'Patrimônio marcado no fechamento. Taxa '+percentual(j.taxa*100)+' e slippage '+percentual(j.slippage*100)+' por operação.';
     el('contexto').textContent=j.pares.join(' · ')+' | '+j.intervalo_minutos+' min | '+moeda(j.capital)+' iniciais por carteira. '+descricao+' Fonte: '+origem+'.';
-    if(papel && Date.now()-r.fim>2*j.intervalo_minutos*60000) aviso+=' Atualização atrasada. A última abertura processada foi '+horario(r.fim)+' (Brasília).';
+    if(papel) aviso+=avisoAtualizacao(r,status,j.intervalo_minutos);
     el('baixar').href=url;el('csv').textContent=papel?'Operações em CSV ↗':'Curva em CSV ↗';
     el('csv').href=papel?raizDados+'state/trades.csv':local+'results/'+(modo==='backtest12m'?'patrimonio-12m':'patrimonio')+'.csv';
     el('estado').textContent=aviso.trim();el('estado').hidden=!aviso;el('repetir').hidden=!aviso;

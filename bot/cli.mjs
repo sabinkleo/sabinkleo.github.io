@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import lockfile from 'proper-lockfile';
 import { configuracao, gravar, gravarJson, lerJson, raiz } from './lib/arquivos.mjs';
-import { coletor } from './lib/mercado.mjs';
+import { coletor, CotacaoIndisponivel } from './lib/mercado.mjs';
 import { backtest, iso } from './lib/motor.mjs';
 import { assinatura, atualizarPaper, painelPaper } from './lib/paper.mjs';
 import { csvPaper, verificarEstado } from './lib/paper-checkpoint.mjs';
@@ -10,6 +10,19 @@ function publicarPaper(estado,cfg) {
   // O JSON de estado é a fonte de verdade. Uma repetição também reconstitui os dois arquivos derivados.
   gravar(raiz+'state/trades.csv',csvPaper(estado));
   gravarJson(raiz+'results/paper.json',painelPaper(estado,cfg));
+}
+function publicarStatus(estado, situacao) {
+  const caminho = raiz+'results/paper-status.json';
+  const abertura = estado?.ultima_abertura ?? null;
+  // Uma repetição bem-sucedida não altera a publicação da mesma abertura.
+  if (situacao === 'atualizado' && existsSync(caminho)) {
+    try {
+      const atual = lerJson(caminho);
+      if (atual.versao === 1 && atual.estado === situacao && atual.ultima_abertura === abertura) return;
+    } catch { /* Status auxiliar corrompido pode ser reconstruído. */ }
+  }
+  gravarJson(caminho,{versao:1,estado:situacao,ultima_abertura:abertura,verificado_em:Date.now(),
+    motivo:situacao === 'degradado' ? 'cotacao_indisponivel' : null});
 }
 async function rodar(modo) {
   if (!['backtest','paper'].includes(modo)) throw Error('Use npm run backtest ou npm run paper na pasta bot.');
@@ -32,6 +45,7 @@ async function rodar(modo) {
   if (anterior?.ultima_abertura === aberturaAtual) {
     atualizarPaper(anterior,{}, {},aberturaAtual,cfg,regraPaper,contrato);
     publicarPaper(anterior,cfg);
+    publicarStatus(anterior,'atualizado');
     console.log('Abertura já processada em '+iso(aberturaAtual));
     return;
   }
@@ -52,13 +66,22 @@ async function rodar(modo) {
   const estado = atualizarPaper(anterior,dados,aberturas,aberturaAtual,cfg,regraPaper,contrato);
   gravarJson(arquivoEstado,estado);
   publicarPaper(estado,cfg);
+  publicarStatus(estado,'atualizado');
   console.log('Carteiras salvas em '+iso(aberturaAtual)+'. Fonte: '+Object.values(estado.ultimas_fontes).join(', '));
 }
 
 // O bloqueio entre processos é liberado na saída e expira após interrupções abruptas.
 try {
   const liberar = await lockfile.lock(raiz,{retries:{retries:20,minTimeout:250,maxTimeout:1000}});
-  try { await rodar(process.argv[2]); } finally { await liberar(); }
+  try { await rodar(process.argv[2]); }
+  catch (erro) {
+    if (process.argv[2] !== 'paper' || !(erro instanceof CotacaoIndisponivel)) throw erro;
+    console.error('[' + new Date().toISOString() + '] Falha no duelo: ' + erro.message);
+    const caminho = raiz+'state/paper_state.json';
+    publicarStatus(existsSync(caminho) ? lerJson(caminho) : null,'degradado');
+    // Código reservado ao agendador para publicar somente o status da falha.
+    process.exitCode = 75;
+  } finally { await liberar(); }
 } catch (erro) {
   console.error('[' + new Date().toISOString() + '] Falha no duelo: ' + erro.message);
   process.exitCode = 1;
