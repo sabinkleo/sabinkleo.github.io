@@ -18,7 +18,8 @@
     const source = tags.get("utm_source");
     const medium = tags.get("utm_medium");
     const channels = JSON.parse(tool.dataset.channels);
-    if (tags.get("utm_campaign") === tool.dataset.campaign && Object.hasOwn(channels, source) && channels[source] === medium) {
+    const unique = ["utm_source", "utm_medium", "utm_campaign"].every(key => tags.getAll(key).length === 1);
+    if (unique && tags.get("utm_campaign") === tool.dataset.campaign && Object.hasOwn(channels, source) && channels[source] === medium) {
       const destination = new URL(tool.href);
       destination.searchParams.set("utm_source", source);
       destination.searchParams.set("utm_medium", medium);
@@ -140,21 +141,39 @@
     updateFilter();
   }
 
+  const saveError = document.createElement("p");
+  saveError.setAttribute("role", "status");
+  saveError.hidden = true;
   for (const button of buttons) {
     button.addEventListener("click", () => {
       const slug = button.dataset.save;
-      if (favorites.has(slug)) favorites.delete(slug);
-      else favorites.add(slug);
+      const next = new Set(favorites);
+      if (next.has(slug)) next.delete(slug);
+      else next.add(slug);
       try {
-        localStorage.setItem(storageKey, JSON.stringify([...favorites]));
+        localStorage.setItem(storageKey, JSON.stringify([...next]));
       } catch {
-        // Storage can be unavailable in private or restricted sessions.
+        button.after(saveError);
+        saveError.hidden = false;
+        saveError.textContent = tr("Could not update favorites. Check browser storage.",
+          "Não foi possível atualizar os favoritos. Confira o armazenamento do navegador.");
+        return;
       }
+      saveError.hidden = true;
+      favorites = next;
       refresh();
+      if (button.closest("[hidden]") && form) form.elements.salvas.focus();
     });
   }
   window.addEventListener("storage", event => {
     if (event.key === storageKey || event.key === null) {
+      favorites = restore();
+      refresh();
+    }
+  });
+  // Back/forward navigation can restore a frozen page with an outdated list.
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) {
       favorites = restore();
       refresh();
     }
@@ -164,8 +183,19 @@
     form.addEventListener("input", updateFilter);
     form.addEventListener("change", updateFilter);
     form.addEventListener("submit", event => event.preventDefault());
-    document.querySelector("#limpar").addEventListener("click", () => {
+    const clear = document.querySelector("#limpar");
+    form.after(clear);
+    const showClear = () => {
+      const {busca, categoria, setor, salvas} = form.elements;
+      clear.hidden = !(busca.value || categoria.value || setor.value || salvas.checked);
+    };
+    form.addEventListener("input", showClear);
+    form.addEventListener("change", showClear);
+    window.addEventListener("pageshow", showClear);
+    showClear();
+    clear.addEventListener("click", () => {
       form.reset();
+      showClear();
       updateFilter();
       form.elements.busca.focus();
     });
