@@ -1,0 +1,27 @@
+name: Raio-X de vendas QA
+
+on:
+  pull_request:
+    paths:
+      - 'raio-x-vendas/**'
+      - 'tests/raio-x-vendas*'
+      - 'scripts/build-release.mjs'
+      - 'assets/revenue-campaign.js'
+      - '.github/workflows/raio-x.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: node --test tests/raio-x-vendas.test.mjs tests/maintenance-release.test.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: node --test tests/raio-x-vendas.browser.mjs

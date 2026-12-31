@@ -37,6 +37,7 @@ h1,h2,h3,p{margin-top:0}.hero{max-width:870px}h1{font:700 clamp(34px,7vw,76px)/1
   html { scroll-padding-bottom:90px; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+.big,.metric strong,.mobile-result strong{overflow-wrap:anywhere}.mobile-result>div{min-width:0}.mobile-result a{flex-shrink:0}button:disabled{cursor:not-allowed;opacity:.55} [hidden]{display:none!important} .field input[aria-invalid="true"]{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)}
 main .hero summary{cursor:pointer;min-height:44px;line-height:1.5;font-weight:600}main .hero a{display:inline-block;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 </style>
 <meta name="referrer" content="no-referrer">
@@ -66,20 +67,22 @@ main .hero summary{cursor:pointer;min-height:44px;line-height:1.5;font-weight:60
 <main id="conteudo" class="wrap">
 <section class="hero"><h1>Raio-X de <em>Vendas</em></h1><p class="sub">Para equipes que recebem pedidos de orçamento, o Raio-X estima a margem de contribuição em jogo quando um contato fica sem resposta. É uma simulação, sem garantia de recuperação.</p>
 <details><summary>Como conferir a estimativa de R$ 2.880 por mês</summary>
-<p>O exemplo usa os valores iniciais do formulário. Dos 120 contatos por mês, 25% ficam sem resposta. Se 20% desses 30 contatos comprassem, seriam 6 vendas. Com ticket de R$ 1.200 e margem de 40%, a conta é 6 × R$ 1.200 × 0,40 = R$ 2.880 por mês.</p>
+<p>O exemplo usa os valores iniciais do formulário. Dos 120 contatos por mês, 25% ficam sem resposta ou são perdidos. Se todos esses 30 contatos fossem recuperados e 20% deles comprassem, seriam 6 vendas. Com ticket de R$ 1.200 e margem de 40%, a conta é 6 × R$ 1.200 × 0,40 = R$ 2.880 por mês.</p>
 <p>Troque o ticket por R$ 600. A estimativa cai para R$ 1.440. Os valores são fictícios e não representam vendas de um cliente. Use “Copiar resumo do diagnóstico” para guardar o resumo.</p>
 </details><p><a href="/solucoes/">Veja o escopo da implantação comercial</a></p></section>
 <div class="layout">
 <section class="panel" aria-labelledby="formTitle">
   <span class="eyebrow">01 / Simulador de oportunidades</span><h2 id="formTitle">Descreva sua operação</h2><p class="hint">Valores de exemplo. Altere para refletir seus últimos 30 dias.</p>
   <div class="fields">
-    <label class="field"><b>Leads recebidos / mês</b><input id="leads" type="number" min="0" max="1000000" step="1" value="120" inputmode="numeric"></label>
-    <label class="field"><b>Sem resposta ou perdidos (%)</b><input id="missed" type="number" min="0" max="100" step="1" value="25" inputmode="decimal"></label>
-    <label class="field"><b>Conversão em venda (%)</b><input id="close" type="number" min="0" max="100" step="1" value="20" inputmode="decimal"></label>
-    <label class="field"><b>Ticket médio (R$)</b><input id="ticket" type="number" min="0" max="10000000" step="50" value="1200" inputmode="decimal"></label>
-    <label class="field"><b>Margem de contribuição (%)</b><input id="margin" type="number" min="0" max="100" step="1" value="40" inputmode="decimal"></label>
-    <label class="field"><b>Investimento em anúncios (R$/mês)</b><input id="ads" type="number" min="0" max="10000000" step="50" value="1500" inputmode="decimal"></label>
+    <label class="field"><b>Leads recebidos / mês</b><input id="leads" aria-describedby="validation" type="number" min="0" max="1000000" step="1" value="120" inputmode="numeric"></label>
+    <label class="field"><b>Sem resposta ou perdidos (%)</b><input id="missed" aria-describedby="validation" type="number" min="0" max="100" step="0.01" value="25" inputmode="decimal"></label>
+    <label class="field"><b>Recuperação dos contatos (%)</b><input id="recovery" type="number" min="0" max="100" step="0.01" value="100" inputmode="decimal" aria-describedby="recovery-hint validation"><small id="recovery-hint">100% é o limite hipotético.</small></label>
+    <label class="field"><b>Conversão dos recuperados (%)</b><input id="close" aria-describedby="validation" type="number" min="0" max="100" step="0.01" value="20" inputmode="decimal"></label>
+    <label class="field"><b>Ticket médio (R$)</b><input id="ticket" aria-describedby="validation" type="number" min="0" max="10000000" step="0.01" value="1200" inputmode="decimal"></label>
+    <label class="field"><b>Margem de contribuição (%)</b><input id="margin" aria-describedby="validation" type="number" min="0" max="100" step="0.01" value="40" inputmode="decimal"></label>
+    <label class="field"><b>Investimento em anúncios (R$/mês)</b><input id="ads" aria-describedby="validation" type="number" min="0" max="10000000" step="0.01" value="1500" inputmode="decimal"></label>
   </div>
+  <p class="warning" id="validation" role="status" hidden>Confira os campos indicados para calcular o diagnóstico.</p>
   <h3>Você mede estas três coisas?</h3>
   <div class="checks">
     <label class="field"><b>Origem de cada lead</b><select id="source"><option value="no">Não / só achismo</option><option value="yes">Sim, com campanha identificada</option></select></label>
@@ -88,14 +91,22 @@ main .hero summary{cursor:pointer;min-height:44px;line-height:1.5;font-weight:60
   </div>
 </section>
 <section class="panel" id="result" aria-labelledby="resultTitle">
-  <span class="eyebrow">02 / Cenário calculado</span><h2 id="resultTitle">Possível recuperação</h2><p class="hint">Estimativa ilustrativa se os leads não atendidos pudessem ser recuperados e convertessem à taxa informada.</p>
+  <span class="eyebrow">02 / Cenário calculado</span><h2 id="resultTitle">Possível recuperação</h2><p class="hint">Estimativa ilustrativa com as taxas de recuperação e conversão informadas. A mídia existente não é atribuída a essas vendas nem descontada da margem incremental.</p>
   <div class="big" id="potential" aria-live="polite">R$ 2.880</div><div class="cap">Margem de contribuição potencial por mês — não é faturamento confirmado nem lucro líquido.</div>
-  <div class="metrics"><div class="metric"><small>Leads sem atendimento</small><strong id="unanswered">30</strong><small>Oportunidades estimadas/mês</small></div><div class="metric"><small>Vendas adicionais possíveis</small><strong id="sales">6,0</strong><small>Se recuperação e conversão forem viáveis</small></div><div class="metric"><small>Indicador de processo</small><strong id="score">0/100</strong><small>Checklist simples, não auditoria</small></div><div class="metric"><small>Equilíbrio do 1º mês*</small><strong id="breakeven">4 vendas</strong><small>Hipótese: setup R$ 1.497 + suporte R$ 197</small></div></div>
+  <div class="metrics">
+    <div class="metric"><small>Leads sem resposta ou perdidos</small><strong id="unanswered">30</strong><small>Contatos estimados/mês</small></div>
+    <div class="metric"><small>Contatos recuperados</small><strong id="recovered">30</strong><small>Conforme a hipótese informada</small></div>
+    <div class="metric"><small>Vendas adicionais possíveis</small><strong id="sales">6</strong><small>Estimativa média, pode ser fracionária</small></div>
+    <div class="metric"><small>Indicador de processo</small><strong id="score">0/100</strong><small>Origem 35, funil 35, retorno 30 pontos</small></div>
+    <div class="metric"><small>Equilíbrio com suporte no 1º mês*</small><strong id="breakeven">4 vendas</strong><small id="setup-breakdown">Sem suporte, 4 vendas para cobrir o setup.</small></div>
+    <div class="metric"><small>Mídia por lead recebido</small><strong id="media-per-lead">R$ 12,50</strong><small>Média sobre todos os leads, sem atribuição por canal</small></div>
+  </div>
   <div class="result"><span class="tag">PRÓXIMA AÇÃO</span><p id="advice">Implante rastreamento e registre cada oportunidade.</p><div id="fit" class="warning" role="status">A projeção não garante retorno financeiro.</div></div>
-  <button type="button" id="whats">Enviar meu diagnóstico pelo WhatsApp ↗</button>
+  <button type="button" id="whats" disabled>Enviar meu diagnóstico pelo WhatsApp ↗</button>
   <p class="hint" style="margin:14px 0"><a href="/solucoes/">Entenda o escopo e o investimento da implantação comercial</a></p>
   <button type="button" id="copy" class="secondary">Copiar resumo do diagnóstico</button><p class="hint" id="feedback" role="status" aria-live="polite"></p>
-  <p class="hint">*Preço ilustrativo para avaliar viabilidade. Valores do cliente, impostos, custo de aquisição e capacidade operacional precisam ser confirmados. Os dados são processados apenas neste navegador; ao clicar em WhatsApp você escolhe enviar o resumo.</p>
+  <noscript><p class="warning">Ative o JavaScript para atualizar a simulação e copiar ou enviar o resumo. Os valores exibidos são exemplos.</p></noscript>
+  <p class="hint">*Setup de R$ 1.497 e suporte opcional de R$ 197/mês, usados como hipótese de viabilidade. Valores do cliente, impostos, custo de aquisição e capacidade operacional precisam ser confirmados. Os dados são processados apenas neste navegador; ao clicar em WhatsApp você escolhe enviar o resumo.</p>
 </section>
 </div>
 <section class="steps" aria-label="Método de implantação">
@@ -107,61 +118,130 @@ main .hero summary{cursor:pointer;min-height:44px;line-height:1.5;font-weight:60
 </main>
 <footer><div class="wrap">© 2026 Vértice Labs • Diagnóstico informativo, não promessa de faturamento. Métricas opcionais apenas com consentimento. <a href="/politica-de-privacidade/">Privacidade</a>. <a href="/">Ver outros módulos</a>.</div></footer>
 <script src="/assets/revenue-campaign.js"></script>
-<script>
+<script id="raio-x-calculo">
+(function(){
+'use strict';
+var SETUP=1497, SUPPORT=197;
+var limits={leads:1000000,missed:100,recovery:100,close:100,ticket:10000000,margin:100,ads:10000000};
+function calculate(input){
+  if(!input || Object.keys(limits).some(function(key){
+    return !Number.isFinite(input[key]) || input[key]<0 || input[key]>limits[key] ||
+      (key==='leads' ? !Number.isInteger(input[key]) : Math.round(input[key]*100)/100!==input[key]);
+  })) return null;
+  var lost=input.leads*input.missed/100;
+  var recovered=lost*input.recovery/100;
+  var sales=recovered*input.close/100;
+  // Cents and basis points keep exact break-even boundaries stable.
+  var unitNumerator=Math.round(input.ticket*100)*Math.round(input.margin*100);
+  var perSale=unitNumerator/1000000;
+  var contribution=sales*perSale;
+  function breakEven(cost){return unitNumerator>0?Math.ceil(cost*1000000/unitNumerator):null;}
+  var score=(input.source==='yes'?35:0)+(input.stage==='yes'?35:0)+(input.follow==='yes'?30:0);
+  return {
+    lost:lost,recovered:recovered,sales:sales,contribution:contribution,score:score,
+    setupBreakEven:breakEven(SETUP),supportBreakEven:breakEven(SETUP+SUPPORT),
+    mediaPerLead:input.leads>0?input.ads/input.leads:null,
+    coversFirstMonth:contribution>=SETUP+SUPPORT-Number.EPSILON*(SETUP+SUPPORT)*8
+  };
+}
+window.RaioXCalculo=Object.freeze({calculate:calculate,limits:Object.freeze(limits)});
+})();
+</script>
+<script id="raio-x-interface">
 (function(){
 'use strict';
 var WA='5541997857043';
-var ids=['leads','missed','close','ticket','margin','ads','source','stage','follow'];
-var fmt=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
-var dec=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
+var calc=window.RaioXCalculo;
+var numeric=Object.keys(calc.limits);
+var ids=numeric.concat(['source','stage','follow']);
+var money=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:0,maximumFractionDigits:2});
+var decimal=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2});
+var labels={leads:'leads recebidos',missed:'sem resposta ou perdidos',recovery:'recuperação',close:'conversão',ticket:'ticket médio',margin:'margem',ads:'investimento em anúncios'};
+function count(value){return value>0&&value<0.005?'< 0,01':decimal.format(value);}
+function currency(value){return value>0&&value<0.005?'< R$ 0,01':money.format(value);}
 var last='';
 function el(id){return document.getElementById(id);}
-function number(id,upper){var raw=Number(el(id).value);return Number.isFinite(raw)?Math.max(0,Math.min(upper,raw)):0;}
-function msgField(name,value){return name+': '+value;}
+function salesCount(value){return value===null?'Indefinido':decimal.format(value)+(value===1?' venda':' vendas');}
 function update(){
- var leads=Math.floor(number('leads',1000000)), missed=number('missed',100), rate=number('close',100),ticket=number('ticket',10000000),margin=number('margin',100),ads=number('ads',10000000);
- var lost=leads*missed/100, sales=lost*rate/100,contribution=sales*ticket*margin/100;
- var score=(el('source').value==='yes'?35:0)+(el('stage').value==='yes'?35:0)+(el('follow').value==='yes'?30:0);
- var perSale=ticket*margin/100,breakeven=perSale>0?Math.ceil((1497+197)/perSale):null;
- el('potential').textContent=fmt.format(contribution);
- el('potential-mobile').textContent=fmt.format(contribution);
- el('unanswered').textContent=dec.format(lost);
- el('sales').textContent=dec.format(sales);
- el('score').textContent=score+'/100';
- el('breakeven').textContent=breakeven===null?'—':dec.format(breakeven)+' vendas';
- var todo=[];
- if(el('source').value!=='yes')todo.push('identificar origem por campanha');
- if(el('stage').value!=='yes')todo.push('registrar etapas do funil');
- if(el('follow').value!=='yes')todo.push('definir responsável e prazo de retorno');
- el('advice').textContent=todo.length?'Prioridade: '+todo.join('; ')+'.':'Processo básico declarado. Próximo passo: conferir dados reais de campanhas e vendas.';
- var condition=contribution>=1694&&score<100&&leads>=30;
- el('fit').textContent=condition?'Existe potencial matemático para uma implantação; valide recuperação real, custos e qualidade dos dados antes de contratar.':'Os números atuais não justificam automaticamente contratar. Corrija o processo sem custo e valide o ganho primeiro.';
- var tags=window.vlRevenueCampaign?.(location.search);
- var origin=tags?Object.values(tags).join(' / '):'não informada';
- last=[
- '*RAIO-X DE VENDAS | VÉRTICE LABS*',
- msgField('Leads/mês',String(leads)),
- msgField('Leads sem resposta (%)',dec.format(missed)+'%'),
- msgField('Conversão assumida',dec.format(rate)+'%'),
- msgField('Ticket médio',fmt.format(ticket)),
- msgField('Margem de contribuição',dec.format(margin)+'%'),
- msgField('Mídia mensal',fmt.format(ads)),
- msgField('Oportunidades não atendidas',dec.format(lost)),
- msgField('Vendas potenciais',dec.format(sales)),
- msgField('Contribuição potencial',fmt.format(contribution)+'/mês'),
- msgField('Checklist de processo',score+'/100'),
- msgField('Origem da visita',origin),
- 'IMPORTANTE: simulação hipotética, não vendas observadas.',
- 'Quero avaliar se vale implantar um processo de recuperação de leads.'
- ].join('\n');
- el('feedback').textContent='';
+  var input={},invalid=[];
+  numeric.forEach(function(id){
+    var field=el(id),raw=field.value.trim(),value=Number(raw);
+    var valid=raw!=='' && Number.isFinite(value) && value>=0 && value<=calc.limits[id] &&
+      (id!=='leads'||Number.isInteger(value)) && (!field.validity || field.validity.valid);
+    field.setAttribute('aria-invalid',String(!valid));
+    if(!valid)invalid.push(id);
+    input[id]=value;
+  });
+  ['source','stage','follow'].forEach(function(id){input[id]=el(id).value;});
+  var result=invalid.length?null:calc.calculate(input);
+  el('validation').hidden=!!result;
+  if(result)el('validation').textContent='';
+  if(invalid.length)el('validation').textContent='Confira '+invalid.map(function(id){return labels[id];}).join(', ')+'. Use valores dentro dos limites indicados.';
+  el('whats').disabled=el('copy').disabled=!result;
+  el('feedback').textContent='';
+  if(!result){
+    last='';
+    ['potential','potential-mobile','unanswered','recovered','sales','score','breakeven','media-per-lead'].forEach(function(id){el(id).textContent='—';});
+    el('setup-breakdown').textContent='Corrija os valores para calcular.';
+    el('advice').textContent='Preencha todos os campos numéricos com valores dentro dos limites.';
+    el('fit').textContent='A projeção está indisponível enquanto houver valores inválidos.';
+    return;
+  }
+  el('potential').textContent=currency(result.contribution);
+  el('potential-mobile').textContent=currency(result.contribution);
+  el('unanswered').textContent=count(result.lost);
+  el('recovered').textContent=count(result.recovered);
+  el('sales').textContent=count(result.sales);
+  el('score').textContent=result.score+'/100';
+  el('breakeven').textContent=salesCount(result.supportBreakEven);
+  el('setup-breakdown').textContent=result.setupBreakEven===null?'Sem margem por venda, não há equilíbrio.':'Sem suporte, '+salesCount(result.setupBreakEven)+' para cobrir o setup.';
+  el('media-per-lead').textContent=result.mediaPerLead===null?'—':currency(result.mediaPerLead);
+  var todo=[];
+  if(input.source!=='yes')todo.push('identificar origem por campanha');
+  if(input.stage!=='yes')todo.push('registrar etapas do funil');
+  if(input.follow!=='yes')todo.push('definir responsável e prazo de retorno');
+  el('advice').textContent=todo.length?'Prioridade: '+todo.join(', ')+'.':'Processo básico declarado. Confira dados reais de campanhas e vendas.';
+  el('fit').textContent=result.coversFirstMonth
+    ?'A margem hipotética cobre o setup e um mês de suporte. Valide recuperação, custos e capacidade antes de contratar.'
+    :'A margem hipotética não cobre o setup e um mês de suporte. Valide as premissas e o processo antes de contratar.';
+  var tags=window.vlRevenueCampaign?.(location.search);
+  var origin=tags?Object.values(tags).join(' / '):'não informada';
+  last=[
+    '*RAIO-X DE VENDAS | VÉRTICE LABS*',
+    'Leads/mês: '+decimal.format(input.leads),
+    'Sem resposta ou perdidos: '+decimal.format(input.missed)+'%',
+    'Recuperação assumida: '+decimal.format(input.recovery)+'%',
+    'Conversão dos recuperados: '+decimal.format(input.close)+'%',
+    'Ticket médio: '+money.format(input.ticket),
+    'Margem de contribuição: '+decimal.format(input.margin)+'%',
+    'Mídia mensal: '+money.format(input.ads),
+    'Contatos sem resposta ou perdidos: '+count(result.lost),
+    'Contatos recuperados: '+count(result.recovered),
+    'Vendas potenciais: '+count(result.sales),
+    'Contribuição potencial: '+currency(result.contribution)+'/mês',
+    'Origem registrada: '+(input.source==='yes'?'sim':'não'),
+    'Funil atualizado: '+(input.stage==='yes'?'sim':'não'),
+    'Retorno com responsável e prazo: '+(input.follow==='yes'?'sim':'não'),
+    'Checklist de processo: '+result.score+'/100',
+    'Equilíbrio com suporte no 1º mês: '+salesCount(result.supportBreakEven),
+    'Equilíbrio apenas com setup: '+salesCount(result.setupBreakEven),
+    'Origem da visita: '+origin,
+    'IMPORTANTE: simulação hipotética, não vendas observadas.',
+    'Quero avaliar se vale implantar um processo de recuperação de leads.'
+  ].join('\n');
 }
 ids.forEach(function(id){el(id).addEventListener('input',update);el(id).addEventListener('change',update);});
-el('whats').addEventListener('click',function(){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(last),'_blank','noopener,noreferrer');});
-el('copy').addEventListener('click',function(){
- if(!navigator.clipboard||!window.isSecureContext){el('feedback').textContent='Cópia automática indisponível neste navegador. Use o botão WhatsApp.';return;}
- navigator.clipboard.writeText(last).then(function(){el('feedback').textContent='Diagnóstico copiado.';},function(){el('feedback').textContent='Permissão de cópia negada pelo navegador.';});
+el('whats').addEventListener('click',function(){
+  update();
+  if(last)window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(last),'_blank','noopener,noreferrer');
 });
+el('copy').addEventListener('click',function(){
+  update();
+  if(!last)return;
+  if(!navigator.clipboard||!window.isSecureContext){el('feedback').textContent='Cópia automática indisponível neste navegador. Use o botão WhatsApp.';return;}
+  navigator.clipboard.writeText(last).then(function(){el('feedback').textContent='Diagnóstico copiado.';},function(){el('feedback').textContent='Permissão de cópia negada pelo navegador.';});
+});
+window.addEventListener('pageshow',update);
 update();
 })();
 </script>
