@@ -1,0 +1,127 @@
+* { box-sizing: border-box }
+body {
+  --ink: var(--vl-color-text);
+  --muted: var(--vl-color-muted);
+  --paper: var(--vl-color-ground);
+  --tint: var(--vl-color-surface);
+  --purple: var(--vl-color-accent);
+  --rule: color-mix(in srgb, var(--vl-color-line) 40%, var(--paper));
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.5 var(--vl-font-sans);
+}
+.wrap { width: min(1160px, 90%); margin-inline: auto }
+h1, h2, h3, p { margin: 0 }
+h1, h2 { font-family: var(--vl-font-display); font-weight: 400; letter-spacing: -.032em; line-height: 1.03 }
+h2 { font-size: clamp(36px, 4.2vw, 54px) }
+p { color: var(--muted) }
+a, button { color: var(--purple); font-weight: 600; text-underline-offset: 4px }
+a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none }
+a:hover, button:hover { text-decoration: underline }
+a:active, button:active { color: var(--ink) }
+:focus-visible { outline: 3px solid var(--vl-color-focus); outline-offset: 4px }
+.skip { position: absolute; top: 8px; left: -100vw; padding: 8px 16px; background: var(--paper); z-index: 2 }
+.skip:focus { left: 12px }
+header, .card, details, .reading a { border-bottom: 1px solid var(--rule) }
+nav, .links, .sheet-head, .section-head, footer .wrap {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 24px;
+}
+nav { padding-block: 16px }
+.brand { font-size: 24px; letter-spacing: -.055em; color: var(--ink); font-weight: 700 }
+.brand:hover { text-decoration: none }
+.brand span, .brand svg, h1 span { color: var(--purple) }
+.brand svg { margin-right: 9px }
+.links a { color: var(--ink); font-size: 15px }
+.hero, .learn, .faq { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 94px) }
+.hero { padding-block: clamp(40px, 5.5vw, 80px); align-items: center }
+h1 { font-size: clamp(57px, 6.5vw, 88px); line-height: .98; text-wrap: balance }
+.intro > p:first-of-type { margin-block: 24px; font-size: clamp(17px, 1.5vw, 20px); max-width: 44ch }
+.cta {
+  display: inline-flex; justify-content: center; text-align: center; gap: 12px; padding: 14px 20px;
+  background: var(--purple); color: var(--vl-color-on-accent); border-radius: var(--vl-radius-control);
+}
+.cta:hover, .cta:active { background: var(--ink); text-decoration: none; color: var(--vl-color-on-accent) }
+.note, #periodo, footer .wrap, footer .links a { font-size: 14px }
+.note { margin-top: 8px }
+.sheet { background: var(--tint); padding: clamp(20px, 2.6vw, 36px); border-radius: var(--vl-radius-panel) }
+.sheet-head h2 { font: 650 clamp(20px, 1.7vw, 25px)/1.15 var(--vl-font-sans); letter-spacing: -.04em }
+.sheet-head { gap: 0 8px }
+button { min-height: 44px; border: 0; background: transparent; padding: 0; font: 500 13px/1.35 var(--vl-font-mono); cursor: pointer }
+#periodo { margin-top: 4px; max-width: 38ch; min-height: 3em }
+.work { display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; gap: clamp(12px, 2vw, 24px); margin-block: 24px }
+.gauge { display: grid; place-items: center; container-type: inline-size; color: var(--purple) }
+.gauge svg, .gauge > div { grid-area: 1 / 1 }
+.gauge svg { width: 100%; height: auto }
+.gauge > div { text-align: center; color: var(--ink) }
+.gauge strong { display: block; font: 400 min(36cqw, calc(104cqw / var(--digits, 1)))/.95 var(--vl-font-display); font-variant-numeric: tabular-nums }
+.gauge span { font: 500 clamp(11px, 6.3cqw, 16px)/1.25 var(--vl-font-sans); letter-spacing: -.025em }
+.fields { min-width: 0 }
+label { display: block; font-size: 14px; font-weight: 600 }
+input {
+  display: block; width: 100%; padding: 7px 10px; min-height: 46px; border: 1px solid var(--vl-color-line);
+  border-radius: var(--vl-radius-control); font: 500 21px/1.3 var(--vl-font-mono); background: var(--paper); color: var(--ink);
+}
+input[readonly] { background: transparent; border-color: transparent }
+input[aria-invalid=true] { border: 2px solid var(--vl-color-error) }
+input + label { margin-top: 14px }
+#resultado { font-weight: 650; color: var(--ink); border-top: 1px solid var(--rule); padding-top: 18px; font-variant-numeric: tabular-nums }
+#resultado.error { color: var(--vl-color-error) }
+.next { gap: 10px; margin-top: 8px; font-size: 16px }
+.block { padding-block: clamp(36px, 5vw, 60px) }
+#servicos, .learn, .faq, footer { border-top: 1px solid var(--rule) }
+.section-head { margin-bottom: 24px }
+.card { display: grid; grid-template-columns: 1.1fr 1.8fr 1fr; gap: 28px; align-items: center; padding: 22px 0 }
+.card:first-of-type { border-top: 1px solid var(--rule) }
+.card:last-of-type { border: 0; padding-bottom: 0 }
+.card h3 { font-size: clamp(21px, 2vw, 26px); letter-spacing: -.04em; line-height: 1.15 }
+.card a { justify-self: end }
+.learn p { margin-block: 16px; max-width: 40ch }
+.reading a { width: 100%; padding-block: 15px; color: var(--ink) }
+details { padding-block: 4px }
+summary { padding: 12px 0; font-weight: 600; cursor: pointer }
+summary::marker { color: var(--purple) }
+summary:hover { color: var(--purple) }
+details p { padding: 4px 0 14px }
+details p a { display: inline; text-decoration: underline }
+footer { padding: 24px 0; background: var(--tint) }
+@media (max-width: 920px) {
+  .hero { gap: 28px }
+  .work { grid-template-columns: 1.2fr 1fr }
+  .card { gap: 18px }
+  .card a { font-size: 15px }
+}
+@media (max-width: 800px) {
+  .hero, .learn, .faq { grid-template-columns: minmax(0,1fr); gap: 24px }
+  .hero { padding-block: 32px }
+  .sheet { padding: 24px }
+  .work { max-width: 440px; margin-inline: auto; grid-template-columns: 1.45fr 1fr }
+  h1 { font-size: clamp(40px, 10.2vw, 68px); max-width: 17ch; text-wrap: pretty }
+  .card { grid-template-columns: 1fr; gap: 8px; padding-block: 20px }
+  .card a { justify-self: start; font-size: 16px }
+  .section-head { margin-bottom: 12px }
+  nav { padding-block: 8px }
+  .links { gap: 0 16px }
+}
+@media (max-width: 540px) {
+  nav { gap: 0 }
+  nav .links { width: 100%; gap: 0 6px }
+  .links a { font-size: clamp(12px, 3.3vw, 15px) }
+  .intro > p:first-of-type { margin-block: 16px }
+  .cta { width: 100%; font-size: 16px; padding-inline: 8px; gap: 6px }
+  .sheet { padding: 16px }
+  .work { grid-template-columns: minmax(0,1.3fr) minmax(106px,1fr); gap: 10px; margin-block: 14px }
+  .fields input { font-size: 18px; padding-inline: 6px }
+  label, button { font-size: 13px }
+  .sheet-head h2 { font-size: 19px }
+  .note { font-size: 13px }
+  footer .links { gap: 0 12px }
+}
+@media (max-width: 370px) {
+  .hero { padding-top: 20px }
+  .cta { font-size: 15px }
+  .intro > p:first-of-type { font-size: 16px }
+  .sheet { padding: 14px }
+  .sheet-head h2 { max-width: 14ch; font-size: 18px }
+  .sheet-head button { font-size: 12px }
+}

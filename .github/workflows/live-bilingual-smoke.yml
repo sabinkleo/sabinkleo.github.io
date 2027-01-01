@@ -31,6 +31,7 @@ jobs:
           python3 - <<'PYTHON'
           from concurrent.futures import ThreadPoolExecutor
           from hashlib import sha256
+          from pathlib import Path
           from html.parser import HTMLParser
           from urllib.error import HTTPError, URLError
           from urllib.request import build_opener, HTTPRedirectHandler, Request
@@ -46,7 +47,7 @@ jobs:
           MODE = os.environ.get("RELEASE_MODE", "public")
           if MODE not in ("public", "maintenance"):
               raise SystemExit("Invalid release mode")
-          PUBLIC_ROBOTS = b"User-agent: *\nDisallow: /\nAllow: /$\nAllow: /solucoes/\nAllow: /raio-x-vendas/\nAllow: /observatorio/\nAllow: /academy/\nAllow: /assets/site-shell.css\nAllow: /assets/vl-tokens.css\nAllow: /assets/fonts.css\nAllow: /assets/fonts/\nAllow: /assets/revenue-campaign.js\nAllow: /assets/revenue-pilot.js\n"
+          PUBLIC_ROBOTS = b'User-agent: *\nDisallow: /\nAllow: /$\nAllow: /solucoes/\nAllow: /raio-x-vendas/\nAllow: /observatorio/\nAllow: /academy/\nAllow: /assets/site-shell.css\nAllow: /assets/vl-tokens.css\nAllow: /assets/fonts.css\nAllow: /assets/fonts/\nAllow: /assets/revenue-campaign.js\nAllow: /assets/revenue-pilot.js\nAllow: /assets/vitrine.css\nAllow: /assets/retornos.js\nAllow: /sitemap.xml$\nAllow: /llms.txt$\nAllow: /dados-publicos.json$\nSitemap: https://verticelabs.me/sitemap.xml\n'
           CASES = [
               ("/", 200, "home" if MODE == "public" else "Site em manutenção"),
               ("/404.html", 200, "Página não encontrada"),
@@ -57,7 +58,8 @@ jobs:
           ]
 
           if MODE == "public":
-              CASES.append(("/observatorio/sitemap.xml", 200, "sitemap"))
+              CASES.extend([("/observatorio/sitemap.xml", 200, "sitemap"),
+                            ("/sitemap.xml", 200, "public-sitemap")])
 
           class NoRedirect(HTTPRedirectHandler):
               def redirect_request(self, *args): return None
@@ -85,13 +87,18 @@ jobs:
               if kind in (LINUX, POSITIVO): return sha256(body).hexdigest() == kind
               if kind == "robots":
                   return body == (PUBLIC_ROBOTS if MODE == "public" else b"User-agent: *\nDisallow: /\n")
-              if kind == "sitemap":
+              if kind in ("sitemap", "public-sitemap"):
                   if b"<!DOCTYPE" in body.upper(): return False
                   try: root = ET.fromstring(body)
                   except (ET.ParseError, ValueError, LookupError): return False
                   ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
                   base = ORIGIN + "/observatorio/"
                   urls = [node.findtext(ns + "loc") or "" for node in root.findall(ns + "url")]
+                  if kind == "public-sitemap":
+                      core = {ORIGIN + path for path in ("/", "/solucoes/", "/raio-x-vendas/", "/academy/", "/observatorio/")}
+                      return (root.tag == ns + "urlset" and core.issubset(urls)
+                              and len(set(urls)) == len(urls)
+                              and all(u in core or u.startswith((ORIGIN + "/academy/", base)) for u in urls))
                   return root.tag == ns + "urlset" and base in urls and all(u.startswith(base) for u in urls)
               page = Page(); page.feed(body.decode("utf-8"))
               if kind == "home":
@@ -111,7 +118,7 @@ jobs:
                           response = build_opener(NoRedirect()).open(Request(ORIGIN + path), timeout=7)
                       except HTTPError as exc: response = exc
                       with response:
-                          limit = 262144 if kind == "sitemap" else 8192
+                          limit = 262144 if kind in ("sitemap", "public-sitemap") else (16384 if kind == "home" else 8192)
                           actual = response.getcode(); body = response.read(limit + 1)
                       if actual in (502, 503, 504) and not attempt:
                           time.sleep(1); continue
