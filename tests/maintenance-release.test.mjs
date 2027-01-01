@@ -37,6 +37,7 @@ test('public artifact contains only storefront, services, Academy, simulator, ed
   assert.equal(home,enrich('/',await readFile(new URL('releases/home/index.html',root),'utf8')));
   const landing=await readFile(join(out,'solucoes/index.html'),'utf8');
   assert.notEqual(landing,home);
+  assert.match(home,/<a href="\/dados-publicos\.json">Dados públicos<\/a>/);
   assert.equal((landing.match(/class="service-visual"/g)||[]).length,3);
   assert.equal((landing.match(/<figcaption>Ilustração gerada por IA<\/figcaption>/g)||[]).length,3);
   assert.doesNotMatch(home,/illustration\.webp/);
@@ -120,7 +121,7 @@ test('every listed URL is public, indexable and consistent across the generated 
   const catalog = JSON.parse(await read('dados-publicos.json'));
   const links = await read('llms.txt');
   const robots = await read('robots.txt');
-  assert.deepEqual(robots, await readFile(new URL('robots.txt',root), 'utf8'));
+  assert.deepEqual(robots, await readFile(new URL('releases/home/robots.txt',root), 'utf8'));
   assert.match(robots, /^Sitemap: https:\/\/verticelabs\.me\/sitemap\.xml$/m);
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort(), expected);
   assert.deepEqual(catalog.pages.map(page => page.url).sort(), expected);

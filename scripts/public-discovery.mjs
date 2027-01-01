@@ -69,6 +69,9 @@ function graphFor(path, { url, title, description }) {
 // is data, never an exemption for external requests or scripts.
 export function enrich(path, html) {
   const page = describe(path, html);
+  if (path === '/') {
+    html = html.replace('<!-- public-catalog -->', '<a href="/dados-publicos.json">Dados públicos</a>');
+  }
   if (!html.includes('</head>')) throw Error('Missing head at ' + path);
   if (html.includes('application/ld+json') || html.includes('property="og:image"')) {
     throw Error('Review existing structured markup at ' + path);

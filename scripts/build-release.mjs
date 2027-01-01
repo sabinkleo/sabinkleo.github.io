@@ -138,7 +138,7 @@ const {sitemap,json,markdown}=discovery(pages);
 await put('sitemap.xml',sitemap);
 await put('dados-publicos.json',json);
 await put('llms.txt',markdown);
-await copy('robots.txt');
+await copy('releases/home/robots.txt','robots.txt');
 // Existing access shortcuts are copied exactly and never advertised in storefront.
 for (const [route,source] of [['Linux','Linux/index.html'],['linux','Linux/index.html'],['positivo','public/positivo/index.html']]) await copy(source,route+'/index.html');
 for (const asset of assets) await copy(asset);

@@ -122,4 +122,6 @@ footer { padding: 24px 0; background: var(--tint) }
   .cta { font-size: 15px }
   .intro > p:first-of-type { font-size: 16px }
   .sheet { padding: 14px }
+  .sheet-head h2 { max-width: 14ch; font-size: 18px }
+  .sheet-head button { font-size: 12px }
 }
