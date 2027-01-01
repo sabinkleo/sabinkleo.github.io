@@ -20,6 +20,16 @@ python -m http.server 8000 --bind 127.0.0.1 --directory _preview_publico
 
 **Portfólio em desenvolvimento:** `npm ci`, `npm run build`, `npm run preview`. Abra `/pt/` para escolher uma das três bancadas: desenhar a placa no CAD, conferir um estoque ou simular a resposta da esfera. O resultado fica em `dist/`; não o use no lugar do artefato mínimo sem revisar a política de publicação.
 
+## Busca, agentes e atendimento na vitrine
+
+A versão mínima inclui a calculadora de pedidos sem resposta na página inicial. Para testar, altere 24 recebidos e 17 respondidos para 20 e 18. O resultado passa de sete para dois. Os totais ficam na página e não entram no link de contato. O exemplo permanece legível sem JavaScript.
+
+- O gerador confere a URL canônica e monta `/sitemap.xml`, `/dados-publicos.json` e `/llms.txt` a partir da mesma lista pública. O arquivo de texto é um índice auxiliar. A descoberta pelos buscadores usa o HTML e o sitemap. O RSS editorial continua em `/observatorio/feed.xml`.
+- O JSON público traz versão, idioma, site e uma lista de páginas com URL, título e descrição. É somente leitura. Nenhum caminho de acesso, CRM ou pasta de desenvolvimento integra a lista.
+- Navegadores com [WebMCP](https://developer.chrome.com/docs/ai/webmcp/imperative-api) podem apresentar a ferramenta local `calcular_pedidos_sem_resposta`. Ela recebe apenas dois inteiros entre 0 e 999999, `recebidos` e `respondidos`, e devolve `pendentes` e `fracaoPendente` (nula com zero recebidos). Não acessa os campos do usuário, não envia mensagens e não inicia compras. A disponibilidade depende do navegador.
+- A regra geral em `robots.txt` permite as rotas públicas de pesquisa, com os mesmos limites para os rastreadores. Restrições de rastreamento não substituem controle de acesso. Verifique o artefato antes de publicar.
+- Ao incluir uma rota, atualize a lista de publicação, o teste de inventário e o contrato do monitor de produção. Execute os testes da versão mínima acima e, com Playwright instalado, `node tests/editorial-release-smoke.mjs`.
+
 ## Rotas no código-fonte (prévia local; não são um índice de produção)
 
 - `/` and `/pt/` — English and Portuguese workbenches. See [routes and checks](docs/handoff/bench.md).

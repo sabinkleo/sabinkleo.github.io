@@ -1,3 +1,4 @@
+import { describe, enrich, discovery } from './public-discovery.mjs';
 import { allowedEditorialQuery } from './editorial-source-query.mjs';
 // Explicit public release: public homepage, services, Academy, local diagnostic, reviewed editorial archive; no full Astro dist.
 import { mkdir, copyFile, readFile, writeFile } from 'node:fs/promises';
@@ -55,6 +56,7 @@ function verifyPage(html, files, anchors, canonicalRoot=false) {
   }
 }
 const assets = [
+  'assets/vitrine.css', 'assets/retornos.js',
   'assets/vl-tokens.css','assets/fonts.css','assets/site-shell.css',
   'assets/fonts/instrument-serif-latin-400-normal.woff2',
   'assets/fonts/space-grotesk-latin-wght-normal.woff2',
@@ -71,6 +73,8 @@ const academyAssets=['academy/assets/public.css','academy/assets/tools.mjs','aca
 const routes=new Set(['/','/solucoes/','/raio-x-vendas/','/observatorio/',...academyPages.map(path=>'/'+path.replace(/index\.html$/,''))]);
 const home=await readFile(join(root,'releases/home/index.html'),'utf8');
 const files=new Set([...assets,...academyAssets].map(x=>'/'+x));
+files.add('/observatorio/feed.xml');
+files.add('/dados-publicos.json');
 verifyPage(home,files,routes,true);
 for (const [,fragment] of home.matchAll(/href="\/solucoes\/#([^"]+)"/g)) {
   if (!landing.includes('id="'+fragment+'"')) throw Error('Missing service target: '+fragment);
@@ -82,7 +86,7 @@ const values={title:'Página não encontrada',eyebrow:'ERRO 404',description:'Es
 const missing=template.replace(/{{(title|eyebrow|description|action)}}/g,(_,key)=>values[key]);
 // Output must be new: an obsolete artifact can expose old content.
 await mkdir(dest,{recursive:false});
-await put('index.html',home);
+await put('index.html',enrich('/',home));
 const academySources=new Set(['support.google.com','business-auth.facebook.com','about.ads.microsoft.com','adstransparency.google.com','www.facebook.com','whatsappbusiness.com','developers.google.com','www.w3.org','secure.facebook.com','business.facebook.com','developers.facebook.com','training.marketing.linkedin.com','blog.google','advertising.amazon.com','business.linkedin.com','ads.tiktok.com']);
 for (const file of academyPages) {
   const source=await readFile(join(root,file),'utf8');
@@ -99,11 +103,11 @@ for (const file of academyPages) {
       if(target.protocol!=='https:'||attr==='src'||!academySources.has(target.hostname)||target.username||target.password||[...target.searchParams.keys()].some(key=>/token|key|secret|auth|email/i.test(key)))throw Error('Unexpected academy reference: '+url);
     }
   }
-  await put(file,source);
+  await put(file,enrich('/'+file.replace(/index\.html$/,''),source));
 }
 for (const file of academyAssets) await copy(file);
-await put('solucoes/index.html',landing);
-await put('raio-x-vendas/index.html',simulator);
+await put('solucoes/index.html',enrich('/solucoes/',landing));
+await put('raio-x-vendas/index.html',enrich('/raio-x-vendas/',simulator));
 await put('404.html',missing);
 // Publish only reviewed static editorial pages and their tightly scoped assets.
 // The repository's editorial queue, manifest, media packages and other routes stay excluded.
@@ -127,7 +131,14 @@ for (const file of editorialAssets) {
   } else await copy('observatorio/'+file);
 }
 await copy('CNAME');
-await put('robots.txt','User-agent: *\nDisallow: /\nAllow: /$\nAllow: /solucoes/\nAllow: /raio-x-vendas/\nAllow: /observatorio/\nAllow: /academy/\nAllow: /assets/site-shell.css\nAllow: /assets/vl-tokens.css\nAllow: /assets/fonts.css\nAllow: /assets/fonts/\nAllow: /assets/revenue-campaign.js\nAllow: /assets/revenue-pilot.js\n');
+const publicRoutes=[...routes,...articles.map(slug=>'/observatorio/'+slug+'/')];
+const pages=await Promise.all(publicRoutes.map(async path=>
+  describe(path,await readFile(join(dest,path.slice(1),'index.html'),'utf8'))));
+const {sitemap,json,markdown}=discovery(pages);
+await put('sitemap.xml',sitemap);
+await put('dados-publicos.json',json);
+await put('llms.txt',markdown);
+await copy('robots.txt');
 // Existing access shortcuts are copied exactly and never advertised in storefront.
 for (const [route,source] of [['Linux','Linux/index.html'],['linux','Linux/index.html'],['positivo','public/positivo/index.html']]) await copy(source,route+'/index.html');
 for (const asset of assets) await copy(asset);

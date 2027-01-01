@@ -66,3 +66,17 @@ Keep visible focus rings, keyboard operation, the white/lavender theme control, 
 - 2026-12-08: Switched the shared shell, controls and inspection sheet to white and purple on both locales. Retained an optional light lavender background.
 
 - 2026-12-12 — Introduced the dimensioned plate and localized tool guides.
+
+## Public storefront • 2027-01-01
+
+The Pages release starts at `releases/home/index.html`, separately from the Astro workbench. Local service owners need to see how one unanswered request becomes a follow-up. Keep the voice precise, approachable and practical. The visual reference is a working intake sheet with an editable count beside the headline. The primary action opens a voluntary conversation. A compact service directory and plain-language questions connect to the full terms.
+
+| Role | Implementation in the public release |
+| --- | --- |
+| Display / body / figures | Instrument Serif, Space Grotesk, IBM Plex Mono, self-hosted |
+| Reading scale | 14 / 17 / 21 / 26 / 33 / 41 px, approximately 1.25, with a fluid display heading |
+| Color | Existing white ground, lavender surface and violet accent tokens. Label each segment in words. |
+| Geometry | 4 px spacing unit, 2 px controls, 4 px sheet, flat rules without shadows |
+| Behavior | Static worked example until enhancement loads. Local whole numbers only, immediate text feedback, keyboard reset and no motion. |
+
+The count and text carry the result independently of the ring. Keep the contact link and example visible without JavaScript. Check the CTA at 320 × 568 and the full layout through desktop sizes. Preserve existing consent boundaries and keep customer data out of the page.
