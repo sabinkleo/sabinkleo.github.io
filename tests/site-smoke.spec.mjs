@@ -73,6 +73,63 @@ for (const route of routes) {
   });
 }
 
+test('N1 address training keeps alerts readable and exports both events at 360px', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.route('https://cdn.jsdelivr.net/npm/jsqr@*/**', route => route.abort());
+  const response = await page.goto(origin + '/n1/visao/?treino=endereco', { waitUntil: 'domcontentloaded' });
+  expect(response?.status()).toBe(200);
+
+  const result = page.locator('#result');
+  const comparison = page.locator('#compare');
+  const exportCsv = page.getByRole('button', { name: 'Exportar eventos CSV', exact: true });
+  const assertReadable = async stage => {
+    const ratios = await page.locator('#result, #compare').evaluateAll(nodes => {
+      const luminance = css => {
+        const rgb = /^rgb\(([\d.]+),\s*([\d.]+),\s*([\d.]+)\)$/.exec(css);
+        if (!rgb) throw Error('Expected an opaque RGB color, got ' + css);
+        const [r, g, b] = rgb.slice(1).map(channel => {
+          const c = Number(channel) / 255;
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      return nodes.map(node => {
+        const { color, backgroundColor } = getComputedStyle(node);
+        const [a, b] = [luminance(color), luminance(backgroundColor)];
+        return [node.id, (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)];
+      });
+    });
+    expect(ratios).toHaveLength(2);
+    for (const [id, ratio] of ratios) expect(ratio, '#' + id + ' at ' + stage).toBeGreaterThanOrEqual(4.5);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), stage).toBeLessThanOrEqual(360);
+  };
+
+  await expect(exportCsv).toBeDisabled();
+  await assertReadable('initial');
+  await page.getByRole('button', { name: 'Ler peça SKU-001', exact: true }).click();
+  await expect(result).toContainText('Peça selecionada: SKU-001');
+  await page.getByRole('button', { name: 'Ler prateleira A1', exact: true }).click();
+  await expect(result).toContainText('LOCAL CORRETO');
+  await expect(comparison).toContainText('Local lido: Prat. A1');
+  await expect(exportCsv).toBeDisabled();
+  await assertReadable('A1');
+  await page.getByRole('button', { name: 'Ler prateleira A2', exact: true }).click();
+  await expect(result).toContainText('FERRAMENTA NO LOCAL ERRADO');
+  await expect(comparison).toContainText('Local esperado: Prat. A1');
+  await expect(comparison).toContainText('Local lido: Prat. A2');
+  await expect(page.locator('#practice-result')).toContainText('Treino concluído');
+  await assertReadable('A2');
+  await expect(exportCsv).toBeEnabled();
+
+  const [download] = await Promise.all([page.waitForEvent('download'), exportCsv.press('Enter')]);
+  expect(download.suggestedFilename()).toBe('treino-endereco-n1.csv');
+  const rows = readFileSync(await download.path(), 'utf8').replace(/^\uFEFF/, '').trimEnd().split(/\r?\n/);
+  expect(rows).toHaveLength(3);
+  expect(rows[0]).toBe('"data_iso";"evento";"codigo";"detalhes"');
+  expect(rows[1]).toContain(';"LOCAL_OK";"SKU-001";"Posição confirmada: Prat. A1"');
+  expect(rows[2]).toContain(';"LOCAL_DIVERGENTE";"SKU-001";"Esperado: Prat. A1 | Lido: Prat. A2"');
+});
+
 test('Legacy global navigation is replaced while section navigation stays', async ({ page }) => {
   const opsec = await page.goto(origin + '/privacy/', { waitUntil:'domcontentloaded' });
   expect(opsec?.status()).toBe(200);
