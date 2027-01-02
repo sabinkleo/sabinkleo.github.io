@@ -96,6 +96,7 @@ node -e '
   const [previous, next, status] = process.argv.slice(1).map(require);
   assert.equal(next.ultima_abertura, Number(process.env.PAPER_TEST_NOW));
   assert.equal(next.intervalos, previous.intervalos + 1);
+  assert.deepEqual(Object.values(next.ultimas_fontes), ["kraken","kraken","kraken"]);
   assert.equal(next.contrato, previous.contrato);
   assert.deepEqual(next.estrategia, previous.estrategia);
   assert.deepEqual(next.trades.slice(0,previous.trades.length), previous.trades);

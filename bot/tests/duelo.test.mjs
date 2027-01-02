@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { configuracao } from '../lib/arquivos.mjs';
 import { backtest, estrategia, executar, serieDeAlvos, simular } from '../lib/motor.mjs';
 import { atualizarPaper } from '../lib/paper.mjs';
-import { coletor, CotacaoIndisponivel } from '../lib/mercado.mjs';
+import { coletor, cotacoesPaper, CotacaoIndisponivel } from '../lib/mercado.mjs';
 
 const {cfg:base,regras:padrao} = configuracao();
 const cfg = {...base,pares:['XUSDT'],inicio:0,saldo_inicial_usdt:100};
@@ -121,5 +121,25 @@ test('abertura inválida não altera a carteira anterior',() => {
     assert.throws(() => atualizarPaper(inicial,{XUSDT:serie.slice(0,6)},{XUSDT:abertura},
       6*cfg.passo,cfg,regras,'teste'),/abertura válida/);
     assert.deepEqual(inicial,copia);
+  }
+});
+
+test('lote incompleto na Kraken refaz todos os pares na Binance sem gravar dados parciais',async () => {
+  const h = 3600000, pares = ['XUSDT','YUSDT'];
+  const {dados,aberturas} = await cotacoesPaper({...cfg,pares,inicio:h},2*h,async url => {
+    const u = url.searchParams;
+    if (url.hostname === 'api.kraken.com') {
+      const par = u.get('pair');
+      const linhas = par === 'XUSDT' ? [[3600,1,2,1,2,1,9,5],[7200,2,3,1,3,2,7,4]] : [];
+      return Response.json({error:[],result:{[par]:linhas}});
+    }
+    assert.equal(url.hostname,'data-api.binance.vision');
+    const t = Number(u.get('startTime'));
+    return Response.json([[t,5,6,4,6,10,t+h-1]]);
+  });
+  for (const par of pares) {
+    assert.equal(dados[par].length,1);
+    assert.equal(dados[par][0].fonte,'binance');
+    assert.deepEqual(aberturas[par],{t:2*h,o:5,fonte:'binance'});
   }
 });

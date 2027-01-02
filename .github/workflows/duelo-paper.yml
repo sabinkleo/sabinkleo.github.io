@@ -4,7 +4,13 @@ on:
     - cron: '17 * * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/duelo-paper.yml']
+    paths:
+      - '.github/workflows/duelo-paper.yml'
+      - 'bot/lib/mercado.mjs'
+      - 'bot/lib/fontes-spot.mjs'
+      - 'bot/paper-runtime.*'
+      - 'bot/cli.mjs'
+      - 'bot/config.yaml'
   workflow_dispatch:
 
 permissions: {}
@@ -30,5 +36,5 @@ jobs:
           cache: npm
           cache-dependency-path: bot/package-lock.json
       - run: npm ci --prefix bot --ignore-scripts --no-audit --no-fund
-      - name: Atualizar os dois livros
+      - name: Validar o lote spot e atualizar os dois livros
         run: bash bot/measure-paper-run.sh bash bot/paper-runtime.sh

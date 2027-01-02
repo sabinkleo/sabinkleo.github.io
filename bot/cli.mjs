@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import lockfile from 'proper-lockfile';
 import { configuracao, gravar, gravarJson, lerJson, raiz } from './lib/arquivos.mjs';
-import { coletor, CotacaoIndisponivel } from './lib/mercado.mjs';
+import { coletor, cotacoesPaper, CotacaoIndisponivel } from './lib/mercado.mjs';
 import { backtest, iso } from './lib/motor.mjs';
 import { assinatura, atualizarPaper, painelPaper } from './lib/paper.mjs';
 import { csvPaper, verificarEstado } from './lib/paper-checkpoint.mjs';
@@ -28,7 +28,6 @@ function publicarStatus(estado, situacao, parBloqueado = null) {
 async function rodar(modo) {
   if (!['backtest','paper'].includes(modo)) throw Error('Use npm run backtest ou npm run paper na pasta bot.');
   const {cfg,regras} = configuracao(), contrato = assinatura(cfg,regras);
-  const mercado = coletor(cfg);
   const aberturaAtual = Math.floor(Date.now()/cfg.passo)*cfg.passo;
   const fim = modo === 'backtest' && cfg.fim_utc
     ? Math.min(aberturaAtual,Math.floor(Date.parse(cfg.fim_utc)/cfg.passo)*cfg.passo) : aberturaAtual;
@@ -50,9 +49,9 @@ async function rodar(modo) {
     console.log('Abertura já processada em '+iso(aberturaAtual));
     return;
   }
-  const dados = {};
-  for (const p of cfg.pares) dados[p] = await mercado.historico(p,fim);
   if (modo === 'backtest') {
+    const mercado = coletor(cfg), dados = {};
+    for (const p of cfg.pares) dados[p] = await mercado.historico(p,fim);
     const r = {...backtest(dados,cfg,regras),contrato};
     const linhas = ['amostra,instante_utc,bot_usdt,hold_usdt'];
     for (const fase of ['treino','teste']) for (const v of r[fase].curva) linhas.push([fase,iso(v.t),v.bot,v.hold].join(','));
@@ -62,9 +61,9 @@ async function rodar(modo) {
     console.log(r.veredito);
     return;
   }
-  const aberturas = {};
-  for (const p of cfg.pares) aberturas[p] = await mercado.abertura(p,aberturaAtual);
+  const {dados,aberturas,salvar} = await cotacoesPaper(cfg,aberturaAtual);
   const estado = atualizarPaper(anterior,dados,aberturas,aberturaAtual,cfg,regraPaper,contrato);
+  salvar();
   gravarJson(arquivoEstado,estado);
   publicarPaper(estado,cfg);
   publicarStatus(estado,'atualizado');

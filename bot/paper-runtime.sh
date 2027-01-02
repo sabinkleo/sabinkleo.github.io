@@ -52,7 +52,7 @@ fi
 # Só agrupar um incidente já registrado depois de publicar o status com sucesso.
 if [[ "$codigo" == 75 && "$diagnostico" == bybit-403-repetido &&
       ( "${GITHUB_EVENT_NAME:-}" == schedule || "${GITHUB_EVENT_NAME:-}" == push ) ]]; then
-  aviso='Bybit continua recusando as duas consultas (HTTP 403). Simulação pausada. Último checkpoint preservado. Nova tentativa no próximo horário.'
+  aviso='As fontes spot continuam recusando a consulta (HTTP 403). Simulação pausada. Último checkpoint preservado. Nova tentativa no próximo horário.'
   echo "::warning title=Duelo degradado::$aviso"
   if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
     printf '### Duelo degradado\n\n%s\n' "$aviso" >> "$GITHUB_STEP_SUMMARY"

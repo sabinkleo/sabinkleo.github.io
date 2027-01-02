@@ -10,7 +10,9 @@ taxa_por_execucao: 0.001
 slippage_por_execucao: 0.0005
 dias_por_ano: 365
 mercado:
-  # Somente GET de candles de mercado público.
+  # APIs públicas de candles spot. A simulação tenta um lote inteiro por bolsa.
+  kraken: https://api.kraken.com/0/public/OHLC
+  binance: https://data-api.binance.vision/api/v3/klines
   v5: https://api.bybit.com/v5/market/kline
   # O gráfico spot oficial pode atender quando a v5 está indisponível na região do executor.
   grafico_spot: https://www.bybit.com/spot/api/quote/v2/klines

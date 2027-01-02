@@ -70,7 +70,8 @@ async function mostrar() {
     operacoes(r.ultimas_operacoes);
     el('veredito').textContent=papel||fase==='teste'?j.veredito:'Ajuste dos parâmetros nos primeiros '+r.intervalos.toLocaleString('pt-BR')+' candles. O teste reservado mostra o resultado fora da amostra.';
     const fontes=papel?Object.values(j.fontes):j.fontes;
-    const origem=[...new Set(fontes)].map(x=>x==='v5'?'Bybit v5':'gráfico spot público da Bybit').join(' e ');
+    const bolsas={v5:'Bybit v5',grafico_spot:'gráfico spot da Bybit',kraken:'Kraken spot',binance:'Binance spot'};
+    const origem=[...new Set(fontes)].map(x=>bolsas[x]||'origem não identificada').join(' e ');
     const descricao=papel?'Patrimônio marcado na abertura.':'Patrimônio marcado no fechamento. Taxa '+percentual(j.taxa*100)+' e slippage '+percentual(j.slippage*100)+' por operação.';
     el('contexto').textContent=j.pares.join(' · ')+' | '+j.intervalo_minutos+' min | '+moeda(j.capital)+' iniciais por carteira. '+descricao+' Fonte: '+origem+'.';
     if(papel) aviso+=avisoAtualizacao(r,status,j.intervalo_minutos);
