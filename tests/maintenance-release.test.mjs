@@ -1,3 +1,4 @@
+import './spotify.test.mjs';
 import { describe, enrich, discovery, origin } from '../scripts/public-discovery.mjs';
 import { runInNewContext } from 'node:vm';
 import { allowedEditorialQuery } from '../scripts/editorial-source-query.mjs';
@@ -24,7 +25,7 @@ test('public artifact contains only storefront, services, Academy, simulator, ed
   const tmp=await mkdtemp(join(tmpdir(),'vertice-release-'));t.after(()=>rm(tmp,{recursive:true,force:true}));
   const out=join(tmp,'release');const build=()=>execFileSync(process.execPath,['scripts/build-release.mjs',out],{cwd:root,stdio:'pipe'});build();
   async function inventory(dir){const result=[];for(const e of await readdir(dir,{withFileTypes:true})){if(e.isDirectory()){for(const name of await inventory(join(dir,e.name)))result.push(e.name+'/'+name)}else result.push(e.name)}return result.sort()}
-  assert.deepEqual(await inventory(out),['404.html','CNAME','sitemap.xml','llms.txt','dados-publicos.json','Linux/index.html','index.html','linux/index.html','positivo/index.html','robots.txt','solucoes/index.html','raio-x-vendas/index.html',...extra,...editor,...academy].sort());
+  assert.deepEqual(await inventory(out),['404.html','CNAME','sitemap.xml','llms.txt','dados-publicos.json','Linux/index.html','index.html','linux/index.html','positivo/index.html','robots.txt','solucoes/index.html','raio-x-vendas/index.html',...extra,...editor,...academy,'spotify/index.html','spotify/core.mjs','spotify/app.mjs'].sort());
   for(const [route,source] of [['Linux','Linux/index.html'],['linux','Linux/index.html'],['positivo','public/positivo/index.html']]){
     assert.deepEqual(await readFile(join(out,route,'index.html')),await readFile(new URL(source,root)));
   }
@@ -33,6 +34,9 @@ test('public artifact contains only storefront, services, Academy, simulator, ed
   const robots=await readFile(join(out,'robots.txt'),'utf8');
   assert.match(robots,/Disallow: \/\nAllow: \/\$\nAllow: \/solucoes\/\nAllow: \/raio-x-vendas\//);
   assert.doesNotMatch(robots,/Allow: \/(?:Linux|linux|positivo|pt|en|crm|n1)/i);
+  for(const file of ['spotify/index.html','spotify/core.mjs','spotify/app.mjs'])assert.deepEqual(await readFile(join(out,file)),await readFile(new URL(file,root)));
+  assert.match(await readFile(join(out,'spotify/index.html'),'utf8'),/<meta name="robots" content="noindex,nofollow">/);
+  for(const file of ['sitemap.xml','dados-publicos.json','llms.txt'])assert.doesNotMatch(await readFile(join(out,file),'utf8'),/\/spotify\//);
   const home=await readFile(join(out,'index.html'),'utf8');
   assert.equal(home,enrich('/',await readFile(new URL('releases/home/index.html',root),'utf8')));
   const landing=await readFile(join(out,'solucoes/index.html'),'utf8');
