@@ -148,6 +148,23 @@ try{
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'tools overflow '+width);
     assert.equal(errors.length,0,errors.join('\n'));
     console.log('PASS',width,'px homepage → Academy → six guide pages → working checklist/calculator');
+    // Spotify dashboard is tested against the published artifact, without credentials or real API requests.
+    let spotifyNetwork=0;
+    await page.route('https://accounts.spotify.com/**', route=>{spotifyNetwork++;return route.abort()});
+    await page.route('https://api.spotify.com/**', route=>{spotifyNetwork++;return route.abort()});
+    r=await page.goto(origin+'/spotify/');assert.equal(r.status(),200);
+    await page.getByRole('button',{name:'Conectar ao Spotify'}).click();
+    assert.match(await page.locator('#status').innerText(),/Digite o Client ID/);
+    assert.equal(await page.locator('#dashboard').isVisible(),false);
+    await page.locator('#notes').fill('Gosto de música energética');
+    assert.equal(await page.locator('#copy-notes').isEnabled(),true);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'Spotify overflow '+width);
+    await page.goto(origin+'/spotify/?code=simulated-invalid&state=invalid');
+    await page.waitForFunction(()=>!location.search);
+    assert.match(await page.locator('#status').innerText(),/Retorno inválido/);
+    assert.equal(spotifyNetwork,0);
+    assert.equal(errors.length,0,errors.join('\n'));
+    console.log('PASS',width,'px Spotify direct-only route, missing Client ID, invalid callback, no API requests or overflow');
     await page.close();
   }
 }finally{
