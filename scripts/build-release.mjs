@@ -142,3 +142,6 @@ await copy('releases/home/robots.txt','robots.txt');
 // Existing access shortcuts are copied exactly and never advertised in storefront.
 for (const [route,source] of [['Linux','Linux/index.html'],['linux','Linux/index.html'],['positivo','public/positivo/index.html']]) await copy(source,route+'/index.html');
 for (const asset of assets) await copy(asset);
+
+// Private-by-design personal dashboard; accessible by direct URL only. No personal data is packaged.
+for (const file of ["spotify/index.html","spotify/core.mjs","spotify/app.mjs"]) await copy(file);
