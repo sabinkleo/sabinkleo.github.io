@@ -90,7 +90,17 @@ async function executar(modo, runtime, origem) {
       || s.ultima_abertura !== estado.ultima_abertura || !Number.isSafeInteger(s.verificado_em)) {
       throw Error('Status paper incompatível com o checkpoint.');
     }
-    salvar(join(bot,status),texto);
+    const destino = join(bot,status);
+    if (s.estado === 'degradado' && cfg.pares.includes(s.bybit_duplo_403) && existsSync(destino)) {
+      const anterior = JSON.parse(ler(destino));
+      if (anterior?.versao === 1 && anterior.estado === 'degradado'
+        && anterior.motivo === 'cotacao_indisponivel' && anterior.motivo === s.motivo
+        && anterior.bybit_duplo_403 === s.bybit_duplo_403 && anterior.ultima_abertura === s.ultima_abertura
+        && Number.isSafeInteger(anterior.verificado_em) && anterior.verificado_em <= s.verificado_em) {
+        console.log('bybit-403-repetido');
+      }
+    }
+    salvar(destino,texto);
     return;
   }
   if (modo !== 'record') throw Error('Modo runtime desconhecido');

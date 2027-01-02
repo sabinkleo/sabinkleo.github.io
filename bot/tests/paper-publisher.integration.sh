@@ -46,7 +46,7 @@ for archive in bot/data/*.csv; do cmp "$archive" "$source_dir/$archive"; done
 export PAPER_TEST_NOW=$(node -p "require('./bot/state/paper_state.json').ultima_abertura + 3600000")
 fixture="--import=$source_dir/bot/tests/fixtures/paper-bybit.mjs"
 codigo=0
-NODE_OPTIONS="$fixture" PAPER_TEST_OUTAGE=1 bash bot/paper-runtime.sh || codigo=$?
+GITHUB_EVENT_NAME=schedule NODE_OPTIONS="$fixture" PAPER_TEST_OUTAGE=1 bash bot/paper-runtime.sh || codigo=$?
 [[ "$codigo" == 75 ]]
 falha=$(tip)
 [[ "$falha" != "$latest" ]]
@@ -59,9 +59,17 @@ node -e '
   const [s,c] = process.argv.slice(1).map(require);
   assert.equal(s.estado, "degradado");
   assert.equal(s.motivo, "cotacao_indisponivel");
+  assert.equal(s.bybit_duplo_403, "ETHUSDT");
   assert.equal(s.ultima_abertura, c.abertura);
   assert.equal(s.verificado_em, Number(process.env.PAPER_TEST_NOW));
 ' "$sandbox/status.json" "$sandbox/checkpoint.json"
+# The same scheduled incident warns, but a manual probe must still fail.
+GITHUB_EVENT_NAME=schedule GITHUB_STEP_SUMMARY="$sandbox/summary" NODE_OPTIONS="$fixture" \
+  PAPER_TEST_OUTAGE=1 bash bot/paper-runtime.sh
+grep -q 'HTTP 403' "$sandbox/summary"
+codigo=0
+GITHUB_EVENT_NAME=workflow_dispatch NODE_OPTIONS="$fixture" PAPER_TEST_OUTAGE=1 bash bot/paper-runtime.sh || codigo=$?
+[[ "$codigo" == 75 && "$(tip)" == "$falha" ]]
 latest=$falha
 
 # Two runners with the same opening may race, but publish only one successor.
@@ -92,6 +100,7 @@ node -e '
   assert.deepEqual(next.estrategia, previous.estrategia);
   assert.deepEqual(next.trades.slice(0,previous.trades.length), previous.trades);
   assert.equal(status.estado, "atualizado");
+  assert.equal(status.bybit_duplo_403, undefined);
   assert.equal(status.ultima_abertura, next.ultima_abertura);
 ' "$sandbox/previous.json" "$sandbox/next.json" "$sandbox/status.json"
 latest=$successor

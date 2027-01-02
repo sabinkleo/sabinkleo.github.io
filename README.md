@@ -30,6 +30,12 @@ A versão mínima inclui a calculadora de pedidos sem resposta na página inicia
 - A regra da vitrine em `releases/home/robots.txt` permite as rotas públicas de pesquisa, com os mesmos limites para os rastreadores. Restrições de rastreamento não substituem controle de acesso. Verifique o artefato antes de publicar.
 - Ao incluir uma rota, atualize a lista de publicação, o teste de inventário e o contrato do monitor de produção. Execute os testes da versão mínima acima e, com Playwright instalado, `node tests/editorial-release-smoke.mjs`.
 
+## Antes de enviar mudanças no site
+
+Execute `python3 tools/site_smoke.py` antes do push para conferir links e metadados no código-fonte. Inclua descrição, URL canônica e metadados Open Graph já no primeiro commit de uma página nova, inclusive se tiver `noindex`. Para links que só existem no artefato gerado, como `/dados-publicos.json`, faça a inserção durante a montagem e confira com `node --test tests/maintenance-release.test.mjs`.
+
+O Site QA cancela execuções anteriores ainda em andamento na mesma PR. O monitor confere as rotas públicas depois de cada publicação bem-sucedida e na verificação diária.
+
 ## Rotas no código-fonte (prévia local; não são um índice de produção)
 
 - `/` and `/pt/` — English and Portuguese workbenches. See [routes and checks](docs/handoff/bench.md).

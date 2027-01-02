@@ -11,7 +11,7 @@ function publicarPaper(estado,cfg) {
   gravar(raiz+'state/trades.csv',csvPaper(estado));
   gravarJson(raiz+'results/paper.json',painelPaper(estado,cfg));
 }
-function publicarStatus(estado, situacao) {
+function publicarStatus(estado, situacao, parBloqueado = null) {
   const caminho = raiz+'results/paper-status.json';
   const abertura = estado?.ultima_abertura ?? null;
   // Uma repetição bem-sucedida não altera a publicação da mesma abertura.
@@ -22,7 +22,8 @@ function publicarStatus(estado, situacao) {
     } catch { /* Status auxiliar corrompido pode ser reconstruído. */ }
   }
   gravarJson(caminho,{versao:1,estado:situacao,ultima_abertura:abertura,verificado_em:Date.now(),
-    motivo:situacao === 'degradado' ? 'cotacao_indisponivel' : null});
+    motivo:situacao === 'degradado' ? 'cotacao_indisponivel' : null,
+    ...(parBloqueado ? {bybit_duplo_403:parBloqueado} : {})});
 }
 async function rodar(modo) {
   if (!['backtest','paper'].includes(modo)) throw Error('Use npm run backtest ou npm run paper na pasta bot.');
@@ -78,7 +79,7 @@ try {
     if (process.argv[2] !== 'paper' || !(erro instanceof CotacaoIndisponivel)) throw erro;
     console.error('[' + new Date().toISOString() + '] Falha no duelo: ' + erro.message);
     const caminho = raiz+'state/paper_state.json';
-    publicarStatus(existsSync(caminho) ? lerJson(caminho) : null,'degradado');
+    publicarStatus(existsSync(caminho) ? lerJson(caminho) : null,'degradado',erro.parBloqueado);
     // Código reservado ao agendador para publicar somente o status da falha.
     process.exitCode = 75;
   } finally { await liberar(); }

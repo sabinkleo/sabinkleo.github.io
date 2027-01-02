@@ -88,8 +88,15 @@ test('403 nas duas fontes públicas encerra a coleta sem fabricar cotação',asy
     return new Response(null,{status:403});
   });
   await assert.rejects(mercado.abertura('XUSDT',0),erro =>
-    erro instanceof CotacaoIndisponivel && erro.cause.status === 403);
+    erro instanceof CotacaoIndisponivel && erro.cause.status === 403 && erro.parBloqueado === 'XUSDT');
   assert.deepEqual(chamadas,['/v5/market/kline','/spot/api/quote/v2/klines']);
+  // A v5 foi pulada para o segundo par. Um único 403 não basta.
+  await assert.rejects(mercado.abertura('YUSDT',0),erro =>
+    erro instanceof CotacaoIndisponivel && erro.parBloqueado === null);
+  const misto = coletor({...cfg,mercado:{...cfg.mercado,tentativas:1}},async url =>
+    new Response(null,{status:url.pathname === '/v5/market/kline' ? 503 : 403}));
+  await assert.rejects(misto.abertura('XUSDT',0),erro =>
+    erro instanceof CotacaoIndisponivel && erro.parBloqueado === null);
 });
 
 test('fallback já configurado aceita apenas candle spot válido do par solicitado',async () => {

@@ -6,9 +6,10 @@ const campos = ['t','o','h','l','c','v','fonte'];
 
 // Falha de obtenção ou validação dos dados públicos necessários à execução.
 export class CotacaoIndisponivel extends Error {
-  constructor(par, causa) {
+  constructor(par, causa, duplaRecusa = false) {
     super('Cotação indisponível para ' + par + ': ' + causa.message, {cause:causa});
     this.name = 'CotacaoIndisponivel';
+    this.parBloqueado = duplaRecusa ? par : null;
   }
 }
 
@@ -63,16 +64,21 @@ export function coletor(cfg, requisitar = fetch) {
     }
   }
   async function buscar(par, inicio, fim) {
+    // Só correlacionar respostas da mesma consulta, nunca de um par anterior.
+    let recusadaNestaConsulta = false;
     if (!v5Indisponivel) {
       try { return await pagina('v5',par,inicio,fim); }
       catch (erro) {
         if (!cfg.mercado.grafico_spot) throw new CotacaoIndisponivel(par,erro);
-        if (erro.status === 403) v5Indisponivel = true;
+        if (erro.status === 403) {
+          recusadaNestaConsulta = true;
+          v5Indisponivel = true;
+        }
         console.warn('Bybit v5, ' + par + ': ' + erro.message + '. Consultando o gráfico spot oficial.');
       }
     }
     try { return await pagina('grafico_spot',par,inicio,fim); }
-    catch (erro) { throw new CotacaoIndisponivel(par,erro); }
+    catch (erro) { throw new CotacaoIndisponivel(par,erro,recusadaNestaConsulta && erro.status === 403); }
   }
   return {
     async historico(par, fim) {
