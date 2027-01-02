@@ -41,11 +41,22 @@ elif ((codigo != 75)); then
   exit "$codigo"
 fi
 # Em falha de cotação, o checkpoint e o cache permanecem intactos.
-node bot/paper-runtime.mjs status "$GIT_WORK_TREE"
+diagnostico=$(node bot/paper-runtime.mjs status "$GIT_WORK_TREE")
 tree=$(stage_tree)
-if [[ "$tree" == "$(git rev-parse "$parent^{tree}")" ]]; then exit "$codigo"; fi
-commit=$(git commit-tree "$tree" -p "$parent" -m 'Atualiza estado do duelo simulado')
-# Uma mudança concorrente mantém o checkpoint anterior; nenhum rebase automático do estado.
-[[ "$(read_tip)" == "$parent" ]] || { echo 'Runtime avançou durante a execução; tente novamente.' >&2; exit 1; }
-git push origin "$commit:$branch"
+if [[ "$tree" != "$(git rev-parse "$parent^{tree}")" ]]; then
+  commit=$(git commit-tree "$tree" -p "$parent" -m 'Atualiza estado do duelo simulado')
+  # Uma mudança concorrente mantém o checkpoint anterior; nenhum rebase automático do estado.
+  [[ "$(read_tip)" == "$parent" ]] || { echo 'Runtime avançou durante a execução; tente novamente.' >&2; exit 1; }
+  git push origin "$commit:$branch"
+fi
+# Só agrupar um incidente já registrado depois de publicar o status com sucesso.
+if [[ "$codigo" == 75 && "$diagnostico" == bybit-403-repetido &&
+      ( "${GITHUB_EVENT_NAME:-}" == schedule || "${GITHUB_EVENT_NAME:-}" == push ) ]]; then
+  aviso='Bybit continua recusando as duas consultas (HTTP 403). Simulação pausada. Último checkpoint preservado. Nova tentativa no próximo horário.'
+  echo "::warning title=Duelo degradado::$aviso"
+  if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+    printf '### Duelo degradado\n\n%s\n' "$aviso" >> "$GITHUB_STEP_SUMMARY"
+  fi
+  exit 0
+fi
 exit "$codigo"

@@ -1,6 +1,10 @@
 name: Live publication smoke
 
 on:
+  workflow_run:
+    workflows: ['Publish Vértice Pages']
+    branches: [main]
+    types: [completed]
   schedule:
     # 09:47 Brasília (UTC-3). Scheduled runs may start later.
     - cron: '47 12 * * *'
@@ -20,6 +24,7 @@ concurrency:
 
 jobs:
   live-routes:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
