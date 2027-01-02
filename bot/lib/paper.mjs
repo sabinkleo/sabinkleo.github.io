@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { fontesSpot } from './fontes-spot.mjs';
 import { estrategia, marcar, negociar, novoDuelo, passarIntervalo, resumo, veredito } from './motor.mjs';
 
 // Uma alteração nas premissas precisa de um novo histórico, pois muda o significado das operações antigas.
@@ -24,7 +25,7 @@ export function atualizarPaper(anterior, dados, aberturas, agora, cfg, regras, c
       const vela = t === agora ? aberturas[par] : dados[par][i];
       const anterior = dados[par][i-1];
       if (vela?.t !== t || !Number.isFinite(vela.o) || vela.o <= 0
-        || !['v5','grafico_spot'].includes(vela.fonte)
+        || !fontesSpot.includes(vela.fonte)
         || anterior?.t !== t-cfg.passo || !Number.isFinite(anterior.c) || anterior.c <= 0)
         throw Error('Falta a abertura válida ou seu candle anterior em ' + par);
       precos[par] = vela.o;

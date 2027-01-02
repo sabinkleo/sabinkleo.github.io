@@ -22,6 +22,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -52,3 +54,25 @@ jobs:
           assert 'branch=refs/heads/duelo-runtime' in script and '--force' not in script
           print('PASS: single hourly scheduler with independent runtime branch')
           PY
+      - name: Conferir acesso às cotações em PRs que mudam a coleta
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          set -euo pipefail
+          if git diff --quiet HEAD^1 HEAD -- bot/lib/mercado.mjs bot/lib/fontes-spot.mjs bot/config.yaml; then exit 0; fi
+          pasta=$(mktemp -d)
+          trap 'rm -rf -- "$pasta"' EXIT
+          git fetch --no-tags --depth=1 origin refs/heads/duelo-runtime
+          git archive FETCH_HEAD | tar -x -C "$pasta"
+          node bot/paper-runtime.mjs restore "$pasta"
+          node --input-type=module <<'JS'
+          import { configuracao } from './bot/lib/arquivos.mjs';
+          import { cotacoesPaper } from './bot/lib/mercado.mjs';
+          const {cfg} = configuracao();
+          const hora = Math.floor(Date.now()/cfg.passo)*cfg.passo;
+          const {dados,aberturas} = await cotacoesPaper(cfg,hora);
+          for (const par of cfg.pares) {
+            const {t,fonte} = aberturas[par];
+            if (t !== hora || dados[par].at(-1)?.t !== hora-cfg.passo) throw Error('Janela incompleta');
+            console.log(par, fonte, new Date(t).toISOString());
+          }
+          JS
